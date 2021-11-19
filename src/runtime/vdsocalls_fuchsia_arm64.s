@@ -2271,23 +2271,6 @@ TEXT runtime·vdsoCall_zx_socket_read(SB),NOSPLIT,$0-36
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_socket_shutdown(handle uint32, options uint32) int32
-TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$0-12
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	DMB $0xe
-	MOVD RSP, R20
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVW options+4(FP), R1
-	BL vdso_zx_socket_shutdown(SB)
-	MOVW R0, ret+8(FP)
-	MOVD g_m(g), R21
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
 // func vdsoCall_zx_socket_set_disposition(handle uint32, disposition uint32, disposition_peer uint32) int32
 TEXT runtime·vdsoCall_zx_socket_set_disposition(SB),NOSPLIT,$0-20
 	GO_ARGS

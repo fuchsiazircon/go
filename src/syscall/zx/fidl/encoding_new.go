@@ -98,8 +98,8 @@ func (m *lazyMarshaler) unmarshal(ctx MarshalerContext, in *decoder, offset int,
 	return m.delegate.unmarshal(ctx, in, offset, depth, v)
 }
 
-// Deprecated in favor of Marshal().
-func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
+// Marshal marshals (or encodes) a message into the data and handles slices.
+func Marshal(ctx MarshalerContext, message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -124,13 +124,9 @@ func MarshalWithContext(ctx MarshalerContext, message Message, data []byte, hand
 	return len(out.buffer), len(out.handleDispositions), nil
 }
 
-// Marshal marshals (or encodes) a message into the data and handles slices.
-func Marshal(ctx MarshalerContext, message Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
-	return MarshalWithContext(ctx, message, data, handleDispositions)
-}
-
-// Deprecated in favor of Unmarshal().
-func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
+// UnmarshalWithContext unmarshals (or decodes) into message using the data and handle slices.
+// Unlike Unmarshal, it does not check that the entire message is consumed.
+func UnmarshalBuffer(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
 	// By construction, we know that message is a pointer to a struct since
 	// we only generate pointer receiver methods for top-level messages.
 	// Should one implement the interface differently, and call into this
@@ -158,12 +154,6 @@ func UnmarshalWithContext(ctx MarshalerContext, data []byte, handleInfos []zx.Ha
 	return in.nextObject, len(handleInfos) - len(in.handleInfos), nil
 }
 
-// UnmarshalWithContext unmarshals (or decodes) into message using the data and handle slices.
-// Unlike Unmarshal, it does not check that the entire message is consumed.
-func UnmarshalBuffer(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) (int, int, error) {
-	return UnmarshalWithContext(ctx, data, handleInfos, message)
-}
-
 // Unmarshal unmarshals (or decodes) into message using the data and handle slices.
 func Unmarshal(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, message Message) error {
 	var hasSucceeded bool
@@ -175,7 +165,7 @@ func Unmarshal(ctx MarshalerContext, data []byte, handleInfos []zx.HandleInfo, m
 		}
 	}()
 
-	b, h, err := UnmarshalWithContext(ctx, data, handleInfos, message)
+	b, h, err := UnmarshalBuffer(ctx, data, handleInfos, message)
 	if err != nil {
 		return err
 	}

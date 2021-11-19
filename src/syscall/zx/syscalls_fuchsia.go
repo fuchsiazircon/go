@@ -494,10 +494,6 @@ func Sys_socket_read(handle Handle, options uint32, buffer unsafe.Pointer, buffe
 
 //go:noescape
 //go:nosplit
-func Sys_socket_shutdown(handle Handle, options uint32) Status
-
-//go:noescape
-//go:nosplit
 func Sys_socket_set_disposition(handle Handle, disposition uint32, disposition_peer uint32) Status
 
 //go:noescape

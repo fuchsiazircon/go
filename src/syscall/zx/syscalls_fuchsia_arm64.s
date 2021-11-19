@@ -490,10 +490,6 @@ TEXT ·Sys_socket_write(SB),NOSPLIT,$0
 TEXT ·Sys_socket_read(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_read(SB)
 
-// func Sys_socket_shutdown(handle Handle, options uint32) Status
-TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_socket_shutdown(SB)
-
 // func Sys_socket_set_disposition(handle Handle, disposition uint32, disposition_peer uint32) Status
 TEXT ·Sys_socket_set_disposition(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_set_disposition(SB)

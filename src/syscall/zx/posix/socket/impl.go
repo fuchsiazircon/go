@@ -7,6 +7,7 @@
 package socket
 
 import (
+	_strings "strings"
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 	fuchsiaio "syscall/zx/io"
@@ -41,9 +42,8 @@ func (x TcpCongestionControl) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x TcpCongestionControl) String() string {
@@ -119,9 +119,8 @@ func (x TcpState) IsUnknown() bool {
 		return false
 	case 11:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x TcpState) String() string {
@@ -191,9 +190,8 @@ func (x TcpCongestionControlState) IsUnknown() bool {
 		return false
 	case 4:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x TcpCongestionControlState) String() string {
@@ -245,9 +243,8 @@ func (x Domain) IsUnknown() bool {
 		return false
 	case 1:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x Domain) String() string {
@@ -264,24 +261,26 @@ var _ _bindings.Enum = DatagramSocketProtocol(0)
 
 // Protocols supported by [`fuchsia.posix.socket/DatagramSocket`].
 //
-// `DatagramSocketProtocol` enumerates the protocols supported by the network stack over datagram
-// sockets.
+// `DatagramSocketProtocol` enumerates the protocols supported by the network
+// stack over datagram sockets.
 type DatagramSocketProtocol uint32
 
 const (
 
 	// UDP (User Datagram Protocol).
 	//
-	// A UDP socket is equivalent to the POSIX API of `SOCK_DGRAM` with a protocol of 0 or
-	// `IPPROTO_UDP`.
+	// A UDP socket is equivalent to the POSIX API of `SOCK_DGRAM` with a
+	// protocol of 0 or `IPPROTO_UDP`.
 	DatagramSocketProtocolUdp DatagramSocketProtocol = 1
 
 	// ICMP (Internet Control Message Protocol) echo.
 	//
-	// An ICMP echo socket is equivalent to the POSIX API of `SOCK_DGRAM` with a protocol of
-	// `IPPROTO_ICMP` `IPPROTO_ICMPV6` (depending on provided domain).
+	// An ICMP echo socket is equivalent to the POSIX API of `SOCK_DGRAM` with
+	// a protocol of `IPPROTO_ICMP` `IPPROTO_ICMPV6` (depending on provided
+	// domain).
 	//
-	// Datagrams sent over an ICMP echo socket *must* have a valid ICMP or ICMPv6 echo header.
+	// Datagrams sent over an ICMP echo socket *must* have a valid ICMP or
+	// ICMPv6 echo header.
 	DatagramSocketProtocolIcmpEcho DatagramSocketProtocol = 2
 )
 
@@ -302,9 +301,8 @@ func (x DatagramSocketProtocol) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x DatagramSocketProtocol) String() string {
@@ -321,16 +319,16 @@ var _ _bindings.Enum = StreamSocketProtocol(0)
 
 // Protocols supported by [`fuchsia.posix.socket/StreamSocket`].
 //
-// `StreamSocketProtocol` enumerates the protocols supported by the network stack over stream
-// sockets.
+// `StreamSocketProtocol` enumerates the protocols supported by the network
+// stack over stream sockets.
 type StreamSocketProtocol uint32
 
 const (
 
 	// TCP (Transmission Control Protocol).
 	//
-	// A TCP socket is equivalent to the POSIX API of `SOCK_STREAM` with a protocol of 0 or
-	// `IPPROTO_TCP`.
+	// A TCP socket is equivalent to the POSIX API of `SOCK_STREAM` with a
+	// protocol of 0 or `IPPROTO_TCP`.
 	StreamSocketProtocolTcp StreamSocketProtocol = 0
 )
 
@@ -348,9 +346,8 @@ func (x StreamSocketProtocol) IsUnknown() bool {
 	switch x {
 	case 0:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x StreamSocketProtocol) String() string {
@@ -403,13 +400,23 @@ func (x ShutdownMode) ClearBits(mask ShutdownMode) ShutdownMode {
 }
 
 func (x ShutdownMode) String() string {
-	switch x {
-	case 1:
-		return "Read"
-	case 2:
-		return "Write"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Read")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Write")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = RecvMsgFlags(0)
@@ -453,11 +460,17 @@ func (x RecvMsgFlags) ClearBits(mask RecvMsgFlags) RecvMsgFlags {
 }
 
 func (x RecvMsgFlags) String() string {
-	switch x {
-	case 2:
-		return "Peek"
+	var buf _strings.Builder
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Peek")
 	}
-	return "Unknown"
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = SendMsgFlags(0)
@@ -500,11 +513,17 @@ func (x SendMsgFlags) ClearBits(mask SendMsgFlags) SendMsgFlags {
 }
 
 func (x SendMsgFlags) String() string {
-	switch x {
-	case 32768:
-		return "Reserved"
+	var buf _strings.Builder
+	if 32768&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Reserved")
 	}
-	return "Unknown"
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = InterfaceFlags(0)
@@ -565,41 +584,107 @@ func (x InterfaceFlags) ClearBits(mask InterfaceFlags) InterfaceFlags {
 }
 
 func (x InterfaceFlags) String() string {
-	switch x {
-	case 1:
-		return "Up"
-	case 2:
-		return "Broadcast"
-	case 4:
-		return "Debug"
-	case 8:
-		return "Loopback"
-	case 16:
-		return "Pointtopoint"
-	case 32:
-		return "Notrailers"
-	case 64:
-		return "Running"
-	case 128:
-		return "Noarp"
-	case 256:
-		return "Promisc"
-	case 512:
-		return "Allmulti"
-	case 1024:
-		return "Leader"
-	case 2048:
-		return "Follower"
-	case 4096:
-		return "Multicast"
-	case 8192:
-		return "Portsel"
-	case 16384:
-		return "Automedia"
-	case 32768:
-		return "Dynamic"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Up")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Broadcast")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Debug")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Loopback")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Pointtopoint")
+	}
+	if 32&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Notrailers")
+	}
+	if 64&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Running")
+	}
+	if 128&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Noarp")
+	}
+	if 256&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Promisc")
+	}
+	if 512&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Allmulti")
+	}
+	if 1024&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Leader")
+	}
+	if 2048&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Follower")
+	}
+	if 4096&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Multicast")
+	}
+	if 8192&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Portsel")
+	}
+	if 16384&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Automedia")
+	}
+	if 32768&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Dynamic")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 type BaseSocketSetReuseAddressResponse struct {
@@ -915,16 +1000,6 @@ var _mBaseNetworkSocketShutdownResponse = _bindings.CreateLazyMarshaler(BaseNetw
 
 func (msg *BaseNetworkSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseNetworkSocketShutdownResponse
-}
-
-type BaseNetworkSocketShutdown2Response struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketShutdown2Response = _bindings.CreateLazyMarshaler(BaseNetworkSocketShutdown2Response{})
-
-func (msg *BaseNetworkSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketShutdown2Response
 }
 
 type BaseNetworkSocketSetIpTypeOfServiceResponse struct {
@@ -1302,16 +1377,6 @@ func (msg *BaseNetworkSocketBaseSocketShutdownResponse) Marshaler() _bindings.Ma
 	return _mBaseNetworkSocketBaseSocketShutdownResponse
 }
 
-type BaseNetworkSocketBaseSocketShutdown2Response struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketShutdown2Response{})
-
-func (msg *BaseNetworkSocketBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketShutdown2Response
-}
-
 type BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -1626,11 +1691,11 @@ func (msg *BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse) Marshaler() _
 }
 
 type DatagramSocketRecvMsgResponse struct {
-	_         struct{}                  `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
-	Addr      *fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Data      []uint8                   `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
-	Control   RecvControlData           `fidl_offset_v1:"40" fidl_offset_v2:"32"`
-	Truncated uint32                    `fidl_offset_v1:"56" fidl_offset_v2:"48"`
+	_         struct{}                      `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
+	Addr      *fuchsianet.SocketAddress     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Data      []uint8                       `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
+	Control   DatagramSocketRecvControlData `fidl_offset_v1:"40" fidl_offset_v2:"32"`
+	Truncated uint32                        `fidl_offset_v1:"56" fidl_offset_v2:"48"`
 }
 
 var _mDatagramSocketRecvMsgResponse = _bindings.CreateLazyMarshaler(DatagramSocketRecvMsgResponse{})
@@ -3422,28 +3487,6 @@ func (msg *baseNetworkSocketWithCtxShutdownResponse) Marshaler() _bindings.Marsh
 	return _mbaseNetworkSocketWithCtxShutdownResponse
 }
 
-type baseNetworkSocketWithCtxShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxShutdown2Request{})
-
-func (msg *baseNetworkSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxShutdown2Request
-}
-
-type baseNetworkSocketWithCtxShutdown2Response struct {
-	_      struct{}                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxShutdown2Response{})
-
-func (msg *baseNetworkSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxShutdown2Response
-}
-
 type baseNetworkSocketWithCtxSetIpTypeOfServiceRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -4059,28 +4102,6 @@ var _mbaseNetworkSocketWithCtxBaseSocketShutdownResponse = _bindings.CreateLazyM
 
 func (msg *baseNetworkSocketWithCtxBaseSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxBaseSocketShutdownResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketShutdown2Request = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketShutdown2Request{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketShutdown2Request
-}
-
-type baseNetworkSocketWithCtxBaseSocketShutdown2Response struct {
-	_      struct{}                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketShutdown2Response{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketShutdown2Response
 }
 
 type baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest struct {
@@ -5323,28 +5344,6 @@ func (msg *datagramSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshale
 	return _mdatagramSocketWithCtxShutdownResponse
 }
 
-type datagramSocketWithCtxShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdown2Request{})
-
-func (msg *datagramSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxShutdown2Request
-}
-
-type datagramSocketWithCtxShutdown2Response struct {
-	_      struct{}                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdown2Response{})
-
-func (msg *datagramSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxShutdown2Response
-}
-
 type datagramSocketWithCtxSetIpTypeOfServiceRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -5962,28 +5961,6 @@ func (msg *datagramSocketWithCtxBaseSocketShutdownResponse) Marshaler() _binding
 	return _mdatagramSocketWithCtxBaseSocketShutdownResponse
 }
 
-type datagramSocketWithCtxBaseSocketShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketShutdown2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketShutdown2Request{})
-
-func (msg *datagramSocketWithCtxBaseSocketShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketShutdown2Request
-}
-
-type datagramSocketWithCtxBaseSocketShutdown2Response struct {
-	_      struct{}                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketShutdown2Response{})
-
-func (msg *datagramSocketWithCtxBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketShutdown2Response
-}
-
 type datagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -6528,11 +6505,11 @@ func (msg *datagramSocketWithCtxRecvMsgResponse) Marshaler() _bindings.Marshaler
 }
 
 type datagramSocketWithCtxSendMsgRequest struct {
-	_       struct{}                  `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
-	Addr    *fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Data    []uint8                   `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
-	Control SendControlData           `fidl_offset_v1:"40" fidl_offset_v2:"32"`
-	Flags   SendMsgFlags              `fidl_offset_v1:"56" fidl_offset_v2:"48"`
+	_       struct{}                      `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
+	Addr    *fuchsianet.SocketAddress     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Data    []uint8                       `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
+	Control DatagramSocketSendControlData `fidl_offset_v1:"40" fidl_offset_v2:"32"`
+	Flags   SendMsgFlags                  `fidl_offset_v1:"56" fidl_offset_v2:"48"`
 }
 
 var _mdatagramSocketWithCtxSendMsgRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsgRequest{})
@@ -7285,28 +7262,6 @@ func (msg *streamSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler 
 	return _mstreamSocketWithCtxShutdownResponse
 }
 
-type streamSocketWithCtxShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdown2Request{})
-
-func (msg *streamSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxShutdown2Request
-}
-
-type streamSocketWithCtxShutdown2Response struct {
-	_      struct{}                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdown2Response{})
-
-func (msg *streamSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxShutdown2Response
-}
-
 type streamSocketWithCtxSetIpTypeOfServiceRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -7922,28 +7877,6 @@ var _mstreamSocketWithCtxBaseSocketShutdownResponse = _bindings.CreateLazyMarsha
 
 func (msg *streamSocketWithCtxBaseSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxBaseSocketShutdownResponse
-}
-
-type streamSocketWithCtxBaseSocketShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketShutdown2Request = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketShutdown2Request{})
-
-func (msg *streamSocketWithCtxBaseSocketShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketShutdown2Request
-}
-
-type streamSocketWithCtxBaseSocketShutdown2Response struct {
-	_      struct{}                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketShutdown2Response{})
-
-func (msg *streamSocketWithCtxBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketShutdown2Response
 }
 
 type streamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest struct {
@@ -10762,62 +10695,6 @@ func BaseNetworkSocketShutdownResultWithErr(err fuchsiaposix.Errno) BaseNetworkS
 	return _u
 }
 
-type I_baseNetworkSocketShutdown2ResultTag uint64
-
-const (
-	BaseNetworkSocketShutdown2ResultResponse = 1 // 0x00000001
-	BaseNetworkSocketShutdown2ResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketShutdown2Result struct {
-	I_baseNetworkSocketShutdown2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                              BaseNetworkSocketShutdown2Response `fidl_ordinal:"1"`
-	Err                                   fuchsiaposix.Errno                 `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) reset() {
-	switch _m.I_baseNetworkSocketShutdown2ResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketShutdown2Response
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) Which() I_baseNetworkSocketShutdown2ResultTag {
-	return _m.I_baseNetworkSocketShutdown2ResultTag
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketShutdown2ResultTag)
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) SetResponse(response BaseNetworkSocketShutdown2Response) {
-	_m.reset()
-	_m.I_baseNetworkSocketShutdown2ResultTag = BaseNetworkSocketShutdown2ResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketShutdown2ResultWithResponse(response BaseNetworkSocketShutdown2Response) BaseNetworkSocketShutdown2Result {
-	var _u BaseNetworkSocketShutdown2Result
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketShutdown2ResultTag = BaseNetworkSocketShutdown2ResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketShutdown2ResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketShutdown2Result {
-	var _u BaseNetworkSocketShutdown2Result
-	_u.SetErr(err)
-	return _u
-}
-
 type I_baseNetworkSocketSetIpTypeOfServiceResultTag uint64
 
 const (
@@ -12830,62 +12707,6 @@ func (_m *BaseNetworkSocketBaseSocketShutdownResult) SetErr(err fuchsiaposix.Err
 
 func BaseNetworkSocketBaseSocketShutdownResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketShutdownResult {
 	var _u BaseNetworkSocketBaseSocketShutdownResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketShutdown2ResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketShutdown2ResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketShutdown2ResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketShutdown2Result struct {
-	I_baseNetworkSocketBaseSocketShutdown2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                        BaseNetworkSocketBaseSocketShutdown2Response `fidl_ordinal:"1"`
-	Err                                             fuchsiaposix.Errno                           `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketShutdown2ResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketShutdown2Response
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) Which() I_baseNetworkSocketBaseSocketShutdown2ResultTag {
-	return _m.I_baseNetworkSocketBaseSocketShutdown2ResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketShutdown2ResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) SetResponse(response BaseNetworkSocketBaseSocketShutdown2Response) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketShutdown2ResultTag = BaseNetworkSocketBaseSocketShutdown2ResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketShutdown2ResultWithResponse(response BaseNetworkSocketBaseSocketShutdown2Response) BaseNetworkSocketBaseSocketShutdown2Result {
-	var _u BaseNetworkSocketBaseSocketShutdown2Result
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketShutdown2ResultTag = BaseNetworkSocketBaseSocketShutdown2ResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketShutdown2ResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketShutdown2Result {
-	var _u BaseNetworkSocketBaseSocketShutdown2Result
 	_u.SetErr(err)
 	return _u
 }
@@ -16812,31 +16633,184 @@ func OptionalUint32WithUnset(unset Empty) OptionalUint32 {
 	return _u
 }
 
-// Ancillary data for sending datagram sockets.
-type SendControlData struct {
+type DatagramSocketRecvControlData struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
+	// Network socket ancillary data.
+	Network        NetworkSocketRecvControlData `fidl_ordinal:"1"`
+	NetworkPresent bool
 }
 
-func (u *SendControlData) HasUnknownData() bool {
+func (u *DatagramSocketRecvControlData) SetNetwork(network NetworkSocketRecvControlData) {
+	u.Network = network
+	u.NetworkPresent = true
+}
+
+func (u *DatagramSocketRecvControlData) GetNetwork() NetworkSocketRecvControlData {
+	return u.Network
+}
+
+func (u *DatagramSocketRecvControlData) GetNetworkWithDefault(_default NetworkSocketRecvControlData) NetworkSocketRecvControlData {
+	if !u.HasNetwork() {
+		return _default
+	}
+	return u.Network
+}
+
+func (u *DatagramSocketRecvControlData) HasNetwork() bool {
+	return u.NetworkPresent
+}
+
+func (u *DatagramSocketRecvControlData) ClearNetwork() {
+	u.NetworkPresent = false
+}
+
+func (u *DatagramSocketRecvControlData) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *SendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *DatagramSocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Ancillary data for received datagram sockets.
-type RecvControlData struct {
+type DatagramSocketSendControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Network socket ancillary data.
+	Network        NetworkSocketSendControlData `fidl_ordinal:"1"`
+	NetworkPresent bool
+}
+
+func (u *DatagramSocketSendControlData) SetNetwork(network NetworkSocketSendControlData) {
+	u.Network = network
+	u.NetworkPresent = true
+}
+
+func (u *DatagramSocketSendControlData) GetNetwork() NetworkSocketSendControlData {
+	return u.Network
+}
+
+func (u *DatagramSocketSendControlData) GetNetworkWithDefault(_default NetworkSocketSendControlData) NetworkSocketSendControlData {
+	if !u.HasNetwork() {
+		return _default
+	}
+	return u.Network
+}
+
+func (u *DatagramSocketSendControlData) HasNetwork() bool {
+	return u.NetworkPresent
+}
+
+func (u *DatagramSocketSendControlData) ClearNetwork() {
+	u.NetworkPresent = false
+}
+
+func (u *DatagramSocketSendControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DatagramSocketSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Socket level ancillary data that can be received.
+//
+// These match the POSIX `SOL_SOCKET` options.
+type SocketRecvControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The time in nanoseconds since epoch (January 1 1970 GMT) at which a
+	// packet was received.
+	//
+	// Present if the `SOL_SOCKET` -> `SO_TIMESTAMP` option is enabled.
+	TimestampNs        int64 `fidl_ordinal:"1"`
+	TimestampNsPresent bool
+}
+
+func (u *SocketRecvControlData) SetTimestampNs(timestampNs int64) {
+	u.TimestampNs = timestampNs
+	u.TimestampNsPresent = true
+}
+
+func (u *SocketRecvControlData) GetTimestampNs() int64 {
+	return u.TimestampNs
+}
+
+func (u *SocketRecvControlData) GetTimestampNsWithDefault(_default int64) int64 {
+	if !u.HasTimestampNs() {
+		return _default
+	}
+	return u.TimestampNs
+}
+
+func (u *SocketRecvControlData) HasTimestampNs() bool {
+	return u.TimestampNsPresent
+}
+
+func (u *SocketRecvControlData) ClearTimestampNs() {
+	u.TimestampNsPresent = false
+}
+
+func (u *SocketRecvControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *SocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Network socket (L3) ancillary data that can be sent.
+type NetworkSocketSendControlData struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
-func (u *RecvControlData) HasUnknownData() bool {
+func (u *NetworkSocketSendControlData) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *RecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *NetworkSocketSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Network socket (L3) ancillary data that can be received.
+type NetworkSocketRecvControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Socket level ancillary data.
+	Socket        SocketRecvControlData `fidl_ordinal:"1"`
+	SocketPresent bool
+}
+
+func (u *NetworkSocketRecvControlData) SetSocket(socket SocketRecvControlData) {
+	u.Socket = socket
+	u.SocketPresent = true
+}
+
+func (u *NetworkSocketRecvControlData) GetSocket() SocketRecvControlData {
+	return u.Socket
+}
+
+func (u *NetworkSocketRecvControlData) GetSocketWithDefault(_default SocketRecvControlData) SocketRecvControlData {
+	if !u.HasSocket() {
+		return _default
+	}
+	return u.Socket
+}
+
+func (u *NetworkSocketRecvControlData) HasSocket() bool {
+	return u.SocketPresent
+}
+
+func (u *NetworkSocketRecvControlData) ClearSocket() {
+	u.SocketPresent = false
+}
+
+func (u *NetworkSocketRecvControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *NetworkSocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -17970,7 +17944,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
@@ -17981,7 +17955,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
@@ -18007,7 +17981,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		info, err_ := s_.Impl.Describe2(args_.Ctx, in_.Query)
@@ -18036,7 +18010,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.GetAttributes(args_.Ctx, in_.Query)
@@ -18049,7 +18023,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
@@ -18062,7 +18036,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.UpdateAttributes(args_.Ctx, in_.Attributes)
@@ -18081,7 +18055,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
@@ -18094,7 +18068,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReuseAddress(args_.Ctx, in_.Value)
@@ -18117,7 +18091,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBroadcast(args_.Ctx, in_.Value)
@@ -18135,7 +18109,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetSendBuffer(args_.Ctx, in_.ValueBytes)
@@ -18153,7 +18127,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReceiveBuffer(args_.Ctx, in_.ValueBytes)
@@ -18171,7 +18145,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetKeepAlive(args_.Ctx, in_.Value)
@@ -18189,7 +18163,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetOutOfBandInline(args_.Ctx, in_.Value)
@@ -18207,7 +18181,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetNoCheck(args_.Ctx, in_.Value)
@@ -18225,7 +18199,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetLinger(args_.Ctx, in_.Linger, in_.LengthSecs)
@@ -18243,7 +18217,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReusePort(args_.Ctx, in_.Value)
@@ -18266,7 +18240,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBindToDevice(args_.Ctx, in_.Value)
@@ -18284,7 +18258,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTimestamp(args_.Ctx, in_.Value)
@@ -18364,7 +18338,6 @@ const (
 	BaseNetworkSocketGetSockNameOrdinal                          uint64 = 0x475f23f84a1a4f85
 	BaseNetworkSocketGetPeerNameOrdinal                          uint64 = 0x1ffecf4bd5b6432e
 	BaseNetworkSocketShutdownOrdinal                             uint64 = 0x247f38b6db68c336
-	BaseNetworkSocketShutdown2Ordinal                            uint64 = 0x421055d9d50e4f48
 	BaseNetworkSocketSetIpTypeOfServiceOrdinal                   uint64 = 0x995c600475b6d46
 	BaseNetworkSocketGetIpTypeOfServiceOrdinal                   uint64 = 0x3814a04259f75fcb
 	BaseNetworkSocketSetIpTtlOrdinal                             uint64 = 0x29e2424b433ae1ef
@@ -18401,7 +18374,6 @@ const (
 	BaseNetworkSocketBaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	BaseNetworkSocketBaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
 	BaseNetworkSocketBaseSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
-	BaseNetworkSocketBaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	BaseNetworkSocketBaseSocketSetIpTypeOfServiceOrdinal         uint64 = 0x559849ba9574834a
 	BaseNetworkSocketBaseSocketGetIpTypeOfServiceOrdinal         uint64 = 0x2740d6bfa379deb1
 	BaseNetworkSocketBaseSocketSetIpTtlOrdinal                   uint64 = 0x67395f7176d7918e
@@ -18959,15 +18931,6 @@ func (p *BaseNetworkSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mod
 	return resp_.Result, err_
 }
 
-func (p *BaseNetworkSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error) {
-	req_ := &baseNetworkSocketWithCtxShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &baseNetworkSocketWithCtxShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Set `SOL_IP` -> `IP_TOS`.
 func (p *BaseNetworkSocketWithCtxInterface) SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error) {
 	req_ := &baseNetworkSocketWithCtxSetIpTypeOfServiceRequest{
@@ -19288,15 +19251,6 @@ func (p *BaseNetworkSocketWithCtxInterface) BaseSocketShutdown(ctx_ _bindings.Co
 	}
 	resp_ := &baseNetworkSocketWithCtxBaseSocketShutdownResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketShutdown2Ordinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -19745,7 +19699,6 @@ type BaseNetworkSocketWithCtx interface {
 	GetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
 	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 	// Set `SOL_IP` -> `IP_TOS`.
 	SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error)
 	// Get `SOL_IP` -> `IP_TOS`.
@@ -19812,7 +19765,6 @@ type BaseNetworkSocketWithCtx interface {
 	BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error)
 	BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error)
 	BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-	BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 	BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error)
 	BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error)
 	BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error)
@@ -19894,7 +19846,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
@@ -19905,7 +19857,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
@@ -19931,7 +19883,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		info, err_ := s_.Impl.Describe2(args_.Ctx, in_.Query)
@@ -19960,7 +19912,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.GetAttributes(args_.Ctx, in_.Query)
@@ -19973,7 +19925,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
@@ -19986,7 +19938,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.UpdateAttributes(args_.Ctx, in_.Attributes)
@@ -20005,7 +19957,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
@@ -20018,7 +19970,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReuseAddress(args_.Ctx, in_.Value)
@@ -20041,7 +19993,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBroadcast(args_.Ctx, in_.Value)
@@ -20059,7 +20011,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetSendBuffer(args_.Ctx, in_.ValueBytes)
@@ -20077,7 +20029,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReceiveBuffer(args_.Ctx, in_.ValueBytes)
@@ -20095,7 +20047,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetKeepAlive(args_.Ctx, in_.Value)
@@ -20113,7 +20065,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetOutOfBandInline(args_.Ctx, in_.Value)
@@ -20131,7 +20083,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetNoCheck(args_.Ctx, in_.Value)
@@ -20149,7 +20101,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetLinger(args_.Ctx, in_.Linger, in_.LengthSecs)
@@ -20167,7 +20119,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReusePort(args_.Ctx, in_.Value)
@@ -20190,7 +20142,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBindToDevice(args_.Ctx, in_.Value)
@@ -20208,7 +20160,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTimestamp(args_.Ctx, in_.Value)
@@ -20226,7 +20178,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Bind(args_.Ctx, in_.Addr)
@@ -20239,7 +20191,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Connect(args_.Ctx, in_.Addr)
@@ -20267,24 +20219,11 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
 		out_ := baseNetworkSocketWithCtxShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketShutdown2Ordinal:
-		in_ := baseNetworkSocketWithCtxShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
-		out_ := baseNetworkSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseNetworkSocketSetIpTypeOfServiceOrdinal:
@@ -20293,7 +20232,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpTypeOfService(args_.Ctx, in_.Value)
@@ -20311,7 +20250,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpTtl(args_.Ctx, in_.Value)
@@ -20329,7 +20268,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpPacketInfo(args_.Ctx, in_.Value)
@@ -20347,7 +20286,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpReceiveTypeOfService(args_.Ctx, in_.Value)
@@ -20365,7 +20304,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
@@ -20383,7 +20322,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastTtl(args_.Ctx, in_.Value)
@@ -20401,7 +20340,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastLoopback(args_.Ctx, in_.Value)
@@ -20419,7 +20358,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddIpMembership(args_.Ctx, in_.Membership)
@@ -20432,7 +20371,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DropIpMembership(args_.Ctx, in_.Membership)
@@ -20445,7 +20384,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddIpv6Membership(args_.Ctx, in_.Membership)
@@ -20458,7 +20397,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DropIpv6Membership(args_.Ctx, in_.Membership)
@@ -20471,7 +20410,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastInterface(args_.Ctx, in_.Value)
@@ -20489,7 +20428,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastHops(args_.Ctx, in_.Value)
@@ -20507,7 +20446,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastLoopback(args_.Ctx, in_.Value)
@@ -20525,7 +20464,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6Only(args_.Ctx, in_.Value)
@@ -20543,7 +20482,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
@@ -20561,7 +20500,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6TrafficClass(args_.Ctx, in_.Value)
@@ -20579,7 +20518,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketBind(args_.Ctx, in_.Addr)
@@ -20592,7 +20531,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketConnect(args_.Ctx, in_.Addr)
@@ -20620,24 +20559,11 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketShutdown(args_.Ctx, in_.Mode)
 		out_ := baseNetworkSocketWithCtxBaseSocketShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketShutdown2Ordinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown2(args_.Ctx, in_.Mode)
-		out_ := baseNetworkSocketWithCtxBaseSocketShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseNetworkSocketBaseSocketSetIpTypeOfServiceOrdinal:
@@ -20646,7 +20572,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpTypeOfService(args_.Ctx, in_.Value)
@@ -20664,7 +20590,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpTtl(args_.Ctx, in_.Value)
@@ -20682,7 +20608,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpPacketInfo(args_.Ctx, in_.Value)
@@ -20700,7 +20626,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpReceiveTypeOfService(args_.Ctx, in_.Value)
@@ -20718,7 +20644,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
@@ -20736,7 +20662,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastTtl(args_.Ctx, in_.Value)
@@ -20754,7 +20680,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastLoopback(args_.Ctx, in_.Value)
@@ -20772,7 +20698,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketAddIpMembership(args_.Ctx, in_.Membership)
@@ -20785,7 +20711,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketDropIpMembership(args_.Ctx, in_.Membership)
@@ -20798,7 +20724,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketAddIpv6Membership(args_.Ctx, in_.Membership)
@@ -20811,7 +20737,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketDropIpv6Membership(args_.Ctx, in_.Membership)
@@ -20824,7 +20750,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastInterface(args_.Ctx, in_.Value)
@@ -20842,7 +20768,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastHops(args_.Ctx, in_.Value)
@@ -20860,7 +20786,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastLoopback(args_.Ctx, in_.Value)
@@ -20878,7 +20804,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6Only(args_.Ctx, in_.Value)
@@ -20896,7 +20822,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
@@ -20914,7 +20840,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6TrafficClass(args_.Ctx, in_.Value)
@@ -20994,7 +20920,6 @@ const (
 	DatagramSocketGetSockNameOrdinal                          uint64 = 0x475f23f84a1a4f85
 	DatagramSocketGetPeerNameOrdinal                          uint64 = 0x1ffecf4bd5b6432e
 	DatagramSocketShutdownOrdinal                             uint64 = 0x247f38b6db68c336
-	DatagramSocketShutdown2Ordinal                            uint64 = 0x421055d9d50e4f48
 	DatagramSocketSetIpTypeOfServiceOrdinal                   uint64 = 0x995c600475b6d46
 	DatagramSocketGetIpTypeOfServiceOrdinal                   uint64 = 0x3814a04259f75fcb
 	DatagramSocketSetIpTtlOrdinal                             uint64 = 0x29e2424b433ae1ef
@@ -21031,7 +20956,6 @@ const (
 	DatagramSocketBaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	DatagramSocketBaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
 	DatagramSocketBaseSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
-	DatagramSocketBaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	DatagramSocketBaseSocketSetIpTypeOfServiceOrdinal         uint64 = 0x559849ba9574834a
 	DatagramSocketBaseSocketGetIpTypeOfServiceOrdinal         uint64 = 0x2740d6bfa379deb1
 	DatagramSocketBaseSocketSetIpTtlOrdinal                   uint64 = 0x67395f7176d7918e
@@ -21592,15 +21516,6 @@ func (p *DatagramSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode S
 	return resp_.Result, err_
 }
 
-func (p *DatagramSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error) {
-	req_ := &datagramSocketWithCtxShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &datagramSocketWithCtxShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Set `SOL_IP` -> `IP_TOS`.
 func (p *DatagramSocketWithCtxInterface) SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error) {
 	req_ := &datagramSocketWithCtxSetIpTypeOfServiceRequest{
@@ -21924,15 +21839,6 @@ func (p *DatagramSocketWithCtxInterface) BaseSocketShutdown(ctx_ _bindings.Conte
 	return resp_.Result, err_
 }
 
-func (p *DatagramSocketWithCtxInterface) BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error) {
-	req_ := &datagramSocketWithCtxBaseSocketShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error) {
 	req_ := &datagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{
 		Value: value,
@@ -22180,17 +22086,18 @@ func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpv6TrafficClass(ctx_ _bin
 
 // Receives a message from the socket.
 //
-// + request `want_addr` request message's source address information to be
-//   returned.
+// + request `want_addr` request message's source address information to
+//   be returned.
 // + request `data_len` the maximum allowed length of the response data
 //   buffer.
 // + request `want_control` request ancillary data to be returned.
 // + request `flags` flags for the receive request.
-// - response `addr` the message's source address information, if requested.
+// - response `addr` the message's source address information, if
+//   requested.
 // - response `data` the message.
 // - response `control` control messages, if requested.
-// - response `truncated` indicates whether or not the returned message was
-//   truncated.
+// - response `truncated` indicates whether or not the returned message
+//   was truncated.
 func (p *DatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error) {
 	req_ := &datagramSocketWithCtxRecvMsgRequest{
 		WantAddr:    wantAddr,
@@ -22205,13 +22112,13 @@ func (p *DatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAdd
 
 // Sends a message on the socket.
 //
-// + request `addr` the address to send the message to. If unset, will send
-//   to the connected peer.
+// + request `addr` the address to send the message to. If unset, will
+//   send to the connected peer.
 // + request `data` the message.
 // + request `control` ancillary data.
 // + request `flags` flags for the send request.
 // - response `len` the number of bytes sent.
-func (p *DatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control SendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error) {
+func (p *DatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error) {
 	req_ := &datagramSocketWithCtxSendMsgRequest{
 		Addr:    addr,
 		Data:    data,
@@ -22236,14 +22143,17 @@ func (p *DatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Datagr
 
 // A datagram socket.
 //
-// This type's [`fuchsia.io.Node/Describe`] method returns an eventpair which is used to signal
-// additional information about the state of the socket such as readiness or shutdown-ness.
+// This type's [`fuchsia.io.Node/Describe`] method returns an eventpair which
+// is used to signal additional information about the state of the socket such
+// as readiness or shutdown-ness.
 //
-// All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
+// All methods on this type are nonblocking; their exact behaviors match their
+// Linux counterparts.
 //
-// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
-// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
-// and clients that couple directly to this protocol will make those changes more difficult.
+// *Warning:* This protocol is not yet ready for direct use by clients.
+// Instead, clients should use the BSD sockets API to interact with sockets.
+// We plan to change this protocol substantially and clients that couple
+// directly to this protocol will make those changes more difficult.
 type DatagramSocketWithCtx interface {
 	// This message should never be sent or received.
 	//
@@ -22443,7 +22353,6 @@ type DatagramSocketWithCtx interface {
 	GetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
 	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 	// Set `SOL_IP` -> `IP_TOS`.
 	SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error)
 	// Get `SOL_IP` -> `IP_TOS`.
@@ -22510,7 +22419,6 @@ type DatagramSocketWithCtx interface {
 	BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error)
 	BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error)
 	BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-	BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 	BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error)
 	BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error)
 	BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error)
@@ -22543,27 +22451,28 @@ type DatagramSocketWithCtx interface {
 	BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error)
 	// Receives a message from the socket.
 	//
-	// + request `want_addr` request message's source address information to be
-	//   returned.
+	// + request `want_addr` request message's source address information to
+	//   be returned.
 	// + request `data_len` the maximum allowed length of the response data
 	//   buffer.
 	// + request `want_control` request ancillary data to be returned.
 	// + request `flags` flags for the receive request.
-	// - response `addr` the message's source address information, if requested.
+	// - response `addr` the message's source address information, if
+	//   requested.
 	// - response `data` the message.
 	// - response `control` control messages, if requested.
-	// - response `truncated` indicates whether or not the returned message was
-	//   truncated.
+	// - response `truncated` indicates whether or not the returned message
+	//   was truncated.
 	RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 	// Sends a message on the socket.
 	//
-	// + request `addr` the address to send the message to. If unset, will send
-	//   to the connected peer.
+	// + request `addr` the address to send the message to. If unset, will
+	//   send to the connected peer.
 	// + request `data` the message.
 	// + request `control` ancillary data.
 	// + request `flags` flags for the send request.
 	// - response `len` the number of bytes sent.
-	SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control SendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error)
+	SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error)
 	// Retrieves creation information from the socket.
 	//
 	// - response `domain` the socket's associated domain.
@@ -22620,7 +22529,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
@@ -22631,7 +22540,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
@@ -22657,7 +22566,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		info, err_ := s_.Impl.Describe2(args_.Ctx, in_.Query)
@@ -22686,7 +22595,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.GetAttributes(args_.Ctx, in_.Query)
@@ -22699,7 +22608,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
@@ -22712,7 +22621,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.UpdateAttributes(args_.Ctx, in_.Attributes)
@@ -22731,7 +22640,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
@@ -22744,7 +22653,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReuseAddress(args_.Ctx, in_.Value)
@@ -22767,7 +22676,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBroadcast(args_.Ctx, in_.Value)
@@ -22785,7 +22694,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetSendBuffer(args_.Ctx, in_.ValueBytes)
@@ -22803,7 +22712,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReceiveBuffer(args_.Ctx, in_.ValueBytes)
@@ -22821,7 +22730,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetKeepAlive(args_.Ctx, in_.Value)
@@ -22839,7 +22748,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetOutOfBandInline(args_.Ctx, in_.Value)
@@ -22857,7 +22766,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetNoCheck(args_.Ctx, in_.Value)
@@ -22875,7 +22784,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetLinger(args_.Ctx, in_.Linger, in_.LengthSecs)
@@ -22893,7 +22802,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReusePort(args_.Ctx, in_.Value)
@@ -22916,7 +22825,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBindToDevice(args_.Ctx, in_.Value)
@@ -22934,7 +22843,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTimestamp(args_.Ctx, in_.Value)
@@ -22952,7 +22861,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Bind(args_.Ctx, in_.Addr)
@@ -22965,7 +22874,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Connect(args_.Ctx, in_.Addr)
@@ -22993,24 +22902,11 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
 		out_ := datagramSocketWithCtxShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketShutdown2Ordinal:
-		in_ := datagramSocketWithCtxShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
-		out_ := datagramSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case DatagramSocketSetIpTypeOfServiceOrdinal:
@@ -23019,7 +22915,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpTypeOfService(args_.Ctx, in_.Value)
@@ -23037,7 +22933,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpTtl(args_.Ctx, in_.Value)
@@ -23055,7 +22951,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpPacketInfo(args_.Ctx, in_.Value)
@@ -23073,7 +22969,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpReceiveTypeOfService(args_.Ctx, in_.Value)
@@ -23091,7 +22987,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
@@ -23109,7 +23005,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastTtl(args_.Ctx, in_.Value)
@@ -23127,7 +23023,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastLoopback(args_.Ctx, in_.Value)
@@ -23145,7 +23041,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddIpMembership(args_.Ctx, in_.Membership)
@@ -23158,7 +23054,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DropIpMembership(args_.Ctx, in_.Membership)
@@ -23171,7 +23067,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddIpv6Membership(args_.Ctx, in_.Membership)
@@ -23184,7 +23080,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DropIpv6Membership(args_.Ctx, in_.Membership)
@@ -23197,7 +23093,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastInterface(args_.Ctx, in_.Value)
@@ -23215,7 +23111,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastHops(args_.Ctx, in_.Value)
@@ -23233,7 +23129,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastLoopback(args_.Ctx, in_.Value)
@@ -23251,7 +23147,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6Only(args_.Ctx, in_.Value)
@@ -23269,7 +23165,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
@@ -23287,7 +23183,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6TrafficClass(args_.Ctx, in_.Value)
@@ -23305,7 +23201,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketBind(args_.Ctx, in_.Addr)
@@ -23318,7 +23214,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketConnect(args_.Ctx, in_.Addr)
@@ -23346,24 +23242,11 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketShutdown(args_.Ctx, in_.Mode)
 		out_ := datagramSocketWithCtxBaseSocketShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketShutdown2Ordinal:
-		in_ := datagramSocketWithCtxBaseSocketShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown2(args_.Ctx, in_.Mode)
-		out_ := datagramSocketWithCtxBaseSocketShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case DatagramSocketBaseSocketSetIpTypeOfServiceOrdinal:
@@ -23372,7 +23255,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpTypeOfService(args_.Ctx, in_.Value)
@@ -23390,7 +23273,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpTtl(args_.Ctx, in_.Value)
@@ -23408,7 +23291,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpPacketInfo(args_.Ctx, in_.Value)
@@ -23426,7 +23309,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpReceiveTypeOfService(args_.Ctx, in_.Value)
@@ -23444,7 +23327,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
@@ -23462,7 +23345,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastTtl(args_.Ctx, in_.Value)
@@ -23480,7 +23363,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastLoopback(args_.Ctx, in_.Value)
@@ -23498,7 +23381,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketAddIpMembership(args_.Ctx, in_.Membership)
@@ -23511,7 +23394,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketDropIpMembership(args_.Ctx, in_.Membership)
@@ -23524,7 +23407,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketAddIpv6Membership(args_.Ctx, in_.Membership)
@@ -23537,7 +23420,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketDropIpv6Membership(args_.Ctx, in_.Membership)
@@ -23550,7 +23433,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastInterface(args_.Ctx, in_.Value)
@@ -23568,7 +23451,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastHops(args_.Ctx, in_.Value)
@@ -23586,7 +23469,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastLoopback(args_.Ctx, in_.Value)
@@ -23604,7 +23487,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6Only(args_.Ctx, in_.Value)
@@ -23622,7 +23505,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
@@ -23640,7 +23523,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6TrafficClass(args_.Ctx, in_.Value)
@@ -23658,7 +23541,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.RecvMsg(args_.Ctx, in_.WantAddr, in_.DataLen, in_.WantControl, in_.Flags)
@@ -23671,7 +23554,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SendMsg(args_.Ctx, in_.Addr, in_.Data, in_.Control, in_.Flags)
@@ -23751,7 +23634,6 @@ const (
 	StreamSocketGetSockNameOrdinal                          uint64 = 0x475f23f84a1a4f85
 	StreamSocketGetPeerNameOrdinal                          uint64 = 0x1ffecf4bd5b6432e
 	StreamSocketShutdownOrdinal                             uint64 = 0x247f38b6db68c336
-	StreamSocketShutdown2Ordinal                            uint64 = 0x421055d9d50e4f48
 	StreamSocketSetIpTypeOfServiceOrdinal                   uint64 = 0x995c600475b6d46
 	StreamSocketGetIpTypeOfServiceOrdinal                   uint64 = 0x3814a04259f75fcb
 	StreamSocketSetIpTtlOrdinal                             uint64 = 0x29e2424b433ae1ef
@@ -23788,7 +23670,6 @@ const (
 	StreamSocketBaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
 	StreamSocketBaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
 	StreamSocketBaseSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
-	StreamSocketBaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
 	StreamSocketBaseSocketSetIpTypeOfServiceOrdinal         uint64 = 0x559849ba9574834a
 	StreamSocketBaseSocketGetIpTypeOfServiceOrdinal         uint64 = 0x2740d6bfa379deb1
 	StreamSocketBaseSocketSetIpTtlOrdinal                   uint64 = 0x67395f7176d7918e
@@ -24376,15 +24257,6 @@ func (p *StreamSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode Shu
 	return resp_.Result, err_
 }
 
-func (p *StreamSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error) {
-	req_ := &streamSocketWithCtxShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &streamSocketWithCtxShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Set `SOL_IP` -> `IP_TOS`.
 func (p *StreamSocketWithCtxInterface) SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error) {
 	req_ := &streamSocketWithCtxSetIpTypeOfServiceRequest{
@@ -24708,15 +24580,6 @@ func (p *StreamSocketWithCtxInterface) BaseSocketShutdown(ctx_ _bindings.Context
 	return resp_.Result, err_
 }
 
-func (p *StreamSocketWithCtxInterface) BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error) {
-	req_ := &streamSocketWithCtxBaseSocketShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 func (p *StreamSocketWithCtxInterface) BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error) {
 	req_ := &streamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{
 		Value: value,
@@ -24962,8 +24825,8 @@ func (p *StreamSocketWithCtxInterface) BaseSocketGetIpv6TrafficClass(ctx_ _bindi
 	return resp_.Result, err_
 }
 
-// Begins listening for new incoming connections. At most `backlog` connections will be
-// buffered.
+// Begins listening for new incoming connections. At most `backlog`
+// connections will be buffered.
 func (p *StreamSocketWithCtxInterface) Listen(ctx_ _bindings.Context, backlog int16) (StreamSocketListenResult, error) {
 	req_ := &streamSocketWithCtxListenRequest{
 		Backlog: backlog,
@@ -25235,16 +25098,19 @@ func (p *StreamSocketWithCtxInterface) GetTcpUserTimeout(ctx_ _bindings.Context)
 
 // A stream socket.
 //
-// This type's [`fuchsia.io.Node/Describe`] method returns a socket which is used to transfer data
-// to and from the caller. Signals are used to communicate additional information about the state
-// of the socket such as connectedness and the presence of incoming connections in the case of a
+// This type's [`fuchsia.io.Node/Describe`] method returns a socket which is
+// used to transfer data to and from the caller. Signals are used to
+// communicate additional information about the state of the socket such as
+// connectedness and the presence of incoming connections in the case of a
 // listening socket.
 //
-// All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
+// All methods on this type are nonblocking; their exact behaviors match their
+// Linux counterparts.
 //
-// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
-// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
-// and clients that couple directly to this protocol will make those changes more difficult.
+// *Warning:* This protocol is not yet ready for direct use by clients.
+// Instead, clients should use the BSD sockets API to interact with sockets.
+// We plan to change this protocol substantially and clients that couple
+// directly to this protocol will make those changes more difficult.
 type StreamSocketWithCtx interface {
 	// This message should never be sent or received.
 	//
@@ -25444,7 +25310,6 @@ type StreamSocketWithCtx interface {
 	GetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
 	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 	// Set `SOL_IP` -> `IP_TOS`.
 	SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error)
 	// Get `SOL_IP` -> `IP_TOS`.
@@ -25511,7 +25376,6 @@ type StreamSocketWithCtx interface {
 	BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error)
 	BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error)
 	BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-	BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 	BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error)
 	BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error)
 	BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error)
@@ -25542,8 +25406,8 @@ type StreamSocketWithCtx interface {
 	BaseSocketGetIpv6ReceiveTrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult, error)
 	BaseSocketSetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
 	BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error)
-	// Begins listening for new incoming connections. At most `backlog` connections will be
-	// buffered.
+	// Begins listening for new incoming connections. At most `backlog`
+	// connections will be buffered.
 	Listen(ctx_ _bindings.Context, backlog int16) (StreamSocketListenResult, error)
 	// Accepts a buffered incoming connection.
 	Accept(ctx_ _bindings.Context, wantAddr bool) (StreamSocketAcceptResult, error)
@@ -25654,7 +25518,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
@@ -25665,7 +25529,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
@@ -25691,7 +25555,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		info, err_ := s_.Impl.Describe2(args_.Ctx, in_.Query)
@@ -25720,7 +25584,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.GetAttributes(args_.Ctx, in_.Query)
@@ -25733,7 +25597,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
@@ -25746,7 +25610,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.UpdateAttributes(args_.Ctx, in_.Attributes)
@@ -25765,7 +25629,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
@@ -25778,7 +25642,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReuseAddress(args_.Ctx, in_.Value)
@@ -25801,7 +25665,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBroadcast(args_.Ctx, in_.Value)
@@ -25819,7 +25683,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetSendBuffer(args_.Ctx, in_.ValueBytes)
@@ -25837,7 +25701,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReceiveBuffer(args_.Ctx, in_.ValueBytes)
@@ -25855,7 +25719,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetKeepAlive(args_.Ctx, in_.Value)
@@ -25873,7 +25737,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetOutOfBandInline(args_.Ctx, in_.Value)
@@ -25891,7 +25755,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetNoCheck(args_.Ctx, in_.Value)
@@ -25909,7 +25773,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetLinger(args_.Ctx, in_.Linger, in_.LengthSecs)
@@ -25927,7 +25791,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetReusePort(args_.Ctx, in_.Value)
@@ -25950,7 +25814,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetBindToDevice(args_.Ctx, in_.Value)
@@ -25968,7 +25832,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTimestamp(args_.Ctx, in_.Value)
@@ -25986,7 +25850,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Bind(args_.Ctx, in_.Addr)
@@ -25999,7 +25863,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Connect(args_.Ctx, in_.Addr)
@@ -26027,24 +25891,11 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
 		out_ := streamSocketWithCtxShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketShutdown2Ordinal:
-		in_ := streamSocketWithCtxShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
-		out_ := streamSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketSetIpTypeOfServiceOrdinal:
@@ -26053,7 +25904,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpTypeOfService(args_.Ctx, in_.Value)
@@ -26071,7 +25922,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpTtl(args_.Ctx, in_.Value)
@@ -26089,7 +25940,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpPacketInfo(args_.Ctx, in_.Value)
@@ -26107,7 +25958,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpReceiveTypeOfService(args_.Ctx, in_.Value)
@@ -26125,7 +25976,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
@@ -26143,7 +25994,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastTtl(args_.Ctx, in_.Value)
@@ -26161,7 +26012,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpMulticastLoopback(args_.Ctx, in_.Value)
@@ -26179,7 +26030,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddIpMembership(args_.Ctx, in_.Membership)
@@ -26192,7 +26043,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DropIpMembership(args_.Ctx, in_.Membership)
@@ -26205,7 +26056,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.AddIpv6Membership(args_.Ctx, in_.Membership)
@@ -26218,7 +26069,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DropIpv6Membership(args_.Ctx, in_.Membership)
@@ -26231,7 +26082,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastInterface(args_.Ctx, in_.Value)
@@ -26249,7 +26100,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastHops(args_.Ctx, in_.Value)
@@ -26267,7 +26118,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6MulticastLoopback(args_.Ctx, in_.Value)
@@ -26285,7 +26136,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6Only(args_.Ctx, in_.Value)
@@ -26303,7 +26154,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
@@ -26321,7 +26172,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetIpv6TrafficClass(args_.Ctx, in_.Value)
@@ -26339,7 +26190,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketBind(args_.Ctx, in_.Addr)
@@ -26352,7 +26203,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketConnect(args_.Ctx, in_.Addr)
@@ -26380,24 +26231,11 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketShutdown(args_.Ctx, in_.Mode)
 		out_ := streamSocketWithCtxBaseSocketShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketShutdown2Ordinal:
-		in_ := streamSocketWithCtxBaseSocketShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown2(args_.Ctx, in_.Mode)
-		out_ := streamSocketWithCtxBaseSocketShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketBaseSocketSetIpTypeOfServiceOrdinal:
@@ -26406,7 +26244,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpTypeOfService(args_.Ctx, in_.Value)
@@ -26424,7 +26262,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpTtl(args_.Ctx, in_.Value)
@@ -26442,7 +26280,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpPacketInfo(args_.Ctx, in_.Value)
@@ -26460,7 +26298,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpReceiveTypeOfService(args_.Ctx, in_.Value)
@@ -26478,7 +26316,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
@@ -26496,7 +26334,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastTtl(args_.Ctx, in_.Value)
@@ -26514,7 +26352,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpMulticastLoopback(args_.Ctx, in_.Value)
@@ -26532,7 +26370,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketAddIpMembership(args_.Ctx, in_.Membership)
@@ -26545,7 +26383,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketDropIpMembership(args_.Ctx, in_.Membership)
@@ -26558,7 +26396,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketAddIpv6Membership(args_.Ctx, in_.Membership)
@@ -26571,7 +26409,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketDropIpv6Membership(args_.Ctx, in_.Membership)
@@ -26584,7 +26422,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastInterface(args_.Ctx, in_.Value)
@@ -26602,7 +26440,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastHops(args_.Ctx, in_.Value)
@@ -26620,7 +26458,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastLoopback(args_.Ctx, in_.Value)
@@ -26638,7 +26476,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6Only(args_.Ctx, in_.Value)
@@ -26656,7 +26494,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
@@ -26674,7 +26512,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.BaseSocketSetIpv6TrafficClass(args_.Ctx, in_.Value)
@@ -26692,7 +26530,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Listen(args_.Ctx, in_.Backlog)
@@ -26705,7 +26543,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.Accept(args_.Ctx, in_.WantAddr)
@@ -26723,7 +26561,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpNoDelay(args_.Ctx, in_.Value)
@@ -26741,7 +26579,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpMaxSegment(args_.Ctx, in_.ValueBytes)
@@ -26759,7 +26597,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpCork(args_.Ctx, in_.Value)
@@ -26777,7 +26615,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpKeepAliveIdle(args_.Ctx, in_.ValueSecs)
@@ -26795,7 +26633,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpKeepAliveInterval(args_.Ctx, in_.ValueSecs)
@@ -26813,7 +26651,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpKeepAliveCount(args_.Ctx, in_.Value)
@@ -26831,7 +26669,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpSynCount(args_.Ctx, in_.Value)
@@ -26849,7 +26687,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpLinger(args_.Ctx, in_.ValueSecs)
@@ -26867,7 +26705,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpDeferAccept(args_.Ctx, in_.ValueSecs)
@@ -26885,7 +26723,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpWindowClamp(args_.Ctx, in_.Value)
@@ -26908,7 +26746,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpQuickAck(args_.Ctx, in_.Value)
@@ -26926,7 +26764,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpCongestion(args_.Ctx, in_.Value)
@@ -26944,7 +26782,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.SetTcpUserTimeout(args_.Ctx, in_.ValueMillis)
@@ -27009,8 +26847,8 @@ func (p *ProviderWithCtxInterface) DatagramSocket(ctx_ _bindings.Context, domain
 	return resp_.Result, err_
 }
 
-// Looks up an interface by its index and returns its name. Returns `ZX_ERR_NOT_FOUND` if the
-// specified index doesn't exist.
+// Looks up an interface by its index and returns its name. Returns
+// `ZX_ERR_NOT_FOUND` if the specified index doesn't exist.
 func (p *ProviderWithCtxInterface) InterfaceIndexToName(ctx_ _bindings.Context, index uint64) (ProviderInterfaceIndexToNameResult, error) {
 	req_ := &providerWithCtxInterfaceIndexToNameRequest{
 		Index: index,
@@ -27020,8 +26858,8 @@ func (p *ProviderWithCtxInterface) InterfaceIndexToName(ctx_ _bindings.Context, 
 	return resp_.Result, err_
 }
 
-// Looks up an interface by its name and returns its index. Returns `ZX_ERR_NOT_FOUND` if the
-// specified name doesn't exist.
+// Looks up an interface by its name and returns its index. Returns
+// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 func (p *ProviderWithCtxInterface) InterfaceNameToIndex(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToIndexResult, error) {
 	req_ := &providerWithCtxInterfaceNameToIndexRequest{
 		Name: name,
@@ -27031,8 +26869,8 @@ func (p *ProviderWithCtxInterface) InterfaceNameToIndex(ctx_ _bindings.Context, 
 	return resp_.Result, err_
 }
 
-// Looks up an interface by its name and returns its flags. Returns `ZX_ERR_NOT_FOUND` if the
-// specified name doesn't exist.
+// Looks up an interface by its name and returns its flags. Returns
+// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 func (p *ProviderWithCtxInterface) InterfaceNameToFlags(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToFlagsResult, error) {
 	req_ := &providerWithCtxInterfaceNameToFlagsRequest{
 		Name: name,
@@ -27053,22 +26891,23 @@ func (p *ProviderWithCtxInterface) GetInterfaceAddresses(ctx_ _bindings.Context)
 
 // Provider implements the POSIX sockets API.
 //
-// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
-// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
-// and clients that couple directly to this protocol will make those changes more difficult.
+// *Warning:* This protocol is not yet ready for direct use by clients.
+// Instead, clients should use the BSD sockets API to interact with sockets.
+// We plan to change this protocol substantially and clients that couple
+// directly to this protocol will make those changes more difficult.
 type ProviderWithCtx interface {
 	// Requests a stream socket with the specified parameters.
 	StreamSocket(ctx_ _bindings.Context, domain Domain, proto StreamSocketProtocol) (ProviderStreamSocketResult, error)
 	// Requests a datagram socket with the specified parameters.
 	DatagramSocket(ctx_ _bindings.Context, domain Domain, proto DatagramSocketProtocol) (ProviderDatagramSocketResult, error)
-	// Looks up an interface by its index and returns its name. Returns `ZX_ERR_NOT_FOUND` if the
-	// specified index doesn't exist.
+	// Looks up an interface by its index and returns its name. Returns
+	// `ZX_ERR_NOT_FOUND` if the specified index doesn't exist.
 	InterfaceIndexToName(ctx_ _bindings.Context, index uint64) (ProviderInterfaceIndexToNameResult, error)
-	// Looks up an interface by its name and returns its index. Returns `ZX_ERR_NOT_FOUND` if the
-	// specified name doesn't exist.
+	// Looks up an interface by its name and returns its index. Returns
+	// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 	InterfaceNameToIndex(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToIndexResult, error)
-	// Looks up an interface by its name and returns its flags. Returns `ZX_ERR_NOT_FOUND` if the
-	// specified name doesn't exist.
+	// Looks up an interface by its name and returns its flags. Returns
+	// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 	InterfaceNameToFlags(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToFlagsResult, error)
 	// Requests a list of [`fuchsia.posix.socket.InterfaceAddresses`]
 	// describing the network interfaces on the system.
@@ -27106,7 +26945,7 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.StreamSocket(args_.Ctx, in_.Domain, in_.Proto)
@@ -27119,7 +26958,7 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.DatagramSocket(args_.Ctx, in_.Domain, in_.Proto)
@@ -27132,7 +26971,7 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.InterfaceIndexToName(args_.Ctx, in_.Index)
@@ -27145,7 +26984,7 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.InterfaceNameToIndex(args_.Ctx, in_.Name)
@@ -27158,7 +26997,7 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if _, _, err_ := _bindings.UnmarshalWithContext(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
 		result, err_ := s_.Impl.InterfaceNameToFlags(args_.Ctx, in_.Name)
