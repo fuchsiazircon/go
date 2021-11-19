@@ -2776,7 +2776,7 @@ func (m *mHandle) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encode
 	raw := zx.Handle(v.Uint32())
 	if raw == zx.HandleInvalid {
 		if !m.isOpt() {
-			return ErrUnexpectedNullHandle
+			return ErrUnexpectedNullRef
 		}
 		out.writeUint32(offset, noHandle)
 		return nil
@@ -2811,7 +2811,7 @@ func (m *mHandle) unmarshal(ctx MarshalerContext, in *decoder, offset int, depth
 	switch uint32(h) {
 	case noHandle:
 		if !m.isOpt() {
-			return ErrUnexpectedNullHandle
+			return ErrUnexpectedNullRef
 		}
 		v.SetUint32(uint32(zx.HandleInvalid))
 		return nil

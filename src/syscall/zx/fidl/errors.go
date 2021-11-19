@@ -37,7 +37,6 @@ const (
 	ErrVectorTooLong
 	ErrStringTooLong
 	ErrUnexpectedOrdinal
-	ErrUnexpectedNullHandle
 	ErrUnexpectedNullRef
 	ErrInvalidBoolValue
 	ErrNotEnoughHandles
@@ -80,7 +79,6 @@ var errorCodeNames = []string{
 	ErrVectorTooLong:                   "ErrVectorTooLong",
 	ErrStringTooLong:                   "ErrStringTooLong",
 	ErrUnexpectedOrdinal:               "ErrUnexpectedOrdinal",
-	ErrUnexpectedNullHandle:            "ErrUnexpectedNullHandle",
 	ErrUnexpectedNullRef:               "ErrUnexpectedNullRef",
 	ErrInvalidBoolValue:                "ErrInvalidBoolValue",
 	ErrNotEnoughHandles:                "ErrNotEnoughHandles",
@@ -137,8 +135,6 @@ func (e ErrorCode) Error() string {
 		return "string exceeds maximum size"
 	case ErrUnexpectedOrdinal:
 		return "unexpected ordinal"
-	case ErrUnexpectedNullHandle:
-		return "unexpected null handle"
 	case ErrUnexpectedNullRef:
 		return "unexpected null reference"
 	case ErrInvalidBoolValue:
