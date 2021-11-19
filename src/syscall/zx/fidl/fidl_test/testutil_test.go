@@ -30,7 +30,7 @@ func encode(context fidl.MarshalerContext, input fidl.Message) ([]byte, []zx.Han
 		respb[i] = 0xaa
 	}
 	var resphd [zx.ChannelMaxMessageHandles]zx.HandleDisposition
-	nb, nh, err := fidl.MarshalWithContext(context, input, respb[:], resphd[:])
+	nb, nh, err := fidl.Marshal(context, input, respb[:], resphd[:])
 	if err != nil {
 		return nil, nil, err
 	}
