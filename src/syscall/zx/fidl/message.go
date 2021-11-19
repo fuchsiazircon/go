@@ -39,14 +39,14 @@ var messageHandleDispositionsPool = sync.Pool{
 // It marshals a `MessageHeader`, optionally followed by a `Message` (body).
 func MarshalHeaderThenMessage(header *MessageHeader, body Message, data []byte, handleDispositions []zx.HandleDisposition) (int, int, error) {
 	ctx := header.NewCtx()
-	hnb, _, err := MarshalWithContext(ctx, header, data, nil)
+	hnb, _, err := Marshal(ctx, header, data, nil)
 	if err != nil {
 		return 0, 0, err
 	}
 	if body == nil {
 		return hnb, 0, nil
 	}
-	nb, nh, err := MarshalWithContext(ctx, body, data[hnb:], handleDispositions)
+	nb, nh, err := Marshal(ctx, body, data[hnb:], handleDispositions)
 	if err != nil {
 		return 0, 0, err
 	}

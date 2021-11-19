@@ -618,8 +618,14 @@ pkg syscall/zx/diagnostics, const FormattedContentText = 2
 pkg syscall/zx/diagnostics, const FormattedContentText ideal-int
 pkg syscall/zx/diagnostics, const FormattedContent_unknownData = 0
 pkg syscall/zx/diagnostics, const FormattedContent_unknownData ideal-int
+pkg syscall/zx/diagnostics, const LogSettingsName = "fuchsia.diagnostics.LogSettings"
+pkg syscall/zx/diagnostics, const LogSettingsName ideal-string
+pkg syscall/zx/diagnostics, const LogSettingsRegisterInterestOrdinal = 332558376842655227
+pkg syscall/zx/diagnostics, const LogSettingsRegisterInterestOrdinal uint64
 pkg syscall/zx/diagnostics, const MaxDataHierarchyDepth = 100
 pkg syscall/zx/diagnostics, const MaxDataHierarchyDepth uint16
+pkg syscall/zx/diagnostics, const MaxLogSelectors = 64
+pkg syscall/zx/diagnostics, const MaxLogSelectors uint8
 pkg syscall/zx/diagnostics, const MaxMonikerSegments = 25
 pkg syscall/zx/diagnostics, const MaxMonikerSegments uint16
 pkg syscall/zx/diagnostics, const MaxStringSelectorLength = 100
@@ -674,6 +680,7 @@ pkg syscall/zx/diagnostics, func FormattedContentWithJson(mem.Buffer) FormattedC
 pkg syscall/zx/diagnostics, func FormattedContentWithText(mem.Buffer) FormattedContent
 pkg syscall/zx/diagnostics, func NewArchiveAccessorWithCtxInterfaceRequest() (ArchiveAccessorWithCtxInterfaceRequest, *ArchiveAccessorWithCtxInterface, error)
 pkg syscall/zx/diagnostics, func NewBatchIteratorWithCtxInterfaceRequest() (BatchIteratorWithCtxInterfaceRequest, *BatchIteratorWithCtxInterface, error)
+pkg syscall/zx/diagnostics, func NewLogSettingsWithCtxInterfaceRequest() (LogSettingsWithCtxInterfaceRequest, *LogSettingsWithCtxInterface, error)
 pkg syscall/zx/diagnostics, func SelectorArgumentWithRawSelector(string) SelectorArgument
 pkg syscall/zx/diagnostics, func SelectorArgumentWithStructuredSelector(Selector) SelectorArgument
 pkg syscall/zx/diagnostics, func StringSelectorWithExactMatch(string) StringSelector
@@ -719,6 +726,12 @@ pkg syscall/zx/diagnostics, method (*Interest) GetUnknownData() map[uint64]fidl.
 pkg syscall/zx/diagnostics, method (*Interest) HasMinSeverity() bool
 pkg syscall/zx/diagnostics, method (*Interest) HasUnknownData() bool
 pkg syscall/zx/diagnostics, method (*Interest) SetMinSeverity(Severity)
+pkg syscall/zx/diagnostics, method (*LogInterestSelector) Marshaler() fidl.Marshaler
+pkg syscall/zx/diagnostics, method (*LogSettingsEventProxy) Handle() *zx.Handle
+pkg syscall/zx/diagnostics, method (*LogSettingsWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/diagnostics, method (*LogSettingsWithCtxInterface) RegisterInterest(context.Context, []LogInterestSelector) error
+pkg syscall/zx/diagnostics, method (*LogSettingsWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/diagnostics, method (*LogSettingsWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) ClearBatchRetrievalTimeoutSeconds()
 pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) ClearMaxAggregateContentSizeBytes()
 pkg syscall/zx/diagnostics, method (*PerformanceConfiguration) GetBatchRetrievalTimeoutSeconds() int64
@@ -802,6 +815,8 @@ pkg syscall/zx/diagnostics, method (Format) I_EnumIsStrict() bool
 pkg syscall/zx/diagnostics, method (Format) I_EnumValues() []Format
 pkg syscall/zx/diagnostics, method (Format) IsUnknown() bool
 pkg syscall/zx/diagnostics, method (Format) String() string
+pkg syscall/zx/diagnostics, method (LogSettingsWithCtxInterfaceRequest) Name() string
+pkg syscall/zx/diagnostics, method (LogSettingsWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/diagnostics, method (ReaderError) I_EnumIsStrict() bool
 pkg syscall/zx/diagnostics, method (ReaderError) I_EnumValues() []ReaderError
 pkg syscall/zx/diagnostics, method (ReaderError) IsUnknown() bool
@@ -868,6 +883,20 @@ pkg syscall/zx/diagnostics, type Interest struct
 pkg syscall/zx/diagnostics, type Interest struct, I_unknownData interface{}
 pkg syscall/zx/diagnostics, type Interest struct, MinSeverity Severity
 pkg syscall/zx/diagnostics, type Interest struct, MinSeverityPresent bool
+pkg syscall/zx/diagnostics, type LogInterestSelector struct
+pkg syscall/zx/diagnostics, type LogInterestSelector struct, Interest Interest
+pkg syscall/zx/diagnostics, type LogInterestSelector struct, Selector ComponentSelector
+pkg syscall/zx/diagnostics, type LogSettingsEventProxy struct
+pkg syscall/zx/diagnostics, type LogSettingsEventProxy struct, embedded zx.Channel
+pkg syscall/zx/diagnostics, type LogSettingsWithCtx interface { RegisterInterest }
+pkg syscall/zx/diagnostics, type LogSettingsWithCtx interface, RegisterInterest(context.Context, []LogInterestSelector) error
+pkg syscall/zx/diagnostics, type LogSettingsWithCtxInterface struct
+pkg syscall/zx/diagnostics, type LogSettingsWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/diagnostics, type LogSettingsWithCtxInterfaceRequest struct
+pkg syscall/zx/diagnostics, type LogSettingsWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/diagnostics, type LogSettingsWithCtxStub struct
+pkg syscall/zx/diagnostics, type LogSettingsWithCtxStub struct, Impl LogSettingsWithCtx
+pkg syscall/zx/diagnostics, type LogSettingsWithCtxTransitionalBase struct
 pkg syscall/zx/diagnostics, type PerformanceConfiguration struct
 pkg syscall/zx/diagnostics, type PerformanceConfiguration struct, BatchRetrievalTimeoutSeconds int64
 pkg syscall/zx/diagnostics, type PerformanceConfiguration struct, BatchRetrievalTimeoutSecondsPresent bool
@@ -1090,14 +1119,12 @@ pkg syscall/zx/fidl, func CreateMarshaler(interface{}) (Marshaler, error)
 pkg syscall/zx/fidl, func GetMarshalerContext(context.Context) (MarshalerContext, bool)
 pkg syscall/zx/fidl, func Marshal(MarshalerContext, Message, []uint8, []zx.HandleDisposition) (int, int, error)
 pkg syscall/zx/fidl, func MarshalHeaderThenMessage(*MessageHeader, Message, []uint8, []zx.HandleDisposition) (int, int, error)
-pkg syscall/zx/fidl, func MarshalWithContext(MarshalerContext, Message, []uint8, []zx.HandleDisposition) (int, int, error)
 pkg syscall/zx/fidl, func MustCreateMarshaler(interface{}) Marshaler
 pkg syscall/zx/fidl, func NewCtx() MarshalerContext
 pkg syscall/zx/fidl, func NewInterfaceRequest() (InterfaceRequest, *ChannelProxy, error)
 pkg syscall/zx/fidl, func Unmarshal(MarshalerContext, []uint8, []zx.HandleInfo, Message) error
 pkg syscall/zx/fidl, func UnmarshalBuffer(MarshalerContext, []uint8, []zx.HandleInfo, Message) (int, int, error)
 pkg syscall/zx/fidl, func UnmarshalHeaderThenMessage([]uint8, []zx.HandleInfo, *MessageHeader, Message) error
-pkg syscall/zx/fidl, func UnmarshalWithContext(MarshalerContext, []uint8, []zx.HandleInfo, Message) (int, int, error)
 pkg syscall/zx/fidl, func WithMarshalerContext(context.Context, MarshalerContext) context.Context
 pkg syscall/zx/fidl, method (*ChannelProxy) Call(uint64, Message, Message) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Handle() *zx.Handle
@@ -1292,6 +1319,8 @@ pkg syscall/zx/hardware/network, const DeviceClassWlan = 2
 pkg syscall/zx/hardware/network, const DeviceClassWlan DeviceClass
 pkg syscall/zx/hardware/network, const DeviceClassWlanAp = 5
 pkg syscall/zx/hardware/network, const DeviceClassWlanAp DeviceClass
+pkg syscall/zx/hardware/network, const DeviceCloneOrdinal = 6377917349697198836
+pkg syscall/zx/hardware/network, const DeviceCloneOrdinal uint64
 pkg syscall/zx/hardware/network, const DeviceGetInfoOrdinal = 4345987561275952982
 pkg syscall/zx/hardware/network, const DeviceGetInfoOrdinal uint64
 pkg syscall/zx/hardware/network, const DeviceGetPortOrdinal = 3749956066270225062
@@ -1362,6 +1391,10 @@ pkg syscall/zx/hardware/network, const MaxSessionName = 64
 pkg syscall/zx/hardware/network, const MaxSessionName uint32
 pkg syscall/zx/hardware/network, const MaxStatusBuffer = 50
 pkg syscall/zx/hardware/network, const MaxStatusBuffer uint32
+pkg syscall/zx/hardware/network, const PortCloneOrdinal = 5640587099851277011
+pkg syscall/zx/hardware/network, const PortCloneOrdinal uint64
+pkg syscall/zx/hardware/network, const PortGetDeviceOrdinal = 9071172445315870080
+pkg syscall/zx/hardware/network, const PortGetDeviceOrdinal uint64
 pkg syscall/zx/hardware/network, const PortGetInfoOrdinal = 2840916356794502845
 pkg syscall/zx/hardware/network, const PortGetInfoOrdinal uint64
 pkg syscall/zx/hardware/network, const PortGetMacOrdinal = 3201710345528787190
@@ -1502,10 +1535,10 @@ pkg syscall/zx/hardware/network, const TxReturnFlags_Mask = 2147483655
 pkg syscall/zx/hardware/network, const TxReturnFlags_Mask TxReturnFlags
 pkg syscall/zx/hardware/network, func DeviceOpenSessionResultWithErr(int32) DeviceOpenSessionResult
 pkg syscall/zx/hardware/network, func DeviceOpenSessionResultWithResponse(DeviceOpenSessionResponse) DeviceOpenSessionResult
-pkg syscall/zx/hardware/network, func DevicePortEventWithAdded(uint8) DevicePortEvent
-pkg syscall/zx/hardware/network, func DevicePortEventWithExisting(uint8) DevicePortEvent
+pkg syscall/zx/hardware/network, func DevicePortEventWithAdded(PortId) DevicePortEvent
+pkg syscall/zx/hardware/network, func DevicePortEventWithExisting(PortId) DevicePortEvent
 pkg syscall/zx/hardware/network, func DevicePortEventWithIdle(Empty) DevicePortEvent
-pkg syscall/zx/hardware/network, func DevicePortEventWithRemoved(uint8) DevicePortEvent
+pkg syscall/zx/hardware/network, func DevicePortEventWithRemoved(PortId) DevicePortEvent
 pkg syscall/zx/hardware/network, func NewDeviceInstanceWithCtxInterfaceRequest() (DeviceInstanceWithCtxInterfaceRequest, *DeviceInstanceWithCtxInterface, error)
 pkg syscall/zx/hardware/network, func NewDeviceWithCtxInterfaceRequest() (DeviceWithCtxInterfaceRequest, *DeviceWithCtxInterface, error)
 pkg syscall/zx/hardware/network, func NewMacAddressingWithCtxInterfaceRequest() (MacAddressingWithCtxInterfaceRequest, *MacAddressingWithCtxInterface, error)
@@ -1596,13 +1629,14 @@ pkg syscall/zx/hardware/network, method (*DeviceOpenSessionResult) SetErr(int32)
 pkg syscall/zx/hardware/network, method (*DeviceOpenSessionResult) SetResponse(DeviceOpenSessionResponse)
 pkg syscall/zx/hardware/network, method (*DeviceOpenSessionResult) Which() I_deviceOpenSessionResultTag
 pkg syscall/zx/hardware/network, method (*DevicePortEvent) Ordinal() uint64
-pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetAdded(uint8)
-pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetExisting(uint8)
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetAdded(PortId)
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetExisting(PortId)
 pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetIdle(Empty)
-pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetRemoved(uint8)
+pkg syscall/zx/hardware/network, method (*DevicePortEvent) SetRemoved(PortId)
 pkg syscall/zx/hardware/network, method (*DevicePortEvent) Which() I_devicePortEventTag
+pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) Clone(context.Context, DeviceWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetInfo(context.Context) (DeviceInfo, error)
-pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetPort(context.Context, uint8, PortWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetPort(context.Context, PortId, PortWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) GetPortWatcher(context.Context, PortWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*DeviceWithCtxInterface) OpenSession(context.Context, string, SessionInfo) (DeviceOpenSessionResult, error)
@@ -1620,14 +1654,15 @@ pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxInterface) SetMode
 pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*MacAddressingWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/hardware/network, method (*PortEventProxy) Handle() *zx.Handle
+pkg syscall/zx/hardware/network, method (*PortId) Marshaler() fidl.Marshaler
 pkg syscall/zx/hardware/network, method (*PortInfo) ClearClass()
 pkg syscall/zx/hardware/network, method (*PortInfo) ClearId()
 pkg syscall/zx/hardware/network, method (*PortInfo) ClearRxTypes()
 pkg syscall/zx/hardware/network, method (*PortInfo) ClearTxTypes()
 pkg syscall/zx/hardware/network, method (*PortInfo) GetClass() DeviceClass
 pkg syscall/zx/hardware/network, method (*PortInfo) GetClassWithDefault(DeviceClass) DeviceClass
-pkg syscall/zx/hardware/network, method (*PortInfo) GetId() uint8
-pkg syscall/zx/hardware/network, method (*PortInfo) GetIdWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*PortInfo) GetId() PortId
+pkg syscall/zx/hardware/network, method (*PortInfo) GetIdWithDefault(PortId) PortId
 pkg syscall/zx/hardware/network, method (*PortInfo) GetRxTypes() []FrameType
 pkg syscall/zx/hardware/network, method (*PortInfo) GetRxTypesWithDefault([]FrameType) []FrameType
 pkg syscall/zx/hardware/network, method (*PortInfo) GetTxTypes() []FrameTypeSupport
@@ -1639,7 +1674,7 @@ pkg syscall/zx/hardware/network, method (*PortInfo) HasRxTypes() bool
 pkg syscall/zx/hardware/network, method (*PortInfo) HasTxTypes() bool
 pkg syscall/zx/hardware/network, method (*PortInfo) HasUnknownData() bool
 pkg syscall/zx/hardware/network, method (*PortInfo) SetClass(DeviceClass)
-pkg syscall/zx/hardware/network, method (*PortInfo) SetId(uint8)
+pkg syscall/zx/hardware/network, method (*PortInfo) SetId(PortId)
 pkg syscall/zx/hardware/network, method (*PortInfo) SetRxTypes([]FrameType)
 pkg syscall/zx/hardware/network, method (*PortInfo) SetTxTypes([]FrameTypeSupport)
 pkg syscall/zx/hardware/network, method (*PortStatus) ClearFlags()
@@ -1659,6 +1694,8 @@ pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxInterface) Handle() 
 pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxInterface) Watch(context.Context) (DevicePortEvent, error)
 pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*PortWatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) Clone(context.Context, PortWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetDevice(context.Context, DeviceWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetInfo(context.Context) (PortInfo, error)
 pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetMac(context.Context, MacAddressingWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*PortWithCtxInterface) GetStatus(context.Context) (PortStatus, error)
@@ -1709,9 +1746,9 @@ pkg syscall/zx/hardware/network, method (*SessionInfo) SetDescriptorLength(uint8
 pkg syscall/zx/hardware/network, method (*SessionInfo) SetDescriptorVersion(uint8)
 pkg syscall/zx/hardware/network, method (*SessionInfo) SetDescriptors(zx.VMO)
 pkg syscall/zx/hardware/network, method (*SessionInfo) SetOptions(SessionFlags)
-pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Attach(context.Context, uint8, []FrameType) (SessionAttachResult, error)
+pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Attach(context.Context, PortId, []FrameType) (SessionAttachResult, error)
 pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Close(context.Context) error
-pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Detach(context.Context, uint8) (SessionDetachResult, error)
+pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Detach(context.Context, PortId) (SessionDetachResult, error)
 pkg syscall/zx/hardware/network, method (*SessionWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*SessionWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*SessionWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
@@ -1842,14 +1879,15 @@ pkg syscall/zx/hardware/network, type DeviceOpenSessionResult struct, Err int32
 pkg syscall/zx/hardware/network, type DeviceOpenSessionResult struct, Response DeviceOpenSessionResponse
 pkg syscall/zx/hardware/network, type DeviceOpenSessionResult struct, embedded I_deviceOpenSessionResultTag
 pkg syscall/zx/hardware/network, type DevicePortEvent struct
-pkg syscall/zx/hardware/network, type DevicePortEvent struct, Added uint8
-pkg syscall/zx/hardware/network, type DevicePortEvent struct, Existing uint8
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, Added PortId
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, Existing PortId
 pkg syscall/zx/hardware/network, type DevicePortEvent struct, Idle Empty
-pkg syscall/zx/hardware/network, type DevicePortEvent struct, Removed uint8
+pkg syscall/zx/hardware/network, type DevicePortEvent struct, Removed PortId
 pkg syscall/zx/hardware/network, type DevicePortEvent struct, embedded I_devicePortEventTag
-pkg syscall/zx/hardware/network, type DeviceWithCtx interface { GetInfo, GetPort, GetPortWatcher, OpenSession }
+pkg syscall/zx/hardware/network, type DeviceWithCtx interface { Clone, GetInfo, GetPort, GetPortWatcher, OpenSession }
+pkg syscall/zx/hardware/network, type DeviceWithCtx interface, Clone(context.Context, DeviceWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetInfo(context.Context) (DeviceInfo, error)
-pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetPort(context.Context, uint8, PortWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetPort(context.Context, PortId, PortWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, type DeviceWithCtx interface, GetPortWatcher(context.Context, PortWatcherWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, type DeviceWithCtx interface, OpenSession(context.Context, string, SessionInfo) (DeviceOpenSessionResult, error)
 pkg syscall/zx/hardware/network, type DeviceWithCtxInterface struct
@@ -1891,11 +1929,14 @@ pkg syscall/zx/hardware/network, type MacAddressingWithCtxTransitionalBase struc
 pkg syscall/zx/hardware/network, type MacFilterMode uint32
 pkg syscall/zx/hardware/network, type PortEventProxy struct
 pkg syscall/zx/hardware/network, type PortEventProxy struct, embedded zx.Channel
+pkg syscall/zx/hardware/network, type PortId struct
+pkg syscall/zx/hardware/network, type PortId struct, Base uint8
+pkg syscall/zx/hardware/network, type PortId struct, Salt uint8
 pkg syscall/zx/hardware/network, type PortInfo struct
 pkg syscall/zx/hardware/network, type PortInfo struct, Class DeviceClass
 pkg syscall/zx/hardware/network, type PortInfo struct, ClassPresent bool
 pkg syscall/zx/hardware/network, type PortInfo struct, I_unknownData interface{}
-pkg syscall/zx/hardware/network, type PortInfo struct, Id uint8
+pkg syscall/zx/hardware/network, type PortInfo struct, Id PortId
 pkg syscall/zx/hardware/network, type PortInfo struct, IdPresent bool
 pkg syscall/zx/hardware/network, type PortInfo struct, RxTypes []FrameType
 pkg syscall/zx/hardware/network, type PortInfo struct, RxTypesPresent bool
@@ -1918,7 +1959,9 @@ pkg syscall/zx/hardware/network, type PortWatcherWithCtxInterfaceRequest struct,
 pkg syscall/zx/hardware/network, type PortWatcherWithCtxStub struct
 pkg syscall/zx/hardware/network, type PortWatcherWithCtxStub struct, Impl PortWatcherWithCtx
 pkg syscall/zx/hardware/network, type PortWatcherWithCtxTransitionalBase struct
-pkg syscall/zx/hardware/network, type PortWithCtx interface { GetInfo, GetMac, GetStatus, GetStatusWatcher }
+pkg syscall/zx/hardware/network, type PortWithCtx interface { Clone, GetDevice, GetInfo, GetMac, GetStatus, GetStatusWatcher }
+pkg syscall/zx/hardware/network, type PortWithCtx interface, Clone(context.Context, PortWithCtxInterfaceRequest) error
+pkg syscall/zx/hardware/network, type PortWithCtx interface, GetDevice(context.Context, DeviceWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, type PortWithCtx interface, GetInfo(context.Context) (PortInfo, error)
 pkg syscall/zx/hardware/network, type PortWithCtx interface, GetMac(context.Context, MacAddressingWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, type PortWithCtx interface, GetStatus(context.Context) (PortStatus, error)
@@ -1960,9 +2003,9 @@ pkg syscall/zx/hardware/network, type SessionInfo struct, I_unknownData interfac
 pkg syscall/zx/hardware/network, type SessionInfo struct, Options SessionFlags
 pkg syscall/zx/hardware/network, type SessionInfo struct, OptionsPresent bool
 pkg syscall/zx/hardware/network, type SessionWithCtx interface { Attach, Close, Detach }
-pkg syscall/zx/hardware/network, type SessionWithCtx interface, Attach(context.Context, uint8, []FrameType) (SessionAttachResult, error)
+pkg syscall/zx/hardware/network, type SessionWithCtx interface, Attach(context.Context, PortId, []FrameType) (SessionAttachResult, error)
 pkg syscall/zx/hardware/network, type SessionWithCtx interface, Close(context.Context) error
-pkg syscall/zx/hardware/network, type SessionWithCtx interface, Detach(context.Context, uint8) (SessionDetachResult, error)
+pkg syscall/zx/hardware/network, type SessionWithCtx interface, Detach(context.Context, PortId) (SessionDetachResult, error)
 pkg syscall/zx/hardware/network, type SessionWithCtxInterface struct
 pkg syscall/zx/hardware/network, type SessionWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type SessionWithCtxInterfaceRequest struct
@@ -2588,13 +2631,13 @@ pkg syscall/zx/io, method (*DebuglogInfo) HasDebuglog() bool
 pkg syscall/zx/io, method (*DebuglogInfo) HasUnknownData() bool
 pkg syscall/zx/io, method (*DebuglogInfo) SetDebuglog(zx.Log)
 pkg syscall/zx/io, method (*Device) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*DeviceInfo) ClearEvent()
-pkg syscall/zx/io, method (*DeviceInfo) GetEvent() zx.Handle
-pkg syscall/zx/io, method (*DeviceInfo) GetEventWithDefault(zx.Handle) zx.Handle
+pkg syscall/zx/io, method (*DeviceInfo) ClearUnused()
 pkg syscall/zx/io, method (*DeviceInfo) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/io, method (*DeviceInfo) HasEvent() bool
+pkg syscall/zx/io, method (*DeviceInfo) GetUnused() zx.Handle
+pkg syscall/zx/io, method (*DeviceInfo) GetUnusedWithDefault(zx.Handle) zx.Handle
 pkg syscall/zx/io, method (*DeviceInfo) HasUnknownData() bool
-pkg syscall/zx/io, method (*DeviceInfo) SetEvent(zx.Handle)
+pkg syscall/zx/io, method (*DeviceInfo) HasUnused() bool
+pkg syscall/zx/io, method (*DeviceInfo) SetUnused(zx.Handle)
 pkg syscall/zx/io, method (*DirectoryEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryEventProxy) OnConnectionInfo(ConnectionInfo) error
 pkg syscall/zx/io, method (*DirectoryEventProxy) OnOpen(int32, *NodeInfo) error
@@ -3021,11 +3064,11 @@ pkg syscall/zx/io, type DebuglogInfo struct, Debuglog zx.Log
 pkg syscall/zx/io, type DebuglogInfo struct, DebuglogPresent bool
 pkg syscall/zx/io, type DebuglogInfo struct, I_unknownData interface{}
 pkg syscall/zx/io, type Device struct
-pkg syscall/zx/io, type Device struct, Event zx.Handle
+pkg syscall/zx/io, type Device struct, Unused zx.Handle
 pkg syscall/zx/io, type DeviceInfo struct
-pkg syscall/zx/io, type DeviceInfo struct, Event zx.Handle
-pkg syscall/zx/io, type DeviceInfo struct, EventPresent bool
 pkg syscall/zx/io, type DeviceInfo struct, I_unknownData interface{}
+pkg syscall/zx/io, type DeviceInfo struct, Unused zx.Handle
+pkg syscall/zx/io, type DeviceInfo struct, UnusedPresent bool
 pkg syscall/zx/io, type DirectoryEventProxy struct
 pkg syscall/zx/io, type DirectoryEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type DirectoryInfo struct
@@ -4101,13 +4144,13 @@ pkg syscall/zx/io2, method (*DebuglogWithCtxInterface) Sync(context.Context) (No
 pkg syscall/zx/io2, method (*DebuglogWithCtxInterface) UpdateAttributes(context.Context, NodeAttributes) (NodeUpdateAttributesResult, error)
 pkg syscall/zx/io2, method (*DebuglogWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io2, method (*DebuglogWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io2, method (*DeviceInfo) ClearEvent()
-pkg syscall/zx/io2, method (*DeviceInfo) GetEvent() zx.Handle
-pkg syscall/zx/io2, method (*DeviceInfo) GetEventWithDefault(zx.Handle) zx.Handle
+pkg syscall/zx/io2, method (*DeviceInfo) ClearUnused()
 pkg syscall/zx/io2, method (*DeviceInfo) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/io2, method (*DeviceInfo) HasEvent() bool
+pkg syscall/zx/io2, method (*DeviceInfo) GetUnused() zx.Handle
+pkg syscall/zx/io2, method (*DeviceInfo) GetUnusedWithDefault(zx.Handle) zx.Handle
 pkg syscall/zx/io2, method (*DeviceInfo) HasUnknownData() bool
-pkg syscall/zx/io2, method (*DeviceInfo) SetEvent(zx.Handle)
+pkg syscall/zx/io2, method (*DeviceInfo) HasUnused() bool
+pkg syscall/zx/io2, method (*DeviceInfo) SetUnused(zx.Handle)
 pkg syscall/zx/io2, method (*DirectoryEntry) ClearAbilities()
 pkg syscall/zx/io2, method (*DirectoryEntry) ClearId()
 pkg syscall/zx/io2, method (*DirectoryEntry) ClearName()
@@ -4597,9 +4640,9 @@ pkg syscall/zx/io2, type DebuglogWithCtxStub struct
 pkg syscall/zx/io2, type DebuglogWithCtxStub struct, Impl DebuglogWithCtx
 pkg syscall/zx/io2, type DebuglogWithCtxTransitionalBase struct
 pkg syscall/zx/io2, type DeviceInfo struct
-pkg syscall/zx/io2, type DeviceInfo struct, Event zx.Handle
-pkg syscall/zx/io2, type DeviceInfo struct, EventPresent bool
 pkg syscall/zx/io2, type DeviceInfo struct, I_unknownData interface{}
+pkg syscall/zx/io2, type DeviceInfo struct, Unused zx.Handle
+pkg syscall/zx/io2, type DeviceInfo struct, UnusedPresent bool
 pkg syscall/zx/io2, type DeviceSignal uint32
 pkg syscall/zx/io2, type DirectoryEntry struct
 pkg syscall/zx/io2, type DirectoryEntry struct, Abilities Operations
@@ -5008,8 +5051,6 @@ pkg syscall/zx/logger, const MaxDatagramLenBytes = 32768
 pkg syscall/zx/logger, const MaxDatagramLenBytes uint32
 pkg syscall/zx/logger, const MaxLogManySizeBytes = 16384
 pkg syscall/zx/logger, const MaxLogManySizeBytes uint64
-pkg syscall/zx/logger, const MaxLogSelectors = 5
-pkg syscall/zx/logger, const MaxLogSelectors uint8
 pkg syscall/zx/logger, const MaxTagLenBytes = 63
 pkg syscall/zx/logger, const MaxTagLenBytes uint8
 pkg syscall/zx/logger, const MaxTags = 16
@@ -5022,7 +5063,6 @@ pkg syscall/zx/logger, func NewLogSinkWithCtxInterfaceRequest() (LogSinkWithCtxI
 pkg syscall/zx/logger, func NewLogWithCtxInterfaceRequest() (LogWithCtxInterfaceRequest, *LogWithCtxInterface, error)
 pkg syscall/zx/logger, method (*LogEventProxy) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogFilterOptions) Marshaler() fidl.Marshaler
-pkg syscall/zx/logger, method (*LogInterestSelector) Marshaler() fidl.Marshaler
 pkg syscall/zx/logger, method (*LogListenerEventProxy) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogListenerSafeEventProxy) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogListenerSafeWithCtxInterface) Done(context.Context) error
@@ -5052,12 +5092,12 @@ pkg syscall/zx/logger, method (*LogSinkWithCtxTransitionalBase) ConnectStructure
 pkg syscall/zx/logger, method (*LogWithCtxInterface) DumpLogsSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogWithCtxInterface) ListenSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
-pkg syscall/zx/logger, method (*LogWithCtxInterface) ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []LogInterestSelector) error
+pkg syscall/zx/logger, method (*LogWithCtxInterface) ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []diagnostics.LogInterestSelector) error
 pkg syscall/zx/logger, method (*LogWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/logger, method (*LogWithCtxTransitionalBase) DumpLogsSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxTransitionalBase) ListenSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
-pkg syscall/zx/logger, method (*LogWithCtxTransitionalBase) ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []LogInterestSelector) error
+pkg syscall/zx/logger, method (*LogWithCtxTransitionalBase) ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []diagnostics.LogInterestSelector) error
 pkg syscall/zx/logger, method (LogLevelFilter) I_EnumIsStrict() bool
 pkg syscall/zx/logger, method (LogLevelFilter) I_EnumValues() []LogLevelFilter
 pkg syscall/zx/logger, method (LogLevelFilter) IsUnknown() bool
@@ -5076,9 +5116,6 @@ pkg syscall/zx/logger, type LogFilterOptions struct, Pid uint64
 pkg syscall/zx/logger, type LogFilterOptions struct, Tags []string
 pkg syscall/zx/logger, type LogFilterOptions struct, Tid uint64
 pkg syscall/zx/logger, type LogFilterOptions struct, Verbosity uint8
-pkg syscall/zx/logger, type LogInterestSelector struct
-pkg syscall/zx/logger, type LogInterestSelector struct, Interest diagnostics.Interest
-pkg syscall/zx/logger, type LogInterestSelector struct, Selector diagnostics.ComponentSelector
 pkg syscall/zx/logger, type LogLevelFilter int8
 pkg syscall/zx/logger, type LogListenerEventProxy struct
 pkg syscall/zx/logger, type LogListenerEventProxy struct, embedded zx.Channel
@@ -5129,7 +5166,7 @@ pkg syscall/zx/logger, type LogSinkWithCtxTransitionalBase struct
 pkg syscall/zx/logger, type LogWithCtx interface { DumpLogsSafe, ListenSafe, ListenSafeWithSelectors }
 pkg syscall/zx/logger, type LogWithCtx interface, DumpLogsSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, type LogWithCtx interface, ListenSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
-pkg syscall/zx/logger, type LogWithCtx interface, ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []LogInterestSelector) error
+pkg syscall/zx/logger, type LogWithCtx interface, ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []diagnostics.LogInterestSelector) error
 pkg syscall/zx/logger, type LogWithCtxInterface struct
 pkg syscall/zx/logger, type LogWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/logger, type LogWithCtxInterfaceRequest struct
@@ -6436,12 +6473,6 @@ pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketSetIpv6TrafficClas
 pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultErr ideal-int
 pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultResponse ideal-int
-pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdown2Ordinal = 6328478384407213627
-pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdown2Ordinal uint64
-pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdown2ResultErr = 2
-pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdown2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdown2ResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdown2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdownOrdinal = 4044373897869205777
 pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketBaseSocketShutdownResultErr = 2
@@ -6722,12 +6753,6 @@ pkg syscall/zx/posix/socket, const BaseNetworkSocketSetSendBufferOrdinal = 84618
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetSendBufferOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetTimestampOrdinal = 2908592082776217657
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetTimestampOrdinal uint64
-pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdown2Ordinal = 4760399200201363272
-pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdown2Ordinal uint64
-pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdown2ResultErr = 2
-pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdown2ResultErr ideal-int
-pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdown2ResultResponse = 1
-pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdown2ResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdownOrdinal = 2629883065423938358
 pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketShutdownResultErr = 2
@@ -6992,8 +7017,6 @@ pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketSetIpv6ReceiveTraffic
 pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketSetIpv6TrafficClassOrdinal = 3664255147581298562
 pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketSetIpv6TrafficClassOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketShutdown2Ordinal = 6328478384407213627
-pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketShutdown2Ordinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketShutdownOrdinal = 4044373897869205777
 pkg syscall/zx/posix/socket, const DatagramSocketBaseSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketBindOrdinal = 341257625864901213
@@ -7160,8 +7183,6 @@ pkg syscall/zx/posix/socket, const DatagramSocketSetSendBufferOrdinal = 84618900
 pkg syscall/zx/posix/socket, const DatagramSocketSetSendBufferOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSetTimestampOrdinal = 2908592082776217657
 pkg syscall/zx/posix/socket, const DatagramSocketSetTimestampOrdinal uint64
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2Ordinal = 4760399200201363272
-pkg syscall/zx/posix/socket, const DatagramSocketShutdown2Ordinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownOrdinal = 2629883065423938358
 pkg syscall/zx/posix/socket, const DatagramSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSync2Ordinal = 3196473584242777161
@@ -7344,8 +7365,6 @@ pkg syscall/zx/posix/socket, const StreamSocketBaseSocketSetIpv6ReceiveTrafficCl
 pkg syscall/zx/posix/socket, const StreamSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketBaseSocketSetIpv6TrafficClassOrdinal = 3664255147581298562
 pkg syscall/zx/posix/socket, const StreamSocketBaseSocketSetIpv6TrafficClassOrdinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketBaseSocketShutdown2Ordinal = 6328478384407213627
-pkg syscall/zx/posix/socket, const StreamSocketBaseSocketShutdown2Ordinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketBaseSocketShutdownOrdinal = 4044373897869205777
 pkg syscall/zx/posix/socket, const StreamSocketBaseSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketBindOrdinal = 341257625864901213
@@ -7666,8 +7685,6 @@ pkg syscall/zx/posix/socket, const StreamSocketSetTcpWindowClampResultResponse =
 pkg syscall/zx/posix/socket, const StreamSocketSetTcpWindowClampResultResponse ideal-int
 pkg syscall/zx/posix/socket, const StreamSocketSetTimestampOrdinal = 2908592082776217657
 pkg syscall/zx/posix/socket, const StreamSocketSetTimestampOrdinal uint64
-pkg syscall/zx/posix/socket, const StreamSocketShutdown2Ordinal = 4760399200201363272
-pkg syscall/zx/posix/socket, const StreamSocketShutdown2Ordinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketShutdownOrdinal = 2629883065423938358
 pkg syscall/zx/posix/socket, const StreamSocketShutdownOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSync2Ordinal = 3196473584242777161
@@ -7786,8 +7803,6 @@ pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketSetIpv6ReceiveTraff
 pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultWithResponse(BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse) BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultWithErr(posix.Errno) BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultWithResponse(BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse) BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult
-pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketShutdown2ResultWithErr(posix.Errno) BaseNetworkSocketBaseSocketShutdown2Result
-pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketShutdown2ResultWithResponse(BaseNetworkSocketBaseSocketShutdown2Response) BaseNetworkSocketBaseSocketShutdown2Result
 pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketShutdownResultWithErr(posix.Errno) BaseNetworkSocketBaseSocketShutdownResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketBaseSocketShutdownResultWithResponse(BaseNetworkSocketBaseSocketShutdownResponse) BaseNetworkSocketBaseSocketShutdownResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketBindResultWithErr(posix.Errno) BaseNetworkSocketBindResult
@@ -7856,8 +7871,6 @@ pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6ReceiveTrafficClassRes
 pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6ReceiveTrafficClassResultWithResponse(BaseNetworkSocketSetIpv6ReceiveTrafficClassResponse) BaseNetworkSocketSetIpv6ReceiveTrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6TrafficClassResultWithErr(posix.Errno) BaseNetworkSocketSetIpv6TrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6TrafficClassResultWithResponse(BaseNetworkSocketSetIpv6TrafficClassResponse) BaseNetworkSocketSetIpv6TrafficClassResult
-pkg syscall/zx/posix/socket, func BaseNetworkSocketShutdown2ResultWithErr(posix.Errno) BaseNetworkSocketShutdown2Result
-pkg syscall/zx/posix/socket, func BaseNetworkSocketShutdown2ResultWithResponse(BaseNetworkSocketShutdown2Response) BaseNetworkSocketShutdown2Result
 pkg syscall/zx/posix/socket, func BaseNetworkSocketShutdownResultWithErr(posix.Errno) BaseNetworkSocketShutdownResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketShutdownResultWithResponse(BaseNetworkSocketShutdownResponse) BaseNetworkSocketShutdownResult
 pkg syscall/zx/posix/socket, func BaseSocketGetAcceptConnResultWithErr(posix.Errno) BaseSocketGetAcceptConnResult
@@ -8178,11 +8191,6 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketSetIpv6TrafficC
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) SetResponse(BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) Which() I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdown2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdown2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdown2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdown2Result) SetResponse(BaseNetworkSocketBaseSocketShutdown2Response)
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdown2Result) Which() I_baseNetworkSocketBaseSocketShutdown2ResultTag
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdownResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdownResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketBaseSocketShutdownResult) SetErr(posix.Errno)
@@ -8356,11 +8364,6 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult) SetResponse(BaseNetworkSocketSetIpv6TrafficClassResponse)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult) Which() I_baseNetworkSocketSetIpv6TrafficClassResultTag
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdown2Response) Marshaler() fidl.Marshaler
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdown2Result) Ordinal() uint64
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdown2Result) SetErr(posix.Errno)
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdown2Result) SetResponse(BaseNetworkSocketShutdown2Response)
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdown2Result) Which() I_baseNetworkSocketShutdown2ResultTag
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdownResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdownResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdownResult) SetErr(posix.Errno)
@@ -8404,7 +8407,6 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) BaseSoc
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) BaseSocketShutdown(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) BaseSocketShutdown2(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Close(context.Context) (int32, error)
@@ -8478,7 +8480,6 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetReus
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Shutdown(context.Context, ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Shutdown2(context.Context, ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Sync2(context.Context) (io.NodeSync2Result, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
@@ -8675,11 +8676,25 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketGetInfoResult) Ordinal() uin
 pkg syscall/zx/posix/socket, method (*DatagramSocketGetInfoResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*DatagramSocketGetInfoResult) SetResponse(DatagramSocketGetInfoResponse)
 pkg syscall/zx/posix/socket, method (*DatagramSocketGetInfoResult) Which() I_datagramSocketGetInfoResultTag
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvControlData) ClearNetwork()
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvControlData) GetNetwork() NetworkSocketRecvControlData
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvControlData) GetNetworkWithDefault(NetworkSocketRecvControlData) NetworkSocketRecvControlData
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvControlData) HasNetwork() bool
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvControlData) HasUnknownData() bool
+pkg syscall/zx/posix/socket, method (*DatagramSocketRecvControlData) SetNetwork(NetworkSocketRecvControlData)
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) SetResponse(DatagramSocketRecvMsgResponse)
 pkg syscall/zx/posix/socket, method (*DatagramSocketRecvMsgResult) Which() I_datagramSocketRecvMsgResultTag
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendControlData) ClearNetwork()
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendControlData) GetNetwork() NetworkSocketSendControlData
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendControlData) GetNetworkWithDefault(NetworkSocketSendControlData) NetworkSocketSendControlData
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendControlData) HasNetwork() bool
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendControlData) HasUnknownData() bool
+pkg syscall/zx/posix/socket, method (*DatagramSocketSendControlData) SetNetwork(NetworkSocketSendControlData)
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*DatagramSocketSendMsgResult) SetErr(posix.Errno)
@@ -8723,7 +8738,6 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) BaseSocket
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) BaseSocketSetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) BaseSocketSetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) BaseSocketShutdown(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) BaseSocketShutdown2(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Close(context.Context) (int32, error)
@@ -8773,7 +8787,7 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) NodeGetFla
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) RecvMsg(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SendMsg(context.Context, *net.SocketAddress, []uint8, SendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
+pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SendMsg(context.Context, *net.SocketAddress, []uint8, DatagramSocketSendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetBroadcast(context.Context, bool) (BaseSocketSetBroadcastResult, error)
@@ -8800,7 +8814,6 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetReusePo
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Shutdown(context.Context, ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Shutdown2(context.Context, ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Sync2(context.Context) (io.NodeSync2Result, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
@@ -8844,6 +8857,15 @@ pkg syscall/zx/posix/socket, method (*InterfaceAddresses) SetInterfaceFlags(Inte
 pkg syscall/zx/posix/socket, method (*InterfaceAddresses) SetName(string)
 pkg syscall/zx/posix/socket, method (*IpMulticastMembership) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*Ipv6MulticastMembership) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) ClearSocket()
+pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) GetSocket() SocketRecvControlData
+pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) GetSocketWithDefault(SocketRecvControlData) SocketRecvControlData
+pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) HasSocket() bool
+pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) HasUnknownData() bool
+pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) SetSocket(SocketRecvControlData)
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*OptionalUint32) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*OptionalUint32) SetUnset(Empty)
 pkg syscall/zx/posix/socket, method (*OptionalUint32) SetValue(uint32)
@@ -8887,10 +8909,13 @@ pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) InterfaceNameToI
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterface) StreamSocket(context.Context, Domain, StreamSocketProtocol) (ProviderStreamSocketResult, error)
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/posix/socket, method (*ProviderWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/posix/socket, method (*RecvControlData) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/posix/socket, method (*RecvControlData) HasUnknownData() bool
-pkg syscall/zx/posix/socket, method (*SendControlData) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/posix/socket, method (*SendControlData) HasUnknownData() bool
+pkg syscall/zx/posix/socket, method (*SocketRecvControlData) ClearTimestampNs()
+pkg syscall/zx/posix/socket, method (*SocketRecvControlData) GetTimestampNs() int64
+pkg syscall/zx/posix/socket, method (*SocketRecvControlData) GetTimestampNsWithDefault(int64) int64
+pkg syscall/zx/posix/socket, method (*SocketRecvControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*SocketRecvControlData) HasTimestampNs() bool
+pkg syscall/zx/posix/socket, method (*SocketRecvControlData) HasUnknownData() bool
+pkg syscall/zx/posix/socket, method (*SocketRecvControlData) SetTimestampNs(int64)
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) SetErr(posix.Errno)
@@ -9083,7 +9108,6 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) BaseSocketSe
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) BaseSocketSetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) BaseSocketSetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) BaseSocketShutdown(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) BaseSocketShutdown2(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Close(context.Context) (int32, error)
@@ -9186,7 +9210,6 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpUserTi
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTcpWindowClamp(context.Context, uint32) (StreamSocketSetTcpWindowClampResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Shutdown(context.Context, ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Shutdown2(context.Context, ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Sync2(context.Context) (io.NodeSync2Result, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
@@ -9500,11 +9523,6 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketSetIpv6TrafficClass
 pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult struct, Response BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse
 pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult struct, embedded I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag
-pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdown2Response struct
-pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdown2Result struct
-pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdown2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdown2Result struct, Response BaseNetworkSocketBaseSocketShutdown2Response
-pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdown2Result struct, embedded I_baseNetworkSocketBaseSocketShutdown2ResultTag
 pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdownResponse struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdownResult struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketBaseSocketShutdownResult struct, Err posix.Errno
@@ -9692,17 +9710,12 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult str
 pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult struct, Response BaseNetworkSocketSetIpv6TrafficClassResponse
 pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult struct, embedded I_baseNetworkSocketSetIpv6TrafficClassResultTag
-pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdown2Response struct
-pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdown2Result struct
-pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdown2Result struct, Err posix.Errno
-pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdown2Result struct, Response BaseNetworkSocketShutdown2Response
-pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdown2Result struct, embedded I_baseNetworkSocketShutdown2ResultTag
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResponse struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, Response BaseNetworkSocketShutdownResponse
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, embedded I_baseNetworkSocketShutdownResultTag
-pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface { AddIpMembership, AddIpv6Membership, BaseSocketAddIpMembership, BaseSocketAddIpv6Membership, BaseSocketBind, BaseSocketConnect, BaseSocketDisconnect, BaseSocketDropIpMembership, BaseSocketDropIpv6Membership, BaseSocketGetIpMulticastInterface, BaseSocketGetIpMulticastLoopback, BaseSocketGetIpMulticastTtl, BaseSocketGetIpPacketInfo, BaseSocketGetIpReceiveTypeOfService, BaseSocketGetIpTtl, BaseSocketGetIpTypeOfService, BaseSocketGetIpv6MulticastHops, BaseSocketGetIpv6MulticastInterface, BaseSocketGetIpv6MulticastLoopback, BaseSocketGetIpv6Only, BaseSocketGetIpv6ReceiveTrafficClass, BaseSocketGetIpv6TrafficClass, BaseSocketGetPeerName, BaseSocketGetSockName, BaseSocketSetIpMulticastInterface, BaseSocketSetIpMulticastLoopback, BaseSocketSetIpMulticastTtl, BaseSocketSetIpPacketInfo, BaseSocketSetIpReceiveTypeOfService, BaseSocketSetIpTtl, BaseSocketSetIpTypeOfService, BaseSocketSetIpv6MulticastHops, BaseSocketSetIpv6MulticastInterface, BaseSocketSetIpv6MulticastLoopback, BaseSocketSetIpv6Only, BaseSocketSetIpv6ReceiveTrafficClass, BaseSocketSetIpv6TrafficClass, BaseSocketShutdown, BaseSocketShutdown2, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, Shutdown, Shutdown2, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface { AddIpMembership, AddIpv6Membership, BaseSocketAddIpMembership, BaseSocketAddIpv6Membership, BaseSocketBind, BaseSocketConnect, BaseSocketDisconnect, BaseSocketDropIpMembership, BaseSocketDropIpv6Membership, BaseSocketGetIpMulticastInterface, BaseSocketGetIpMulticastLoopback, BaseSocketGetIpMulticastTtl, BaseSocketGetIpPacketInfo, BaseSocketGetIpReceiveTypeOfService, BaseSocketGetIpTtl, BaseSocketGetIpTypeOfService, BaseSocketGetIpv6MulticastHops, BaseSocketGetIpv6MulticastInterface, BaseSocketGetIpv6MulticastLoopback, BaseSocketGetIpv6Only, BaseSocketGetIpv6ReceiveTrafficClass, BaseSocketGetIpv6TrafficClass, BaseSocketGetPeerName, BaseSocketGetSockName, BaseSocketSetIpMulticastInterface, BaseSocketSetIpMulticastLoopback, BaseSocketSetIpMulticastTtl, BaseSocketSetIpPacketInfo, BaseSocketSetIpReceiveTypeOfService, BaseSocketSetIpTtl, BaseSocketSetIpTypeOfService, BaseSocketSetIpv6MulticastHops, BaseSocketSetIpv6MulticastInterface, BaseSocketSetIpv6MulticastLoopback, BaseSocketSetIpv6Only, BaseSocketSetIpv6ReceiveTrafficClass, BaseSocketSetIpv6TrafficClass, BaseSocketShutdown, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, BaseSocketAddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error)
@@ -9741,7 +9754,6 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, BaseSocket
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, BaseSocketSetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, BaseSocketSetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, BaseSocketShutdown(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, BaseSocketShutdown2(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Close(context.Context) (int32, error)
@@ -9812,7 +9824,6 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetReusePo
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Shutdown(context.Context, ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Shutdown2(context.Context, ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Sync2(context.Context) (io.NodeSync2Result, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
@@ -10015,22 +10026,30 @@ pkg syscall/zx/posix/socket, type DatagramSocketGetInfoResult struct, Err posix.
 pkg syscall/zx/posix/socket, type DatagramSocketGetInfoResult struct, Response DatagramSocketGetInfoResponse
 pkg syscall/zx/posix/socket, type DatagramSocketGetInfoResult struct, embedded I_datagramSocketGetInfoResultTag
 pkg syscall/zx/posix/socket, type DatagramSocketProtocol uint32
+pkg syscall/zx/posix/socket, type DatagramSocketRecvControlData struct
+pkg syscall/zx/posix/socket, type DatagramSocketRecvControlData struct, I_unknownData interface{}
+pkg syscall/zx/posix/socket, type DatagramSocketRecvControlData struct, Network NetworkSocketRecvControlData
+pkg syscall/zx/posix/socket, type DatagramSocketRecvControlData struct, NetworkPresent bool
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct, Addr *net.SocketAddress
-pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct, Control RecvControlData
+pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct, Control DatagramSocketRecvControlData
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct, Data []uint8
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResponse struct, Truncated uint32
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResult struct
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResult struct, Response DatagramSocketRecvMsgResponse
 pkg syscall/zx/posix/socket, type DatagramSocketRecvMsgResult struct, embedded I_datagramSocketRecvMsgResultTag
+pkg syscall/zx/posix/socket, type DatagramSocketSendControlData struct
+pkg syscall/zx/posix/socket, type DatagramSocketSendControlData struct, I_unknownData interface{}
+pkg syscall/zx/posix/socket, type DatagramSocketSendControlData struct, Network NetworkSocketSendControlData
+pkg syscall/zx/posix/socket, type DatagramSocketSendControlData struct, NetworkPresent bool
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResponse struct
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResponse struct, Len int64
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Response DatagramSocketSendMsgResponse
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, embedded I_datagramSocketSendMsgResultTag
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, BaseSocketAddIpMembership, BaseSocketAddIpv6Membership, BaseSocketBind, BaseSocketConnect, BaseSocketDisconnect, BaseSocketDropIpMembership, BaseSocketDropIpv6Membership, BaseSocketGetIpMulticastInterface, BaseSocketGetIpMulticastLoopback, BaseSocketGetIpMulticastTtl, BaseSocketGetIpPacketInfo, BaseSocketGetIpReceiveTypeOfService, BaseSocketGetIpTtl, BaseSocketGetIpTypeOfService, BaseSocketGetIpv6MulticastHops, BaseSocketGetIpv6MulticastInterface, BaseSocketGetIpv6MulticastLoopback, BaseSocketGetIpv6Only, BaseSocketGetIpv6ReceiveTrafficClass, BaseSocketGetIpv6TrafficClass, BaseSocketGetPeerName, BaseSocketGetSockName, BaseSocketSetIpMulticastInterface, BaseSocketSetIpMulticastLoopback, BaseSocketSetIpMulticastTtl, BaseSocketSetIpPacketInfo, BaseSocketSetIpReceiveTypeOfService, BaseSocketSetIpTtl, BaseSocketSetIpTypeOfService, BaseSocketSetIpv6MulticastHops, BaseSocketSetIpv6MulticastInterface, BaseSocketSetIpv6MulticastLoopback, BaseSocketSetIpv6Only, BaseSocketSetIpv6ReceiveTrafficClass, BaseSocketSetIpv6TrafficClass, BaseSocketShutdown, BaseSocketShutdown2, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, RecvMsg, Reopen, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, Shutdown, Shutdown2, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, BaseSocketAddIpMembership, BaseSocketAddIpv6Membership, BaseSocketBind, BaseSocketConnect, BaseSocketDisconnect, BaseSocketDropIpMembership, BaseSocketDropIpv6Membership, BaseSocketGetIpMulticastInterface, BaseSocketGetIpMulticastLoopback, BaseSocketGetIpMulticastTtl, BaseSocketGetIpPacketInfo, BaseSocketGetIpReceiveTypeOfService, BaseSocketGetIpTtl, BaseSocketGetIpTypeOfService, BaseSocketGetIpv6MulticastHops, BaseSocketGetIpv6MulticastInterface, BaseSocketGetIpv6MulticastLoopback, BaseSocketGetIpv6Only, BaseSocketGetIpv6ReceiveTrafficClass, BaseSocketGetIpv6TrafficClass, BaseSocketGetPeerName, BaseSocketGetSockName, BaseSocketSetIpMulticastInterface, BaseSocketSetIpMulticastLoopback, BaseSocketSetIpMulticastTtl, BaseSocketSetIpPacketInfo, BaseSocketSetIpReceiveTypeOfService, BaseSocketSetIpTtl, BaseSocketSetIpTypeOfService, BaseSocketSetIpv6MulticastHops, BaseSocketSetIpv6MulticastInterface, BaseSocketSetIpv6MulticastLoopback, BaseSocketSetIpv6Only, BaseSocketSetIpv6ReceiveTrafficClass, BaseSocketSetIpv6TrafficClass, BaseSocketShutdown, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, RecvMsg, Reopen, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, BaseSocketAddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error)
@@ -10069,7 +10088,6 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, BaseSocketSet
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, BaseSocketSetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, BaseSocketSetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, BaseSocketShutdown(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, BaseSocketShutdown2(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Close(context.Context) (int32, error)
@@ -10116,7 +10134,7 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeGetFlags(
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, RecvMsg(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SendMsg(context.Context, *net.SocketAddress, []uint8, SendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SendMsg(context.Context, *net.SocketAddress, []uint8, DatagramSocketSendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetBroadcast(context.Context, bool) (BaseSocketSetBroadcastResult, error)
@@ -10143,7 +10161,6 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetReusePort(
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetSendBuffer(context.Context, uint64) (BaseSocketSetSendBufferResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Shutdown(context.Context, ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Shutdown2(context.Context, ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Sync2(context.Context) (io.NodeSync2Result, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
@@ -10193,7 +10210,6 @@ pkg syscall/zx/posix/socket, type I_baseNetworkSocketBaseSocketSetIpv6MulticastL
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag uint64
-pkg syscall/zx/posix/socket, type I_baseNetworkSocketBaseSocketShutdown2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketBaseSocketShutdownResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketBindResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketConnectResultTag uint64
@@ -10228,7 +10244,6 @@ pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6MulticastLoopbackRes
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6OnlyResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6ReceiveTrafficClassResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6TrafficClassResultTag uint64
-pkg syscall/zx/posix/socket, type I_baseNetworkSocketShutdown2ResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketShutdownResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetAcceptConnResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetBindToDeviceResultTag uint64
@@ -10314,6 +10329,12 @@ pkg syscall/zx/posix/socket, type IpMulticastMembership struct, McastAddr net.Ip
 pkg syscall/zx/posix/socket, type Ipv6MulticastMembership struct
 pkg syscall/zx/posix/socket, type Ipv6MulticastMembership struct, Iface uint64
 pkg syscall/zx/posix/socket, type Ipv6MulticastMembership struct, McastAddr net.Ipv6Address
+pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct
+pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct, I_unknownData interface{}
+pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct, Socket SocketRecvControlData
+pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct, SocketPresent bool
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type OptionalUint32 struct
 pkg syscall/zx/posix/socket, type OptionalUint32 struct, Unset Empty
 pkg syscall/zx/posix/socket, type OptionalUint32 struct, Value uint32
@@ -10368,13 +10389,13 @@ pkg syscall/zx/posix/socket, type ProviderWithCtxInterfaceRequest struct, embedd
 pkg syscall/zx/posix/socket, type ProviderWithCtxStub struct
 pkg syscall/zx/posix/socket, type ProviderWithCtxStub struct, Impl ProviderWithCtx
 pkg syscall/zx/posix/socket, type ProviderWithCtxTransitionalBase struct
-pkg syscall/zx/posix/socket, type RecvControlData struct
-pkg syscall/zx/posix/socket, type RecvControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type RecvMsgFlags uint16
-pkg syscall/zx/posix/socket, type SendControlData struct
-pkg syscall/zx/posix/socket, type SendControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type SendMsgFlags uint16
 pkg syscall/zx/posix/socket, type ShutdownMode uint16
+pkg syscall/zx/posix/socket, type SocketRecvControlData struct
+pkg syscall/zx/posix/socket, type SocketRecvControlData struct, I_unknownData interface{}
+pkg syscall/zx/posix/socket, type SocketRecvControlData struct, TimestampNs int64
+pkg syscall/zx/posix/socket, type SocketRecvControlData struct, TimestampNsPresent bool
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct, Addr *net.SocketAddress
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct, S StreamSocketWithCtxInterface
@@ -10546,7 +10567,7 @@ pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Response StreamSocketSetTcpWindowClampResponse
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, embedded I_streamSocketSetTcpWindowClampResultTag
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, BaseSocketAddIpMembership, BaseSocketAddIpv6Membership, BaseSocketBind, BaseSocketConnect, BaseSocketDisconnect, BaseSocketDropIpMembership, BaseSocketDropIpv6Membership, BaseSocketGetIpMulticastInterface, BaseSocketGetIpMulticastLoopback, BaseSocketGetIpMulticastTtl, BaseSocketGetIpPacketInfo, BaseSocketGetIpReceiveTypeOfService, BaseSocketGetIpTtl, BaseSocketGetIpTypeOfService, BaseSocketGetIpv6MulticastHops, BaseSocketGetIpv6MulticastInterface, BaseSocketGetIpv6MulticastLoopback, BaseSocketGetIpv6Only, BaseSocketGetIpv6ReceiveTrafficClass, BaseSocketGetIpv6TrafficClass, BaseSocketGetPeerName, BaseSocketGetSockName, BaseSocketSetIpMulticastInterface, BaseSocketSetIpMulticastLoopback, BaseSocketSetIpMulticastTtl, BaseSocketSetIpPacketInfo, BaseSocketSetIpReceiveTypeOfService, BaseSocketSetIpTtl, BaseSocketSetIpTypeOfService, BaseSocketSetIpv6MulticastHops, BaseSocketSetIpv6MulticastInterface, BaseSocketSetIpv6MulticastLoopback, BaseSocketSetIpv6Only, BaseSocketSetIpv6ReceiveTrafficClass, BaseSocketSetIpv6TrafficClass, BaseSocketShutdown, BaseSocketShutdown2, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, IoToIo2Placeholder, Listen, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, Shutdown, Shutdown2, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, BaseSocketAddIpMembership, BaseSocketAddIpv6Membership, BaseSocketBind, BaseSocketConnect, BaseSocketDisconnect, BaseSocketDropIpMembership, BaseSocketDropIpv6Membership, BaseSocketGetIpMulticastInterface, BaseSocketGetIpMulticastLoopback, BaseSocketGetIpMulticastTtl, BaseSocketGetIpPacketInfo, BaseSocketGetIpReceiveTypeOfService, BaseSocketGetIpTtl, BaseSocketGetIpTypeOfService, BaseSocketGetIpv6MulticastHops, BaseSocketGetIpv6MulticastInterface, BaseSocketGetIpv6MulticastLoopback, BaseSocketGetIpv6Only, BaseSocketGetIpv6ReceiveTrafficClass, BaseSocketGetIpv6TrafficClass, BaseSocketGetPeerName, BaseSocketGetSockName, BaseSocketSetIpMulticastInterface, BaseSocketSetIpMulticastLoopback, BaseSocketSetIpMulticastTtl, BaseSocketSetIpPacketInfo, BaseSocketSetIpReceiveTypeOfService, BaseSocketSetIpTtl, BaseSocketSetIpTypeOfService, BaseSocketSetIpv6MulticastHops, BaseSocketSetIpv6MulticastInterface, BaseSocketSetIpv6MulticastLoopback, BaseSocketSetIpv6Only, BaseSocketSetIpv6ReceiveTrafficClass, BaseSocketSetIpv6TrafficClass, BaseSocketShutdown, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, IoToIo2Placeholder, Listen, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Accept(context.Context, bool) (StreamSocketAcceptResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
@@ -10586,7 +10607,6 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, BaseSocketSetIp
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, BaseSocketSetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, BaseSocketSetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, BaseSocketShutdown(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, BaseSocketShutdown2(context.Context, ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Close(context.Context) (int32, error)
@@ -10686,7 +10706,6 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpUserTimeo
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTcpWindowClamp(context.Context, uint32) (StreamSocketSetTcpWindowClampResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetTimestamp(context.Context, bool) (BaseSocketSetTimestampResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Shutdown(context.Context, ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Shutdown2(context.Context, ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Sync(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Sync2(context.Context) (io.NodeSync2Result, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
