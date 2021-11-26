@@ -52,12 +52,6 @@ const (
 	// Requests that an "OnOpen" event is sent to the interface request.
 	// The event will contain a non-null NodeInfo if the open/clone is successful.
 	OpenFlagDescribe uint32 = 8388608
-	// Specify this flag to request POSIX-compatibility with respect to execute and write permissions.
-	// This flag implies OPEN_FLAG_POSIX_WRITABLE and OPEN_FLAG_POSIX_EXECUTABLE.
-	//
-	// Use of this flag is being deprecated, and should be replaced with a combination of
-	// OPEN_FLAG_POSIX_WRITABLE and/or OPEN_FLAG_POSIX_EXECUTABLE.
-	OpenFlagPosix uint32 = 16777216
 	// Specify this flag to request POSIX-compatibility with respect to write permission handling.
 	// Currently, it affects permission handling specifically during Open:
 	// - If the target path is a directory, the rights on the new connection expand to include
