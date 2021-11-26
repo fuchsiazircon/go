@@ -16,6 +16,23 @@
       "message": "Instead of re-generating the bindings to include a temporary transition flag, I felt it would be better to just remove the flag entirely from third_party/go to prevent any new usage in the meantime.\n\nAlthough someone might re-generate the bindings and re-introduce the flag before it is removed, in a related change in this topic, I am modifying the value of the removed flag to have the bitwise-OR of the replacement set.  Thus even in the worst case that the bindings are re-generated and someone does happen to re-use this flag, we can safely remove it at that point and replace it with the new set of equivalents without breaking binary compatibility.",
       "revId": "0849f7abdfd22ade3b35f8d34c95473ee5e5beb0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1a7c72_5dc7bbf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2021-11-26T00:33:09Z",
+      "side": 1,
+      "message": "Will not build until I7f1ae0ceed6b148c0cf6a93eb1a330c1640f435c is merged.",
+      "revId": "0849f7abdfd22ade3b35f8d34c95473ee5e5beb0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
