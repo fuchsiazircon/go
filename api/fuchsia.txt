@@ -444,6 +444,36 @@ pkg syscall/zx, const VMOChildOptionSnapshotAtLeastOnWrite = 16
 pkg syscall/zx, const VMOChildOptionSnapshotAtLeastOnWrite ideal-int
 pkg syscall/zx, const VMOOptionResizable = 2
 pkg syscall/zx, const VMOOptionResizable VMOOption
+pkg syscall/zx, const ZX_CACHE_POLICY_CACHED = 0
+pkg syscall/zx, const ZX_CACHE_POLICY_CACHED ideal-int
+pkg syscall/zx, const ZX_CACHE_POLICY_MASK = 3
+pkg syscall/zx, const ZX_CACHE_POLICY_MASK ideal-int
+pkg syscall/zx, const ZX_CACHE_POLICY_UNCACHED = 1
+pkg syscall/zx, const ZX_CACHE_POLICY_UNCACHED ideal-int
+pkg syscall/zx, const ZX_CACHE_POLICY_UNCACHED_DEVICE = 2
+pkg syscall/zx, const ZX_CACHE_POLICY_UNCACHED_DEVICE ideal-int
+pkg syscall/zx, const ZX_CACHE_POLICY_WRITE_COMBINING = 3
+pkg syscall/zx, const ZX_CACHE_POLICY_WRITE_COMBINING ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_CONTIGUOUS = 64
+pkg syscall/zx, const ZX_INFO_VMO_CONTIGUOUS ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_DISCARDABLE = 128
+pkg syscall/zx, const ZX_INFO_VMO_DISCARDABLE ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_IMMUTABLE = 256
+pkg syscall/zx, const ZX_INFO_VMO_IMMUTABLE ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_IS_COW_CLONE = 4
+pkg syscall/zx, const ZX_INFO_VMO_IS_COW_CLONE ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_PAGER_BACKED = 32
+pkg syscall/zx, const ZX_INFO_VMO_PAGER_BACKED ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_RESIZABLE = 2
+pkg syscall/zx, const ZX_INFO_VMO_RESIZABLE ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_TYPE_PAGED = 1
+pkg syscall/zx, const ZX_INFO_VMO_TYPE_PAGED ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_TYPE_PHYSICAL = 0
+pkg syscall/zx, const ZX_INFO_VMO_TYPE_PHYSICAL ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_VIA_HANDLE = 8
+pkg syscall/zx, const ZX_INFO_VMO_VIA_HANDLE ideal-int
+pkg syscall/zx, const ZX_INFO_VMO_VIA_MAPPING = 16
+pkg syscall/zx, const ZX_INFO_VMO_VIA_MAPPING ideal-int
 pkg syscall/zx, const ZX_MAX_NAME_LEN = 32
 pkg syscall/zx, const ZX_MAX_NAME_LEN ideal-int
 pkg syscall/zx, const ZX_RACT_DISABLE = 2
@@ -530,6 +560,20 @@ pkg syscall/zx, type InfoSocket struct, RXBufMax int
 pkg syscall/zx, type InfoSocket struct, RXBufSize int
 pkg syscall/zx, type InfoSocket struct, TXBufMax int
 pkg syscall/zx, type InfoSocket struct, TXBufSize int
+pkg syscall/zx, type InfoVmo struct
+pkg syscall/zx, type InfoVmo struct, CachePolicy uint32
+pkg syscall/zx, type InfoVmo struct, CommittedBytes uint64
+pkg syscall/zx, type InfoVmo struct, CommittedChangeEvents uint64
+pkg syscall/zx, type InfoVmo struct, Flags uint32
+pkg syscall/zx, type InfoVmo struct, HandleRights Rights
+pkg syscall/zx, type InfoVmo struct, Koid uint64
+pkg syscall/zx, type InfoVmo struct, MetadataBytes uint64
+pkg syscall/zx, type InfoVmo struct, Name [32]uint8
+pkg syscall/zx, type InfoVmo struct, NumChildren uint
+pkg syscall/zx, type InfoVmo struct, NumMappings uint
+pkg syscall/zx, type InfoVmo struct, ParentKoid uint64
+pkg syscall/zx, type InfoVmo struct, ShareCount uint
+pkg syscall/zx, type InfoVmo struct, SizeBytes uint64
 pkg syscall/zx, type Log uint32
 pkg syscall/zx, type ObjectType uint32
 pkg syscall/zx, type Paddr uintptr

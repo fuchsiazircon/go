@@ -75,6 +75,27 @@ const (
 	ZX_RREC_SELF_ROOT    = 1
 )
 
+const (
+	ZX_CACHE_POLICY_CACHED          = 0
+	ZX_CACHE_POLICY_UNCACHED        = 1
+	ZX_CACHE_POLICY_UNCACHED_DEVICE = 2
+	ZX_CACHE_POLICY_WRITE_COMBINING = 3
+	ZX_CACHE_POLICY_MASK            = 3
+)
+
+const (
+	ZX_INFO_VMO_TYPE_PAGED    = 1 << 0
+	ZX_INFO_VMO_TYPE_PHYSICAL = 0 << 0
+	ZX_INFO_VMO_RESIZABLE     = 1 << 1
+	ZX_INFO_VMO_IS_COW_CLONE  = 1 << 2
+	ZX_INFO_VMO_VIA_HANDLE    = 1 << 3
+	ZX_INFO_VMO_VIA_MAPPING   = 1 << 4
+	ZX_INFO_VMO_PAGER_BACKED  = 1 << 5
+	ZX_INFO_VMO_CONTIGUOUS    = 1 << 6
+	ZX_INFO_VMO_DISCARDABLE   = 1 << 7
+	ZX_INFO_VMO_IMMUTABLE     = 1 << 8
+)
+
 type InfoHandleBasic struct {
 	Koid        uint64
 	Rights      Rights
@@ -91,6 +112,23 @@ type InfoSocket struct {
 	TXBufMax       int
 	TXBufSize      int
 } // zx_info_socket_t
+
+type InfoVmo struct {
+	Koid                  uint64
+	Name                  [ZX_MAX_NAME_LEN]uint8
+	SizeBytes             uint64
+	ParentKoid            uint64
+	NumChildren           uint
+	NumMappings           uint
+	ShareCount            uint
+	Flags                 uint32
+	_                     [4]uint8
+	CommittedBytes        uint64
+	HandleRights          Rights
+	CachePolicy           uint32
+	MetadataBytes         uint64
+	CommittedChangeEvents uint64
+} // zx_info_vmo_t
 
 type RrecSelf struct {
 	Type        uint16 // ZX_RREC_SELF
