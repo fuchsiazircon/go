@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d2ee4c_6a2caa6f",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-12-08T16:40:27Z",
+      "side": 1,
+      "message": "this should be arch sized uint, same for the next two fields",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f6cf89_bf728ccd",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-12-08T16:40:27Z",
+      "side": 1,
+      "message": "there is padding after this, are we sure Go is doing the right thing? perhaps we need a basic test for this.",
+      "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
