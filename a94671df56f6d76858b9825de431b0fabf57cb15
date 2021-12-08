@@ -81,6 +81,24 @@
       "parentUuid": "61f6cf89_bf728ccd",
       "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c18fd4_85112a02",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2021-12-08T17:03:34Z",
+      "side": 1,
+      "message": "Yeah I think importing the C definition isn\u0027t the way to go - I would write a simple test that calls GetInfo and then checks the fields for sane values. Bit of a change detector on the kernel but I don\u0027t know of a better way.",
+      "parentUuid": "82e6193d_0c0a4edf",
+      "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
