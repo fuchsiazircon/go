@@ -99,6 +99,24 @@
       "parentUuid": "82e6193d_0c0a4edf",
       "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e770d060_caa0ff6e",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-12-08T18:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c18fd4_85112a02",
+      "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
