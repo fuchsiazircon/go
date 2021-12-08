@@ -530,6 +530,20 @@ pkg syscall/zx, type InfoSocket struct, RXBufMax int
 pkg syscall/zx, type InfoSocket struct, RXBufSize int
 pkg syscall/zx, type InfoSocket struct, TXBufMax int
 pkg syscall/zx, type InfoSocket struct, TXBufSize int
+pkg syscall/zx, type InfoVmo struct
+pkg syscall/zx, type InfoVmo struct, CachePolicy uint32
+pkg syscall/zx, type InfoVmo struct, CommittedBytes uint64
+pkg syscall/zx, type InfoVmo struct, CommittedChangeEvents uint64
+pkg syscall/zx, type InfoVmo struct, Flags uint32
+pkg syscall/zx, type InfoVmo struct, HandleRights Rights
+pkg syscall/zx, type InfoVmo struct, Koid uint64
+pkg syscall/zx, type InfoVmo struct, MetadataBytes uint64
+pkg syscall/zx, type InfoVmo struct, Name [32]uint8
+pkg syscall/zx, type InfoVmo struct, NumChildren uint64
+pkg syscall/zx, type InfoVmo struct, NumMappings uint64
+pkg syscall/zx, type InfoVmo struct, ParentKoid uint64
+pkg syscall/zx, type InfoVmo struct, ShareCount uint64
+pkg syscall/zx, type InfoVmo struct, SizeBytes uint64
 pkg syscall/zx, type Log uint32
 pkg syscall/zx, type ObjectType uint32
 pkg syscall/zx, type Paddr uintptr

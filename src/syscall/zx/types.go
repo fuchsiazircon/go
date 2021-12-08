@@ -92,6 +92,22 @@ type InfoSocket struct {
 	TXBufSize      int
 } // zx_info_socket_t
 
+type InfoVmo struct {
+	Koid uint64
+	Name [ZX_MAX_NAME_LEN]uint8
+	SizeBytes uint64
+	ParentKoid uint64
+	NumChildren uint64
+	NumMappings uint64
+	ShareCount uint64
+	Flags uint32
+	CommittedBytes uint64
+	HandleRights Rights
+	CachePolicy uint32
+	MetadataBytes uint64
+	CommittedChangeEvents uint64
+} // zx_info_vmo_t
+
 type RrecSelf struct {
 	Type        uint16 // ZX_RREC_SELF
 	Subtype     uint16
