@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5ea7b8_dfa0c80b",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-12-08T16:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3d2ee4c_6a2caa6f",
+      "range": {
+        "startLine": 100,
+        "startChar": 13,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f6cf89_bf728ccd",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-12-08T16:40:27Z",
       "side": 1,
       "message": "there is padding after this, are we sure Go is doing the right thing? perhaps we need a basic test for this.",
+      "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e6193d_0c0a4edf",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-12-08T16:53:35Z",
+      "side": 1,
+      "message": "Oof I missed the padding completely. Added padding.\n\nI tried adding a test in `types_test.go` importing the C definition but I hit \n```\nmakefuchsia.go:74: [] failed: exit status 2:\nBuilding Go cmd/dist using /usr/local/google/home/brunodalbo/fuchsia/prebuilt/third_party/go/linux-x64. (go1.17.2 linux/amd64)\nBuilding Go toolchain1 using /usr/local/google/home/brunodalbo/fuchsia/prebuilt/third_party/go/linux-x64.\nBuilding Go bootstrap cmd/go (go_bootstrap) using Go toolchain1.\nBuilding Go toolchain2 using go_bootstrap and Go toolchain1.\nBuilding Go toolchain3 using go_bootstrap and Go toolchain2.\nBuilding packages and commands for linux/amd64.\nuse of cgo in test /usr/local/google/home/brunodalbo/fuchsia/out/default/host-tools/goroot/src/syscall/zx/types_test.go not supported\n```\n\nDo you have ideas or prior art to help here? I agree a test would be great.",
+      "parentUuid": "61f6cf89_bf728ccd",
       "revId": "a94671df56f6d76858b9825de431b0fabf57cb15",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
