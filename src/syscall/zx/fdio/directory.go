@@ -25,8 +25,21 @@ type Directory struct {
 	Node
 }
 
-func NewDirectoryWithCtx(proxy *admin.DirectoryAdminWithCtxInterface) *Directory {
-	return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
+func NewDirectoryWithCtx(arg interface{}) *Directory {
+	// TODO(fxbug.dev/34530): Remove support for DirectoryAdmin once callers have migrated
+	{
+		proxy, ok := arg.(*admin.DirectoryAdminWithCtxInterface)
+		if ok {
+			return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
+		}
+	}
+	{
+		proxy, ok := arg.(*io.DirectoryWithCtxInterface)
+		if ok {
+			return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
+		}
+	}
+	panic("Unexpected type")
 }
 
 func (d *Directory) getToken() (zx.Handle, error) {
@@ -37,13 +50,9 @@ func (d *Directory) getToken() (zx.Handle, error) {
 	return token, nil
 }
 
-// directoryInterface returns the underlying DirectoryAdmin FIDL client proxy.
-func (d *Directory) directoryInterface() *admin.DirectoryAdminWithCtxInterface {
-	return (*admin.DirectoryAdminWithCtxInterface)(d.Node.NodeWithCtxInterface)
-}
-
-func (d *Directory) Unmount() (int32, error) {
-	return d.directoryInterface().Unmount(context.Background())
+// directoryInterface returns the underlying Directory FIDL client proxy.
+func (d *Directory) directoryInterface() *io.DirectoryWithCtxInterface {
+	return (*io.DirectoryWithCtxInterface)(d.Node.NodeWithCtxInterface)
 }
 
 // Close closes the Directory object.
