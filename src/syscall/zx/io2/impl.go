@@ -1229,8 +1229,7 @@ const (
 	OperationsEnumerate        Operations = 64
 	OperationsTraverse         Operations = 128
 	OperationsModifyDirectory  Operations = 256
-	OperationsAdmin            Operations = 72057594037927936
-	Operations_Mask            Operations = 72057594037928447
+	Operations_Mask            Operations = 511
 )
 
 func (_ Operations) I_BitsMask() Operations {
@@ -1318,12 +1317,6 @@ func (x Operations) String() string {
 			buf.WriteRune('|')
 		}
 		buf.WriteString("ModifyDirectory")
-	}
-	if 72057594037927936&x != 0 {
-		if buf.Len() != 0 {
-			buf.WriteRune('|')
-		}
-		buf.WriteString("Admin")
 	}
 	if buf.Len() == 0 {
 		buf.WriteString("<empty bits>")
