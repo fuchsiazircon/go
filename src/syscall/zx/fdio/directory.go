@@ -14,7 +14,6 @@ import (
 	"syscall/zx/fidl"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
-	"syscall/zx/io/admin"
 	"syscall/zx/io2"
 )
 
@@ -25,24 +24,8 @@ type Directory struct {
 	Node
 }
 
-func NewDirectoryWithCtx(args ...interface{}) *Directory {
-	// TODO(fxbug.dev/34530): Remove support for DirectoryAdmin once callers have migrated
-	if len(args) != 1 {
-		panic("Expected single argument")
-	}
-	{
-		proxy, ok := args[0].(*admin.DirectoryAdminWithCtxInterface)
-		if ok {
-			return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
-		}
-	}
-	{
-		proxy, ok := args[0].(*io.DirectoryWithCtxInterface)
-		if ok {
-			return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
-		}
-	}
-	panic("Unexpected type")
+func NewDirectoryWithCtx(proxy *io.DirectoryWithCtxInterface) *Directory {
+	return &Directory{Node: Node{NodeWithCtxInterface: (*io.NodeWithCtxInterface)(proxy)}}
 }
 
 func (d *Directory) getToken() (zx.Handle, error) {
