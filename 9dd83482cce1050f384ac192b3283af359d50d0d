@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "553c022a_82187c61",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 47319
+      },
+      "writtenOn": "2021-12-29T19:08:29Z",
+      "side": 1,
+      "message": "I thought about it, but it involves more changes. This goes away in the next CL: https://fuchsia-review.googlesource.com/c/third_party/go/+/622854/1, so this isn\u0027t worth worrying about.",
+      "parentUuid": "a3273121_4055c608",
+      "revId": "9dd83482cce1050f384ac192b3283af359d50d0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68ea0b73_fd6ef16b",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-12-29T16:38:23Z",
       "side": 1,
       "message": "nit: prefix with https:// for clickable link in more editors",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "9dd83482cce1050f384ac192b3283af359d50d0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf83fe64_fe8f53af",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 47319
+      },
+      "writtenOn": "2021-12-29T19:08:29Z",
+      "side": 1,
+      "message": "Convention is to do it this way. Also, as before, this goes away shortly.",
+      "parentUuid": "68ea0b73_fd6ef16b",
       "range": {
         "startLine": 29,
         "startChar": 9,
