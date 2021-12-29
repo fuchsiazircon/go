@@ -54,6 +54,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9acd25_d0e04351",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 47319
+      },
+      "writtenOn": "2021-12-29T19:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6845722_30696626",
+      "revId": "9dd83482cce1050f384ac192b3283af359d50d0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68ea0b73_fd6ef16b",
