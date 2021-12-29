@@ -2462,16 +2462,12 @@ pkg syscall/zx/io, const OpenModeOpenExisting = 1
 pkg syscall/zx/io, const OpenModeOpenExisting OpenMode
 pkg syscall/zx/io, const OpenModeOpenMountPoint = 268435456
 pkg syscall/zx/io, const OpenModeOpenMountPoint OpenMode
-pkg syscall/zx/io, const OpenRightAdmin = 4
-pkg syscall/zx/io, const OpenRightAdmin uint32
 pkg syscall/zx/io, const OpenRightExecutable = 8
 pkg syscall/zx/io, const OpenRightExecutable uint32
 pkg syscall/zx/io, const OpenRightReadable = 1
 pkg syscall/zx/io, const OpenRightReadable uint32
 pkg syscall/zx/io, const OpenRightWritable = 2
 pkg syscall/zx/io, const OpenRightWritable uint32
-pkg syscall/zx/io, const OperationsAdmin = 72057594037927936
-pkg syscall/zx/io, const OperationsAdmin Operations
 pkg syscall/zx/io, const OperationsConnect = 1
 pkg syscall/zx/io, const OperationsConnect Operations
 pkg syscall/zx/io, const OperationsEnumerate = 64
@@ -2490,7 +2486,7 @@ pkg syscall/zx/io, const OperationsUpdateAttributes = 32
 pkg syscall/zx/io, const OperationsUpdateAttributes Operations
 pkg syscall/zx/io, const OperationsWriteBytes = 4
 pkg syscall/zx/io, const OperationsWriteBytes Operations
-pkg syscall/zx/io, const Operations_Mask = 72057594037928447
+pkg syscall/zx/io, const Operations_Mask = 511
 pkg syscall/zx/io, const Operations_Mask Operations
 pkg syscall/zx/io, const RStarDir = 211
 pkg syscall/zx/io, const RStarDir Operations
@@ -3455,151 +3451,6 @@ pkg syscall/zx/io, type WatchedEvent struct
 pkg syscall/zx/io, type WatchedEvent struct, Event uint8
 pkg syscall/zx/io, type WatchedEvent struct, Len uint8
 pkg syscall/zx/io, type WatchedEvent struct, Name []uint8
-pkg syscall/zx/io/admin, const DirectoryAdminAddInotifyFilterOrdinal = 6625509513336940747
-pkg syscall/zx/io/admin, const DirectoryAdminAddInotifyFilterOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminAdvisoryLockOrdinal = 7158728121514993402
-pkg syscall/zx/io/admin, const DirectoryAdminAdvisoryLockOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminCloneOrdinal = 6512600400724287855
-pkg syscall/zx/io/admin, const DirectoryAdminCloneOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminClose2Ordinal = 6540867515453498750
-pkg syscall/zx/io/admin, const DirectoryAdminClose2Ordinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminCloseOrdinal = 5983530995951066180
-pkg syscall/zx/io/admin, const DirectoryAdminCloseOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminDescribe2Ordinal = 366896192975344176
-pkg syscall/zx/io/admin, const DirectoryAdminDescribe2Ordinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminDescribeOrdinal = 1152055232528178848
-pkg syscall/zx/io/admin, const DirectoryAdminDescribeOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminGetAttrOrdinal = 8689798978500614909
-pkg syscall/zx/io/admin, const DirectoryAdminGetAttrOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminGetAttributesOrdinal = 4414537700416816443
-pkg syscall/zx/io/admin, const DirectoryAdminGetAttributesOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminGetDevicePathOrdinal = 821855069414116823
-pkg syscall/zx/io/admin, const DirectoryAdminGetDevicePathOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminGetTokenOrdinal = 2787337947777369685
-pkg syscall/zx/io/admin, const DirectoryAdminGetTokenOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminIoToIo2PlaceholderOrdinal = 1931034526895701706
-pkg syscall/zx/io/admin, const DirectoryAdminIoToIo2PlaceholderOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminLinkOrdinal = 8360374984291987687
-pkg syscall/zx/io/admin, const DirectoryAdminLinkOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminNodeGetFlagsOrdinal = 6595803110182632097
-pkg syscall/zx/io/admin, const DirectoryAdminNodeGetFlagsOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminNodeSetFlagsOrdinal = 5950864159036794675
-pkg syscall/zx/io/admin, const DirectoryAdminNodeSetFlagsOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminOnConnectionInfoOrdinal = 2778308031139461178
-pkg syscall/zx/io/admin, const DirectoryAdminOnConnectionInfoOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminOnOpenOrdinal = 9207534335756671346
-pkg syscall/zx/io/admin, const DirectoryAdminOnOpenOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminOpen2Ordinal = 3439711884268033238
-pkg syscall/zx/io/admin, const DirectoryAdminOpen2Ordinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminOpenOrdinal = 3193127272456937152
-pkg syscall/zx/io/admin, const DirectoryAdminOpenOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminQueryFilesystemOrdinal = 8013111122914313744
-pkg syscall/zx/io/admin, const DirectoryAdminQueryFilesystemOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminReadDirentsOrdinal = 3855785432100874762
-pkg syscall/zx/io/admin, const DirectoryAdminReadDirentsOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminRenameOrdinal = 8097726607824333022
-pkg syscall/zx/io/admin, const DirectoryAdminRenameOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminReopenOrdinal = 7675434429343513249
-pkg syscall/zx/io/admin, const DirectoryAdminReopenOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminRewindOrdinal = 1635123508515392625
-pkg syscall/zx/io/admin, const DirectoryAdminRewindOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminSetAttrOrdinal = 4721673413776871238
-pkg syscall/zx/io/admin, const DirectoryAdminSetAttrOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminSync2Ordinal = 3196473584242777161
-pkg syscall/zx/io/admin, const DirectoryAdminSync2Ordinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminSyncOrdinal = 1773723578397144345
-pkg syscall/zx/io/admin, const DirectoryAdminSyncOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminUnlinkOrdinal = 8433556716759383021
-pkg syscall/zx/io/admin, const DirectoryAdminUnlinkOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminUpdateAttributesOrdinal = 3677402239314018056
-pkg syscall/zx/io/admin, const DirectoryAdminUpdateAttributesOrdinal uint64
-pkg syscall/zx/io/admin, const DirectoryAdminWatchOrdinal = 6275512344170098065
-pkg syscall/zx/io/admin, const DirectoryAdminWatchOrdinal uint64
-pkg syscall/zx/io/admin, func NewDirectoryAdminWithCtxInterfaceRequest() (DirectoryAdminWithCtxInterfaceRequest, *DirectoryAdminWithCtxInterface, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminEventProxy) Handle() *zx.Handle
-pkg syscall/zx/io/admin, method (*DirectoryAdminEventProxy) OnConnectionInfo(io.ConnectionInfo) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminEventProxy) OnOpen(int32, *io.NodeInfo) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) AdvisoryLock(context.Context, io2.AdvisoryLockRequest) (io2.AdvisoryLockingAdvisoryLockResult, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Close(context.Context) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Close2(context.Context) (io.NodeClose2Result, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Describe(context.Context) (io.NodeInfo, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Describe2(context.Context, io.ConnectionInfoQuery) (io.ConnectionInfo, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) ExpectOnConnectionInfo(context.Context) (io.ConnectionInfo, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) ExpectOnOpen(context.Context) (int32, *io.NodeInfo, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) GetAttr(context.Context) (int32, io.NodeAttributes, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) GetAttributes(context.Context, io.NodeAttributesQuery) (io.NodeGetAttributesResult, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) GetDevicePath(context.Context) (int32, *string, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) GetToken(context.Context) (int32, zx.Handle, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) IoToIo2Placeholder(context.Context) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Open(context.Context, uint32, uint32, string, io.NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Open2(context.Context, string, io.OpenMode, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) ReadDirents(context.Context, uint64) (int32, []uint8, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Rename(context.Context, string, zx.Event, string) (io.DirectoryRenameResult, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Rewind(context.Context) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Sync(context.Context) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Sync2(context.Context) (io.NodeSync2Result, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Unlink(context.Context, string, io2.UnlinkOptions) (io.DirectoryUnlinkResult, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Watch(context.Context, uint32, uint32, zx.Channel) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterfaceRequest) Handle() *zx.Handle
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) AdvisoryLock(context.Context, io2.AdvisoryLockRequest) (io2.AdvisoryLockingAdvisoryLockResult, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) Describe2(context.Context, io.ConnectionInfoQuery) (io.ConnectionInfo, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) GetAttributes(context.Context, io.NodeAttributesQuery) (io.NodeGetAttributesResult, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) IoToIo2Placeholder(context.Context) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) NodeGetFlags(context.Context) (int32, uint32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) NodeSetFlags(context.Context, uint32) (int32, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) Open2(context.Context, string, io.OpenMode, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) Sync2(context.Context) (io.NodeSync2Result, error)
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
-pkg syscall/zx/io/admin, type DirectoryAdminEventProxy struct
-pkg syscall/zx/io/admin, type DirectoryAdminEventProxy struct, embedded zx.Channel
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface { AddInotifyFilter, AdvisoryLock, Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, GetDevicePath, GetToken, IoToIo2Placeholder, Link, NodeGetFlags, NodeSetFlags, Open, Open2, QueryFilesystem, ReadDirents, Rename, Reopen, Rewind, SetAttr, Sync, Sync2, Unlink, UpdateAttributes, Watch }
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, AdvisoryLock(context.Context, io2.AdvisoryLockRequest) (io2.AdvisoryLockingAdvisoryLockResult, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Close(context.Context) (int32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Close2(context.Context) (io.NodeClose2Result, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Describe(context.Context) (io.NodeInfo, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Describe2(context.Context, io.ConnectionInfoQuery) (io.ConnectionInfo, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, GetAttr(context.Context) (int32, io.NodeAttributes, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, GetAttributes(context.Context, io.NodeAttributesQuery) (io.NodeGetAttributesResult, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, GetDevicePath(context.Context) (int32, *string, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, GetToken(context.Context) (int32, zx.Handle, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, IoToIo2Placeholder(context.Context) error
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Open(context.Context, uint32, uint32, string, io.NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Open2(context.Context, string, io.OpenMode, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, ReadDirents(context.Context, uint64) (int32, []uint8, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Rename(context.Context, string, zx.Event, string) (io.DirectoryRenameResult, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Rewind(context.Context) (int32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Sync(context.Context) (int32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Sync2(context.Context) (io.NodeSync2Result, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Unlink(context.Context, string, io2.UnlinkOptions) (io.DirectoryUnlinkResult, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Watch(context.Context, uint32, uint32, zx.Channel) (int32, error)
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtxInterface struct
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtxInterface struct, embedded zx.Channel
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtxInterfaceRequest struct
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtxInterfaceRequest struct, embedded zx.Channel
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtxStub struct
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtxStub struct, Impl DirectoryAdminWithCtx
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtxTransitionalBase struct
 pkg syscall/zx/io2, const AdvisoryLockTypeRead = 1
 pkg syscall/zx/io2, const AdvisoryLockTypeRead AdvisoryLockType
 pkg syscall/zx/io2, const AdvisoryLockTypeUnlock = 3
@@ -3946,8 +3797,6 @@ pkg syscall/zx/io2, const OpenModeOpenExisting = 1
 pkg syscall/zx/io2, const OpenModeOpenExisting OpenMode
 pkg syscall/zx/io2, const OpenModeOpenMountPoint = 268435456
 pkg syscall/zx/io2, const OpenModeOpenMountPoint OpenMode
-pkg syscall/zx/io2, const OperationsAdmin = 72057594037927936
-pkg syscall/zx/io2, const OperationsAdmin Operations
 pkg syscall/zx/io2, const OperationsConnect = 1
 pkg syscall/zx/io2, const OperationsConnect Operations
 pkg syscall/zx/io2, const OperationsEnumerate = 64
@@ -3966,7 +3815,7 @@ pkg syscall/zx/io2, const OperationsUpdateAttributes = 32
 pkg syscall/zx/io2, const OperationsUpdateAttributes Operations
 pkg syscall/zx/io2, const OperationsWriteBytes = 4
 pkg syscall/zx/io2, const OperationsWriteBytes Operations
-pkg syscall/zx/io2, const Operations_Mask = 72057594037928447
+pkg syscall/zx/io2, const Operations_Mask = 511
 pkg syscall/zx/io2, const Operations_Mask Operations
 pkg syscall/zx/io2, const PipeCloseOrdinal = 3309063910701555048
 pkg syscall/zx/io2, const PipeCloseOrdinal uint64

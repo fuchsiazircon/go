@@ -19,8 +19,6 @@ const (
 	OpenRightReadable uint32 = 1
 	// Can write to target object.
 	OpenRightWritable uint32 = 2
-	// Connection can mount/umount filesystem.
-	OpenRightAdmin uint32 = 4
 	// Connection can map target object executable.
 	OpenRightExecutable uint32 = 8
 	// Create the object if it doesn't exist.
@@ -870,8 +868,7 @@ const (
 	OperationsEnumerate        Operations = 64
 	OperationsTraverse         Operations = 128
 	OperationsModifyDirectory  Operations = 256
-	OperationsAdmin            Operations = 72057594037927936
-	Operations_Mask            Operations = 72057594037928447
+	Operations_Mask            Operations = 511
 )
 
 func (_ Operations) I_BitsMask() Operations {
@@ -959,12 +956,6 @@ func (x Operations) String() string {
 			buf.WriteRune('|')
 		}
 		buf.WriteString("ModifyDirectory")
-	}
-	if 72057594037927936&x != 0 {
-		if buf.Len() != 0 {
-			buf.WriteRune('|')
-		}
-		buf.WriteString("Admin")
 	}
 	if buf.Len() == 0 {
 		buf.WriteString("<empty bits>")
