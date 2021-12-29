@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6845722_30696626",
+        "filename": "src/syscall/zx/fdio/directory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2021-12-29T19:11:58Z",
+      "side": 1,
+      "message": "Ack, I failed to realize this was on third_party/go my mistake. Can we make this take only a single `interface{}` argument and remove the panic opportunity on `len(args) !\u003d 1`?",
+      "parentUuid": "553c022a_82187c61",
+      "revId": "9dd83482cce1050f384ac192b3283af359d50d0d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ea0b73_fd6ef16b",
         "filename": "src/syscall/zx/fdio/directory.go",
         "patchSetId": 1
