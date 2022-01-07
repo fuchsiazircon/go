@@ -16,6 +16,24 @@
       "message": "can you put the command you ran or a link to the docs in here so the next person knows what happened?",
       "revId": "320f9baaa805a3659de539bb91ac560fa721870d",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73962f74_17400622",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5275
+      },
+      "writtenOn": "2022-01-07T21:28:22Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "5fa1e95c_eb2679f5",
+      "revId": "320f9baaa805a3659de539bb91ac560fa721870d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
