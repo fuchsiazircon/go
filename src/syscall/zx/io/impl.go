@@ -7,6 +7,7 @@
 package io
 
 import (
+	_strings "strings"
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 	fuchsiaio2 "syscall/zx/io2"
@@ -52,12 +53,9 @@ const (
 	// Requests that an "OnOpen" event is sent to the interface request.
 	// The event will contain a non-null NodeInfo if the open/clone is successful.
 	OpenFlagDescribe uint32 = 8388608
-	// Specify this flag to request POSIX-compatibility with respect to execute and write permissions.
-	// This flag implies OPEN_FLAG_POSIX_WRITABLE and OPEN_FLAG_POSIX_EXECUTABLE.
-	//
-	// Use of this flag is being deprecated, and should be replaced with a combination of
-	// OPEN_FLAG_POSIX_WRITABLE and/or OPEN_FLAG_POSIX_EXECUTABLE.
-	OpenFlagPosix uint32 = 16777216
+	// DO NOT USE. In process of being removed.
+	// TODO(fxbug.dev/81185): Remove when all clients have updated to the latest SDK.
+	OpenFlagPosixDeprecated uint32 = 16777216
 	// Specify this flag to request POSIX-compatibility with respect to write permission handling.
 	// Currently, it affects permission handling specifically during Open:
 	// - If the target path is a directory, the rights on the new connection expand to include
@@ -252,9 +250,8 @@ func (x RightsResolution) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x RightsResolution) String() string {
@@ -315,9 +312,8 @@ func (x OpenMode) IsUnknown() bool {
 		return false
 	case 268435456:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x OpenMode) String() string {
@@ -377,9 +373,8 @@ func (x SeekOrigin) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x SeekOrigin) String() string {
@@ -438,15 +433,29 @@ func (x ConnectionInfoQuery) ClearBits(mask ConnectionInfoQuery) ConnectionInfoQ
 }
 
 func (x ConnectionInfoQuery) String() string {
-	switch x {
-	case 1:
-		return "Representation"
-	case 2:
-		return "Rights"
-	case 4:
-		return "AvailableOperations"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Representation")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Rights")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("AvailableOperations")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = NodeProtocols(0)
@@ -514,29 +523,71 @@ func (x NodeProtocols) ClearBits(mask NodeProtocols) NodeProtocols {
 }
 
 func (x NodeProtocols) String() string {
-	switch x {
-	case 1:
-		return "Connector"
-	case 2:
-		return "Directory"
-	case 4:
-		return "File"
-	case 8:
-		return "Memory"
-	case 16:
-		return "Pipe"
-	case 32:
-		return "DatagramSocket"
-	case 64:
-		return "StreamSocket"
-	case 128:
-		return "RawSocket"
-	case 268435456:
-		return "Device"
-	case 536870912:
-		return "Tty"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Connector")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Directory")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("File")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Memory")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Pipe")
+	}
+	if 32&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("DatagramSocket")
+	}
+	if 64&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("StreamSocket")
+	}
+	if 128&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RawSocket")
+	}
+	if 268435456&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Device")
+	}
+	if 536870912&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Tty")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = ConnectionFlags(0)
@@ -583,17 +634,35 @@ func (x ConnectionFlags) ClearBits(mask ConnectionFlags) ConnectionFlags {
 }
 
 func (x ConnectionFlags) String() string {
-	switch x {
-	case 1:
-		return "GetConnectionInfo"
-	case 2:
-		return "Connect"
-	case 4:
-		return "Append"
-	case 8:
-		return "Truncate"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("GetConnectionInfo")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Connect")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Append")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Truncate")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = VmoFlags(0)
@@ -640,19 +709,41 @@ func (x VmoFlags) ClearBits(mask VmoFlags) VmoFlags {
 }
 
 func (x VmoFlags) String() string {
-	switch x {
-	case 1:
-		return "Read"
-	case 2:
-		return "Write"
-	case 4:
-		return "Execute"
-	case 65536:
-		return "PrivateClone"
-	case 131072:
-		return "SharedBuffer"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Read")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Write")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Execute")
+	}
+	if 65536&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("PrivateClone")
+	}
+	if 131072&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("SharedBuffer")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = NodeAttributesQuery(0)
@@ -705,25 +796,59 @@ func (x NodeAttributesQuery) ClearBits(mask NodeAttributesQuery) NodeAttributesQ
 }
 
 func (x NodeAttributesQuery) String() string {
-	switch x {
-	case 1:
-		return "Protocols"
-	case 2:
-		return "Abilities"
-	case 4:
-		return "ContentSize"
-	case 8:
-		return "StorageSize"
-	case 16:
-		return "LinkCount"
-	case 32:
-		return "CreationTime"
-	case 64:
-		return "ModificationTime"
-	case 128:
-		return "Id"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Protocols")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Abilities")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ContentSize")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("StorageSize")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("LinkCount")
+	}
+	if 32&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("CreationTime")
+	}
+	if 64&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ModificationTime")
+	}
+	if 128&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Id")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = Operations(0)
@@ -779,29 +904,71 @@ func (x Operations) ClearBits(mask Operations) Operations {
 }
 
 func (x Operations) String() string {
-	switch x {
-	case 1:
-		return "Connect"
-	case 2:
-		return "ReadBytes"
-	case 4:
-		return "WriteBytes"
-	case 8:
-		return "Execute"
-	case 16:
-		return "GetAttributes"
-	case 32:
-		return "UpdateAttributes"
-	case 64:
-		return "Enumerate"
-	case 128:
-		return "Traverse"
-	case 256:
-		return "ModifyDirectory"
-	case 72057594037927936:
-		return "Admin"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Connect")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ReadBytes")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("WriteBytes")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Execute")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("GetAttributes")
+	}
+	if 32&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("UpdateAttributes")
+	}
+	if 64&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Enumerate")
+	}
+	if 128&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Traverse")
+	}
+	if 256&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ModifyDirectory")
+	}
+	if 72057594037927936&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Admin")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 // Options for requesting rights on the new connection. Because opening a
@@ -887,14 +1054,14 @@ func (msg *DirectoryUnlinkResponse) Marshaler() _bindings.Marshaler {
 	return _mDirectoryUnlinkResponse
 }
 
-type DirectoryRename2Response struct {
+type DirectoryRenameResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
-var _mDirectoryRename2Response = _bindings.CreateLazyMarshaler(DirectoryRename2Response{})
+var _mDirectoryRenameResponse = _bindings.CreateLazyMarshaler(DirectoryRenameResponse{})
 
-func (msg *DirectoryRename2Response) Marshaler() _bindings.Marshaler {
-	return _mDirectoryRename2Response
+func (msg *DirectoryRenameResponse) Marshaler() _bindings.Marshaler {
+	return _mDirectoryRenameResponse
 }
 
 // WatchedEvent describes events returned from a DirectoryWatcher.
@@ -1101,7 +1268,7 @@ type Device struct {
 	// An optional event which transmits information about a device's state.
 	//
 	// The "`DEVICE_SIGNAL_`" values may be observed on this event.
-	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
+	Unused _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
 
 var _mDevice = _bindings.CreateLazyMarshaler(Device{})
@@ -1574,28 +1741,28 @@ func (msg *directoryWithCtxGetTokenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxGetTokenResponse
 }
 
-type directoryWithCtxRename2Request struct {
+type directoryWithCtxRenameRequest struct {
 	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
 	Src            string    `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
 	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	Dst            string    `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"255"`
 }
 
-var _mdirectoryWithCtxRename2Request = _bindings.CreateLazyMarshaler(directoryWithCtxRename2Request{})
+var _mdirectoryWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryWithCtxRenameRequest{})
 
-func (msg *directoryWithCtxRename2Request) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxRename2Request
+func (msg *directoryWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxRenameRequest
 }
 
-type directoryWithCtxRename2Response struct {
-	_      struct{}               `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result DirectoryRename2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directoryWithCtxRenameResponse struct {
+	_      struct{}              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result DirectoryRenameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryWithCtxRename2Response = _bindings.CreateLazyMarshaler(directoryWithCtxRename2Response{})
+var _mdirectoryWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryWithCtxRenameResponse{})
 
-func (msg *directoryWithCtxRename2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxRename2Response
+func (msg *directoryWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxRenameResponse
 }
 
 type directoryWithCtxLinkRequest struct {
@@ -2796,23 +2963,23 @@ func DirectoryUnlinkResultWithErr(err int32) DirectoryUnlinkResult {
 	return _u
 }
 
-type I_directoryRename2ResultTag uint64
+type I_directoryRenameResultTag uint64
 
 const (
-	DirectoryRename2ResultResponse = 1 // 0x00000001
-	DirectoryRename2ResultErr      = 2 // 0x00000002
+	DirectoryRenameResultResponse = 1 // 0x00000001
+	DirectoryRenameResultErr      = 2 // 0x00000002
 )
 
-type DirectoryRename2Result struct {
-	I_directoryRename2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                    DirectoryRename2Response `fidl_ordinal:"1"`
-	Err                         int32                    `fidl_ordinal:"2"`
+type DirectoryRenameResult struct {
+	I_directoryRenameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                   DirectoryRenameResponse `fidl_ordinal:"1"`
+	Err                        int32                   `fidl_ordinal:"2"`
 }
 
-func (_m *DirectoryRename2Result) reset() {
-	switch _m.I_directoryRename2ResultTag {
+func (_m *DirectoryRenameResult) reset() {
+	switch _m.I_directoryRenameResultTag {
 	case 1:
-		var _zeroed DirectoryRename2Response
+		var _zeroed DirectoryRenameResponse
 		_m.Response = _zeroed
 	case 2:
 		var _zeroed int32
@@ -2820,34 +2987,34 @@ func (_m *DirectoryRename2Result) reset() {
 	}
 }
 
-func (_m *DirectoryRename2Result) Which() I_directoryRename2ResultTag {
-	return _m.I_directoryRename2ResultTag
+func (_m *DirectoryRenameResult) Which() I_directoryRenameResultTag {
+	return _m.I_directoryRenameResultTag
 }
 
-func (_m *DirectoryRename2Result) Ordinal() uint64 {
-	return uint64(_m.I_directoryRename2ResultTag)
+func (_m *DirectoryRenameResult) Ordinal() uint64 {
+	return uint64(_m.I_directoryRenameResultTag)
 }
 
-func (_m *DirectoryRename2Result) SetResponse(response DirectoryRename2Response) {
+func (_m *DirectoryRenameResult) SetResponse(response DirectoryRenameResponse) {
 	_m.reset()
-	_m.I_directoryRename2ResultTag = DirectoryRename2ResultResponse
+	_m.I_directoryRenameResultTag = DirectoryRenameResultResponse
 	_m.Response = response
 }
 
-func DirectoryRename2ResultWithResponse(response DirectoryRename2Response) DirectoryRename2Result {
-	var _u DirectoryRename2Result
+func DirectoryRenameResultWithResponse(response DirectoryRenameResponse) DirectoryRenameResult {
+	var _u DirectoryRenameResult
 	_u.SetResponse(response)
 	return _u
 }
 
-func (_m *DirectoryRename2Result) SetErr(err int32) {
+func (_m *DirectoryRenameResult) SetErr(err int32) {
 	_m.reset()
-	_m.I_directoryRename2ResultTag = DirectoryRename2ResultErr
+	_m.I_directoryRenameResultTag = DirectoryRenameResultErr
 	_m.Err = err
 }
 
-func DirectoryRename2ResultWithErr(err int32) DirectoryRename2Result {
-	var _u DirectoryRename2Result
+func DirectoryRenameResultWithErr(err int32) DirectoryRenameResult {
+	var _u DirectoryRenameResult
 	_u.SetErr(err)
 	return _u
 }
@@ -4095,32 +4262,32 @@ type DeviceInfo struct {
 	// An optional event which transmits information about a device's state.
 	//
 	// The [`DeviceSignal`] values may be observed on this event.
-	Event        _zx.Handle `fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
-	EventPresent bool
+	Unused        _zx.Handle `fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	UnusedPresent bool
 }
 
-func (u *DeviceInfo) SetEvent(event _zx.Handle) {
-	u.Event = event
-	u.EventPresent = true
+func (u *DeviceInfo) SetUnused(unused _zx.Handle) {
+	u.Unused = unused
+	u.UnusedPresent = true
 }
 
-func (u *DeviceInfo) GetEvent() _zx.Handle {
-	return u.Event
+func (u *DeviceInfo) GetUnused() _zx.Handle {
+	return u.Unused
 }
 
-func (u *DeviceInfo) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
-	if !u.HasEvent() {
+func (u *DeviceInfo) GetUnusedWithDefault(_default _zx.Handle) _zx.Handle {
+	if !u.HasUnused() {
 		return _default
 	}
-	return u.Event
+	return u.Unused
 }
 
-func (u *DeviceInfo) HasEvent() bool {
-	return u.EventPresent
+func (u *DeviceInfo) HasUnused() bool {
+	return u.UnusedPresent
 }
 
-func (u *DeviceInfo) ClearEvent() {
-	u.EventPresent = false
+func (u *DeviceInfo) ClearUnused() {
+	u.UnusedPresent = false
 }
 
 func (u *DeviceInfo) HasUnknownData() bool {
@@ -4809,7 +4976,7 @@ const (
 	DirectoryReadDirentsOrdinal        uint64 = 0x3582806bf27faa0a
 	DirectoryRewindOrdinal             uint64 = 0x16b1202af0f34c71
 	DirectoryGetTokenOrdinal           uint64 = 0x26ae9d18763c8655
-	DirectoryRename2Ordinal            uint64 = 0x7060e7723b9928de
+	DirectoryRenameOrdinal             uint64 = 0x7060e7723b9928de
 	DirectoryLinkOrdinal               uint64 = 0x740604c0c7c930e7
 	DirectoryWatchOrdinal              uint64 = 0x5717193a59d66d91
 )
@@ -5314,14 +5481,14 @@ func (p *DirectoryWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx
 // * [`Rights.MODIFY_DIRECTORY`]
 //
 // * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-func (p *DirectoryWithCtxInterface) Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error) {
-	req_ := &directoryWithCtxRename2Request{
+func (p *DirectoryWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRenameResult, error) {
+	req_ := &directoryWithCtxRenameRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
 		Dst:            dst,
 	}
-	resp_ := &directoryWithCtxRename2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRename2Ordinal, req_, resp_)
+	resp_ := &directoryWithCtxRenameResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryRenameOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -5693,7 +5860,7 @@ type DirectoryWithCtx interface {
 	// * [`Rights.MODIFY_DIRECTORY`]
 	//
 	// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-	Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRename2Result, error)
+	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (DirectoryRenameResult, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
 	//
@@ -5985,8 +6152,8 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		out_.S = s
 		out_.Token = token
 		return &out_, true, err_
-	case DirectoryRename2Ordinal:
-		in_ := directoryWithCtxRename2Request{}
+	case DirectoryRenameOrdinal:
+		in_ := directoryWithCtxRenameRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -5994,8 +6161,8 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.Rename2(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryWithCtxRename2Response{}
+		result, err_ := s_.Impl.Rename(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryWithCtxRenameResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case DirectoryLinkOrdinal:
