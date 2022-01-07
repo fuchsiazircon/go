@@ -348,11 +348,11 @@ func (d *dir) Rename(oldpath, newpath string) error {
 	if err != nil {
 		return err
 	}
-	status, err := olddir.directoryInterface().Rename2(
+	status, err := olddir.directoryInterface().Rename(
 		context.Background(), oldname, zx.Event(token), newname)
 	if err != nil {
 		return err
-	} else if status.Which() == io.DirectoryRename2ResultErr {
+	} else if status.Which() == io.DirectoryRenameResultErr {
 		return &zx.Error{Status: zx.Status(status.Err), Text: "fdio.ns.dir"}
 	}
 	return nil
