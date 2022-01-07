@@ -14,31 +14,35 @@ import (
 )
 
 const (
-	MountCreateFlagReplace uint32 = 1
-	MaxFsNameBuffer        uint64 = 32
+	MaxFsNameBuffer uint64 = 32
 )
 
 type FilesystemInfo struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8" fidl_size_v2:"96" fidl_alignment_v2:"8"`
-	// The number of data bytes which may be stored in a filesystem.
+	// The number of data bytes which may be stored in a filesystem. This does not count
+	// metadata or other filesystem overhead like block rounding.
 	TotalBytes uint64 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	// The number of data bytes which are in use by the filesystem.
+	// The number of data bytes which are in use by the filesystem. This does not count
+	// metadata or other filesystem overhead like block rounding.
 	UsedBytes uint64 `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 	// The number of nodes which may be stored in the filesystem.
 	TotalNodes uint64 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 	// The number of nodes used by the filesystem.
 	UsedNodes uint64 `fidl_offset_v1:"24" fidl_offset_v2:"24"`
-	// The amount of space which may be allocated from the underlying
-	// volume manager. If unsupported, this will be zero.
+	// The amount of additional space which may be allocated from the underlying volume manager.
+	// If unsupported or there is no space for the filesystem to grow, this will be zero.
 	FreeSharedPoolBytes uint64 `fidl_offset_v1:"32" fidl_offset_v2:"32"`
-	// A unique identifier for this filesystem instance. Will not be preserved
-	// across reboots.
+	// A unique identifier for this filesystem instance. Will not be preserved across reboots.
+	//
+	// Implementors should create a kernel object (normally an event) and use its koid for the
+	// filesystem ID. This koid guarantees uniqueness in the system.
 	FsId uint64 `fidl_offset_v1:"40" fidl_offset_v2:"40"`
-	// The size of a single filesystem block.
+	// The size in bytes of a single filesystem block.
 	BlockSize uint32 `fidl_offset_v1:"48" fidl_offset_v2:"48"`
 	// The maximum length of a filesystem name.
 	MaxFilenameSize uint32 `fidl_offset_v1:"52" fidl_offset_v2:"52"`
-	// A unique identifier for the type of the underlying filesystem.
+	// A unique identifier for the type of the underlying filesystem. These constants are the
+	// VFS_TYPE_* constants defined in zircon/device/vfs.h.
 	FsType  uint32   `fidl_offset_v1:"56" fidl_offset_v2:"56"`
 	Padding uint32   `fidl_offset_v1:"60" fidl_offset_v2:"60"`
 	Name    [32]int8 `fidl_offset_v1:"64" fidl_offset_v2:"64"`
@@ -420,28 +424,28 @@ func (msg *directoryAdminWithCtxGetTokenResponse) Marshaler() _bindings.Marshale
 	return _mdirectoryAdminWithCtxGetTokenResponse
 }
 
-type directoryAdminWithCtxRename2Request struct {
+type directoryAdminWithCtxRenameRequest struct {
 	_              struct{}  `fidl:"s" fidl_size_v1:"40" fidl_alignment_v1:"8" fidl_size_v2:"40" fidl_alignment_v2:"8"`
 	Src            string    `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"255"`
 	DstParentToken _zx.Event `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"5" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 	Dst            string    `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_bounds:"255"`
 }
 
-var _mdirectoryAdminWithCtxRename2Request = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRename2Request{})
+var _mdirectoryAdminWithCtxRenameRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameRequest{})
 
-func (msg *directoryAdminWithCtxRename2Request) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRename2Request
+func (msg *directoryAdminWithCtxRenameRequest) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxRenameRequest
 }
 
-type directoryAdminWithCtxRename2Response struct {
-	_      struct{}                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.DirectoryRename2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directoryAdminWithCtxRenameResponse struct {
+	_      struct{}                        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.DirectoryRenameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryAdminWithCtxRename2Response = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRename2Response{})
+var _mdirectoryAdminWithCtxRenameResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxRenameResponse{})
 
-func (msg *directoryAdminWithCtxRename2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxRename2Response
+func (msg *directoryAdminWithCtxRenameResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxRenameResponse
 }
 
 type directoryAdminWithCtxLinkRequest struct {
@@ -490,75 +494,6 @@ var _mdirectoryAdminWithCtxWatchResponse = _bindings.CreateLazyMarshaler(directo
 
 func (msg *directoryAdminWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxWatchResponse
-}
-
-type directoryAdminWithCtxMountRequest struct {
-	_      struct{}                            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Remote fuchsiaio.DirectoryWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-}
-
-var _mdirectoryAdminWithCtxMountRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountRequest{})
-
-func (msg *directoryAdminWithCtxMountRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountRequest
-}
-
-type directoryAdminWithCtxMountResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxMountResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountResponse{})
-
-func (msg *directoryAdminWithCtxMountResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountResponse
-}
-
-type directoryAdminWithCtxMountAndCreateRequest struct {
-	_      struct{}                            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Remote fuchsiaio.DirectoryWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	Name   string                              `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"255"`
-	Flags  uint32                              `fidl_offset_v1:"24" fidl_offset_v2:"24"`
-}
-
-var _mdirectoryAdminWithCtxMountAndCreateRequest = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountAndCreateRequest{})
-
-func (msg *directoryAdminWithCtxMountAndCreateRequest) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountAndCreateRequest
-}
-
-type directoryAdminWithCtxMountAndCreateResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxMountAndCreateResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxMountAndCreateResponse{})
-
-func (msg *directoryAdminWithCtxMountAndCreateResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxMountAndCreateResponse
-}
-
-type directoryAdminWithCtxUnmountResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdirectoryAdminWithCtxUnmountResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnmountResponse{})
-
-func (msg *directoryAdminWithCtxUnmountResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnmountResponse
-}
-
-type directoryAdminWithCtxUnmountNodeResponse struct {
-	_      struct{}                            `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	S      int32                               `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Remote fuchsiaio.DirectoryWithCtxInterface `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4"`
-}
-
-var _mdirectoryAdminWithCtxUnmountNodeResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxUnmountNodeResponse{})
-
-func (msg *directoryAdminWithCtxUnmountNodeResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxUnmountNodeResponse
 }
 
 type directoryAdminWithCtxQueryFilesystemResponse struct {
@@ -611,13 +546,9 @@ const (
 	DirectoryAdminReadDirentsOrdinal        uint64 = 0x3582806bf27faa0a
 	DirectoryAdminRewindOrdinal             uint64 = 0x16b1202af0f34c71
 	DirectoryAdminGetTokenOrdinal           uint64 = 0x26ae9d18763c8655
-	DirectoryAdminRename2Ordinal            uint64 = 0x7060e7723b9928de
+	DirectoryAdminRenameOrdinal             uint64 = 0x7060e7723b9928de
 	DirectoryAdminLinkOrdinal               uint64 = 0x740604c0c7c930e7
 	DirectoryAdminWatchOrdinal              uint64 = 0x5717193a59d66d91
-	DirectoryAdminMountOrdinal              uint64 = 0xf823c1e299874e5
-	DirectoryAdminMountAndCreateOrdinal     uint64 = 0x44e9c48e8a6d52d
-	DirectoryAdminUnmountOrdinal            uint64 = 0x39542636bfa4c20
-	DirectoryAdminUnmountNodeOrdinal        uint64 = 0x1552ccf567954a8
 	DirectoryAdminQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 	DirectoryAdminGetDevicePathOrdinal      uint64 = 0xb67d0d4cd484dd7
 )
@@ -1122,14 +1053,14 @@ func (p *DirectoryAdminWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32
 // * [`Rights.MODIFY_DIRECTORY`]
 //
 // * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-func (p *DirectoryAdminWithCtxInterface) Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (fuchsiaio.DirectoryRename2Result, error) {
-	req_ := &directoryAdminWithCtxRename2Request{
+func (p *DirectoryAdminWithCtxInterface) Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (fuchsiaio.DirectoryRenameResult, error) {
+	req_ := &directoryAdminWithCtxRenameRequest{
 		Src:            src,
 		DstParentToken: dstParentToken,
 		Dst:            dst,
 	}
-	resp_ := &directoryAdminWithCtxRename2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRename2Ordinal, req_, resp_)
+	resp_ := &directoryAdminWithCtxRenameResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminRenameOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -1183,50 +1114,6 @@ func (p *DirectoryAdminWithCtxInterface) Watch(ctx_ _bindings.Context, mask uint
 	resp_ := &directoryAdminWithCtxWatchResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminWatchOrdinal, req_, resp_)
 	return resp_.S, err_
-}
-
-// Mount a channel representing a remote filesystem onto this directory.
-// All future requests to this node will be forwarded to the remote filesystem.
-// To re-open a node without forwarding to the remote target, the node
-// should be opened with `OPEN_FLAG_NO_REMOTE`.
-func (p *DirectoryAdminWithCtxInterface) Mount(ctx_ _bindings.Context, remote fuchsiaio.DirectoryWithCtxInterface) (int32, error) {
-	req_ := &directoryAdminWithCtxMountRequest{
-		Remote: remote,
-	}
-	resp_ := &directoryAdminWithCtxMountResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Atomically create a directory with a provided path, and mount the
-// remote handle to the newly created directory.
-func (p *DirectoryAdminWithCtxInterface) MountAndCreate(ctx_ _bindings.Context, remote fuchsiaio.DirectoryWithCtxInterface, name string, flags uint32) (int32, error) {
-	req_ := &directoryAdminWithCtxMountAndCreateRequest{
-		Remote: remote,
-		Name:   name,
-		Flags:  flags,
-	}
-	resp_ := &directoryAdminWithCtxMountAndCreateResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminMountAndCreateOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Unmount this filesystem. After this function returns successfully,
-// all connections to the filesystem will be terminated.
-func (p *DirectoryAdminWithCtxInterface) Unmount(ctx_ _bindings.Context) (int32, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxUnmountResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountOrdinal, req_, resp_)
-	return resp_.S, err_
-}
-
-// Detach a node which was previously attached to this directory
-// with Mount.
-func (p *DirectoryAdminWithCtxInterface) UnmountNode(ctx_ _bindings.Context) (int32, fuchsiaio.DirectoryWithCtxInterface, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxUnmountNodeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminUnmountNodeOrdinal, req_, resp_)
-	return resp_.S, resp_.Remote, err_
 }
 
 // Query the filesystem for filesystem-specific information.
@@ -1562,7 +1449,7 @@ type DirectoryAdminWithCtx interface {
 	// * [`Rights.MODIFY_DIRECTORY`]
 	//
 	// * error `ZX_ERR_INVALID_ARGS` if `src` or `dst` is invalid.
-	Rename2(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (fuchsiaio.DirectoryRename2Result, error)
+	Rename(ctx_ _bindings.Context, src string, dstParentToken _zx.Event, dst string) (fuchsiaio.DirectoryRenameResult, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
 	// token.
 	//
@@ -1595,20 +1482,6 @@ type DirectoryAdminWithCtx interface {
 	//
 	// This method does not require any rights, similar to ReadDirents.
 	Watch(ctx_ _bindings.Context, mask uint32, options uint32, watcher _zx.Channel) (int32, error)
-	// Mount a channel representing a remote filesystem onto this directory.
-	// All future requests to this node will be forwarded to the remote filesystem.
-	// To re-open a node without forwarding to the remote target, the node
-	// should be opened with `OPEN_FLAG_NO_REMOTE`.
-	Mount(ctx_ _bindings.Context, remote fuchsiaio.DirectoryWithCtxInterface) (int32, error)
-	// Atomically create a directory with a provided path, and mount the
-	// remote handle to the newly created directory.
-	MountAndCreate(ctx_ _bindings.Context, remote fuchsiaio.DirectoryWithCtxInterface, name string, flags uint32) (int32, error)
-	// Unmount this filesystem. After this function returns successfully,
-	// all connections to the filesystem will be terminated.
-	Unmount(ctx_ _bindings.Context) (int32, error)
-	// Detach a node which was previously attached to this directory
-	// with Mount.
-	UnmountNode(ctx_ _bindings.Context) (int32, fuchsiaio.DirectoryWithCtxInterface, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Acquire the path to the device backing this filesystem, if there is one.
@@ -1872,8 +1745,8 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_.S = s
 		out_.Token = token
 		return &out_, true, err_
-	case DirectoryAdminRename2Ordinal:
-		in_ := directoryAdminWithCtxRename2Request{}
+	case DirectoryAdminRenameOrdinal:
+		in_ := directoryAdminWithCtxRenameRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -1881,8 +1754,8 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.Rename2(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
-		out_ := directoryAdminWithCtxRename2Response{}
+		result, err_ := s_.Impl.Rename(args_.Ctx, in_.Src, in_.DstParentToken, in_.Dst)
+		out_ := directoryAdminWithCtxRenameResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case DirectoryAdminLinkOrdinal:
@@ -1910,43 +1783,6 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		s, err_ := s_.Impl.Watch(args_.Ctx, in_.Mask, in_.Options, in_.Watcher)
 		out_ := directoryAdminWithCtxWatchResponse{}
 		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminMountOrdinal:
-		in_ := directoryAdminWithCtxMountRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.Mount(args_.Ctx, in_.Remote)
-		out_ := directoryAdminWithCtxMountResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminMountAndCreateOrdinal:
-		in_ := directoryAdminWithCtxMountAndCreateRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.MountAndCreate(args_.Ctx, in_.Remote, in_.Name, in_.Flags)
-		out_ := directoryAdminWithCtxMountAndCreateResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminUnmountOrdinal:
-		s, err_ := s_.Impl.Unmount(args_.Ctx)
-		out_ := directoryAdminWithCtxUnmountResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminUnmountNodeOrdinal:
-		s, remote, err_ := s_.Impl.UnmountNode(args_.Ctx)
-		out_ := directoryAdminWithCtxUnmountNodeResponse{}
-		out_.S = s
-		out_.Remote = remote
 		return &out_, true, err_
 	case DirectoryAdminQueryFilesystemOrdinal:
 		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
