@@ -7,12 +7,66 @@
 package socket
 
 import (
+	_strings "strings"
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 	fuchsiaio "syscall/zx/io"
 	fuchsianet "syscall/zx/net"
 	fuchsiaposix "syscall/zx/posix"
 )
+
+var _ _bindings.Enum = TimestampOption(0)
+
+// Packet timestamp reporting precision options.
+type TimestampOption uint32
+
+const (
+
+	// Do not report timestamp.
+	TimestampOptionDisabled TimestampOption = 0
+
+	// Report timestamp with nanosecond precision.
+	TimestampOptionNanosecond TimestampOption = 1
+
+	// Report timestamp with microsecond precision.
+	TimestampOptionMicrosecond TimestampOption = 2
+)
+
+func (_ TimestampOption) I_EnumValues() []TimestampOption {
+	return []TimestampOption{
+		TimestampOptionDisabled,
+		TimestampOptionNanosecond,
+		TimestampOptionMicrosecond,
+	}
+}
+
+func (_ TimestampOption) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x TimestampOption) IsUnknown() bool {
+	switch x {
+	case 0:
+		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	}
+	return true
+}
+
+func (x TimestampOption) String() string {
+	switch x {
+	case 0:
+		return "Disabled"
+	case 1:
+		return "Nanosecond"
+	case 2:
+		return "Microsecond"
+	}
+	return "Unknown"
+}
 
 var _ _bindings.Enum = TcpCongestionControl(0)
 
@@ -41,9 +95,8 @@ func (x TcpCongestionControl) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x TcpCongestionControl) String() string {
@@ -119,9 +172,8 @@ func (x TcpState) IsUnknown() bool {
 		return false
 	case 11:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x TcpState) String() string {
@@ -191,9 +243,8 @@ func (x TcpCongestionControlState) IsUnknown() bool {
 		return false
 	case 4:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x TcpCongestionControlState) String() string {
@@ -245,9 +296,8 @@ func (x Domain) IsUnknown() bool {
 		return false
 	case 1:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x Domain) String() string {
@@ -264,24 +314,26 @@ var _ _bindings.Enum = DatagramSocketProtocol(0)
 
 // Protocols supported by [`fuchsia.posix.socket/DatagramSocket`].
 //
-// `DatagramSocketProtocol` enumerates the protocols supported by the network stack over datagram
-// sockets.
+// `DatagramSocketProtocol` enumerates the protocols supported by the network
+// stack over datagram sockets.
 type DatagramSocketProtocol uint32
 
 const (
 
 	// UDP (User Datagram Protocol).
 	//
-	// A UDP socket is equivalent to the POSIX API of `SOCK_DGRAM` with a protocol of 0 or
-	// `IPPROTO_UDP`.
+	// A UDP socket is equivalent to the POSIX API of `SOCK_DGRAM` with a
+	// protocol of 0 or `IPPROTO_UDP`.
 	DatagramSocketProtocolUdp DatagramSocketProtocol = 1
 
 	// ICMP (Internet Control Message Protocol) echo.
 	//
-	// An ICMP echo socket is equivalent to the POSIX API of `SOCK_DGRAM` with a protocol of
-	// `IPPROTO_ICMP` `IPPROTO_ICMPV6` (depending on provided domain).
+	// An ICMP echo socket is equivalent to the POSIX API of `SOCK_DGRAM` with
+	// a protocol of `IPPROTO_ICMP` `IPPROTO_ICMPV6` (depending on provided
+	// domain).
 	//
-	// Datagrams sent over an ICMP echo socket *must* have a valid ICMP or ICMPv6 echo header.
+	// Datagrams sent over an ICMP echo socket *must* have a valid ICMP or
+	// ICMPv6 echo header.
 	DatagramSocketProtocolIcmpEcho DatagramSocketProtocol = 2
 )
 
@@ -302,9 +354,8 @@ func (x DatagramSocketProtocol) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x DatagramSocketProtocol) String() string {
@@ -321,16 +372,16 @@ var _ _bindings.Enum = StreamSocketProtocol(0)
 
 // Protocols supported by [`fuchsia.posix.socket/StreamSocket`].
 //
-// `StreamSocketProtocol` enumerates the protocols supported by the network stack over stream
-// sockets.
+// `StreamSocketProtocol` enumerates the protocols supported by the network
+// stack over stream sockets.
 type StreamSocketProtocol uint32
 
 const (
 
 	// TCP (Transmission Control Protocol).
 	//
-	// A TCP socket is equivalent to the POSIX API of `SOCK_STREAM` with a protocol of 0 or
-	// `IPPROTO_TCP`.
+	// A TCP socket is equivalent to the POSIX API of `SOCK_STREAM` with a
+	// protocol of 0 or `IPPROTO_TCP`.
 	StreamSocketProtocolTcp StreamSocketProtocol = 0
 )
 
@@ -348,9 +399,8 @@ func (x StreamSocketProtocol) IsUnknown() bool {
 	switch x {
 	case 0:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x StreamSocketProtocol) String() string {
@@ -403,13 +453,23 @@ func (x ShutdownMode) ClearBits(mask ShutdownMode) ShutdownMode {
 }
 
 func (x ShutdownMode) String() string {
-	switch x {
-	case 1:
-		return "Read"
-	case 2:
-		return "Write"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Read")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Write")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = RecvMsgFlags(0)
@@ -453,11 +513,17 @@ func (x RecvMsgFlags) ClearBits(mask RecvMsgFlags) RecvMsgFlags {
 }
 
 func (x RecvMsgFlags) String() string {
-	switch x {
-	case 2:
-		return "Peek"
+	var buf _strings.Builder
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Peek")
 	}
-	return "Unknown"
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = SendMsgFlags(0)
@@ -500,11 +566,17 @@ func (x SendMsgFlags) ClearBits(mask SendMsgFlags) SendMsgFlags {
 }
 
 func (x SendMsgFlags) String() string {
-	switch x {
-	case 32768:
-		return "Reserved"
+	var buf _strings.Builder
+	if 32768&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Reserved")
 	}
-	return "Unknown"
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = InterfaceFlags(0)
@@ -565,41 +637,107 @@ func (x InterfaceFlags) ClearBits(mask InterfaceFlags) InterfaceFlags {
 }
 
 func (x InterfaceFlags) String() string {
-	switch x {
-	case 1:
-		return "Up"
-	case 2:
-		return "Broadcast"
-	case 4:
-		return "Debug"
-	case 8:
-		return "Loopback"
-	case 16:
-		return "Pointtopoint"
-	case 32:
-		return "Notrailers"
-	case 64:
-		return "Running"
-	case 128:
-		return "Noarp"
-	case 256:
-		return "Promisc"
-	case 512:
-		return "Allmulti"
-	case 1024:
-		return "Leader"
-	case 2048:
-		return "Follower"
-	case 4096:
-		return "Multicast"
-	case 8192:
-		return "Portsel"
-	case 16384:
-		return "Automedia"
-	case 32768:
-		return "Dynamic"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Up")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Broadcast")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Debug")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Loopback")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Pointtopoint")
+	}
+	if 32&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Notrailers")
+	}
+	if 64&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Running")
+	}
+	if 128&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Noarp")
+	}
+	if 256&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Promisc")
+	}
+	if 512&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Allmulti")
+	}
+	if 1024&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Leader")
+	}
+	if 2048&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Follower")
+	}
+	if 4096&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Multicast")
+	}
+	if 8192&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Portsel")
+	}
+	if 16384&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Automedia")
+	}
+	if 32768&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Dynamic")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 type BaseSocketSetReuseAddressResponse struct {
@@ -855,6 +993,27 @@ func (msg *BaseSocketGetTimestampResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetTimestampResponse
 }
 
+type BaseSocketSetTimestamp2Response struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mBaseSocketSetTimestamp2Response = _bindings.CreateLazyMarshaler(BaseSocketSetTimestamp2Response{})
+
+func (msg *BaseSocketSetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketSetTimestamp2Response
+}
+
+type BaseSocketGetTimestamp2Response struct {
+	_     struct{}        `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mBaseSocketGetTimestamp2Response = _bindings.CreateLazyMarshaler(BaseSocketGetTimestamp2Response{})
+
+func (msg *BaseSocketGetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketGetTimestamp2Response
+}
+
 type BaseNetworkSocketBindResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -915,16 +1074,6 @@ var _mBaseNetworkSocketShutdownResponse = _bindings.CreateLazyMarshaler(BaseNetw
 
 func (msg *BaseNetworkSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseNetworkSocketShutdownResponse
-}
-
-type BaseNetworkSocketShutdown2Response struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketShutdown2Response = _bindings.CreateLazyMarshaler(BaseNetworkSocketShutdown2Response{})
-
-func (msg *BaseNetworkSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketShutdown2Response
 }
 
 type BaseNetworkSocketSetIpTypeOfServiceResponse struct {
@@ -1240,397 +1389,12 @@ func (msg *BaseNetworkSocketGetIpv6TrafficClassResponse) Marshaler() _bindings.M
 	return _mBaseNetworkSocketGetIpv6TrafficClassResponse
 }
 
-type BaseNetworkSocketBaseSocketBindResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketBindResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketBindResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketBindResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketBindResponse
-}
-
-type BaseNetworkSocketBaseSocketConnectResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketConnectResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketConnectResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketConnectResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketConnectResponse
-}
-
-type BaseNetworkSocketBaseSocketDisconnectResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketDisconnectResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketDisconnectResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketDisconnectResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketDisconnectResponse
-}
-
-type BaseNetworkSocketBaseSocketGetSockNameResponse struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetSockNameResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetSockNameResponse
-}
-
-type BaseNetworkSocketBaseSocketGetPeerNameResponse struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetPeerNameResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetPeerNameResponse
-}
-
-type BaseNetworkSocketBaseSocketShutdownResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketShutdownResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketShutdownResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketShutdownResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketShutdownResponse
-}
-
-type BaseNetworkSocketBaseSocketShutdown2Response struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketShutdown2Response{})
-
-func (msg *BaseNetworkSocketBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketShutdown2Response
-}
-
-type BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpTtlResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpTtlResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpTtlResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpTtlResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpTtlResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpTtlResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpTtlResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpTtlResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpPacketInfoResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpPacketInfoResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpPacketInfoResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpPacketInfoResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpPacketInfoResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpPacketInfoResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse struct {
-	_     struct{}               `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"1" fidl_size_v2:"4" fidl_alignment_v2:"1"`
-	Value fuchsianet.Ipv4Address `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpMulticastTtlResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpMulticastTtlResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpMulticastTtlResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpMulticastTtlResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpMulticastTtlResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpMulticastTtlResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse
-}
-
-type BaseNetworkSocketBaseSocketAddIpMembershipResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketAddIpMembershipResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketAddIpMembershipResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketAddIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketAddIpMembershipResponse
-}
-
-type BaseNetworkSocketBaseSocketDropIpMembershipResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketDropIpMembershipResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketDropIpMembershipResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketDropIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketDropIpMembershipResponse
-}
-
-type BaseNetworkSocketBaseSocketAddIpv6MembershipResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketAddIpv6MembershipResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketAddIpv6MembershipResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketAddIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketAddIpv6MembershipResponse
-}
-
-type BaseNetworkSocketBaseSocketDropIpv6MembershipResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketDropIpv6MembershipResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketDropIpv6MembershipResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketDropIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketDropIpv6MembershipResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpv6OnlyResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpv6OnlyResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpv6OnlyResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpv6OnlyResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpv6OnlyResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpv6OnlyResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse
-}
-
-type BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-}
-
-var _mBaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse
-}
-
-type BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mBaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse{})
-
-func (msg *BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse
-}
-
 type DatagramSocketRecvMsgResponse struct {
-	_         struct{}                  `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
-	Addr      *fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Data      []uint8                   `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
-	Control   RecvControlData           `fidl_offset_v1:"40" fidl_offset_v2:"32"`
-	Truncated uint32                    `fidl_offset_v1:"56" fidl_offset_v2:"48"`
+	_         struct{}                      `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
+	Addr      *fuchsianet.SocketAddress     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Data      []uint8                       `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
+	Control   DatagramSocketRecvControlData `fidl_offset_v1:"40" fidl_offset_v2:"32"`
+	Truncated uint32                        `fidl_offset_v1:"56" fidl_offset_v2:"48"`
 }
 
 var _mDatagramSocketRecvMsgResponse = _bindings.CreateLazyMarshaler(DatagramSocketRecvMsgResponse{})
@@ -2700,6 +2464,39 @@ func (msg *baseSocketWithCtxGetTimestampResponse) Marshaler() _bindings.Marshale
 	return _mbaseSocketWithCtxGetTimestampResponse
 }
 
+type baseSocketWithCtxSetTimestamp2Request struct {
+	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxSetTimestamp2Request = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetTimestamp2Request{})
+
+func (msg *baseSocketWithCtxSetTimestamp2Request) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxSetTimestamp2Request
+}
+
+type baseSocketWithCtxSetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketSetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxSetTimestamp2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetTimestamp2Response{})
+
+func (msg *baseSocketWithCtxSetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxSetTimestamp2Response
+}
+
+type baseSocketWithCtxGetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketGetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxGetTimestamp2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetTimestamp2Response{})
+
+func (msg *baseSocketWithCtxGetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxGetTimestamp2Response
+}
+
 type baseNetworkSocketWithCtxCloneRequest struct {
 	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -3323,6 +3120,39 @@ func (msg *baseNetworkSocketWithCtxGetTimestampResponse) Marshaler() _bindings.M
 	return _mbaseNetworkSocketWithCtxGetTimestampResponse
 }
 
+type baseNetworkSocketWithCtxSetTimestamp2Request struct {
+	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxSetTimestamp2Request = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSetTimestamp2Request{})
+
+func (msg *baseNetworkSocketWithCtxSetTimestamp2Request) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSetTimestamp2Request
+}
+
+type baseNetworkSocketWithCtxSetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketSetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxSetTimestamp2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSetTimestamp2Response{})
+
+func (msg *baseNetworkSocketWithCtxSetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSetTimestamp2Response
+}
+
+type baseNetworkSocketWithCtxGetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketGetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxGetTimestamp2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetTimestamp2Response{})
+
+func (msg *baseNetworkSocketWithCtxGetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxGetTimestamp2Response
+}
+
 type baseNetworkSocketWithCtxBindRequest struct {
 	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -3420,28 +3250,6 @@ var _mbaseNetworkSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(b
 
 func (msg *baseNetworkSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxShutdownResponse
-}
-
-type baseNetworkSocketWithCtxShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxShutdown2Request{})
-
-func (msg *baseNetworkSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxShutdown2Request
-}
-
-type baseNetworkSocketWithCtxShutdown2Response struct {
-	_      struct{}                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxShutdown2Response{})
-
-func (msg *baseNetworkSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxShutdown2Response
 }
 
 type baseNetworkSocketWithCtxSetIpTypeOfServiceRequest struct {
@@ -3960,645 +3768,6 @@ var _mbaseNetworkSocketWithCtxGetIpv6TrafficClassResponse = _bindings.CreateLazy
 
 func (msg *baseNetworkSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxGetIpv6TrafficClassResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketBindRequest struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketBindRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketBindRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketBindRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketBindRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketBindResponse struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketBindResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketBindResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketBindResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketBindResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketBindResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketConnectRequest struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketConnectRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketConnectRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketConnectRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketConnectRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketConnectResponse struct {
-	_      struct{}                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketConnectResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketConnectResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketConnectResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketConnectResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketConnectResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketDisconnectResponse struct {
-	_      struct{}                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDisconnectResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketDisconnectResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketDisconnectResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketDisconnectResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketDisconnectResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetSockNameResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetSockNameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetSockNameResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetSockNameResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetPeerNameResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetPeerNameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetPeerNameResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetPeerNameResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketShutdownRequest struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketShutdownRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketShutdownRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketShutdownRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketShutdownRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketShutdownResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdownResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketShutdownResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketShutdownResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketShutdownResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketShutdownResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketShutdown2Request = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketShutdown2Request{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketShutdown2Request
-}
-
-type baseNetworkSocketWithCtxBaseSocketShutdown2Response struct {
-	_      struct{}                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketShutdown2Response{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketShutdown2Response
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpTypeOfServiceResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpTypeOfServiceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpTtlRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpTtlRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpTtlRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpTtlRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpTtlRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpTtlResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpTtlResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpTtlResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpTtlResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpTtlResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpTtlResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpTtlResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpTtlResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpPacketInfoRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpPacketInfoRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpPacketInfoResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpPacketInfoResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpPacketInfoResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpPacketInfoResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpPacketInfoResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpPacketInfoResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest struct {
-	_       struct{}               `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Iface   uint64                 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Address fuchsianet.Ipv4Address `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse struct {
-	_      struct{}                                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse struct {
-	_      struct{}                                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpMulticastTtlResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpMulticastTtlResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpMulticastTtlResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse struct {
-	_      struct{}                                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse struct {
-	_      struct{}                                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketAddIpMembershipRequest struct {
-	_          struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Membership IpMulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketAddIpMembershipRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketAddIpMembershipRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketAddIpMembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketAddIpMembershipRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketAddIpMembershipResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketAddIpMembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketAddIpMembershipResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketAddIpMembershipResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketAddIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketAddIpMembershipResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketDropIpMembershipRequest struct {
-	_          struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Membership IpMulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketDropIpMembershipRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketDropIpMembershipRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketDropIpMembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketDropIpMembershipRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketDropIpMembershipResponse struct {
-	_      struct{}                                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDropIpMembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketDropIpMembershipResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketDropIpMembershipResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketDropIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketDropIpMembershipResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipRequest struct {
-	_          struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Membership Ipv6MulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketAddIpv6MembershipRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketAddIpv6MembershipRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketAddIpv6MembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketAddIpv6MembershipResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketAddIpv6MembershipResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipRequest struct {
-	_          struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Membership Ipv6MulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketDropIpv6MembershipRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketDropIpv6MembershipRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDropIpv6MembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketDropIpv6MembershipResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketDropIpv6MembershipResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse struct {
-	_      struct{}                                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse struct {
-	_      struct{}                                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse struct {
-	_      struct{}                                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse struct {
-	_      struct{}                                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6OnlyRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6OnlyRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6OnlyResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6OnlyResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpv6OnlyResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6OnlyResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpv6OnlyResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpv6OnlyResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse struct {
-	_      struct{}                                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse struct {
-	_      struct{}                                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassRequest
-}
-
-type baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassResponse struct {
-	_      struct{}                                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassResponse
-}
-
-type baseNetworkSocketWithCtxBaseSocketGetIpv6TrafficClassResponse struct {
-	_      struct{}                                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxBaseSocketGetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{})
-
-func (msg *baseNetworkSocketWithCtxBaseSocketGetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxBaseSocketGetIpv6TrafficClassResponse
 }
 
 type datagramSocketWithCtxCloneRequest struct {
@@ -5224,6 +4393,39 @@ func (msg *datagramSocketWithCtxGetTimestampResponse) Marshaler() _bindings.Mars
 	return _mdatagramSocketWithCtxGetTimestampResponse
 }
 
+type datagramSocketWithCtxSetTimestamp2Request struct {
+	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxSetTimestamp2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetTimestamp2Request{})
+
+func (msg *datagramSocketWithCtxSetTimestamp2Request) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSetTimestamp2Request
+}
+
+type datagramSocketWithCtxSetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketSetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxSetTimestamp2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetTimestamp2Response{})
+
+func (msg *datagramSocketWithCtxSetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSetTimestamp2Response
+}
+
+type datagramSocketWithCtxGetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketGetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxGetTimestamp2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetTimestamp2Response{})
+
+func (msg *datagramSocketWithCtxGetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxGetTimestamp2Response
+}
+
 type datagramSocketWithCtxBindRequest struct {
 	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -5321,28 +4523,6 @@ var _mdatagramSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(data
 
 func (msg *datagramSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxShutdownResponse
-}
-
-type datagramSocketWithCtxShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdown2Request{})
-
-func (msg *datagramSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxShutdown2Request
-}
-
-type datagramSocketWithCtxShutdown2Response struct {
-	_      struct{}                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxShutdown2Response{})
-
-func (msg *datagramSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxShutdown2Response
 }
 
 type datagramSocketWithCtxSetIpTypeOfServiceRequest struct {
@@ -5863,645 +5043,6 @@ func (msg *datagramSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bindin
 	return _mdatagramSocketWithCtxGetIpv6TrafficClassResponse
 }
 
-type datagramSocketWithCtxBaseSocketBindRequest struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketBindRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketBindRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketBindRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketBindRequest
-}
-
-type datagramSocketWithCtxBaseSocketBindResponse struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketBindResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketBindResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketBindResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketBindResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketBindResponse
-}
-
-type datagramSocketWithCtxBaseSocketConnectRequest struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketConnectRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketConnectRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketConnectRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketConnectRequest
-}
-
-type datagramSocketWithCtxBaseSocketConnectResponse struct {
-	_      struct{}                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketConnectResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketConnectResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketConnectResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketConnectResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketConnectResponse
-}
-
-type datagramSocketWithCtxBaseSocketDisconnectResponse struct {
-	_      struct{}                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDisconnectResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketDisconnectResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketDisconnectResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketDisconnectResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketDisconnectResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetSockNameResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetSockNameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetSockNameResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetSockNameResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetPeerNameResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetPeerNameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetPeerNameResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetPeerNameResponse
-}
-
-type datagramSocketWithCtxBaseSocketShutdownRequest struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketShutdownRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketShutdownRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketShutdownRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketShutdownRequest
-}
-
-type datagramSocketWithCtxBaseSocketShutdownResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdownResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketShutdownResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketShutdownResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketShutdownResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketShutdownResponse
-}
-
-type datagramSocketWithCtxBaseSocketShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketShutdown2Request = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketShutdown2Request{})
-
-func (msg *datagramSocketWithCtxBaseSocketShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketShutdown2Request
-}
-
-type datagramSocketWithCtxBaseSocketShutdown2Response struct {
-	_      struct{}                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketShutdown2Response{})
-
-func (msg *datagramSocketWithCtxBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketShutdown2Response
-}
-
-type datagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpTypeOfServiceResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpTypeOfServiceResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpTypeOfServiceResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpTypeOfServiceResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpTtlRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpTtlRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpTtlRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpTtlRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpTtlRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpTtlResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpTtlResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpTtlResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpTtlResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpTtlResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpTtlResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpTtlResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpTtlResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpPacketInfoRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpPacketInfoRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpPacketInfoRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpPacketInfoRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpPacketInfoRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpPacketInfoResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpPacketInfoResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpPacketInfoResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpPacketInfoResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpPacketInfoResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpPacketInfoResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpPacketInfoResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpPacketInfoResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest struct {
-	_       struct{}               `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Iface   uint64                 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Address fuchsianet.Ipv4Address `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse struct {
-	_      struct{}                                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse struct {
-	_      struct{}                                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpMulticastTtlRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpMulticastTtlRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpMulticastTtlRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpMulticastTtlRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpMulticastTtlRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpMulticastTtlResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpMulticastTtlResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpMulticastTtlResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpMulticastTtlResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpMulticastTtlResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpMulticastTtlResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse struct {
-	_      struct{}                                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse struct {
-	_      struct{}                                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse
-}
-
-type datagramSocketWithCtxBaseSocketAddIpMembershipRequest struct {
-	_          struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Membership IpMulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketAddIpMembershipRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketAddIpMembershipRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketAddIpMembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketAddIpMembershipRequest
-}
-
-type datagramSocketWithCtxBaseSocketAddIpMembershipResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketAddIpMembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketAddIpMembershipResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketAddIpMembershipResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketAddIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketAddIpMembershipResponse
-}
-
-type datagramSocketWithCtxBaseSocketDropIpMembershipRequest struct {
-	_          struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Membership IpMulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketDropIpMembershipRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketDropIpMembershipRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketDropIpMembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketDropIpMembershipRequest
-}
-
-type datagramSocketWithCtxBaseSocketDropIpMembershipResponse struct {
-	_      struct{}                                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDropIpMembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketDropIpMembershipResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketDropIpMembershipResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketDropIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketDropIpMembershipResponse
-}
-
-type datagramSocketWithCtxBaseSocketAddIpv6MembershipRequest struct {
-	_          struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Membership Ipv6MulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketAddIpv6MembershipRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketAddIpv6MembershipRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketAddIpv6MembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketAddIpv6MembershipRequest
-}
-
-type datagramSocketWithCtxBaseSocketAddIpv6MembershipResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketAddIpv6MembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketAddIpv6MembershipResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketAddIpv6MembershipResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketAddIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketAddIpv6MembershipResponse
-}
-
-type datagramSocketWithCtxBaseSocketDropIpv6MembershipRequest struct {
-	_          struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Membership Ipv6MulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketDropIpv6MembershipRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketDropIpv6MembershipRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketDropIpv6MembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketDropIpv6MembershipRequest
-}
-
-type datagramSocketWithCtxBaseSocketDropIpv6MembershipResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDropIpv6MembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketDropIpv6MembershipResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketDropIpv6MembershipResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketDropIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketDropIpv6MembershipResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse struct {
-	_      struct{}                                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse struct {
-	_      struct{}                                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse struct {
-	_      struct{}                                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse struct {
-	_      struct{}                                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6OnlyRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6OnlyRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6OnlyRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6OnlyRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6OnlyRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6OnlyResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6OnlyResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6OnlyResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6OnlyResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpv6OnlyResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6OnlyResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpv6OnlyResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpv6OnlyResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse struct {
-	_      struct{}                                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse struct {
-	_      struct{}                                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6TrafficClassRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6TrafficClassRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6TrafficClassRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6TrafficClassRequest
-}
-
-type datagramSocketWithCtxBaseSocketSetIpv6TrafficClassResponse struct {
-	_      struct{}                                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketSetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketSetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketSetIpv6TrafficClassResponse
-}
-
-type datagramSocketWithCtxBaseSocketGetIpv6TrafficClassResponse struct {
-	_      struct{}                                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxBaseSocketGetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{})
-
-func (msg *datagramSocketWithCtxBaseSocketGetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxBaseSocketGetIpv6TrafficClassResponse
-}
-
 type datagramSocketWithCtxRecvMsgRequest struct {
 	_           struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	WantAddr    bool         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -6528,11 +5069,11 @@ func (msg *datagramSocketWithCtxRecvMsgResponse) Marshaler() _bindings.Marshaler
 }
 
 type datagramSocketWithCtxSendMsgRequest struct {
-	_       struct{}                  `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
-	Addr    *fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Data    []uint8                   `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
-	Control SendControlData           `fidl_offset_v1:"40" fidl_offset_v2:"32"`
-	Flags   SendMsgFlags              `fidl_offset_v1:"56" fidl_offset_v2:"48"`
+	_       struct{}                      `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
+	Addr    *fuchsianet.SocketAddress     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Data    []uint8                       `fidl_offset_v1:"24" fidl_offset_v2:"16" fidl_bounds:""`
+	Control DatagramSocketSendControlData `fidl_offset_v1:"40" fidl_offset_v2:"32"`
+	Flags   SendMsgFlags                  `fidl_offset_v1:"56" fidl_offset_v2:"48"`
 }
 
 var _mdatagramSocketWithCtxSendMsgRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSendMsgRequest{})
@@ -7186,6 +5727,39 @@ func (msg *streamSocketWithCtxGetTimestampResponse) Marshaler() _bindings.Marsha
 	return _mstreamSocketWithCtxGetTimestampResponse
 }
 
+type streamSocketWithCtxSetTimestamp2Request struct {
+	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxSetTimestamp2Request = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetTimestamp2Request{})
+
+func (msg *streamSocketWithCtxSetTimestamp2Request) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSetTimestamp2Request
+}
+
+type streamSocketWithCtxSetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketSetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxSetTimestamp2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetTimestamp2Response{})
+
+func (msg *streamSocketWithCtxSetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSetTimestamp2Response
+}
+
+type streamSocketWithCtxGetTimestamp2Response struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseSocketGetTimestamp2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxGetTimestamp2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetTimestamp2Response{})
+
+func (msg *streamSocketWithCtxGetTimestamp2Response) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxGetTimestamp2Response
+}
+
 type streamSocketWithCtxBindRequest struct {
 	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -7283,28 +5857,6 @@ var _mstreamSocketWithCtxShutdownResponse = _bindings.CreateLazyMarshaler(stream
 
 func (msg *streamSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxShutdownResponse
-}
-
-type streamSocketWithCtxShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxShutdown2Request = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdown2Request{})
-
-func (msg *streamSocketWithCtxShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxShutdown2Request
-}
-
-type streamSocketWithCtxShutdown2Response struct {
-	_      struct{}                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxShutdown2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxShutdown2Response{})
-
-func (msg *streamSocketWithCtxShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxShutdown2Response
 }
 
 type streamSocketWithCtxSetIpTypeOfServiceRequest struct {
@@ -7823,645 +6375,6 @@ var _mstreamSocketWithCtxGetIpv6TrafficClassResponse = _bindings.CreateLazyMarsh
 
 func (msg *streamSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetIpv6TrafficClassResponse
-}
-
-type streamSocketWithCtxBaseSocketBindRequest struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketBindRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketBindRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketBindRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketBindRequest
-}
-
-type streamSocketWithCtxBaseSocketBindResponse struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketBindResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketBindResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketBindResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketBindResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketBindResponse
-}
-
-type streamSocketWithCtxBaseSocketConnectRequest struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Addr fuchsianet.SocketAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketConnectRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketConnectRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketConnectRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketConnectRequest
-}
-
-type streamSocketWithCtxBaseSocketConnectResponse struct {
-	_      struct{}                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketConnectResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketConnectResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketConnectResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketConnectResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketConnectResponse
-}
-
-type streamSocketWithCtxBaseSocketDisconnectResponse struct {
-	_      struct{}                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDisconnectResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketDisconnectResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketDisconnectResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketDisconnectResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketDisconnectResponse
-}
-
-type streamSocketWithCtxBaseSocketGetSockNameResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetSockNameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetSockNameResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetSockNameResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetSockNameResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetSockNameResponse
-}
-
-type streamSocketWithCtxBaseSocketGetPeerNameResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetPeerNameResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetPeerNameResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetPeerNameResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetPeerNameResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetPeerNameResponse
-}
-
-type streamSocketWithCtxBaseSocketShutdownRequest struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketShutdownRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketShutdownRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketShutdownRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketShutdownRequest
-}
-
-type streamSocketWithCtxBaseSocketShutdownResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdownResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketShutdownResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketShutdownResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketShutdownResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketShutdownResponse
-}
-
-type streamSocketWithCtxBaseSocketShutdown2Request struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketShutdown2Request = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketShutdown2Request{})
-
-func (msg *streamSocketWithCtxBaseSocketShutdown2Request) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketShutdown2Request
-}
-
-type streamSocketWithCtxBaseSocketShutdown2Response struct {
-	_      struct{}                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketShutdown2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketShutdown2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketShutdown2Response{})
-
-func (msg *streamSocketWithCtxBaseSocketShutdown2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketShutdown2Response
-}
-
-type streamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpTypeOfServiceResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpTypeOfServiceResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpTypeOfServiceResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpTypeOfServiceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpTypeOfServiceResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpTtlRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpTtlRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpTtlRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpTtlRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpTtlRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpTtlResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpTtlResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpTtlResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpTtlResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpTtlResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpTtlResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpTtlResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpTtlResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpPacketInfoRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpPacketInfoRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpPacketInfoRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpPacketInfoRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpPacketInfoRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpPacketInfoResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpPacketInfoResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpPacketInfoResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpPacketInfoResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpPacketInfoResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpPacketInfoResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpPacketInfoResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpPacketInfoResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpPacketInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpPacketInfoResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest struct {
-	_       struct{}               `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Iface   uint64                 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Address fuchsianet.Ipv4Address `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse struct {
-	_      struct{}                                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse struct {
-	_      struct{}                                                 `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpMulticastTtlRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpMulticastTtlRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpMulticastTtlRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpMulticastTtlRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpMulticastTtlRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpMulticastTtlResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpMulticastTtlResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpMulticastTtlResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpMulticastTtlResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastTtlResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpMulticastTtlResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpMulticastTtlResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpMulticastTtlResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpMulticastTtlResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse struct {
-	_      struct{}                                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse struct {
-	_      struct{}                                                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse
-}
-
-type streamSocketWithCtxBaseSocketAddIpMembershipRequest struct {
-	_          struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Membership IpMulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketAddIpMembershipRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketAddIpMembershipRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketAddIpMembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketAddIpMembershipRequest
-}
-
-type streamSocketWithCtxBaseSocketAddIpMembershipResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketAddIpMembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketAddIpMembershipResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketAddIpMembershipResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketAddIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketAddIpMembershipResponse
-}
-
-type streamSocketWithCtxBaseSocketDropIpMembershipRequest struct {
-	_          struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Membership IpMulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketDropIpMembershipRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketDropIpMembershipRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketDropIpMembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketDropIpMembershipRequest
-}
-
-type streamSocketWithCtxBaseSocketDropIpMembershipResponse struct {
-	_      struct{}                                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDropIpMembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketDropIpMembershipResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketDropIpMembershipResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketDropIpMembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketDropIpMembershipResponse
-}
-
-type streamSocketWithCtxBaseSocketAddIpv6MembershipRequest struct {
-	_          struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Membership Ipv6MulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketAddIpv6MembershipRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketAddIpv6MembershipRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketAddIpv6MembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketAddIpv6MembershipRequest
-}
-
-type streamSocketWithCtxBaseSocketAddIpv6MembershipResponse struct {
-	_      struct{}                                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketAddIpv6MembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketAddIpv6MembershipResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketAddIpv6MembershipResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketAddIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketAddIpv6MembershipResponse
-}
-
-type streamSocketWithCtxBaseSocketDropIpv6MembershipRequest struct {
-	_          struct{}                `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Membership Ipv6MulticastMembership `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketDropIpv6MembershipRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketDropIpv6MembershipRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketDropIpv6MembershipRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketDropIpv6MembershipRequest
-}
-
-type streamSocketWithCtxBaseSocketDropIpv6MembershipResponse struct {
-	_      struct{}                                            `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketDropIpv6MembershipResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketDropIpv6MembershipResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketDropIpv6MembershipResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketDropIpv6MembershipResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketDropIpv6MembershipResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse struct {
-	_      struct{}                                                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse struct {
-	_      struct{}                                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse struct {
-	_      struct{}                                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse struct {
-	_      struct{}                                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse struct {
-	_      struct{}                                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6OnlyRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6OnlyRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6OnlyRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6OnlyRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6OnlyRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6OnlyResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6OnlyResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6OnlyResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6OnlyResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpv6OnlyResponse struct {
-	_      struct{}                                     `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6OnlyResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpv6OnlyResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpv6OnlyResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpv6OnlyResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpv6OnlyResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse struct {
-	_      struct{}                                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse struct {
-	_      struct{}                                                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6TrafficClassRequest struct {
-	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6TrafficClassRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6TrafficClassRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6TrafficClassRequest
-}
-
-type streamSocketWithCtxBaseSocketSetIpv6TrafficClassResponse struct {
-	_      struct{}                                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketSetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketSetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketSetIpv6TrafficClassResponse
-}
-
-type streamSocketWithCtxBaseSocketGetIpv6TrafficClassResponse struct {
-	_      struct{}                                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxBaseSocketGetIpv6TrafficClassResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{})
-
-func (msg *streamSocketWithCtxBaseSocketGetIpv6TrafficClassResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxBaseSocketGetIpv6TrafficClassResponse
 }
 
 type streamSocketWithCtxListenRequest struct {
@@ -10426,6 +8339,118 @@ func BaseSocketGetTimestampResultWithErr(err fuchsiaposix.Errno) BaseSocketGetTi
 	return _u
 }
 
+type I_baseSocketSetTimestamp2ResultTag uint64
+
+const (
+	BaseSocketSetTimestamp2ResultResponse = 1 // 0x00000001
+	BaseSocketSetTimestamp2ResultErr      = 2 // 0x00000002
+)
+
+type BaseSocketSetTimestamp2Result struct {
+	I_baseSocketSetTimestamp2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                           BaseSocketSetTimestamp2Response `fidl_ordinal:"1"`
+	Err                                fuchsiaposix.Errno              `fidl_ordinal:"2"`
+}
+
+func (_m *BaseSocketSetTimestamp2Result) reset() {
+	switch _m.I_baseSocketSetTimestamp2ResultTag {
+	case 1:
+		var _zeroed BaseSocketSetTimestamp2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseSocketSetTimestamp2Result) Which() I_baseSocketSetTimestamp2ResultTag {
+	return _m.I_baseSocketSetTimestamp2ResultTag
+}
+
+func (_m *BaseSocketSetTimestamp2Result) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketSetTimestamp2ResultTag)
+}
+
+func (_m *BaseSocketSetTimestamp2Result) SetResponse(response BaseSocketSetTimestamp2Response) {
+	_m.reset()
+	_m.I_baseSocketSetTimestamp2ResultTag = BaseSocketSetTimestamp2ResultResponse
+	_m.Response = response
+}
+
+func BaseSocketSetTimestamp2ResultWithResponse(response BaseSocketSetTimestamp2Response) BaseSocketSetTimestamp2Result {
+	var _u BaseSocketSetTimestamp2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseSocketSetTimestamp2Result) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseSocketSetTimestamp2ResultTag = BaseSocketSetTimestamp2ResultErr
+	_m.Err = err
+}
+
+func BaseSocketSetTimestamp2ResultWithErr(err fuchsiaposix.Errno) BaseSocketSetTimestamp2Result {
+	var _u BaseSocketSetTimestamp2Result
+	_u.SetErr(err)
+	return _u
+}
+
+type I_baseSocketGetTimestamp2ResultTag uint64
+
+const (
+	BaseSocketGetTimestamp2ResultResponse = 1 // 0x00000001
+	BaseSocketGetTimestamp2ResultErr      = 2 // 0x00000002
+)
+
+type BaseSocketGetTimestamp2Result struct {
+	I_baseSocketGetTimestamp2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                           BaseSocketGetTimestamp2Response `fidl_ordinal:"1"`
+	Err                                fuchsiaposix.Errno              `fidl_ordinal:"2"`
+}
+
+func (_m *BaseSocketGetTimestamp2Result) reset() {
+	switch _m.I_baseSocketGetTimestamp2ResultTag {
+	case 1:
+		var _zeroed BaseSocketGetTimestamp2Response
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseSocketGetTimestamp2Result) Which() I_baseSocketGetTimestamp2ResultTag {
+	return _m.I_baseSocketGetTimestamp2ResultTag
+}
+
+func (_m *BaseSocketGetTimestamp2Result) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketGetTimestamp2ResultTag)
+}
+
+func (_m *BaseSocketGetTimestamp2Result) SetResponse(response BaseSocketGetTimestamp2Response) {
+	_m.reset()
+	_m.I_baseSocketGetTimestamp2ResultTag = BaseSocketGetTimestamp2ResultResponse
+	_m.Response = response
+}
+
+func BaseSocketGetTimestamp2ResultWithResponse(response BaseSocketGetTimestamp2Response) BaseSocketGetTimestamp2Result {
+	var _u BaseSocketGetTimestamp2Result
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseSocketGetTimestamp2Result) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseSocketGetTimestamp2ResultTag = BaseSocketGetTimestamp2ResultErr
+	_m.Err = err
+}
+
+func BaseSocketGetTimestamp2ResultWithErr(err fuchsiaposix.Errno) BaseSocketGetTimestamp2Result {
+	var _u BaseSocketGetTimestamp2Result
+	_u.SetErr(err)
+	return _u
+}
+
 type I_baseNetworkSocketBindResultTag uint64
 
 const (
@@ -10758,62 +8783,6 @@ func (_m *BaseNetworkSocketShutdownResult) SetErr(err fuchsiaposix.Errno) {
 
 func BaseNetworkSocketShutdownResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketShutdownResult {
 	var _u BaseNetworkSocketShutdownResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketShutdown2ResultTag uint64
-
-const (
-	BaseNetworkSocketShutdown2ResultResponse = 1 // 0x00000001
-	BaseNetworkSocketShutdown2ResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketShutdown2Result struct {
-	I_baseNetworkSocketShutdown2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                              BaseNetworkSocketShutdown2Response `fidl_ordinal:"1"`
-	Err                                   fuchsiaposix.Errno                 `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) reset() {
-	switch _m.I_baseNetworkSocketShutdown2ResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketShutdown2Response
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) Which() I_baseNetworkSocketShutdown2ResultTag {
-	return _m.I_baseNetworkSocketShutdown2ResultTag
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketShutdown2ResultTag)
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) SetResponse(response BaseNetworkSocketShutdown2Response) {
-	_m.reset()
-	_m.I_baseNetworkSocketShutdown2ResultTag = BaseNetworkSocketShutdown2ResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketShutdown2ResultWithResponse(response BaseNetworkSocketShutdown2Response) BaseNetworkSocketShutdown2Result {
-	var _u BaseNetworkSocketShutdown2Result
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketShutdown2Result) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketShutdown2ResultTag = BaseNetworkSocketShutdown2ResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketShutdown2ResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketShutdown2Result {
-	var _u BaseNetworkSocketShutdown2Result
 	_u.SetErr(err)
 	return _u
 }
@@ -12494,2078 +10463,6 @@ func (_m *BaseNetworkSocketGetIpv6TrafficClassResult) SetErr(err fuchsiaposix.Er
 
 func BaseNetworkSocketGetIpv6TrafficClassResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketGetIpv6TrafficClassResult {
 	var _u BaseNetworkSocketGetIpv6TrafficClassResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketBindResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketBindResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketBindResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketBindResult struct {
-	I_baseNetworkSocketBaseSocketBindResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                   BaseNetworkSocketBaseSocketBindResponse `fidl_ordinal:"1"`
-	Err                                        fuchsiaposix.Errno                      `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketBindResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketBindResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketBindResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketBindResult) Which() I_baseNetworkSocketBaseSocketBindResultTag {
-	return _m.I_baseNetworkSocketBaseSocketBindResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketBindResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketBindResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketBindResult) SetResponse(response BaseNetworkSocketBaseSocketBindResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketBindResultTag = BaseNetworkSocketBaseSocketBindResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketBindResultWithResponse(response BaseNetworkSocketBaseSocketBindResponse) BaseNetworkSocketBaseSocketBindResult {
-	var _u BaseNetworkSocketBaseSocketBindResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketBindResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketBindResultTag = BaseNetworkSocketBaseSocketBindResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketBindResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketBindResult {
-	var _u BaseNetworkSocketBaseSocketBindResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketConnectResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketConnectResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketConnectResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketConnectResult struct {
-	I_baseNetworkSocketBaseSocketConnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                      BaseNetworkSocketBaseSocketConnectResponse `fidl_ordinal:"1"`
-	Err                                           fuchsiaposix.Errno                         `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketConnectResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketConnectResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketConnectResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketConnectResult) Which() I_baseNetworkSocketBaseSocketConnectResultTag {
-	return _m.I_baseNetworkSocketBaseSocketConnectResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketConnectResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketConnectResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketConnectResult) SetResponse(response BaseNetworkSocketBaseSocketConnectResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketConnectResultTag = BaseNetworkSocketBaseSocketConnectResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketConnectResultWithResponse(response BaseNetworkSocketBaseSocketConnectResponse) BaseNetworkSocketBaseSocketConnectResult {
-	var _u BaseNetworkSocketBaseSocketConnectResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketConnectResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketConnectResultTag = BaseNetworkSocketBaseSocketConnectResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketConnectResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketConnectResult {
-	var _u BaseNetworkSocketBaseSocketConnectResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketDisconnectResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketDisconnectResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketDisconnectResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketDisconnectResult struct {
-	I_baseNetworkSocketBaseSocketDisconnectResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                         BaseNetworkSocketBaseSocketDisconnectResponse `fidl_ordinal:"1"`
-	Err                                              fuchsiaposix.Errno                            `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketDisconnectResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketDisconnectResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketDisconnectResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketDisconnectResult) Which() I_baseNetworkSocketBaseSocketDisconnectResultTag {
-	return _m.I_baseNetworkSocketBaseSocketDisconnectResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketDisconnectResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketDisconnectResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketDisconnectResult) SetResponse(response BaseNetworkSocketBaseSocketDisconnectResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketDisconnectResultTag = BaseNetworkSocketBaseSocketDisconnectResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketDisconnectResultWithResponse(response BaseNetworkSocketBaseSocketDisconnectResponse) BaseNetworkSocketBaseSocketDisconnectResult {
-	var _u BaseNetworkSocketBaseSocketDisconnectResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketDisconnectResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketDisconnectResultTag = BaseNetworkSocketBaseSocketDisconnectResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketDisconnectResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketDisconnectResult {
-	var _u BaseNetworkSocketBaseSocketDisconnectResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetSockNameResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetSockNameResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetSockNameResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetSockNameResult struct {
-	I_baseNetworkSocketBaseSocketGetSockNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                          BaseNetworkSocketBaseSocketGetSockNameResponse `fidl_ordinal:"1"`
-	Err                                               fuchsiaposix.Errno                             `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetSockNameResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetSockNameResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetSockNameResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetSockNameResult) Which() I_baseNetworkSocketBaseSocketGetSockNameResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetSockNameResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetSockNameResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetSockNameResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetSockNameResult) SetResponse(response BaseNetworkSocketBaseSocketGetSockNameResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetSockNameResultTag = BaseNetworkSocketBaseSocketGetSockNameResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetSockNameResultWithResponse(response BaseNetworkSocketBaseSocketGetSockNameResponse) BaseNetworkSocketBaseSocketGetSockNameResult {
-	var _u BaseNetworkSocketBaseSocketGetSockNameResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetSockNameResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetSockNameResultTag = BaseNetworkSocketBaseSocketGetSockNameResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetSockNameResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetSockNameResult {
-	var _u BaseNetworkSocketBaseSocketGetSockNameResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetPeerNameResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetPeerNameResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetPeerNameResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetPeerNameResult struct {
-	I_baseNetworkSocketBaseSocketGetPeerNameResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                          BaseNetworkSocketBaseSocketGetPeerNameResponse `fidl_ordinal:"1"`
-	Err                                               fuchsiaposix.Errno                             `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetPeerNameResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetPeerNameResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetPeerNameResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetPeerNameResult) Which() I_baseNetworkSocketBaseSocketGetPeerNameResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetPeerNameResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetPeerNameResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetPeerNameResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetPeerNameResult) SetResponse(response BaseNetworkSocketBaseSocketGetPeerNameResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetPeerNameResultTag = BaseNetworkSocketBaseSocketGetPeerNameResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetPeerNameResultWithResponse(response BaseNetworkSocketBaseSocketGetPeerNameResponse) BaseNetworkSocketBaseSocketGetPeerNameResult {
-	var _u BaseNetworkSocketBaseSocketGetPeerNameResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetPeerNameResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetPeerNameResultTag = BaseNetworkSocketBaseSocketGetPeerNameResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetPeerNameResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetPeerNameResult {
-	var _u BaseNetworkSocketBaseSocketGetPeerNameResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketShutdownResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketShutdownResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketShutdownResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketShutdownResult struct {
-	I_baseNetworkSocketBaseSocketShutdownResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                       BaseNetworkSocketBaseSocketShutdownResponse `fidl_ordinal:"1"`
-	Err                                            fuchsiaposix.Errno                          `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdownResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketShutdownResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketShutdownResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdownResult) Which() I_baseNetworkSocketBaseSocketShutdownResultTag {
-	return _m.I_baseNetworkSocketBaseSocketShutdownResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdownResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketShutdownResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdownResult) SetResponse(response BaseNetworkSocketBaseSocketShutdownResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketShutdownResultTag = BaseNetworkSocketBaseSocketShutdownResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketShutdownResultWithResponse(response BaseNetworkSocketBaseSocketShutdownResponse) BaseNetworkSocketBaseSocketShutdownResult {
-	var _u BaseNetworkSocketBaseSocketShutdownResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdownResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketShutdownResultTag = BaseNetworkSocketBaseSocketShutdownResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketShutdownResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketShutdownResult {
-	var _u BaseNetworkSocketBaseSocketShutdownResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketShutdown2ResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketShutdown2ResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketShutdown2ResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketShutdown2Result struct {
-	I_baseNetworkSocketBaseSocketShutdown2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                        BaseNetworkSocketBaseSocketShutdown2Response `fidl_ordinal:"1"`
-	Err                                             fuchsiaposix.Errno                           `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketShutdown2ResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketShutdown2Response
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) Which() I_baseNetworkSocketBaseSocketShutdown2ResultTag {
-	return _m.I_baseNetworkSocketBaseSocketShutdown2ResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketShutdown2ResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) SetResponse(response BaseNetworkSocketBaseSocketShutdown2Response) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketShutdown2ResultTag = BaseNetworkSocketBaseSocketShutdown2ResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketShutdown2ResultWithResponse(response BaseNetworkSocketBaseSocketShutdown2Response) BaseNetworkSocketBaseSocketShutdown2Result {
-	var _u BaseNetworkSocketBaseSocketShutdown2Result
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketShutdown2Result) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketShutdown2ResultTag = BaseNetworkSocketBaseSocketShutdown2ResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketShutdown2ResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketShutdown2Result {
-	var _u BaseNetworkSocketBaseSocketShutdown2Result
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpTypeOfServiceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpTypeOfServiceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult struct {
-	I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                 BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse `fidl_ordinal:"1"`
-	Err                                                      fuchsiaposix.Errno                                    `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult) Which() I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag = BaseNetworkSocketBaseSocketSetIpTypeOfServiceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpTypeOfServiceResultWithResponse(response BaseNetworkSocketBaseSocketSetIpTypeOfServiceResponse) BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpTypeOfServiceResultTag = BaseNetworkSocketBaseSocketSetIpTypeOfServiceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpTypeOfServiceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpTypeOfServiceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpTypeOfServiceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult struct {
-	I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                 BaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse `fidl_ordinal:"1"`
-	Err                                                      fuchsiaposix.Errno                                    `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult) Which() I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag = BaseNetworkSocketBaseSocketGetIpTypeOfServiceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpTypeOfServiceResultWithResponse(response BaseNetworkSocketBaseSocketGetIpTypeOfServiceResponse) BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpTypeOfServiceResultTag = BaseNetworkSocketBaseSocketGetIpTypeOfServiceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpTypeOfServiceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpTtlResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpTtlResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpTtlResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpTtlResult struct {
-	I_baseNetworkSocketBaseSocketSetIpTtlResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                       BaseNetworkSocketBaseSocketSetIpTtlResponse `fidl_ordinal:"1"`
-	Err                                            fuchsiaposix.Errno                          `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTtlResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpTtlResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpTtlResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTtlResult) Which() I_baseNetworkSocketBaseSocketSetIpTtlResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpTtlResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTtlResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpTtlResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTtlResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpTtlResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpTtlResultTag = BaseNetworkSocketBaseSocketSetIpTtlResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpTtlResultWithResponse(response BaseNetworkSocketBaseSocketSetIpTtlResponse) BaseNetworkSocketBaseSocketSetIpTtlResult {
-	var _u BaseNetworkSocketBaseSocketSetIpTtlResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpTtlResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpTtlResultTag = BaseNetworkSocketBaseSocketSetIpTtlResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpTtlResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpTtlResult {
-	var _u BaseNetworkSocketBaseSocketSetIpTtlResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpTtlResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpTtlResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpTtlResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpTtlResult struct {
-	I_baseNetworkSocketBaseSocketGetIpTtlResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                       BaseNetworkSocketBaseSocketGetIpTtlResponse `fidl_ordinal:"1"`
-	Err                                            fuchsiaposix.Errno                          `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTtlResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpTtlResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpTtlResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTtlResult) Which() I_baseNetworkSocketBaseSocketGetIpTtlResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpTtlResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTtlResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpTtlResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTtlResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpTtlResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpTtlResultTag = BaseNetworkSocketBaseSocketGetIpTtlResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpTtlResultWithResponse(response BaseNetworkSocketBaseSocketGetIpTtlResponse) BaseNetworkSocketBaseSocketGetIpTtlResult {
-	var _u BaseNetworkSocketBaseSocketGetIpTtlResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpTtlResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpTtlResultTag = BaseNetworkSocketBaseSocketGetIpTtlResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpTtlResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpTtlResult {
-	var _u BaseNetworkSocketBaseSocketGetIpTtlResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpPacketInfoResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpPacketInfoResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpPacketInfoResult struct {
-	I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                              BaseNetworkSocketBaseSocketSetIpPacketInfoResponse `fidl_ordinal:"1"`
-	Err                                                   fuchsiaposix.Errno                                 `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpPacketInfoResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpPacketInfoResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpPacketInfoResult) Which() I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpPacketInfoResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpPacketInfoResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpPacketInfoResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag = BaseNetworkSocketBaseSocketSetIpPacketInfoResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpPacketInfoResultWithResponse(response BaseNetworkSocketBaseSocketSetIpPacketInfoResponse) BaseNetworkSocketBaseSocketSetIpPacketInfoResult {
-	var _u BaseNetworkSocketBaseSocketSetIpPacketInfoResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpPacketInfoResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpPacketInfoResultTag = BaseNetworkSocketBaseSocketSetIpPacketInfoResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpPacketInfoResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpPacketInfoResult {
-	var _u BaseNetworkSocketBaseSocketSetIpPacketInfoResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpPacketInfoResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpPacketInfoResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpPacketInfoResult struct {
-	I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                              BaseNetworkSocketBaseSocketGetIpPacketInfoResponse `fidl_ordinal:"1"`
-	Err                                                   fuchsiaposix.Errno                                 `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpPacketInfoResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpPacketInfoResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpPacketInfoResult) Which() I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpPacketInfoResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpPacketInfoResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpPacketInfoResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag = BaseNetworkSocketBaseSocketGetIpPacketInfoResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpPacketInfoResultWithResponse(response BaseNetworkSocketBaseSocketGetIpPacketInfoResponse) BaseNetworkSocketBaseSocketGetIpPacketInfoResult {
-	var _u BaseNetworkSocketBaseSocketGetIpPacketInfoResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpPacketInfoResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpPacketInfoResultTag = BaseNetworkSocketBaseSocketGetIpPacketInfoResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpPacketInfoResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpPacketInfoResult {
-	var _u BaseNetworkSocketBaseSocketGetIpPacketInfoResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult struct {
-	I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                        BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse `fidl_ordinal:"1"`
-	Err                                                             fuchsiaposix.Errno                                           `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult) Which() I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag = BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultWithResponse(response BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResponse) BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultTag = BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult struct {
-	I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                        BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse `fidl_ordinal:"1"`
-	Err                                                             fuchsiaposix.Errno                                           `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult) Which() I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag = BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultWithResponse(response BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResponse) BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultTag = BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult struct {
-	I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                      BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse `fidl_ordinal:"1"`
-	Err                                                           fuchsiaposix.Errno                                         `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult) Which() I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag = BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResultWithResponse(response BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResponse) BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpMulticastInterfaceResultTag = BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult struct {
-	I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                      BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse `fidl_ordinal:"1"`
-	Err                                                           fuchsiaposix.Errno                                         `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult) Which() I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag = BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResultWithResponse(response BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResponse) BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpMulticastInterfaceResultTag = BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpMulticastTtlResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpMulticastTtlResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpMulticastTtlResult struct {
-	I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                BaseNetworkSocketBaseSocketSetIpMulticastTtlResponse `fidl_ordinal:"1"`
-	Err                                                     fuchsiaposix.Errno                                   `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastTtlResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpMulticastTtlResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastTtlResult) Which() I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastTtlResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastTtlResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpMulticastTtlResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag = BaseNetworkSocketBaseSocketSetIpMulticastTtlResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpMulticastTtlResultWithResponse(response BaseNetworkSocketBaseSocketSetIpMulticastTtlResponse) BaseNetworkSocketBaseSocketSetIpMulticastTtlResult {
-	var _u BaseNetworkSocketBaseSocketSetIpMulticastTtlResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastTtlResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpMulticastTtlResultTag = BaseNetworkSocketBaseSocketSetIpMulticastTtlResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpMulticastTtlResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpMulticastTtlResult {
-	var _u BaseNetworkSocketBaseSocketSetIpMulticastTtlResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpMulticastTtlResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpMulticastTtlResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpMulticastTtlResult struct {
-	I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                BaseNetworkSocketBaseSocketGetIpMulticastTtlResponse `fidl_ordinal:"1"`
-	Err                                                     fuchsiaposix.Errno                                   `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastTtlResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpMulticastTtlResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastTtlResult) Which() I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastTtlResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastTtlResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpMulticastTtlResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag = BaseNetworkSocketBaseSocketGetIpMulticastTtlResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpMulticastTtlResultWithResponse(response BaseNetworkSocketBaseSocketGetIpMulticastTtlResponse) BaseNetworkSocketBaseSocketGetIpMulticastTtlResult {
-	var _u BaseNetworkSocketBaseSocketGetIpMulticastTtlResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastTtlResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpMulticastTtlResultTag = BaseNetworkSocketBaseSocketGetIpMulticastTtlResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpMulticastTtlResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpMulticastTtlResult {
-	var _u BaseNetworkSocketBaseSocketGetIpMulticastTtlResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult struct {
-	I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                     BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse `fidl_ordinal:"1"`
-	Err                                                          fuchsiaposix.Errno                                        `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult) Which() I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag = BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResultWithResponse(response BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResponse) BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpMulticastLoopbackResultTag = BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult struct {
-	I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                     BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse `fidl_ordinal:"1"`
-	Err                                                          fuchsiaposix.Errno                                        `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult) Which() I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag = BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResultWithResponse(response BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResponse) BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpMulticastLoopbackResultTag = BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketAddIpMembershipResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketAddIpMembershipResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketAddIpMembershipResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketAddIpMembershipResult struct {
-	I_baseNetworkSocketBaseSocketAddIpMembershipResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                              BaseNetworkSocketBaseSocketAddIpMembershipResponse `fidl_ordinal:"1"`
-	Err                                                   fuchsiaposix.Errno                                 `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpMembershipResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketAddIpMembershipResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketAddIpMembershipResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpMembershipResult) Which() I_baseNetworkSocketBaseSocketAddIpMembershipResultTag {
-	return _m.I_baseNetworkSocketBaseSocketAddIpMembershipResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpMembershipResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketAddIpMembershipResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpMembershipResult) SetResponse(response BaseNetworkSocketBaseSocketAddIpMembershipResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketAddIpMembershipResultTag = BaseNetworkSocketBaseSocketAddIpMembershipResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketAddIpMembershipResultWithResponse(response BaseNetworkSocketBaseSocketAddIpMembershipResponse) BaseNetworkSocketBaseSocketAddIpMembershipResult {
-	var _u BaseNetworkSocketBaseSocketAddIpMembershipResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpMembershipResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketAddIpMembershipResultTag = BaseNetworkSocketBaseSocketAddIpMembershipResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketAddIpMembershipResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketAddIpMembershipResult {
-	var _u BaseNetworkSocketBaseSocketAddIpMembershipResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketDropIpMembershipResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketDropIpMembershipResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketDropIpMembershipResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketDropIpMembershipResult struct {
-	I_baseNetworkSocketBaseSocketDropIpMembershipResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                               BaseNetworkSocketBaseSocketDropIpMembershipResponse `fidl_ordinal:"1"`
-	Err                                                    fuchsiaposix.Errno                                  `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpMembershipResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketDropIpMembershipResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketDropIpMembershipResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpMembershipResult) Which() I_baseNetworkSocketBaseSocketDropIpMembershipResultTag {
-	return _m.I_baseNetworkSocketBaseSocketDropIpMembershipResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpMembershipResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketDropIpMembershipResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpMembershipResult) SetResponse(response BaseNetworkSocketBaseSocketDropIpMembershipResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketDropIpMembershipResultTag = BaseNetworkSocketBaseSocketDropIpMembershipResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketDropIpMembershipResultWithResponse(response BaseNetworkSocketBaseSocketDropIpMembershipResponse) BaseNetworkSocketBaseSocketDropIpMembershipResult {
-	var _u BaseNetworkSocketBaseSocketDropIpMembershipResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpMembershipResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketDropIpMembershipResultTag = BaseNetworkSocketBaseSocketDropIpMembershipResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketDropIpMembershipResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketDropIpMembershipResult {
-	var _u BaseNetworkSocketBaseSocketDropIpMembershipResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketAddIpv6MembershipResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketAddIpv6MembershipResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketAddIpv6MembershipResult struct {
-	I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                BaseNetworkSocketBaseSocketAddIpv6MembershipResponse `fidl_ordinal:"1"`
-	Err                                                     fuchsiaposix.Errno                                   `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpv6MembershipResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketAddIpv6MembershipResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpv6MembershipResult) Which() I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag {
-	return _m.I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpv6MembershipResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpv6MembershipResult) SetResponse(response BaseNetworkSocketBaseSocketAddIpv6MembershipResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag = BaseNetworkSocketBaseSocketAddIpv6MembershipResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketAddIpv6MembershipResultWithResponse(response BaseNetworkSocketBaseSocketAddIpv6MembershipResponse) BaseNetworkSocketBaseSocketAddIpv6MembershipResult {
-	var _u BaseNetworkSocketBaseSocketAddIpv6MembershipResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketAddIpv6MembershipResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketAddIpv6MembershipResultTag = BaseNetworkSocketBaseSocketAddIpv6MembershipResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketAddIpv6MembershipResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketAddIpv6MembershipResult {
-	var _u BaseNetworkSocketBaseSocketAddIpv6MembershipResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketDropIpv6MembershipResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketDropIpv6MembershipResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketDropIpv6MembershipResult struct {
-	I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                 BaseNetworkSocketBaseSocketDropIpv6MembershipResponse `fidl_ordinal:"1"`
-	Err                                                      fuchsiaposix.Errno                                    `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpv6MembershipResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketDropIpv6MembershipResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpv6MembershipResult) Which() I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag {
-	return _m.I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpv6MembershipResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpv6MembershipResult) SetResponse(response BaseNetworkSocketBaseSocketDropIpv6MembershipResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag = BaseNetworkSocketBaseSocketDropIpv6MembershipResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketDropIpv6MembershipResultWithResponse(response BaseNetworkSocketBaseSocketDropIpv6MembershipResponse) BaseNetworkSocketBaseSocketDropIpv6MembershipResult {
-	var _u BaseNetworkSocketBaseSocketDropIpv6MembershipResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketDropIpv6MembershipResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketDropIpv6MembershipResultTag = BaseNetworkSocketBaseSocketDropIpv6MembershipResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketDropIpv6MembershipResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketDropIpv6MembershipResult {
-	var _u BaseNetworkSocketBaseSocketDropIpv6MembershipResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult struct {
-	I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                        BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse `fidl_ordinal:"1"`
-	Err                                                             fuchsiaposix.Errno                                           `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult) Which() I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag = BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultWithResponse(response BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResponse) BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultTag = BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult struct {
-	I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                        BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse `fidl_ordinal:"1"`
-	Err                                                             fuchsiaposix.Errno                                           `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult) Which() I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag = BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultWithResponse(response BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResponse) BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultTag = BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult struct {
-	I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                   BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse `fidl_ordinal:"1"`
-	Err                                                        fuchsiaposix.Errno                                      `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult) Which() I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag = BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResultWithResponse(response BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResponse) BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastHopsResultTag = BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult struct {
-	I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                   BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse `fidl_ordinal:"1"`
-	Err                                                        fuchsiaposix.Errno                                      `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult) Which() I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag = BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResultWithResponse(response BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResponse) BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastHopsResultTag = BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult struct {
-	I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                       BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse `fidl_ordinal:"1"`
-	Err                                                            fuchsiaposix.Errno                                          `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult) Which() I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag = BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultWithResponse(response BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResponse) BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultTag = BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult struct {
-	I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                       BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse `fidl_ordinal:"1"`
-	Err                                                            fuchsiaposix.Errno                                          `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult) Which() I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag = BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultWithResponse(response BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResponse) BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultTag = BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpv6OnlyResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpv6OnlyResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpv6OnlyResult struct {
-	I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                          BaseNetworkSocketBaseSocketSetIpv6OnlyResponse `fidl_ordinal:"1"`
-	Err                                               fuchsiaposix.Errno                             `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6OnlyResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpv6OnlyResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6OnlyResult) Which() I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6OnlyResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6OnlyResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpv6OnlyResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag = BaseNetworkSocketBaseSocketSetIpv6OnlyResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6OnlyResultWithResponse(response BaseNetworkSocketBaseSocketSetIpv6OnlyResponse) BaseNetworkSocketBaseSocketSetIpv6OnlyResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6OnlyResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6OnlyResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6OnlyResultTag = BaseNetworkSocketBaseSocketSetIpv6OnlyResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6OnlyResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpv6OnlyResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6OnlyResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpv6OnlyResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpv6OnlyResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpv6OnlyResult struct {
-	I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                          BaseNetworkSocketBaseSocketGetIpv6OnlyResponse `fidl_ordinal:"1"`
-	Err                                               fuchsiaposix.Errno                             `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6OnlyResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpv6OnlyResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6OnlyResult) Which() I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6OnlyResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6OnlyResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpv6OnlyResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag = BaseNetworkSocketBaseSocketGetIpv6OnlyResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6OnlyResultWithResponse(response BaseNetworkSocketBaseSocketGetIpv6OnlyResponse) BaseNetworkSocketBaseSocketGetIpv6OnlyResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6OnlyResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6OnlyResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6OnlyResultTag = BaseNetworkSocketBaseSocketGetIpv6OnlyResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6OnlyResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpv6OnlyResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6OnlyResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult struct {
-	I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                         BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse `fidl_ordinal:"1"`
-	Err                                                              fuchsiaposix.Errno                                            `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult) Which() I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag = BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultWithResponse(response BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResponse) BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultTag = BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult struct {
-	I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                         BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse `fidl_ordinal:"1"`
-	Err                                                              fuchsiaposix.Errno                                            `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult) Which() I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag = BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultWithResponse(response BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResponse) BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultTag = BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult struct {
-	I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                  BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse `fidl_ordinal:"1"`
-	Err                                                       fuchsiaposix.Errno                                     `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) Which() I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag {
-	return _m.I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) SetResponse(response BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag = BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultWithResponse(response BaseNetworkSocketBaseSocketSetIpv6TrafficClassResponse) BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketSetIpv6TrafficClassResultTag = BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketSetIpv6TrafficClassResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag uint64
-
-const (
-	BaseNetworkSocketBaseSocketGetIpv6TrafficClassResultResponse = 1 // 0x00000001
-	BaseNetworkSocketBaseSocketGetIpv6TrafficClassResultErr      = 2 // 0x00000002
-)
-
-type BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult struct {
-	I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                                  BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse `fidl_ordinal:"1"`
-	Err                                                       fuchsiaposix.Errno                                     `fidl_ordinal:"2"`
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult) reset() {
-	switch _m.I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag {
-	case 1:
-		var _zeroed BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult) Which() I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag {
-	return _m.I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult) Ordinal() uint64 {
-	return uint64(_m.I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag)
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult) SetResponse(response BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag = BaseNetworkSocketBaseSocketGetIpv6TrafficClassResultResponse
-	_m.Response = response
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6TrafficClassResultWithResponse(response BaseNetworkSocketBaseSocketGetIpv6TrafficClassResponse) BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseNetworkSocketBaseSocketGetIpv6TrafficClassResultTag = BaseNetworkSocketBaseSocketGetIpv6TrafficClassResultErr
-	_m.Err = err
-}
-
-func BaseNetworkSocketBaseSocketGetIpv6TrafficClassResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult {
-	var _u BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult
 	_u.SetErr(err)
 	return _u
 }
@@ -16812,31 +12709,346 @@ func OptionalUint32WithUnset(unset Empty) OptionalUint32 {
 	return _u
 }
 
-// Ancillary data for sending datagram sockets.
-type SendControlData struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData interface{}
+type I_timestampTag uint64
+
+const (
+	TimestampNanoseconds  = 1 // 0x00000001
+	TimestampMicroseconds = 2 // 0x00000002
+)
+
+type Timestamp struct {
+	I_timestampTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	// Time in nanoseconds since epoch (January 1 1970 GMT).
+	Nanoseconds int64 `fidl_ordinal:"1"`
+	// Time in microseconds since epoch (January 1 1970 GMT).
+	Microseconds int64 `fidl_ordinal:"2"`
 }
 
-func (u *SendControlData) HasUnknownData() bool {
+func (_m *Timestamp) reset() {
+	switch _m.I_timestampTag {
+	case 1:
+		var _zeroed int64
+		_m.Nanoseconds = _zeroed
+	case 2:
+		var _zeroed int64
+		_m.Microseconds = _zeroed
+	}
+}
+
+func (_m *Timestamp) Which() I_timestampTag {
+	return _m.I_timestampTag
+}
+
+func (_m *Timestamp) Ordinal() uint64 {
+	return uint64(_m.I_timestampTag)
+}
+
+func (_m *Timestamp) SetNanoseconds(nanoseconds int64) {
+	_m.reset()
+	_m.I_timestampTag = TimestampNanoseconds
+	_m.Nanoseconds = nanoseconds
+}
+
+func TimestampWithNanoseconds(nanoseconds int64) Timestamp {
+	var _u Timestamp
+	_u.SetNanoseconds(nanoseconds)
+	return _u
+}
+
+func (_m *Timestamp) SetMicroseconds(microseconds int64) {
+	_m.reset()
+	_m.I_timestampTag = TimestampMicroseconds
+	_m.Microseconds = microseconds
+}
+
+func TimestampWithMicroseconds(microseconds int64) Timestamp {
+	var _u Timestamp
+	_u.SetMicroseconds(microseconds)
+	return _u
+}
+
+type DatagramSocketRecvControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Network socket ancillary data.
+	Network        NetworkSocketRecvControlData `fidl_ordinal:"1"`
+	NetworkPresent bool
+}
+
+func (u *DatagramSocketRecvControlData) SetNetwork(network NetworkSocketRecvControlData) {
+	u.Network = network
+	u.NetworkPresent = true
+}
+
+func (u *DatagramSocketRecvControlData) GetNetwork() NetworkSocketRecvControlData {
+	return u.Network
+}
+
+func (u *DatagramSocketRecvControlData) GetNetworkWithDefault(_default NetworkSocketRecvControlData) NetworkSocketRecvControlData {
+	if !u.HasNetwork() {
+		return _default
+	}
+	return u.Network
+}
+
+func (u *DatagramSocketRecvControlData) HasNetwork() bool {
+	return u.NetworkPresent
+}
+
+func (u *DatagramSocketRecvControlData) ClearNetwork() {
+	u.NetworkPresent = false
+}
+
+func (u *DatagramSocketRecvControlData) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *SendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *DatagramSocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Ancillary data for received datagram sockets.
-type RecvControlData struct {
+type DatagramSocketSendControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Network socket ancillary data.
+	Network        NetworkSocketSendControlData `fidl_ordinal:"1"`
+	NetworkPresent bool
+}
+
+func (u *DatagramSocketSendControlData) SetNetwork(network NetworkSocketSendControlData) {
+	u.Network = network
+	u.NetworkPresent = true
+}
+
+func (u *DatagramSocketSendControlData) GetNetwork() NetworkSocketSendControlData {
+	return u.Network
+}
+
+func (u *DatagramSocketSendControlData) GetNetworkWithDefault(_default NetworkSocketSendControlData) NetworkSocketSendControlData {
+	if !u.HasNetwork() {
+		return _default
+	}
+	return u.Network
+}
+
+func (u *DatagramSocketSendControlData) HasNetwork() bool {
+	return u.NetworkPresent
+}
+
+func (u *DatagramSocketSendControlData) ClearNetwork() {
+	u.NetworkPresent = false
+}
+
+func (u *DatagramSocketSendControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DatagramSocketSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Socket level ancillary data that can be received.
+//
+// These match control messages with a `SOL_SOCKET` level.
+type SocketRecvControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The time in nanoseconds since epoch (January 1 1970 GMT) at which a
+	// packet was received.
+	//
+	// Present if a timestamp option is enabled. Refer to
+	// [`fuchsia.posix.socket.BaseSocket/GetTimestamp2`] and
+	// [`fuchsia.posix.socket.BaseSocket/SetTimestamp2`].
+	TimestampNs        int64 `fidl_ordinal:"1"`
+	TimestampNsPresent bool
+	// The time at which a packet was received.
+	//
+	// Present if a timestamp option is enabled. Refer to
+	// [`fuchsia.posix.socket.BaseSocket/GetTimestamp2`] and
+	// [`fuchsia.posix.socket.BaseSocket/SetTimestamp2`].
+	Timestamp        Timestamp `fidl_ordinal:"2"`
+	TimestampPresent bool
+}
+
+func (u *SocketRecvControlData) SetTimestampNs(timestampNs int64) {
+	u.TimestampNs = timestampNs
+	u.TimestampNsPresent = true
+}
+
+func (u *SocketRecvControlData) GetTimestampNs() int64 {
+	return u.TimestampNs
+}
+
+func (u *SocketRecvControlData) GetTimestampNsWithDefault(_default int64) int64 {
+	if !u.HasTimestampNs() {
+		return _default
+	}
+	return u.TimestampNs
+}
+
+func (u *SocketRecvControlData) HasTimestampNs() bool {
+	return u.TimestampNsPresent
+}
+
+func (u *SocketRecvControlData) ClearTimestampNs() {
+	u.TimestampNsPresent = false
+}
+
+func (u *SocketRecvControlData) SetTimestamp(timestamp Timestamp) {
+	u.Timestamp = timestamp
+	u.TimestampPresent = true
+}
+
+func (u *SocketRecvControlData) GetTimestamp() Timestamp {
+	return u.Timestamp
+}
+
+func (u *SocketRecvControlData) GetTimestampWithDefault(_default Timestamp) Timestamp {
+	if !u.HasTimestamp() {
+		return _default
+	}
+	return u.Timestamp
+}
+
+func (u *SocketRecvControlData) HasTimestamp() bool {
+	return u.TimestampPresent
+}
+
+func (u *SocketRecvControlData) ClearTimestamp() {
+	u.TimestampPresent = false
+}
+
+func (u *SocketRecvControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *SocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Network socket (L3) ancillary data that can be sent.
+type NetworkSocketSendControlData struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 }
 
-func (u *RecvControlData) HasUnknownData() bool {
+func (u *NetworkSocketSendControlData) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *RecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *NetworkSocketSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+type IpRecvControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The Type Of Service of a packet that was received.
+	//
+	// Present if the `SOL_IP` -> `IP_RECVTOS` option is enabled.
+	Tos        uint8 `fidl_ordinal:"1"`
+	TosPresent bool
+}
+
+func (u *IpRecvControlData) SetTos(tos uint8) {
+	u.Tos = tos
+	u.TosPresent = true
+}
+
+func (u *IpRecvControlData) GetTos() uint8 {
+	return u.Tos
+}
+
+func (u *IpRecvControlData) GetTosWithDefault(_default uint8) uint8 {
+	if !u.HasTos() {
+		return _default
+	}
+	return u.Tos
+}
+
+func (u *IpRecvControlData) HasTos() bool {
+	return u.TosPresent
+}
+
+func (u *IpRecvControlData) ClearTos() {
+	u.TosPresent = false
+}
+
+func (u *IpRecvControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *IpRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Network socket (L3) ancillary data that can be received.
+type NetworkSocketRecvControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Socket level ancillary data.
+	Socket        SocketRecvControlData `fidl_ordinal:"1"`
+	SocketPresent bool
+	// IPv4 level ancillary data.
+	//
+	// These match POSIX `SOL_IP` control messages.
+	Ip        IpRecvControlData `fidl_ordinal:"2"`
+	IpPresent bool
+}
+
+func (u *NetworkSocketRecvControlData) SetSocket(socket SocketRecvControlData) {
+	u.Socket = socket
+	u.SocketPresent = true
+}
+
+func (u *NetworkSocketRecvControlData) GetSocket() SocketRecvControlData {
+	return u.Socket
+}
+
+func (u *NetworkSocketRecvControlData) GetSocketWithDefault(_default SocketRecvControlData) SocketRecvControlData {
+	if !u.HasSocket() {
+		return _default
+	}
+	return u.Socket
+}
+
+func (u *NetworkSocketRecvControlData) HasSocket() bool {
+	return u.SocketPresent
+}
+
+func (u *NetworkSocketRecvControlData) ClearSocket() {
+	u.SocketPresent = false
+}
+
+func (u *NetworkSocketRecvControlData) SetIp(ip IpRecvControlData) {
+	u.Ip = ip
+	u.IpPresent = true
+}
+
+func (u *NetworkSocketRecvControlData) GetIp() IpRecvControlData {
+	return u.Ip
+}
+
+func (u *NetworkSocketRecvControlData) GetIpWithDefault(_default IpRecvControlData) IpRecvControlData {
+	if !u.HasIp() {
+		return _default
+	}
+	return u.Ip
+}
+
+func (u *NetworkSocketRecvControlData) HasIp() bool {
+	return u.IpPresent
+}
+
+func (u *NetworkSocketRecvControlData) ClearIp() {
+	u.IpPresent = false
+}
+
+func (u *NetworkSocketRecvControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *NetworkSocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -17258,6 +13470,8 @@ const (
 	BaseSocketGetBindToDeviceOrdinal    uint64 = 0x1ab1fbf0ef7906c8
 	BaseSocketSetTimestampOrdinal       uint64 = 0x285d6516c263d839
 	BaseSocketGetTimestampOrdinal       uint64 = 0x49f2fffbbcc2bd27
+	BaseSocketSetTimestamp2Ordinal      uint64 = 0x6fbd63e7172dda4c
+	BaseSocketGetTimestamp2Ordinal      uint64 = 0xf26a0612bd4a2d3
 )
 
 type BaseSocketWithCtxInterface _bindings.ChannelProxy
@@ -17731,6 +13945,24 @@ func (p *BaseSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context) (BaseS
 	return resp_.Result, err_
 }
 
+// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *BaseSocketWithCtxInterface) SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error) {
+	req_ := &baseSocketWithCtxSetTimestamp2Request{
+		Value: value,
+	}
+	resp_ := &baseSocketWithCtxSetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *BaseSocketWithCtxInterface) GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseSocketWithCtxGetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // A socket.
 type BaseSocketWithCtx interface {
 	// This message should never be sent or received.
@@ -17919,6 +14151,10 @@ type BaseSocketWithCtx interface {
 	SetTimestamp(ctx_ _bindings.Context, value bool) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error)
+	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error)
 }
 
 type BaseSocketWithCtxTransitionalBase struct{}
@@ -18296,6 +14532,24 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxGetTimestampResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case BaseSocketSetTimestamp2Ordinal:
+		in_ := baseSocketWithCtxSetTimestamp2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetTimestamp2(args_.Ctx, in_.Value)
+		out_ := baseSocketWithCtxSetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseSocketGetTimestamp2Ordinal:
+		result, err_ := s_.Impl.GetTimestamp2(args_.Ctx)
+		out_ := baseSocketWithCtxGetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -18317,121 +14571,85 @@ func (p *BaseSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) e
 }
 
 const (
-	BaseNetworkSocketIoToIo2PlaceholderOrdinal                   uint64 = 0x1acc69abd0a1feca
-	BaseNetworkSocketCloneOrdinal                                uint64 = 0x5a61678f293ce16f
-	BaseNetworkSocketReopenOrdinal                               uint64 = 0x6a849ef281d2baa1
-	BaseNetworkSocketCloseOrdinal                                uint64 = 0x5309c5bd1c33dc44
-	BaseNetworkSocketClose2Ordinal                               uint64 = 0x5ac5d459ad7f657e
-	BaseNetworkSocketDescribeOrdinal                             uint64 = 0xffcec215078dea0
-	BaseNetworkSocketDescribe2Ordinal                            uint64 = 0x5177a24c3bd1230
-	BaseNetworkSocketOnOpenOrdinal                               uint64 = 0x7fc7bbb1dbfd1972
-	BaseNetworkSocketOnConnectionInfoOrdinal                     uint64 = 0x268e886f28aeb83a
-	BaseNetworkSocketSyncOrdinal                                 uint64 = 0x189d88326c18b519
-	BaseNetworkSocketSync2Ordinal                                uint64 = 0x2c5c27ca0ab5dc49
-	BaseNetworkSocketGetAttrOrdinal                              uint64 = 0x78985e216314dafd
-	BaseNetworkSocketGetAttributesOrdinal                        uint64 = 0x3d4396a638ea053b
-	BaseNetworkSocketSetAttrOrdinal                              uint64 = 0x4186c0f40d938f46
-	BaseNetworkSocketUpdateAttributesOrdinal                     uint64 = 0x3308c1da5a89bf08
-	BaseNetworkSocketNodeGetFlagsOrdinal                         uint64 = 0x5b88fffb8eda3aa1
-	BaseNetworkSocketNodeSetFlagsOrdinal                         uint64 = 0x5295b76c71fde733
-	BaseNetworkSocketSetReuseAddressOrdinal                      uint64 = 0x1fd74ee8b9a4a876
-	BaseNetworkSocketGetReuseAddressOrdinal                      uint64 = 0x67b7206b8d1bc0a5
-	BaseNetworkSocketGetErrorOrdinal                             uint64 = 0x5aad39b33e5f6ebb
-	BaseNetworkSocketSetBroadcastOrdinal                         uint64 = 0x6023e081ce3cd947
-	BaseNetworkSocketGetBroadcastOrdinal                         uint64 = 0x68796fc556f9780d
-	BaseNetworkSocketSetSendBufferOrdinal                        uint64 = 0x756eac32d73a7a70
-	BaseNetworkSocketGetSendBufferOrdinal                        uint64 = 0x78a52fd9c7b2410b
-	BaseNetworkSocketSetReceiveBufferOrdinal                     uint64 = 0x6b0cf2f1919c7001
-	BaseNetworkSocketGetReceiveBufferOrdinal                     uint64 = 0x14c1a4b64f709e5c
-	BaseNetworkSocketSetKeepAliveOrdinal                         uint64 = 0x572df8f0b920d2c7
-	BaseNetworkSocketGetKeepAliveOrdinal                         uint64 = 0x2dd29d3215f2c9d2
-	BaseNetworkSocketSetOutOfBandInlineOrdinal                   uint64 = 0x3ecb49968bee439
-	BaseNetworkSocketGetOutOfBandInlineOrdinal                   uint64 = 0x348c1ab3aeca1745
-	BaseNetworkSocketSetNoCheckOrdinal                           uint64 = 0x6bbf00c53a4c78c2
-	BaseNetworkSocketGetNoCheckOrdinal                           uint64 = 0x2cd4249286417694
-	BaseNetworkSocketSetLingerOrdinal                            uint64 = 0x45386351246e998e
-	BaseNetworkSocketGetLingerOrdinal                            uint64 = 0x48eb20fc5ccb0e45
-	BaseNetworkSocketSetReusePortOrdinal                         uint64 = 0x24dd3e5cb36d9ccb
-	BaseNetworkSocketGetReusePortOrdinal                         uint64 = 0x7a112c1ab54ff828
-	BaseNetworkSocketGetAcceptConnOrdinal                        uint64 = 0x67ce6db6c2ec8966
-	BaseNetworkSocketSetBindToDeviceOrdinal                      uint64 = 0x2118b483f28aafc4
-	BaseNetworkSocketGetBindToDeviceOrdinal                      uint64 = 0x1ab1fbf0ef7906c8
-	BaseNetworkSocketSetTimestampOrdinal                         uint64 = 0x285d6516c263d839
-	BaseNetworkSocketGetTimestampOrdinal                         uint64 = 0x49f2fffbbcc2bd27
-	BaseNetworkSocketBindOrdinal                                 uint64 = 0x4bc6400ae92125d
-	BaseNetworkSocketConnectOrdinal                              uint64 = 0x5f05f19bfdd38871
-	BaseNetworkSocketDisconnectOrdinal                           uint64 = 0x74e63b91f7b29b2
-	BaseNetworkSocketGetSockNameOrdinal                          uint64 = 0x475f23f84a1a4f85
-	BaseNetworkSocketGetPeerNameOrdinal                          uint64 = 0x1ffecf4bd5b6432e
-	BaseNetworkSocketShutdownOrdinal                             uint64 = 0x247f38b6db68c336
-	BaseNetworkSocketShutdown2Ordinal                            uint64 = 0x421055d9d50e4f48
-	BaseNetworkSocketSetIpTypeOfServiceOrdinal                   uint64 = 0x995c600475b6d46
-	BaseNetworkSocketGetIpTypeOfServiceOrdinal                   uint64 = 0x3814a04259f75fcb
-	BaseNetworkSocketSetIpTtlOrdinal                             uint64 = 0x29e2424b433ae1ef
-	BaseNetworkSocketGetIpTtlOrdinal                             uint64 = 0x47e47fa1f24da471
-	BaseNetworkSocketSetIpPacketInfoOrdinal                      uint64 = 0x392d16bee20c0e16
-	BaseNetworkSocketGetIpPacketInfoOrdinal                      uint64 = 0x54b505f242280740
-	BaseNetworkSocketSetIpReceiveTypeOfServiceOrdinal            uint64 = 0x6c4f6714995f84ef
-	BaseNetworkSocketGetIpReceiveTypeOfServiceOrdinal            uint64 = 0x4158ba7dc2795960
-	BaseNetworkSocketSetIpMulticastInterfaceOrdinal              uint64 = 0x752fbfa9b12befe
-	BaseNetworkSocketGetIpMulticastInterfaceOrdinal              uint64 = 0x320bd14c4df046c4
-	BaseNetworkSocketSetIpMulticastTtlOrdinal                    uint64 = 0x63134d53772916a1
-	BaseNetworkSocketGetIpMulticastTtlOrdinal                    uint64 = 0x4665cd378f39e1a
-	BaseNetworkSocketSetIpMulticastLoopbackOrdinal               uint64 = 0x20c55c11f00943ea
-	BaseNetworkSocketGetIpMulticastLoopbackOrdinal               uint64 = 0x3b6b26ff558298f2
-	BaseNetworkSocketAddIpMembershipOrdinal                      uint64 = 0x76bc7df115a3b4d0
-	BaseNetworkSocketDropIpMembershipOrdinal                     uint64 = 0x2888f3099188d03
-	BaseNetworkSocketAddIpv6MembershipOrdinal                    uint64 = 0x7c94727acb4ea4b3
-	BaseNetworkSocketDropIpv6MembershipOrdinal                   uint64 = 0x42104c70ccaba304
-	BaseNetworkSocketSetIpv6MulticastInterfaceOrdinal            uint64 = 0x135f76db3774ab3b
-	BaseNetworkSocketGetIpv6MulticastInterfaceOrdinal            uint64 = 0x1f26fcdd348f1882
-	BaseNetworkSocketSetIpv6MulticastHopsOrdinal                 uint64 = 0x25b9cd4d181f82c1
-	BaseNetworkSocketGetIpv6MulticastHopsOrdinal                 uint64 = 0x52916948a365012a
-	BaseNetworkSocketSetIpv6MulticastLoopbackOrdinal             uint64 = 0x55701c409ff41b40
-	BaseNetworkSocketGetIpv6MulticastLoopbackOrdinal             uint64 = 0x4415b701fde319c3
-	BaseNetworkSocketSetIpv6OnlyOrdinal                          uint64 = 0x4873f1364758cbba
-	BaseNetworkSocketGetIpv6OnlyOrdinal                          uint64 = 0x4aa3340a1a26b89c
-	BaseNetworkSocketSetIpv6ReceiveTrafficClassOrdinal           uint64 = 0x58f07c8788d099a0
-	BaseNetworkSocketGetIpv6ReceiveTrafficClassOrdinal           uint64 = 0x2e334df1da553ffa
-	BaseNetworkSocketSetIpv6TrafficClassOrdinal                  uint64 = 0x6af077800c5a0b4f
-	BaseNetworkSocketGetIpv6TrafficClassOrdinal                  uint64 = 0x6baf6eed8fc2f04
-	BaseNetworkSocketBaseSocketBindOrdinal                       uint64 = 0xf8457e6b05e15bc
-	BaseNetworkSocketBaseSocketConnectOrdinal                    uint64 = 0x17abeee0b9843bb1
-	BaseNetworkSocketBaseSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
-	BaseNetworkSocketBaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
-	BaseNetworkSocketBaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
-	BaseNetworkSocketBaseSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
-	BaseNetworkSocketBaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
-	BaseNetworkSocketBaseSocketSetIpTypeOfServiceOrdinal         uint64 = 0x559849ba9574834a
-	BaseNetworkSocketBaseSocketGetIpTypeOfServiceOrdinal         uint64 = 0x2740d6bfa379deb1
-	BaseNetworkSocketBaseSocketSetIpTtlOrdinal                   uint64 = 0x67395f7176d7918e
-	BaseNetworkSocketBaseSocketGetIpTtlOrdinal                   uint64 = 0x789d5ddfe26b97ac
-	BaseNetworkSocketBaseSocketSetIpPacketInfoOrdinal            uint64 = 0x3e02030a2fd13c03
-	BaseNetworkSocketBaseSocketGetIpPacketInfoOrdinal            uint64 = 0x176f008d5a0dab15
-	BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal  uint64 = 0x17148064e563dde5
-	BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal  uint64 = 0x26cc26653b0fa460
-	BaseNetworkSocketBaseSocketSetIpMulticastInterfaceOrdinal    uint64 = 0x6566fdb7061bbcf8
-	BaseNetworkSocketBaseSocketGetIpMulticastInterfaceOrdinal    uint64 = 0x44415752b16ff024
-	BaseNetworkSocketBaseSocketSetIpMulticastTtlOrdinal          uint64 = 0x7d1a477776ba00d3
-	BaseNetworkSocketBaseSocketGetIpMulticastTtlOrdinal          uint64 = 0x17cbd4bd9246fc40
-	BaseNetworkSocketBaseSocketSetIpMulticastLoopbackOrdinal     uint64 = 0x2a56b32f8f02369
-	BaseNetworkSocketBaseSocketGetIpMulticastLoopbackOrdinal     uint64 = 0x27b16d7883c08ca8
-	BaseNetworkSocketBaseSocketAddIpMembershipOrdinal            uint64 = 0x39a4eda6580147a0
-	BaseNetworkSocketBaseSocketDropIpMembershipOrdinal           uint64 = 0x6d16e8fbaf496254
-	BaseNetworkSocketBaseSocketAddIpv6MembershipOrdinal          uint64 = 0x231556bfce3194c1
-	BaseNetworkSocketBaseSocketDropIpv6MembershipOrdinal         uint64 = 0x629c12db293444c0
-	BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x5d2a568e67b54234
-	BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x7b8f38fe354f32bc
-	BaseNetworkSocketBaseSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x2b2167d12c8a495d
-	BaseNetworkSocketBaseSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x51a3c8257b1a2745
-	BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x97706949c4163b7
-	BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackOrdinal   uint64 = 0x78d6544e48794935
-	BaseNetworkSocketBaseSocketSetIpv6OnlyOrdinal                uint64 = 0x1d87ce5c02d8bcb2
-	BaseNetworkSocketBaseSocketGetIpv6OnlyOrdinal                uint64 = 0x25d6755dbe2e9c7e
-	BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal uint64 = 0x53b93b71c9431fe4
-	BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal uint64 = 0x1c8433af11cd4596
-	BaseNetworkSocketBaseSocketSetIpv6TrafficClassOrdinal        uint64 = 0x32da0ca485fad782
-	BaseNetworkSocketBaseSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6ca5b9166c8d3cba
+	BaseNetworkSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
+	BaseNetworkSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
+	BaseNetworkSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
+	BaseNetworkSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
+	BaseNetworkSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	BaseNetworkSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	BaseNetworkSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
+	BaseNetworkSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
+	BaseNetworkSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
+	BaseNetworkSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
+	BaseNetworkSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
+	BaseNetworkSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
+	BaseNetworkSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
+	BaseNetworkSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
+	BaseNetworkSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
+	BaseNetworkSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
+	BaseNetworkSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	BaseNetworkSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
+	BaseNetworkSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
+	BaseNetworkSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
+	BaseNetworkSocketSetBroadcastOrdinal               uint64 = 0x6023e081ce3cd947
+	BaseNetworkSocketGetBroadcastOrdinal               uint64 = 0x68796fc556f9780d
+	BaseNetworkSocketSetSendBufferOrdinal              uint64 = 0x756eac32d73a7a70
+	BaseNetworkSocketGetSendBufferOrdinal              uint64 = 0x78a52fd9c7b2410b
+	BaseNetworkSocketSetReceiveBufferOrdinal           uint64 = 0x6b0cf2f1919c7001
+	BaseNetworkSocketGetReceiveBufferOrdinal           uint64 = 0x14c1a4b64f709e5c
+	BaseNetworkSocketSetKeepAliveOrdinal               uint64 = 0x572df8f0b920d2c7
+	BaseNetworkSocketGetKeepAliveOrdinal               uint64 = 0x2dd29d3215f2c9d2
+	BaseNetworkSocketSetOutOfBandInlineOrdinal         uint64 = 0x3ecb49968bee439
+	BaseNetworkSocketGetOutOfBandInlineOrdinal         uint64 = 0x348c1ab3aeca1745
+	BaseNetworkSocketSetNoCheckOrdinal                 uint64 = 0x6bbf00c53a4c78c2
+	BaseNetworkSocketGetNoCheckOrdinal                 uint64 = 0x2cd4249286417694
+	BaseNetworkSocketSetLingerOrdinal                  uint64 = 0x45386351246e998e
+	BaseNetworkSocketGetLingerOrdinal                  uint64 = 0x48eb20fc5ccb0e45
+	BaseNetworkSocketSetReusePortOrdinal               uint64 = 0x24dd3e5cb36d9ccb
+	BaseNetworkSocketGetReusePortOrdinal               uint64 = 0x7a112c1ab54ff828
+	BaseNetworkSocketGetAcceptConnOrdinal              uint64 = 0x67ce6db6c2ec8966
+	BaseNetworkSocketSetBindToDeviceOrdinal            uint64 = 0x2118b483f28aafc4
+	BaseNetworkSocketGetBindToDeviceOrdinal            uint64 = 0x1ab1fbf0ef7906c8
+	BaseNetworkSocketSetTimestampOrdinal               uint64 = 0x285d6516c263d839
+	BaseNetworkSocketGetTimestampOrdinal               uint64 = 0x49f2fffbbcc2bd27
+	BaseNetworkSocketSetTimestamp2Ordinal              uint64 = 0x6fbd63e7172dda4c
+	BaseNetworkSocketGetTimestamp2Ordinal              uint64 = 0xf26a0612bd4a2d3
+	BaseNetworkSocketBindOrdinal                       uint64 = 0x4bc6400ae92125d
+	BaseNetworkSocketConnectOrdinal                    uint64 = 0x5f05f19bfdd38871
+	BaseNetworkSocketDisconnectOrdinal                 uint64 = 0x74e63b91f7b29b2
+	BaseNetworkSocketGetSockNameOrdinal                uint64 = 0x475f23f84a1a4f85
+	BaseNetworkSocketGetPeerNameOrdinal                uint64 = 0x1ffecf4bd5b6432e
+	BaseNetworkSocketShutdownOrdinal                   uint64 = 0x247f38b6db68c336
+	BaseNetworkSocketSetIpTypeOfServiceOrdinal         uint64 = 0x995c600475b6d46
+	BaseNetworkSocketGetIpTypeOfServiceOrdinal         uint64 = 0x3814a04259f75fcb
+	BaseNetworkSocketSetIpTtlOrdinal                   uint64 = 0x29e2424b433ae1ef
+	BaseNetworkSocketGetIpTtlOrdinal                   uint64 = 0x47e47fa1f24da471
+	BaseNetworkSocketSetIpPacketInfoOrdinal            uint64 = 0x392d16bee20c0e16
+	BaseNetworkSocketGetIpPacketInfoOrdinal            uint64 = 0x54b505f242280740
+	BaseNetworkSocketSetIpReceiveTypeOfServiceOrdinal  uint64 = 0x6c4f6714995f84ef
+	BaseNetworkSocketGetIpReceiveTypeOfServiceOrdinal  uint64 = 0x4158ba7dc2795960
+	BaseNetworkSocketSetIpMulticastInterfaceOrdinal    uint64 = 0x752fbfa9b12befe
+	BaseNetworkSocketGetIpMulticastInterfaceOrdinal    uint64 = 0x320bd14c4df046c4
+	BaseNetworkSocketSetIpMulticastTtlOrdinal          uint64 = 0x63134d53772916a1
+	BaseNetworkSocketGetIpMulticastTtlOrdinal          uint64 = 0x4665cd378f39e1a
+	BaseNetworkSocketSetIpMulticastLoopbackOrdinal     uint64 = 0x20c55c11f00943ea
+	BaseNetworkSocketGetIpMulticastLoopbackOrdinal     uint64 = 0x3b6b26ff558298f2
+	BaseNetworkSocketAddIpMembershipOrdinal            uint64 = 0x76bc7df115a3b4d0
+	BaseNetworkSocketDropIpMembershipOrdinal           uint64 = 0x2888f3099188d03
+	BaseNetworkSocketAddIpv6MembershipOrdinal          uint64 = 0x7c94727acb4ea4b3
+	BaseNetworkSocketDropIpv6MembershipOrdinal         uint64 = 0x42104c70ccaba304
+	BaseNetworkSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x135f76db3774ab3b
+	BaseNetworkSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x1f26fcdd348f1882
+	BaseNetworkSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x25b9cd4d181f82c1
+	BaseNetworkSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x52916948a365012a
+	BaseNetworkSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x55701c409ff41b40
+	BaseNetworkSocketGetIpv6MulticastLoopbackOrdinal   uint64 = 0x4415b701fde319c3
+	BaseNetworkSocketSetIpv6OnlyOrdinal                uint64 = 0x4873f1364758cbba
+	BaseNetworkSocketGetIpv6OnlyOrdinal                uint64 = 0x4aa3340a1a26b89c
+	BaseNetworkSocketSetIpv6ReceiveTrafficClassOrdinal uint64 = 0x58f07c8788d099a0
+	BaseNetworkSocketGetIpv6ReceiveTrafficClassOrdinal uint64 = 0x2e334df1da553ffa
+	BaseNetworkSocketSetIpv6TrafficClassOrdinal        uint64 = 0x6af077800c5a0b4f
+	BaseNetworkSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6baf6eed8fc2f04
 )
 
 type BaseNetworkSocketWithCtxInterface _bindings.ChannelProxy
@@ -18905,6 +15123,24 @@ func (p *BaseNetworkSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context)
 	return resp_.Result, err_
 }
 
+// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *BaseNetworkSocketWithCtxInterface) SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error) {
+	req_ := &baseNetworkSocketWithCtxSetTimestamp2Request{
+		Value: value,
+	}
+	resp_ := &baseNetworkSocketWithCtxSetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *BaseNetworkSocketWithCtxInterface) GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseNetworkSocketWithCtxGetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Sets the local address used for the socket.
 func (p *BaseNetworkSocketWithCtxInterface) Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error) {
 	req_ := &baseNetworkSocketWithCtxBindRequest{
@@ -18956,15 +15192,6 @@ func (p *BaseNetworkSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mod
 	}
 	resp_ := &baseNetworkSocketWithCtxShutdownResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error) {
-	req_ := &baseNetworkSocketWithCtxShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &baseNetworkSocketWithCtxShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketShutdown2Ordinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -19243,308 +15470,6 @@ func (p *BaseNetworkSocketWithCtxInterface) GetIpv6TrafficClass(ctx_ _bindings.C
 	return resp_.Result, err_
 }
 
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketBind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketBindResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketBindRequest{
-		Addr: addr,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketBindResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketBindOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketConnect(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketConnectResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketConnectRequest{
-		Addr: addr,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketConnectResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketConnectOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketDisconnect(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketDisconnectResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketDisconnectResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketDisconnectOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetSockNameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetSockNameOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetPeerNameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetPeerNameOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketShutdownRequest{
-		Mode: mode,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketShutdownResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpTtlRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTtlResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpPacketInfo(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpPacketInfoResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpPacketInfoOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpPacketInfo(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpPacketInfoResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpPacketInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpPacketInfoOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpReceiveTypeOfService(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpReceiveTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpMulticastInterface(ctx_ _bindings.Context, iface uint64, address fuchsianet.Ipv4Address) (BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{
-		Iface:   iface,
-		Address: address,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpMulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpMulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpMulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpMulticastTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpMulticastTtlResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpMulticastTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpMulticastTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastTtlResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpMulticastTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpMulticastTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpMulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpMulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpMulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpMulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketAddIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketAddIpMembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketAddIpMembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketAddIpMembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketDropIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketDropIpMembershipResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketDropIpMembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketDropIpMembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketDropIpMembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketAddIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketAddIpv6MembershipResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketAddIpv6MembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketDropIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketDropIpv6MembershipResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketDropIpv6MembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpv6MulticastHopsOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpv6MulticastHops(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpv6MulticastHopsOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6MulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpv6MulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6Only(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6OnlyResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpv6OnlyOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpv6Only(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6OnlyResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpv6OnlyResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpv6OnlyOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6ReceiveTrafficClass(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpv6ReceiveTrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketSetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error) {
-	req_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{
-		Value: value,
-	}
-	resp_ := &baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketSetIpv6TrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *BaseNetworkSocketWithCtxInterface) BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketBaseSocketGetIpv6TrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // A network socket.
 type BaseNetworkSocketWithCtx interface {
 	// This message should never be sent or received.
@@ -19733,6 +15658,10 @@ type BaseNetworkSocketWithCtx interface {
 	SetTimestamp(ctx_ _bindings.Context, value bool) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error)
+	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -19745,7 +15674,6 @@ type BaseNetworkSocketWithCtx interface {
 	GetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
 	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 	// Set `SOL_IP` -> `IP_TOS`.
 	SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error)
 	// Get `SOL_IP` -> `IP_TOS`.
@@ -19806,43 +15734,6 @@ type BaseNetworkSocketWithCtx interface {
 	SetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
 	// Get `SOL_IPV6` -> `IPV6_TCLASS`.
 	GetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
-	BaseSocketBind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketBindResult, error)
-	BaseSocketConnect(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketConnectResult, error)
-	BaseSocketDisconnect(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketDisconnectResult, error)
-	BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error)
-	BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error)
-	BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-	BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
-	BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error)
-	BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error)
-	BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error)
-	BaseSocketGetIpTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTtlResult, error)
-	BaseSocketSetIpPacketInfo(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpPacketInfoResult, error)
-	BaseSocketGetIpPacketInfo(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpPacketInfoResult, error)
-	BaseSocketSetIpReceiveTypeOfService(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult, error)
-	BaseSocketGetIpReceiveTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult, error)
-	BaseSocketSetIpMulticastInterface(ctx_ _bindings.Context, iface uint64, address fuchsianet.Ipv4Address) (BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult, error)
-	BaseSocketGetIpMulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult, error)
-	BaseSocketSetIpMulticastTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpMulticastTtlResult, error)
-	BaseSocketGetIpMulticastTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastTtlResult, error)
-	BaseSocketSetIpMulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult, error)
-	BaseSocketGetIpMulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult, error)
-	BaseSocketAddIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error)
-	BaseSocketDropIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketDropIpMembershipResult, error)
-	BaseSocketAddIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketAddIpv6MembershipResult, error)
-	BaseSocketDropIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketDropIpv6MembershipResult, error)
-	BaseSocketSetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult, error)
-	BaseSocketGetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult, error)
-	BaseSocketSetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult, error)
-	BaseSocketGetIpv6MulticastHops(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult, error)
-	BaseSocketSetIpv6MulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult, error)
-	BaseSocketGetIpv6MulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult, error)
-	BaseSocketSetIpv6Only(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6OnlyResult, error)
-	BaseSocketGetIpv6Only(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6OnlyResult, error)
-	BaseSocketSetIpv6ReceiveTrafficClass(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
-	BaseSocketGetIpv6ReceiveTrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult, error)
-	BaseSocketSetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
-	BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error)
 }
 
 type BaseNetworkSocketWithCtxTransitionalBase struct{}
@@ -20220,6 +16111,24 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxGetTimestampResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case BaseNetworkSocketSetTimestamp2Ordinal:
+		in_ := baseNetworkSocketWithCtxSetTimestamp2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetTimestamp2(args_.Ctx, in_.Value)
+		out_ := baseNetworkSocketWithCtxSetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseNetworkSocketGetTimestamp2Ordinal:
+		result, err_ := s_.Impl.GetTimestamp2(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxGetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
 	case BaseNetworkSocketBindOrdinal:
 		in_ := baseNetworkSocketWithCtxBindRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -20272,19 +16181,6 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		}
 		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
 		out_ := baseNetworkSocketWithCtxShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketShutdown2Ordinal:
-		in_ := baseNetworkSocketWithCtxShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
-		out_ := baseNetworkSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseNetworkSocketSetIpTypeOfServiceOrdinal:
@@ -20573,359 +16469,6 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxGetIpv6TrafficClassResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketBindOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketBindRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketBind(args_.Ctx, in_.Addr)
-		out_ := baseNetworkSocketWithCtxBaseSocketBindResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketConnectOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketConnectRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketConnect(args_.Ctx, in_.Addr)
-		out_ := baseNetworkSocketWithCtxBaseSocketConnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketDisconnectOrdinal:
-		result, err_ := s_.Impl.BaseSocketDisconnect(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketDisconnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetSockNameOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetSockName(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetSockNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetPeerNameOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetPeerName(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetPeerNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketShutdownOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketShutdownRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown(args_.Ctx, in_.Mode)
-		out_ := baseNetworkSocketWithCtxBaseSocketShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketShutdown2Ordinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown2(args_.Ctx, in_.Mode)
-		out_ := baseNetworkSocketWithCtxBaseSocketShutdown2Response{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpTypeOfServiceOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpTypeOfService(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpTypeOfServiceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpTypeOfService(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpTtlOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpTtlRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpTtl(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpTtlOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpTtl(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpPacketInfoOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpPacketInfo(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpPacketInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpPacketInfoOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpPacketInfo(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpPacketInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpReceiveTypeOfService(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpReceiveTypeOfService(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpMulticastInterfaceOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpMulticastInterfaceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastInterface(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpMulticastTtlOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastTtl(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpMulticastTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpMulticastTtlOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastTtl(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpMulticastTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpMulticastLoopbackOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastLoopback(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpMulticastLoopbackOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastLoopback(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketAddIpMembershipOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketAddIpMembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketAddIpMembership(args_.Ctx, in_.Membership)
-		out_ := baseNetworkSocketWithCtxBaseSocketAddIpMembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketDropIpMembershipOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketDropIpMembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketDropIpMembership(args_.Ctx, in_.Membership)
-		out_ := baseNetworkSocketWithCtxBaseSocketDropIpMembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketAddIpv6MembershipOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketAddIpv6Membership(args_.Ctx, in_.Membership)
-		out_ := baseNetworkSocketWithCtxBaseSocketAddIpv6MembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketDropIpv6MembershipOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketDropIpv6Membership(args_.Ctx, in_.Membership)
-		out_ := baseNetworkSocketWithCtxBaseSocketDropIpv6MembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastInterface(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastInterface(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpv6MulticastHopsOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastHops(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpv6MulticastHopsOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastHops(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastLoopback(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastLoopback(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpv6OnlyOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6Only(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpv6OnlyResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpv6OnlyOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6Only(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpv6OnlyResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6ReceiveTrafficClass(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketSetIpv6TrafficClassOrdinal:
-		in_ := baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6TrafficClass(args_.Ctx, in_.Value)
-		out_ := baseNetworkSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketBaseSocketGetIpv6TrafficClassOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6TrafficClass(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -20947,124 +16490,88 @@ func (p *BaseNetworkSocketEventProxy) OnConnectionInfo(info fuchsiaio.Connection
 }
 
 const (
-	DatagramSocketIoToIo2PlaceholderOrdinal                   uint64 = 0x1acc69abd0a1feca
-	DatagramSocketCloneOrdinal                                uint64 = 0x5a61678f293ce16f
-	DatagramSocketReopenOrdinal                               uint64 = 0x6a849ef281d2baa1
-	DatagramSocketCloseOrdinal                                uint64 = 0x5309c5bd1c33dc44
-	DatagramSocketClose2Ordinal                               uint64 = 0x5ac5d459ad7f657e
-	DatagramSocketDescribeOrdinal                             uint64 = 0xffcec215078dea0
-	DatagramSocketDescribe2Ordinal                            uint64 = 0x5177a24c3bd1230
-	DatagramSocketOnOpenOrdinal                               uint64 = 0x7fc7bbb1dbfd1972
-	DatagramSocketOnConnectionInfoOrdinal                     uint64 = 0x268e886f28aeb83a
-	DatagramSocketSyncOrdinal                                 uint64 = 0x189d88326c18b519
-	DatagramSocketSync2Ordinal                                uint64 = 0x2c5c27ca0ab5dc49
-	DatagramSocketGetAttrOrdinal                              uint64 = 0x78985e216314dafd
-	DatagramSocketGetAttributesOrdinal                        uint64 = 0x3d4396a638ea053b
-	DatagramSocketSetAttrOrdinal                              uint64 = 0x4186c0f40d938f46
-	DatagramSocketUpdateAttributesOrdinal                     uint64 = 0x3308c1da5a89bf08
-	DatagramSocketNodeGetFlagsOrdinal                         uint64 = 0x5b88fffb8eda3aa1
-	DatagramSocketNodeSetFlagsOrdinal                         uint64 = 0x5295b76c71fde733
-	DatagramSocketSetReuseAddressOrdinal                      uint64 = 0x1fd74ee8b9a4a876
-	DatagramSocketGetReuseAddressOrdinal                      uint64 = 0x67b7206b8d1bc0a5
-	DatagramSocketGetErrorOrdinal                             uint64 = 0x5aad39b33e5f6ebb
-	DatagramSocketSetBroadcastOrdinal                         uint64 = 0x6023e081ce3cd947
-	DatagramSocketGetBroadcastOrdinal                         uint64 = 0x68796fc556f9780d
-	DatagramSocketSetSendBufferOrdinal                        uint64 = 0x756eac32d73a7a70
-	DatagramSocketGetSendBufferOrdinal                        uint64 = 0x78a52fd9c7b2410b
-	DatagramSocketSetReceiveBufferOrdinal                     uint64 = 0x6b0cf2f1919c7001
-	DatagramSocketGetReceiveBufferOrdinal                     uint64 = 0x14c1a4b64f709e5c
-	DatagramSocketSetKeepAliveOrdinal                         uint64 = 0x572df8f0b920d2c7
-	DatagramSocketGetKeepAliveOrdinal                         uint64 = 0x2dd29d3215f2c9d2
-	DatagramSocketSetOutOfBandInlineOrdinal                   uint64 = 0x3ecb49968bee439
-	DatagramSocketGetOutOfBandInlineOrdinal                   uint64 = 0x348c1ab3aeca1745
-	DatagramSocketSetNoCheckOrdinal                           uint64 = 0x6bbf00c53a4c78c2
-	DatagramSocketGetNoCheckOrdinal                           uint64 = 0x2cd4249286417694
-	DatagramSocketSetLingerOrdinal                            uint64 = 0x45386351246e998e
-	DatagramSocketGetLingerOrdinal                            uint64 = 0x48eb20fc5ccb0e45
-	DatagramSocketSetReusePortOrdinal                         uint64 = 0x24dd3e5cb36d9ccb
-	DatagramSocketGetReusePortOrdinal                         uint64 = 0x7a112c1ab54ff828
-	DatagramSocketGetAcceptConnOrdinal                        uint64 = 0x67ce6db6c2ec8966
-	DatagramSocketSetBindToDeviceOrdinal                      uint64 = 0x2118b483f28aafc4
-	DatagramSocketGetBindToDeviceOrdinal                      uint64 = 0x1ab1fbf0ef7906c8
-	DatagramSocketSetTimestampOrdinal                         uint64 = 0x285d6516c263d839
-	DatagramSocketGetTimestampOrdinal                         uint64 = 0x49f2fffbbcc2bd27
-	DatagramSocketBindOrdinal                                 uint64 = 0x4bc6400ae92125d
-	DatagramSocketConnectOrdinal                              uint64 = 0x5f05f19bfdd38871
-	DatagramSocketDisconnectOrdinal                           uint64 = 0x74e63b91f7b29b2
-	DatagramSocketGetSockNameOrdinal                          uint64 = 0x475f23f84a1a4f85
-	DatagramSocketGetPeerNameOrdinal                          uint64 = 0x1ffecf4bd5b6432e
-	DatagramSocketShutdownOrdinal                             uint64 = 0x247f38b6db68c336
-	DatagramSocketShutdown2Ordinal                            uint64 = 0x421055d9d50e4f48
-	DatagramSocketSetIpTypeOfServiceOrdinal                   uint64 = 0x995c600475b6d46
-	DatagramSocketGetIpTypeOfServiceOrdinal                   uint64 = 0x3814a04259f75fcb
-	DatagramSocketSetIpTtlOrdinal                             uint64 = 0x29e2424b433ae1ef
-	DatagramSocketGetIpTtlOrdinal                             uint64 = 0x47e47fa1f24da471
-	DatagramSocketSetIpPacketInfoOrdinal                      uint64 = 0x392d16bee20c0e16
-	DatagramSocketGetIpPacketInfoOrdinal                      uint64 = 0x54b505f242280740
-	DatagramSocketSetIpReceiveTypeOfServiceOrdinal            uint64 = 0x6c4f6714995f84ef
-	DatagramSocketGetIpReceiveTypeOfServiceOrdinal            uint64 = 0x4158ba7dc2795960
-	DatagramSocketSetIpMulticastInterfaceOrdinal              uint64 = 0x752fbfa9b12befe
-	DatagramSocketGetIpMulticastInterfaceOrdinal              uint64 = 0x320bd14c4df046c4
-	DatagramSocketSetIpMulticastTtlOrdinal                    uint64 = 0x63134d53772916a1
-	DatagramSocketGetIpMulticastTtlOrdinal                    uint64 = 0x4665cd378f39e1a
-	DatagramSocketSetIpMulticastLoopbackOrdinal               uint64 = 0x20c55c11f00943ea
-	DatagramSocketGetIpMulticastLoopbackOrdinal               uint64 = 0x3b6b26ff558298f2
-	DatagramSocketAddIpMembershipOrdinal                      uint64 = 0x76bc7df115a3b4d0
-	DatagramSocketDropIpMembershipOrdinal                     uint64 = 0x2888f3099188d03
-	DatagramSocketAddIpv6MembershipOrdinal                    uint64 = 0x7c94727acb4ea4b3
-	DatagramSocketDropIpv6MembershipOrdinal                   uint64 = 0x42104c70ccaba304
-	DatagramSocketSetIpv6MulticastInterfaceOrdinal            uint64 = 0x135f76db3774ab3b
-	DatagramSocketGetIpv6MulticastInterfaceOrdinal            uint64 = 0x1f26fcdd348f1882
-	DatagramSocketSetIpv6MulticastHopsOrdinal                 uint64 = 0x25b9cd4d181f82c1
-	DatagramSocketGetIpv6MulticastHopsOrdinal                 uint64 = 0x52916948a365012a
-	DatagramSocketSetIpv6MulticastLoopbackOrdinal             uint64 = 0x55701c409ff41b40
-	DatagramSocketGetIpv6MulticastLoopbackOrdinal             uint64 = 0x4415b701fde319c3
-	DatagramSocketSetIpv6OnlyOrdinal                          uint64 = 0x4873f1364758cbba
-	DatagramSocketGetIpv6OnlyOrdinal                          uint64 = 0x4aa3340a1a26b89c
-	DatagramSocketSetIpv6ReceiveTrafficClassOrdinal           uint64 = 0x58f07c8788d099a0
-	DatagramSocketGetIpv6ReceiveTrafficClassOrdinal           uint64 = 0x2e334df1da553ffa
-	DatagramSocketSetIpv6TrafficClassOrdinal                  uint64 = 0x6af077800c5a0b4f
-	DatagramSocketGetIpv6TrafficClassOrdinal                  uint64 = 0x6baf6eed8fc2f04
-	DatagramSocketBaseSocketBindOrdinal                       uint64 = 0xf8457e6b05e15bc
-	DatagramSocketBaseSocketConnectOrdinal                    uint64 = 0x17abeee0b9843bb1
-	DatagramSocketBaseSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
-	DatagramSocketBaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
-	DatagramSocketBaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
-	DatagramSocketBaseSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
-	DatagramSocketBaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
-	DatagramSocketBaseSocketSetIpTypeOfServiceOrdinal         uint64 = 0x559849ba9574834a
-	DatagramSocketBaseSocketGetIpTypeOfServiceOrdinal         uint64 = 0x2740d6bfa379deb1
-	DatagramSocketBaseSocketSetIpTtlOrdinal                   uint64 = 0x67395f7176d7918e
-	DatagramSocketBaseSocketGetIpTtlOrdinal                   uint64 = 0x789d5ddfe26b97ac
-	DatagramSocketBaseSocketSetIpPacketInfoOrdinal            uint64 = 0x3e02030a2fd13c03
-	DatagramSocketBaseSocketGetIpPacketInfoOrdinal            uint64 = 0x176f008d5a0dab15
-	DatagramSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal  uint64 = 0x17148064e563dde5
-	DatagramSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal  uint64 = 0x26cc26653b0fa460
-	DatagramSocketBaseSocketSetIpMulticastInterfaceOrdinal    uint64 = 0x6566fdb7061bbcf8
-	DatagramSocketBaseSocketGetIpMulticastInterfaceOrdinal    uint64 = 0x44415752b16ff024
-	DatagramSocketBaseSocketSetIpMulticastTtlOrdinal          uint64 = 0x7d1a477776ba00d3
-	DatagramSocketBaseSocketGetIpMulticastTtlOrdinal          uint64 = 0x17cbd4bd9246fc40
-	DatagramSocketBaseSocketSetIpMulticastLoopbackOrdinal     uint64 = 0x2a56b32f8f02369
-	DatagramSocketBaseSocketGetIpMulticastLoopbackOrdinal     uint64 = 0x27b16d7883c08ca8
-	DatagramSocketBaseSocketAddIpMembershipOrdinal            uint64 = 0x39a4eda6580147a0
-	DatagramSocketBaseSocketDropIpMembershipOrdinal           uint64 = 0x6d16e8fbaf496254
-	DatagramSocketBaseSocketAddIpv6MembershipOrdinal          uint64 = 0x231556bfce3194c1
-	DatagramSocketBaseSocketDropIpv6MembershipOrdinal         uint64 = 0x629c12db293444c0
-	DatagramSocketBaseSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x5d2a568e67b54234
-	DatagramSocketBaseSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x7b8f38fe354f32bc
-	DatagramSocketBaseSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x2b2167d12c8a495d
-	DatagramSocketBaseSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x51a3c8257b1a2745
-	DatagramSocketBaseSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x97706949c4163b7
-	DatagramSocketBaseSocketGetIpv6MulticastLoopbackOrdinal   uint64 = 0x78d6544e48794935
-	DatagramSocketBaseSocketSetIpv6OnlyOrdinal                uint64 = 0x1d87ce5c02d8bcb2
-	DatagramSocketBaseSocketGetIpv6OnlyOrdinal                uint64 = 0x25d6755dbe2e9c7e
-	DatagramSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal uint64 = 0x53b93b71c9431fe4
-	DatagramSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal uint64 = 0x1c8433af11cd4596
-	DatagramSocketBaseSocketSetIpv6TrafficClassOrdinal        uint64 = 0x32da0ca485fad782
-	DatagramSocketBaseSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6ca5b9166c8d3cba
-	DatagramSocketRecvMsgOrdinal                              uint64 = 0x715341bb02f02b7a
-	DatagramSocketSendMsgOrdinal                              uint64 = 0x359b626d62a7f17b
-	DatagramSocketGetInfoOrdinal                              uint64 = 0x6e3122a6b1830c0f
+	DatagramSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
+	DatagramSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
+	DatagramSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
+	DatagramSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
+	DatagramSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	DatagramSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	DatagramSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
+	DatagramSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
+	DatagramSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
+	DatagramSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
+	DatagramSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
+	DatagramSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
+	DatagramSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
+	DatagramSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
+	DatagramSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
+	DatagramSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
+	DatagramSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	DatagramSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
+	DatagramSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
+	DatagramSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
+	DatagramSocketSetBroadcastOrdinal               uint64 = 0x6023e081ce3cd947
+	DatagramSocketGetBroadcastOrdinal               uint64 = 0x68796fc556f9780d
+	DatagramSocketSetSendBufferOrdinal              uint64 = 0x756eac32d73a7a70
+	DatagramSocketGetSendBufferOrdinal              uint64 = 0x78a52fd9c7b2410b
+	DatagramSocketSetReceiveBufferOrdinal           uint64 = 0x6b0cf2f1919c7001
+	DatagramSocketGetReceiveBufferOrdinal           uint64 = 0x14c1a4b64f709e5c
+	DatagramSocketSetKeepAliveOrdinal               uint64 = 0x572df8f0b920d2c7
+	DatagramSocketGetKeepAliveOrdinal               uint64 = 0x2dd29d3215f2c9d2
+	DatagramSocketSetOutOfBandInlineOrdinal         uint64 = 0x3ecb49968bee439
+	DatagramSocketGetOutOfBandInlineOrdinal         uint64 = 0x348c1ab3aeca1745
+	DatagramSocketSetNoCheckOrdinal                 uint64 = 0x6bbf00c53a4c78c2
+	DatagramSocketGetNoCheckOrdinal                 uint64 = 0x2cd4249286417694
+	DatagramSocketSetLingerOrdinal                  uint64 = 0x45386351246e998e
+	DatagramSocketGetLingerOrdinal                  uint64 = 0x48eb20fc5ccb0e45
+	DatagramSocketSetReusePortOrdinal               uint64 = 0x24dd3e5cb36d9ccb
+	DatagramSocketGetReusePortOrdinal               uint64 = 0x7a112c1ab54ff828
+	DatagramSocketGetAcceptConnOrdinal              uint64 = 0x67ce6db6c2ec8966
+	DatagramSocketSetBindToDeviceOrdinal            uint64 = 0x2118b483f28aafc4
+	DatagramSocketGetBindToDeviceOrdinal            uint64 = 0x1ab1fbf0ef7906c8
+	DatagramSocketSetTimestampOrdinal               uint64 = 0x285d6516c263d839
+	DatagramSocketGetTimestampOrdinal               uint64 = 0x49f2fffbbcc2bd27
+	DatagramSocketSetTimestamp2Ordinal              uint64 = 0x6fbd63e7172dda4c
+	DatagramSocketGetTimestamp2Ordinal              uint64 = 0xf26a0612bd4a2d3
+	DatagramSocketBindOrdinal                       uint64 = 0x4bc6400ae92125d
+	DatagramSocketConnectOrdinal                    uint64 = 0x5f05f19bfdd38871
+	DatagramSocketDisconnectOrdinal                 uint64 = 0x74e63b91f7b29b2
+	DatagramSocketGetSockNameOrdinal                uint64 = 0x475f23f84a1a4f85
+	DatagramSocketGetPeerNameOrdinal                uint64 = 0x1ffecf4bd5b6432e
+	DatagramSocketShutdownOrdinal                   uint64 = 0x247f38b6db68c336
+	DatagramSocketSetIpTypeOfServiceOrdinal         uint64 = 0x995c600475b6d46
+	DatagramSocketGetIpTypeOfServiceOrdinal         uint64 = 0x3814a04259f75fcb
+	DatagramSocketSetIpTtlOrdinal                   uint64 = 0x29e2424b433ae1ef
+	DatagramSocketGetIpTtlOrdinal                   uint64 = 0x47e47fa1f24da471
+	DatagramSocketSetIpPacketInfoOrdinal            uint64 = 0x392d16bee20c0e16
+	DatagramSocketGetIpPacketInfoOrdinal            uint64 = 0x54b505f242280740
+	DatagramSocketSetIpReceiveTypeOfServiceOrdinal  uint64 = 0x6c4f6714995f84ef
+	DatagramSocketGetIpReceiveTypeOfServiceOrdinal  uint64 = 0x4158ba7dc2795960
+	DatagramSocketSetIpMulticastInterfaceOrdinal    uint64 = 0x752fbfa9b12befe
+	DatagramSocketGetIpMulticastInterfaceOrdinal    uint64 = 0x320bd14c4df046c4
+	DatagramSocketSetIpMulticastTtlOrdinal          uint64 = 0x63134d53772916a1
+	DatagramSocketGetIpMulticastTtlOrdinal          uint64 = 0x4665cd378f39e1a
+	DatagramSocketSetIpMulticastLoopbackOrdinal     uint64 = 0x20c55c11f00943ea
+	DatagramSocketGetIpMulticastLoopbackOrdinal     uint64 = 0x3b6b26ff558298f2
+	DatagramSocketAddIpMembershipOrdinal            uint64 = 0x76bc7df115a3b4d0
+	DatagramSocketDropIpMembershipOrdinal           uint64 = 0x2888f3099188d03
+	DatagramSocketAddIpv6MembershipOrdinal          uint64 = 0x7c94727acb4ea4b3
+	DatagramSocketDropIpv6MembershipOrdinal         uint64 = 0x42104c70ccaba304
+	DatagramSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x135f76db3774ab3b
+	DatagramSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x1f26fcdd348f1882
+	DatagramSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x25b9cd4d181f82c1
+	DatagramSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x52916948a365012a
+	DatagramSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x55701c409ff41b40
+	DatagramSocketGetIpv6MulticastLoopbackOrdinal   uint64 = 0x4415b701fde319c3
+	DatagramSocketSetIpv6OnlyOrdinal                uint64 = 0x4873f1364758cbba
+	DatagramSocketGetIpv6OnlyOrdinal                uint64 = 0x4aa3340a1a26b89c
+	DatagramSocketSetIpv6ReceiveTrafficClassOrdinal uint64 = 0x58f07c8788d099a0
+	DatagramSocketGetIpv6ReceiveTrafficClassOrdinal uint64 = 0x2e334df1da553ffa
+	DatagramSocketSetIpv6TrafficClassOrdinal        uint64 = 0x6af077800c5a0b4f
+	DatagramSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6baf6eed8fc2f04
+	DatagramSocketRecvMsgOrdinal                    uint64 = 0x715341bb02f02b7a
+	DatagramSocketSendMsgOrdinal                    uint64 = 0x359b626d62a7f17b
+	DatagramSocketGetInfoOrdinal                    uint64 = 0x6e3122a6b1830c0f
 )
 
 type DatagramSocketWithCtxInterface _bindings.ChannelProxy
@@ -21538,6 +17045,24 @@ func (p *DatagramSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context) (B
 	return resp_.Result, err_
 }
 
+// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *DatagramSocketWithCtxInterface) SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error) {
+	req_ := &datagramSocketWithCtxSetTimestamp2Request{
+		Value: value,
+	}
+	resp_ := &datagramSocketWithCtxSetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *DatagramSocketWithCtxInterface) GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &datagramSocketWithCtxGetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Sets the local address used for the socket.
 func (p *DatagramSocketWithCtxInterface) Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error) {
 	req_ := &datagramSocketWithCtxBindRequest{
@@ -21589,15 +17114,6 @@ func (p *DatagramSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode S
 	}
 	resp_ := &datagramSocketWithCtxShutdownResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error) {
-	req_ := &datagramSocketWithCtxShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &datagramSocketWithCtxShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketShutdown2Ordinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -21876,321 +17392,20 @@ func (p *DatagramSocketWithCtxInterface) GetIpv6TrafficClass(ctx_ _bindings.Cont
 	return resp_.Result, err_
 }
 
-func (p *DatagramSocketWithCtxInterface) BaseSocketBind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketBindResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketBindRequest{
-		Addr: addr,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketBindResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketBindOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketConnect(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketConnectResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketConnectRequest{
-		Addr: addr,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketConnectResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketConnectOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketDisconnect(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketDisconnectResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketDisconnectResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketDisconnectOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetSockNameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetSockNameOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetPeerNameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetPeerNameOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketShutdownRequest{
-		Mode: mode,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketShutdownResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error) {
-	req_ := &datagramSocketWithCtxBaseSocketShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpTtlRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTtlResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpPacketInfo(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpPacketInfoResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpPacketInfoRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpPacketInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpPacketInfoOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpPacketInfo(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpPacketInfoResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpPacketInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpPacketInfoOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpReceiveTypeOfService(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpReceiveTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpMulticastInterface(ctx_ _bindings.Context, iface uint64, address fuchsianet.Ipv4Address) (BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{
-		Iface:   iface,
-		Address: address,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpMulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpMulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpMulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpMulticastTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpMulticastTtlResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpMulticastTtlRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpMulticastTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpMulticastTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpMulticastTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastTtlResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpMulticastTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpMulticastTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpMulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpMulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpMulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpMulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketAddIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketAddIpMembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketAddIpMembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketAddIpMembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketDropIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketDropIpMembershipResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketDropIpMembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketDropIpMembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketDropIpMembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketAddIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketAddIpv6MembershipResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketAddIpv6MembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketAddIpv6MembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketAddIpv6MembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketDropIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketDropIpv6MembershipResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketDropIpv6MembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketDropIpv6MembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketDropIpv6MembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpv6MulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpv6MulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpv6MulticastHopsOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpv6MulticastHops(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpv6MulticastHopsOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpv6MulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpv6MulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpv6MulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpv6MulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpv6Only(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6OnlyResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpv6OnlyRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpv6OnlyResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpv6OnlyOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpv6Only(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6OnlyResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpv6OnlyResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpv6OnlyOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpv6ReceiveTrafficClass(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpv6ReceiveTrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketSetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error) {
-	req_ := &datagramSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{
-		Value: value,
-	}
-	resp_ := &datagramSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketSetIpv6TrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketBaseSocketGetIpv6TrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Receives a message from the socket.
 //
-// + request `want_addr` request message's source address information to be
-//   returned.
+// + request `want_addr` request message's source address information to
+//   be returned.
 // + request `data_len` the maximum allowed length of the response data
 //   buffer.
 // + request `want_control` request ancillary data to be returned.
 // + request `flags` flags for the receive request.
-// - response `addr` the message's source address information, if requested.
+// - response `addr` the message's source address information, if
+//   requested.
 // - response `data` the message.
 // - response `control` control messages, if requested.
-// - response `truncated` indicates whether or not the returned message was
-//   truncated.
+// - response `truncated` indicates whether or not the returned message
+//   was truncated.
 func (p *DatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error) {
 	req_ := &datagramSocketWithCtxRecvMsgRequest{
 		WantAddr:    wantAddr,
@@ -22205,13 +17420,13 @@ func (p *DatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAdd
 
 // Sends a message on the socket.
 //
-// + request `addr` the address to send the message to. If unset, will send
-//   to the connected peer.
+// + request `addr` the address to send the message to. If unset, will
+//   send to the connected peer.
 // + request `data` the message.
 // + request `control` ancillary data.
 // + request `flags` flags for the send request.
 // - response `len` the number of bytes sent.
-func (p *DatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control SendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error) {
+func (p *DatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error) {
 	req_ := &datagramSocketWithCtxSendMsgRequest{
 		Addr:    addr,
 		Data:    data,
@@ -22236,14 +17451,17 @@ func (p *DatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Datagr
 
 // A datagram socket.
 //
-// This type's [`fuchsia.io.Node/Describe`] method returns an eventpair which is used to signal
-// additional information about the state of the socket such as readiness or shutdown-ness.
+// This type's [`fuchsia.io.Node/Describe`] method returns an eventpair which
+// is used to signal additional information about the state of the socket such
+// as readiness or shutdown-ness.
 //
-// All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
+// All methods on this type are nonblocking; their exact behaviors match their
+// Linux counterparts.
 //
-// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
-// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
-// and clients that couple directly to this protocol will make those changes more difficult.
+// *Warning:* This protocol is not yet ready for direct use by clients.
+// Instead, clients should use the BSD sockets API to interact with sockets.
+// We plan to change this protocol substantially and clients that couple
+// directly to this protocol will make those changes more difficult.
 type DatagramSocketWithCtx interface {
 	// This message should never be sent or received.
 	//
@@ -22431,6 +17649,10 @@ type DatagramSocketWithCtx interface {
 	SetTimestamp(ctx_ _bindings.Context, value bool) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error)
+	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -22443,7 +17665,6 @@ type DatagramSocketWithCtx interface {
 	GetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
 	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 	// Set `SOL_IP` -> `IP_TOS`.
 	SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error)
 	// Get `SOL_IP` -> `IP_TOS`.
@@ -22504,66 +17725,30 @@ type DatagramSocketWithCtx interface {
 	SetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
 	// Get `SOL_IPV6` -> `IPV6_TCLASS`.
 	GetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
-	BaseSocketBind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketBindResult, error)
-	BaseSocketConnect(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketConnectResult, error)
-	BaseSocketDisconnect(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketDisconnectResult, error)
-	BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error)
-	BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error)
-	BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-	BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
-	BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error)
-	BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error)
-	BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error)
-	BaseSocketGetIpTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTtlResult, error)
-	BaseSocketSetIpPacketInfo(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpPacketInfoResult, error)
-	BaseSocketGetIpPacketInfo(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpPacketInfoResult, error)
-	BaseSocketSetIpReceiveTypeOfService(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult, error)
-	BaseSocketGetIpReceiveTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult, error)
-	BaseSocketSetIpMulticastInterface(ctx_ _bindings.Context, iface uint64, address fuchsianet.Ipv4Address) (BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult, error)
-	BaseSocketGetIpMulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult, error)
-	BaseSocketSetIpMulticastTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpMulticastTtlResult, error)
-	BaseSocketGetIpMulticastTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastTtlResult, error)
-	BaseSocketSetIpMulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult, error)
-	BaseSocketGetIpMulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult, error)
-	BaseSocketAddIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error)
-	BaseSocketDropIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketDropIpMembershipResult, error)
-	BaseSocketAddIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketAddIpv6MembershipResult, error)
-	BaseSocketDropIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketDropIpv6MembershipResult, error)
-	BaseSocketSetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult, error)
-	BaseSocketGetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult, error)
-	BaseSocketSetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult, error)
-	BaseSocketGetIpv6MulticastHops(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult, error)
-	BaseSocketSetIpv6MulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult, error)
-	BaseSocketGetIpv6MulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult, error)
-	BaseSocketSetIpv6Only(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6OnlyResult, error)
-	BaseSocketGetIpv6Only(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6OnlyResult, error)
-	BaseSocketSetIpv6ReceiveTrafficClass(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
-	BaseSocketGetIpv6ReceiveTrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult, error)
-	BaseSocketSetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
-	BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error)
 	// Receives a message from the socket.
 	//
-	// + request `want_addr` request message's source address information to be
-	//   returned.
+	// + request `want_addr` request message's source address information to
+	//   be returned.
 	// + request `data_len` the maximum allowed length of the response data
 	//   buffer.
 	// + request `want_control` request ancillary data to be returned.
 	// + request `flags` flags for the receive request.
-	// - response `addr` the message's source address information, if requested.
+	// - response `addr` the message's source address information, if
+	//   requested.
 	// - response `data` the message.
 	// - response `control` control messages, if requested.
-	// - response `truncated` indicates whether or not the returned message was
-	//   truncated.
+	// - response `truncated` indicates whether or not the returned message
+	//   was truncated.
 	RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 	// Sends a message on the socket.
 	//
-	// + request `addr` the address to send the message to. If unset, will send
-	//   to the connected peer.
+	// + request `addr` the address to send the message to. If unset, will
+	//   send to the connected peer.
 	// + request `data` the message.
 	// + request `control` ancillary data.
 	// + request `flags` flags for the send request.
 	// - response `len` the number of bytes sent.
-	SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control SendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error)
+	SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (DatagramSocketSendMsgResult, error)
 	// Retrieves creation information from the socket.
 	//
 	// - response `domain` the socket's associated domain.
@@ -22946,6 +18131,24 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxGetTimestampResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case DatagramSocketSetTimestamp2Ordinal:
+		in_ := datagramSocketWithCtxSetTimestamp2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetTimestamp2(args_.Ctx, in_.Value)
+		out_ := datagramSocketWithCtxSetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetTimestamp2Ordinal:
+		result, err_ := s_.Impl.GetTimestamp2(args_.Ctx)
+		out_ := datagramSocketWithCtxGetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
 	case DatagramSocketBindOrdinal:
 		in_ := datagramSocketWithCtxBindRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -22998,19 +18201,6 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
 		out_ := datagramSocketWithCtxShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketShutdown2Ordinal:
-		in_ := datagramSocketWithCtxShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
-		out_ := datagramSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case DatagramSocketSetIpTypeOfServiceOrdinal:
@@ -23299,359 +18489,6 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxGetIpv6TrafficClassResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketBaseSocketBindOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketBindRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketBind(args_.Ctx, in_.Addr)
-		out_ := datagramSocketWithCtxBaseSocketBindResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketConnectOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketConnectRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketConnect(args_.Ctx, in_.Addr)
-		out_ := datagramSocketWithCtxBaseSocketConnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketDisconnectOrdinal:
-		result, err_ := s_.Impl.BaseSocketDisconnect(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketDisconnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetSockNameOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetSockName(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetSockNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetPeerNameOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetPeerName(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetPeerNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketShutdownOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketShutdownRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown(args_.Ctx, in_.Mode)
-		out_ := datagramSocketWithCtxBaseSocketShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketShutdown2Ordinal:
-		in_ := datagramSocketWithCtxBaseSocketShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown2(args_.Ctx, in_.Mode)
-		out_ := datagramSocketWithCtxBaseSocketShutdown2Response{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpTypeOfServiceOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpTypeOfService(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpTypeOfServiceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpTypeOfService(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpTtlOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpTtlRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpTtl(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpTtlOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpTtl(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpPacketInfoOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpPacketInfoRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpPacketInfo(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpPacketInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpPacketInfoOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpPacketInfo(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpPacketInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpReceiveTypeOfService(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpReceiveTypeOfService(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpMulticastInterfaceOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
-		out_ := datagramSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpMulticastInterfaceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastInterface(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpMulticastTtlOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpMulticastTtlRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastTtl(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpMulticastTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpMulticastTtlOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastTtl(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpMulticastTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpMulticastLoopbackOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastLoopback(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpMulticastLoopbackOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastLoopback(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketAddIpMembershipOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketAddIpMembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketAddIpMembership(args_.Ctx, in_.Membership)
-		out_ := datagramSocketWithCtxBaseSocketAddIpMembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketDropIpMembershipOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketDropIpMembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketDropIpMembership(args_.Ctx, in_.Membership)
-		out_ := datagramSocketWithCtxBaseSocketDropIpMembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketAddIpv6MembershipOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketAddIpv6MembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketAddIpv6Membership(args_.Ctx, in_.Membership)
-		out_ := datagramSocketWithCtxBaseSocketAddIpv6MembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketDropIpv6MembershipOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketDropIpv6MembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketDropIpv6Membership(args_.Ctx, in_.Membership)
-		out_ := datagramSocketWithCtxBaseSocketDropIpv6MembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpv6MulticastInterfaceOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastInterface(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpv6MulticastInterfaceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastInterface(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpv6MulticastHopsOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastHops(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpv6MulticastHopsOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastHops(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpv6MulticastLoopbackOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastLoopback(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpv6MulticastLoopbackOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastLoopback(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpv6OnlyOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpv6OnlyRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6Only(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpv6OnlyResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpv6OnlyOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6Only(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpv6OnlyResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6ReceiveTrafficClass(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketSetIpv6TrafficClassOrdinal:
-		in_ := datagramSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6TrafficClass(args_.Ctx, in_.Value)
-		out_ := datagramSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketBaseSocketGetIpv6TrafficClassOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6TrafficClass(args_.Ctx)
-		out_ := datagramSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
 	case DatagramSocketRecvMsgOrdinal:
 		in_ := datagramSocketWithCtxRecvMsgRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -23704,151 +18541,115 @@ func (p *DatagramSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInf
 }
 
 const (
-	StreamSocketIoToIo2PlaceholderOrdinal                   uint64 = 0x1acc69abd0a1feca
-	StreamSocketCloneOrdinal                                uint64 = 0x5a61678f293ce16f
-	StreamSocketReopenOrdinal                               uint64 = 0x6a849ef281d2baa1
-	StreamSocketCloseOrdinal                                uint64 = 0x5309c5bd1c33dc44
-	StreamSocketClose2Ordinal                               uint64 = 0x5ac5d459ad7f657e
-	StreamSocketDescribeOrdinal                             uint64 = 0xffcec215078dea0
-	StreamSocketDescribe2Ordinal                            uint64 = 0x5177a24c3bd1230
-	StreamSocketOnOpenOrdinal                               uint64 = 0x7fc7bbb1dbfd1972
-	StreamSocketOnConnectionInfoOrdinal                     uint64 = 0x268e886f28aeb83a
-	StreamSocketSyncOrdinal                                 uint64 = 0x189d88326c18b519
-	StreamSocketSync2Ordinal                                uint64 = 0x2c5c27ca0ab5dc49
-	StreamSocketGetAttrOrdinal                              uint64 = 0x78985e216314dafd
-	StreamSocketGetAttributesOrdinal                        uint64 = 0x3d4396a638ea053b
-	StreamSocketSetAttrOrdinal                              uint64 = 0x4186c0f40d938f46
-	StreamSocketUpdateAttributesOrdinal                     uint64 = 0x3308c1da5a89bf08
-	StreamSocketNodeGetFlagsOrdinal                         uint64 = 0x5b88fffb8eda3aa1
-	StreamSocketNodeSetFlagsOrdinal                         uint64 = 0x5295b76c71fde733
-	StreamSocketSetReuseAddressOrdinal                      uint64 = 0x1fd74ee8b9a4a876
-	StreamSocketGetReuseAddressOrdinal                      uint64 = 0x67b7206b8d1bc0a5
-	StreamSocketGetErrorOrdinal                             uint64 = 0x5aad39b33e5f6ebb
-	StreamSocketSetBroadcastOrdinal                         uint64 = 0x6023e081ce3cd947
-	StreamSocketGetBroadcastOrdinal                         uint64 = 0x68796fc556f9780d
-	StreamSocketSetSendBufferOrdinal                        uint64 = 0x756eac32d73a7a70
-	StreamSocketGetSendBufferOrdinal                        uint64 = 0x78a52fd9c7b2410b
-	StreamSocketSetReceiveBufferOrdinal                     uint64 = 0x6b0cf2f1919c7001
-	StreamSocketGetReceiveBufferOrdinal                     uint64 = 0x14c1a4b64f709e5c
-	StreamSocketSetKeepAliveOrdinal                         uint64 = 0x572df8f0b920d2c7
-	StreamSocketGetKeepAliveOrdinal                         uint64 = 0x2dd29d3215f2c9d2
-	StreamSocketSetOutOfBandInlineOrdinal                   uint64 = 0x3ecb49968bee439
-	StreamSocketGetOutOfBandInlineOrdinal                   uint64 = 0x348c1ab3aeca1745
-	StreamSocketSetNoCheckOrdinal                           uint64 = 0x6bbf00c53a4c78c2
-	StreamSocketGetNoCheckOrdinal                           uint64 = 0x2cd4249286417694
-	StreamSocketSetLingerOrdinal                            uint64 = 0x45386351246e998e
-	StreamSocketGetLingerOrdinal                            uint64 = 0x48eb20fc5ccb0e45
-	StreamSocketSetReusePortOrdinal                         uint64 = 0x24dd3e5cb36d9ccb
-	StreamSocketGetReusePortOrdinal                         uint64 = 0x7a112c1ab54ff828
-	StreamSocketGetAcceptConnOrdinal                        uint64 = 0x67ce6db6c2ec8966
-	StreamSocketSetBindToDeviceOrdinal                      uint64 = 0x2118b483f28aafc4
-	StreamSocketGetBindToDeviceOrdinal                      uint64 = 0x1ab1fbf0ef7906c8
-	StreamSocketSetTimestampOrdinal                         uint64 = 0x285d6516c263d839
-	StreamSocketGetTimestampOrdinal                         uint64 = 0x49f2fffbbcc2bd27
-	StreamSocketBindOrdinal                                 uint64 = 0x4bc6400ae92125d
-	StreamSocketConnectOrdinal                              uint64 = 0x5f05f19bfdd38871
-	StreamSocketDisconnectOrdinal                           uint64 = 0x74e63b91f7b29b2
-	StreamSocketGetSockNameOrdinal                          uint64 = 0x475f23f84a1a4f85
-	StreamSocketGetPeerNameOrdinal                          uint64 = 0x1ffecf4bd5b6432e
-	StreamSocketShutdownOrdinal                             uint64 = 0x247f38b6db68c336
-	StreamSocketShutdown2Ordinal                            uint64 = 0x421055d9d50e4f48
-	StreamSocketSetIpTypeOfServiceOrdinal                   uint64 = 0x995c600475b6d46
-	StreamSocketGetIpTypeOfServiceOrdinal                   uint64 = 0x3814a04259f75fcb
-	StreamSocketSetIpTtlOrdinal                             uint64 = 0x29e2424b433ae1ef
-	StreamSocketGetIpTtlOrdinal                             uint64 = 0x47e47fa1f24da471
-	StreamSocketSetIpPacketInfoOrdinal                      uint64 = 0x392d16bee20c0e16
-	StreamSocketGetIpPacketInfoOrdinal                      uint64 = 0x54b505f242280740
-	StreamSocketSetIpReceiveTypeOfServiceOrdinal            uint64 = 0x6c4f6714995f84ef
-	StreamSocketGetIpReceiveTypeOfServiceOrdinal            uint64 = 0x4158ba7dc2795960
-	StreamSocketSetIpMulticastInterfaceOrdinal              uint64 = 0x752fbfa9b12befe
-	StreamSocketGetIpMulticastInterfaceOrdinal              uint64 = 0x320bd14c4df046c4
-	StreamSocketSetIpMulticastTtlOrdinal                    uint64 = 0x63134d53772916a1
-	StreamSocketGetIpMulticastTtlOrdinal                    uint64 = 0x4665cd378f39e1a
-	StreamSocketSetIpMulticastLoopbackOrdinal               uint64 = 0x20c55c11f00943ea
-	StreamSocketGetIpMulticastLoopbackOrdinal               uint64 = 0x3b6b26ff558298f2
-	StreamSocketAddIpMembershipOrdinal                      uint64 = 0x76bc7df115a3b4d0
-	StreamSocketDropIpMembershipOrdinal                     uint64 = 0x2888f3099188d03
-	StreamSocketAddIpv6MembershipOrdinal                    uint64 = 0x7c94727acb4ea4b3
-	StreamSocketDropIpv6MembershipOrdinal                   uint64 = 0x42104c70ccaba304
-	StreamSocketSetIpv6MulticastInterfaceOrdinal            uint64 = 0x135f76db3774ab3b
-	StreamSocketGetIpv6MulticastInterfaceOrdinal            uint64 = 0x1f26fcdd348f1882
-	StreamSocketSetIpv6MulticastHopsOrdinal                 uint64 = 0x25b9cd4d181f82c1
-	StreamSocketGetIpv6MulticastHopsOrdinal                 uint64 = 0x52916948a365012a
-	StreamSocketSetIpv6MulticastLoopbackOrdinal             uint64 = 0x55701c409ff41b40
-	StreamSocketGetIpv6MulticastLoopbackOrdinal             uint64 = 0x4415b701fde319c3
-	StreamSocketSetIpv6OnlyOrdinal                          uint64 = 0x4873f1364758cbba
-	StreamSocketGetIpv6OnlyOrdinal                          uint64 = 0x4aa3340a1a26b89c
-	StreamSocketSetIpv6ReceiveTrafficClassOrdinal           uint64 = 0x58f07c8788d099a0
-	StreamSocketGetIpv6ReceiveTrafficClassOrdinal           uint64 = 0x2e334df1da553ffa
-	StreamSocketSetIpv6TrafficClassOrdinal                  uint64 = 0x6af077800c5a0b4f
-	StreamSocketGetIpv6TrafficClassOrdinal                  uint64 = 0x6baf6eed8fc2f04
-	StreamSocketBaseSocketBindOrdinal                       uint64 = 0xf8457e6b05e15bc
-	StreamSocketBaseSocketConnectOrdinal                    uint64 = 0x17abeee0b9843bb1
-	StreamSocketBaseSocketDisconnectOrdinal                 uint64 = 0x20eaedba2e0f70a4
-	StreamSocketBaseSocketGetSockNameOrdinal                uint64 = 0x41a618ef19a91f9d
-	StreamSocketBaseSocketGetPeerNameOrdinal                uint64 = 0x4009d08a4beb5e95
-	StreamSocketBaseSocketShutdownOrdinal                   uint64 = 0x382080a1d15b2111
-	StreamSocketBaseSocketShutdown2Ordinal                  uint64 = 0x57d3458f9754763b
-	StreamSocketBaseSocketSetIpTypeOfServiceOrdinal         uint64 = 0x559849ba9574834a
-	StreamSocketBaseSocketGetIpTypeOfServiceOrdinal         uint64 = 0x2740d6bfa379deb1
-	StreamSocketBaseSocketSetIpTtlOrdinal                   uint64 = 0x67395f7176d7918e
-	StreamSocketBaseSocketGetIpTtlOrdinal                   uint64 = 0x789d5ddfe26b97ac
-	StreamSocketBaseSocketSetIpPacketInfoOrdinal            uint64 = 0x3e02030a2fd13c03
-	StreamSocketBaseSocketGetIpPacketInfoOrdinal            uint64 = 0x176f008d5a0dab15
-	StreamSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal  uint64 = 0x17148064e563dde5
-	StreamSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal  uint64 = 0x26cc26653b0fa460
-	StreamSocketBaseSocketSetIpMulticastInterfaceOrdinal    uint64 = 0x6566fdb7061bbcf8
-	StreamSocketBaseSocketGetIpMulticastInterfaceOrdinal    uint64 = 0x44415752b16ff024
-	StreamSocketBaseSocketSetIpMulticastTtlOrdinal          uint64 = 0x7d1a477776ba00d3
-	StreamSocketBaseSocketGetIpMulticastTtlOrdinal          uint64 = 0x17cbd4bd9246fc40
-	StreamSocketBaseSocketSetIpMulticastLoopbackOrdinal     uint64 = 0x2a56b32f8f02369
-	StreamSocketBaseSocketGetIpMulticastLoopbackOrdinal     uint64 = 0x27b16d7883c08ca8
-	StreamSocketBaseSocketAddIpMembershipOrdinal            uint64 = 0x39a4eda6580147a0
-	StreamSocketBaseSocketDropIpMembershipOrdinal           uint64 = 0x6d16e8fbaf496254
-	StreamSocketBaseSocketAddIpv6MembershipOrdinal          uint64 = 0x231556bfce3194c1
-	StreamSocketBaseSocketDropIpv6MembershipOrdinal         uint64 = 0x629c12db293444c0
-	StreamSocketBaseSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x5d2a568e67b54234
-	StreamSocketBaseSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x7b8f38fe354f32bc
-	StreamSocketBaseSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x2b2167d12c8a495d
-	StreamSocketBaseSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x51a3c8257b1a2745
-	StreamSocketBaseSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x97706949c4163b7
-	StreamSocketBaseSocketGetIpv6MulticastLoopbackOrdinal   uint64 = 0x78d6544e48794935
-	StreamSocketBaseSocketSetIpv6OnlyOrdinal                uint64 = 0x1d87ce5c02d8bcb2
-	StreamSocketBaseSocketGetIpv6OnlyOrdinal                uint64 = 0x25d6755dbe2e9c7e
-	StreamSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal uint64 = 0x53b93b71c9431fe4
-	StreamSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal uint64 = 0x1c8433af11cd4596
-	StreamSocketBaseSocketSetIpv6TrafficClassOrdinal        uint64 = 0x32da0ca485fad782
-	StreamSocketBaseSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6ca5b9166c8d3cba
-	StreamSocketListenOrdinal                               uint64 = 0x3d0a65ced3d10108
-	StreamSocketAcceptOrdinal                               uint64 = 0x5ab7ad620424c163
-	StreamSocketGetInfoOrdinal                              uint64 = 0x87cfa55d19f878f
-	StreamSocketSetTcpNoDelayOrdinal                        uint64 = 0x5a59b778f7333ada
-	StreamSocketGetTcpNoDelayOrdinal                        uint64 = 0xac219a3218b0799
-	StreamSocketSetTcpMaxSegmentOrdinal                     uint64 = 0xb3d30c498266d18
-	StreamSocketGetTcpMaxSegmentOrdinal                     uint64 = 0x637404d1b4b9982c
-	StreamSocketSetTcpCorkOrdinal                           uint64 = 0x62e26891541143a0
-	StreamSocketGetTcpCorkOrdinal                           uint64 = 0x435bb232e0e74f32
-	StreamSocketSetTcpKeepAliveIdleOrdinal                  uint64 = 0x196d053d8363c42
-	StreamSocketGetTcpKeepAliveIdleOrdinal                  uint64 = 0x35ec58564879dac
-	StreamSocketSetTcpKeepAliveIntervalOrdinal              uint64 = 0x485ffbc2da1243f2
-	StreamSocketGetTcpKeepAliveIntervalOrdinal              uint64 = 0x264eaf46306b284
-	StreamSocketSetTcpKeepAliveCountOrdinal                 uint64 = 0x2ab2e8c111708421
-	StreamSocketGetTcpKeepAliveCountOrdinal                 uint64 = 0x2f176ae271fe7a09
-	StreamSocketSetTcpSynCountOrdinal                       uint64 = 0x4dcd6ab5573c1eb3
-	StreamSocketGetTcpSynCountOrdinal                       uint64 = 0x7d457cba8f5f3ee6
-	StreamSocketSetTcpLingerOrdinal                         uint64 = 0xd5cc1e8654d36e4
-	StreamSocketGetTcpLingerOrdinal                         uint64 = 0xad870d311cf30eb
-	StreamSocketSetTcpDeferAcceptOrdinal                    uint64 = 0x15092f181e57c404
-	StreamSocketGetTcpDeferAcceptOrdinal                    uint64 = 0x64589790842cb7c6
-	StreamSocketSetTcpWindowClampOrdinal                    uint64 = 0x4a26ce07d847f1c6
-	StreamSocketGetTcpWindowClampOrdinal                    uint64 = 0x2df6b636bf0a6a4e
-	StreamSocketGetTcpInfoOrdinal                           uint64 = 0x1ffb123d9f03ead2
-	StreamSocketSetTcpQuickAckOrdinal                       uint64 = 0x6fa811be8fde7457
-	StreamSocketGetTcpQuickAckOrdinal                       uint64 = 0x7356a949bef2df32
-	StreamSocketSetTcpCongestionOrdinal                     uint64 = 0x7924c6eabde7819e
-	StreamSocketGetTcpCongestionOrdinal                     uint64 = 0x11e16397e1b72a47
-	StreamSocketSetTcpUserTimeoutOrdinal                    uint64 = 0x6b459e81c3741a60
-	StreamSocketGetTcpUserTimeoutOrdinal                    uint64 = 0x24bbd5858ad8c380
+	StreamSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
+	StreamSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
+	StreamSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
+	StreamSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
+	StreamSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	StreamSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	StreamSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
+	StreamSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
+	StreamSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
+	StreamSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
+	StreamSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
+	StreamSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
+	StreamSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
+	StreamSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
+	StreamSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
+	StreamSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
+	StreamSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	StreamSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
+	StreamSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
+	StreamSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
+	StreamSocketSetBroadcastOrdinal               uint64 = 0x6023e081ce3cd947
+	StreamSocketGetBroadcastOrdinal               uint64 = 0x68796fc556f9780d
+	StreamSocketSetSendBufferOrdinal              uint64 = 0x756eac32d73a7a70
+	StreamSocketGetSendBufferOrdinal              uint64 = 0x78a52fd9c7b2410b
+	StreamSocketSetReceiveBufferOrdinal           uint64 = 0x6b0cf2f1919c7001
+	StreamSocketGetReceiveBufferOrdinal           uint64 = 0x14c1a4b64f709e5c
+	StreamSocketSetKeepAliveOrdinal               uint64 = 0x572df8f0b920d2c7
+	StreamSocketGetKeepAliveOrdinal               uint64 = 0x2dd29d3215f2c9d2
+	StreamSocketSetOutOfBandInlineOrdinal         uint64 = 0x3ecb49968bee439
+	StreamSocketGetOutOfBandInlineOrdinal         uint64 = 0x348c1ab3aeca1745
+	StreamSocketSetNoCheckOrdinal                 uint64 = 0x6bbf00c53a4c78c2
+	StreamSocketGetNoCheckOrdinal                 uint64 = 0x2cd4249286417694
+	StreamSocketSetLingerOrdinal                  uint64 = 0x45386351246e998e
+	StreamSocketGetLingerOrdinal                  uint64 = 0x48eb20fc5ccb0e45
+	StreamSocketSetReusePortOrdinal               uint64 = 0x24dd3e5cb36d9ccb
+	StreamSocketGetReusePortOrdinal               uint64 = 0x7a112c1ab54ff828
+	StreamSocketGetAcceptConnOrdinal              uint64 = 0x67ce6db6c2ec8966
+	StreamSocketSetBindToDeviceOrdinal            uint64 = 0x2118b483f28aafc4
+	StreamSocketGetBindToDeviceOrdinal            uint64 = 0x1ab1fbf0ef7906c8
+	StreamSocketSetTimestampOrdinal               uint64 = 0x285d6516c263d839
+	StreamSocketGetTimestampOrdinal               uint64 = 0x49f2fffbbcc2bd27
+	StreamSocketSetTimestamp2Ordinal              uint64 = 0x6fbd63e7172dda4c
+	StreamSocketGetTimestamp2Ordinal              uint64 = 0xf26a0612bd4a2d3
+	StreamSocketBindOrdinal                       uint64 = 0x4bc6400ae92125d
+	StreamSocketConnectOrdinal                    uint64 = 0x5f05f19bfdd38871
+	StreamSocketDisconnectOrdinal                 uint64 = 0x74e63b91f7b29b2
+	StreamSocketGetSockNameOrdinal                uint64 = 0x475f23f84a1a4f85
+	StreamSocketGetPeerNameOrdinal                uint64 = 0x1ffecf4bd5b6432e
+	StreamSocketShutdownOrdinal                   uint64 = 0x247f38b6db68c336
+	StreamSocketSetIpTypeOfServiceOrdinal         uint64 = 0x995c600475b6d46
+	StreamSocketGetIpTypeOfServiceOrdinal         uint64 = 0x3814a04259f75fcb
+	StreamSocketSetIpTtlOrdinal                   uint64 = 0x29e2424b433ae1ef
+	StreamSocketGetIpTtlOrdinal                   uint64 = 0x47e47fa1f24da471
+	StreamSocketSetIpPacketInfoOrdinal            uint64 = 0x392d16bee20c0e16
+	StreamSocketGetIpPacketInfoOrdinal            uint64 = 0x54b505f242280740
+	StreamSocketSetIpReceiveTypeOfServiceOrdinal  uint64 = 0x6c4f6714995f84ef
+	StreamSocketGetIpReceiveTypeOfServiceOrdinal  uint64 = 0x4158ba7dc2795960
+	StreamSocketSetIpMulticastInterfaceOrdinal    uint64 = 0x752fbfa9b12befe
+	StreamSocketGetIpMulticastInterfaceOrdinal    uint64 = 0x320bd14c4df046c4
+	StreamSocketSetIpMulticastTtlOrdinal          uint64 = 0x63134d53772916a1
+	StreamSocketGetIpMulticastTtlOrdinal          uint64 = 0x4665cd378f39e1a
+	StreamSocketSetIpMulticastLoopbackOrdinal     uint64 = 0x20c55c11f00943ea
+	StreamSocketGetIpMulticastLoopbackOrdinal     uint64 = 0x3b6b26ff558298f2
+	StreamSocketAddIpMembershipOrdinal            uint64 = 0x76bc7df115a3b4d0
+	StreamSocketDropIpMembershipOrdinal           uint64 = 0x2888f3099188d03
+	StreamSocketAddIpv6MembershipOrdinal          uint64 = 0x7c94727acb4ea4b3
+	StreamSocketDropIpv6MembershipOrdinal         uint64 = 0x42104c70ccaba304
+	StreamSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x135f76db3774ab3b
+	StreamSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x1f26fcdd348f1882
+	StreamSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x25b9cd4d181f82c1
+	StreamSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x52916948a365012a
+	StreamSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x55701c409ff41b40
+	StreamSocketGetIpv6MulticastLoopbackOrdinal   uint64 = 0x4415b701fde319c3
+	StreamSocketSetIpv6OnlyOrdinal                uint64 = 0x4873f1364758cbba
+	StreamSocketGetIpv6OnlyOrdinal                uint64 = 0x4aa3340a1a26b89c
+	StreamSocketSetIpv6ReceiveTrafficClassOrdinal uint64 = 0x58f07c8788d099a0
+	StreamSocketGetIpv6ReceiveTrafficClassOrdinal uint64 = 0x2e334df1da553ffa
+	StreamSocketSetIpv6TrafficClassOrdinal        uint64 = 0x6af077800c5a0b4f
+	StreamSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6baf6eed8fc2f04
+	StreamSocketListenOrdinal                     uint64 = 0x3d0a65ced3d10108
+	StreamSocketAcceptOrdinal                     uint64 = 0x5ab7ad620424c163
+	StreamSocketGetInfoOrdinal                    uint64 = 0x87cfa55d19f878f
+	StreamSocketSetTcpNoDelayOrdinal              uint64 = 0x5a59b778f7333ada
+	StreamSocketGetTcpNoDelayOrdinal              uint64 = 0xac219a3218b0799
+	StreamSocketSetTcpMaxSegmentOrdinal           uint64 = 0xb3d30c498266d18
+	StreamSocketGetTcpMaxSegmentOrdinal           uint64 = 0x637404d1b4b9982c
+	StreamSocketSetTcpCorkOrdinal                 uint64 = 0x62e26891541143a0
+	StreamSocketGetTcpCorkOrdinal                 uint64 = 0x435bb232e0e74f32
+	StreamSocketSetTcpKeepAliveIdleOrdinal        uint64 = 0x196d053d8363c42
+	StreamSocketGetTcpKeepAliveIdleOrdinal        uint64 = 0x35ec58564879dac
+	StreamSocketSetTcpKeepAliveIntervalOrdinal    uint64 = 0x485ffbc2da1243f2
+	StreamSocketGetTcpKeepAliveIntervalOrdinal    uint64 = 0x264eaf46306b284
+	StreamSocketSetTcpKeepAliveCountOrdinal       uint64 = 0x2ab2e8c111708421
+	StreamSocketGetTcpKeepAliveCountOrdinal       uint64 = 0x2f176ae271fe7a09
+	StreamSocketSetTcpSynCountOrdinal             uint64 = 0x4dcd6ab5573c1eb3
+	StreamSocketGetTcpSynCountOrdinal             uint64 = 0x7d457cba8f5f3ee6
+	StreamSocketSetTcpLingerOrdinal               uint64 = 0xd5cc1e8654d36e4
+	StreamSocketGetTcpLingerOrdinal               uint64 = 0xad870d311cf30eb
+	StreamSocketSetTcpDeferAcceptOrdinal          uint64 = 0x15092f181e57c404
+	StreamSocketGetTcpDeferAcceptOrdinal          uint64 = 0x64589790842cb7c6
+	StreamSocketSetTcpWindowClampOrdinal          uint64 = 0x4a26ce07d847f1c6
+	StreamSocketGetTcpWindowClampOrdinal          uint64 = 0x2df6b636bf0a6a4e
+	StreamSocketGetTcpInfoOrdinal                 uint64 = 0x1ffb123d9f03ead2
+	StreamSocketSetTcpQuickAckOrdinal             uint64 = 0x6fa811be8fde7457
+	StreamSocketGetTcpQuickAckOrdinal             uint64 = 0x7356a949bef2df32
+	StreamSocketSetTcpCongestionOrdinal           uint64 = 0x7924c6eabde7819e
+	StreamSocketGetTcpCongestionOrdinal           uint64 = 0x11e16397e1b72a47
+	StreamSocketSetTcpUserTimeoutOrdinal          uint64 = 0x6b459e81c3741a60
+	StreamSocketGetTcpUserTimeoutOrdinal          uint64 = 0x24bbd5858ad8c380
 )
 
 type StreamSocketWithCtxInterface _bindings.ChannelProxy
@@ -24322,6 +19123,24 @@ func (p *StreamSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context) (Bas
 	return resp_.Result, err_
 }
 
+// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *StreamSocketWithCtxInterface) SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error) {
+	req_ := &streamSocketWithCtxSetTimestamp2Request{
+		Value: value,
+	}
+	resp_ := &streamSocketWithCtxSetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+func (p *StreamSocketWithCtxInterface) GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &streamSocketWithCtxGetTimestamp2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetTimestamp2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Sets the local address used for the socket.
 func (p *StreamSocketWithCtxInterface) Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error) {
 	req_ := &streamSocketWithCtxBindRequest{
@@ -24373,15 +19192,6 @@ func (p *StreamSocketWithCtxInterface) Shutdown(ctx_ _bindings.Context, mode Shu
 	}
 	resp_ := &streamSocketWithCtxShutdownResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error) {
-	req_ := &streamSocketWithCtxShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &streamSocketWithCtxShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketShutdown2Ordinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -24660,310 +19470,8 @@ func (p *StreamSocketWithCtxInterface) GetIpv6TrafficClass(ctx_ _bindings.Contex
 	return resp_.Result, err_
 }
 
-func (p *StreamSocketWithCtxInterface) BaseSocketBind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketBindResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketBindRequest{
-		Addr: addr,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketBindResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketBindOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketConnect(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketConnectResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketConnectRequest{
-		Addr: addr,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketConnectResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketConnectOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketDisconnect(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketDisconnectResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketDisconnectResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketDisconnectOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetSockNameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetSockNameOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetPeerNameResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetPeerNameOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketShutdownRequest{
-		Mode: mode,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketShutdownResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketShutdownOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error) {
-	req_ := &streamSocketWithCtxBaseSocketShutdown2Request{
-		Mode: mode,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketShutdown2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketShutdown2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpTtlRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTtlResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpPacketInfo(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpPacketInfoResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpPacketInfoRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpPacketInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpPacketInfoOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpPacketInfo(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpPacketInfoResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpPacketInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpPacketInfoOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpReceiveTypeOfService(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpReceiveTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpMulticastInterface(ctx_ _bindings.Context, iface uint64, address fuchsianet.Ipv4Address) (BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{
-		Iface:   iface,
-		Address: address,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpMulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpMulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpMulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpMulticastTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpMulticastTtlResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpMulticastTtlRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpMulticastTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpMulticastTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpMulticastTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastTtlResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpMulticastTtlResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpMulticastTtlOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpMulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpMulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpMulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpMulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketAddIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketAddIpMembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketAddIpMembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketAddIpMembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketDropIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketDropIpMembershipResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketDropIpMembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketDropIpMembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketDropIpMembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketAddIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketAddIpv6MembershipResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketAddIpv6MembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketAddIpv6MembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketAddIpv6MembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketDropIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketDropIpv6MembershipResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketDropIpv6MembershipRequest{
-		Membership: membership,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketDropIpv6MembershipResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketDropIpv6MembershipOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpv6MulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpv6MulticastInterfaceOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpv6MulticastHopsOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpv6MulticastHops(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpv6MulticastHopsOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpv6MulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpv6MulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpv6MulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpv6MulticastLoopbackOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpv6Only(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6OnlyResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpv6OnlyRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpv6OnlyResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpv6OnlyOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpv6Only(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6OnlyResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpv6OnlyResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpv6OnlyOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpv6ReceiveTrafficClass(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpv6ReceiveTrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketSetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error) {
-	req_ := &streamSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{
-		Value: value,
-	}
-	resp_ := &streamSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketSetIpv6TrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-func (p *StreamSocketWithCtxInterface) BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketBaseSocketGetIpv6TrafficClassOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
-// Begins listening for new incoming connections. At most `backlog` connections will be
-// buffered.
+// Begins listening for new incoming connections. At most `backlog`
+// connections will be buffered.
 func (p *StreamSocketWithCtxInterface) Listen(ctx_ _bindings.Context, backlog int16) (StreamSocketListenResult, error) {
 	req_ := &streamSocketWithCtxListenRequest{
 		Backlog: backlog,
@@ -25235,16 +19743,19 @@ func (p *StreamSocketWithCtxInterface) GetTcpUserTimeout(ctx_ _bindings.Context)
 
 // A stream socket.
 //
-// This type's [`fuchsia.io.Node/Describe`] method returns a socket which is used to transfer data
-// to and from the caller. Signals are used to communicate additional information about the state
-// of the socket such as connectedness and the presence of incoming connections in the case of a
+// This type's [`fuchsia.io.Node/Describe`] method returns a socket which is
+// used to transfer data to and from the caller. Signals are used to
+// communicate additional information about the state of the socket such as
+// connectedness and the presence of incoming connections in the case of a
 // listening socket.
 //
-// All methods on this type are nonblocking; their exact behaviors match their Linux counterparts.
+// All methods on this type are nonblocking; their exact behaviors match their
+// Linux counterparts.
 //
-// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
-// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
-// and clients that couple directly to this protocol will make those changes more difficult.
+// *Warning:* This protocol is not yet ready for direct use by clients.
+// Instead, clients should use the BSD sockets API to interact with sockets.
+// We plan to change this protocol substantially and clients that couple
+// directly to this protocol will make those changes more difficult.
 type StreamSocketWithCtx interface {
 	// This message should never be sent or received.
 	//
@@ -25432,6 +19943,10 @@ type StreamSocketWithCtx interface {
 	SetTimestamp(ctx_ _bindings.Context, value bool) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	SetTimestamp2(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestamp2Result, error)
+	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
+	GetTimestamp2(ctx_ _bindings.Context) (BaseSocketGetTimestamp2Result, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -25444,7 +19959,6 @@ type StreamSocketWithCtx interface {
 	GetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketGetPeerNameResult, error)
 	// Shuts down part of the socket.
 	Shutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdownResult, error)
-	Shutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketShutdown2Result, error)
 	// Set `SOL_IP` -> `IP_TOS`.
 	SetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketSetIpTypeOfServiceResult, error)
 	// Get `SOL_IP` -> `IP_TOS`.
@@ -25505,45 +20019,8 @@ type StreamSocketWithCtx interface {
 	SetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
 	// Get `SOL_IPV6` -> `IPV6_TCLASS`.
 	GetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
-	BaseSocketBind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketBindResult, error)
-	BaseSocketConnect(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBaseSocketConnectResult, error)
-	BaseSocketDisconnect(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketDisconnectResult, error)
-	BaseSocketGetSockName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetSockNameResult, error)
-	BaseSocketGetPeerName(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetPeerNameResult, error)
-	BaseSocketShutdown(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdownResult, error)
-	BaseSocketShutdown2(ctx_ _bindings.Context, mode ShutdownMode) (BaseNetworkSocketBaseSocketShutdown2Result, error)
-	BaseSocketSetIpTypeOfService(ctx_ _bindings.Context, value uint8) (BaseNetworkSocketBaseSocketSetIpTypeOfServiceResult, error)
-	BaseSocketGetIpTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTypeOfServiceResult, error)
-	BaseSocketSetIpTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpTtlResult, error)
-	BaseSocketGetIpTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpTtlResult, error)
-	BaseSocketSetIpPacketInfo(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpPacketInfoResult, error)
-	BaseSocketGetIpPacketInfo(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpPacketInfoResult, error)
-	BaseSocketSetIpReceiveTypeOfService(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpReceiveTypeOfServiceResult, error)
-	BaseSocketGetIpReceiveTypeOfService(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpReceiveTypeOfServiceResult, error)
-	BaseSocketSetIpMulticastInterface(ctx_ _bindings.Context, iface uint64, address fuchsianet.Ipv4Address) (BaseNetworkSocketBaseSocketSetIpMulticastInterfaceResult, error)
-	BaseSocketGetIpMulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastInterfaceResult, error)
-	BaseSocketSetIpMulticastTtl(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpMulticastTtlResult, error)
-	BaseSocketGetIpMulticastTtl(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastTtlResult, error)
-	BaseSocketSetIpMulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpMulticastLoopbackResult, error)
-	BaseSocketGetIpMulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpMulticastLoopbackResult, error)
-	BaseSocketAddIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketAddIpMembershipResult, error)
-	BaseSocketDropIpMembership(ctx_ _bindings.Context, membership IpMulticastMembership) (BaseNetworkSocketBaseSocketDropIpMembershipResult, error)
-	BaseSocketAddIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketAddIpv6MembershipResult, error)
-	BaseSocketDropIpv6Membership(ctx_ _bindings.Context, membership Ipv6MulticastMembership) (BaseNetworkSocketBaseSocketDropIpv6MembershipResult, error)
-	BaseSocketSetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketBaseSocketSetIpv6MulticastInterfaceResult, error)
-	BaseSocketGetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastInterfaceResult, error)
-	BaseSocketSetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6MulticastHopsResult, error)
-	BaseSocketGetIpv6MulticastHops(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastHopsResult, error)
-	BaseSocketSetIpv6MulticastLoopback(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6MulticastLoopbackResult, error)
-	BaseSocketGetIpv6MulticastLoopback(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6MulticastLoopbackResult, error)
-	BaseSocketSetIpv6Only(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6OnlyResult, error)
-	BaseSocketGetIpv6Only(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6OnlyResult, error)
-	BaseSocketSetIpv6ReceiveTrafficClass(ctx_ _bindings.Context, value bool) (BaseNetworkSocketBaseSocketSetIpv6ReceiveTrafficClassResult, error)
-	BaseSocketGetIpv6ReceiveTrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6ReceiveTrafficClassResult, error)
-	BaseSocketSetIpv6TrafficClass(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketBaseSocketSetIpv6TrafficClassResult, error)
-	BaseSocketGetIpv6TrafficClass(ctx_ _bindings.Context) (BaseNetworkSocketBaseSocketGetIpv6TrafficClassResult, error)
-	// Begins listening for new incoming connections. At most `backlog` connections will be
-	// buffered.
+	// Begins listening for new incoming connections. At most `backlog`
+	// connections will be buffered.
 	Listen(ctx_ _bindings.Context, backlog int16) (StreamSocketListenResult, error)
 	// Accepts a buffered incoming connection.
 	Accept(ctx_ _bindings.Context, wantAddr bool) (StreamSocketAcceptResult, error)
@@ -25980,6 +20457,24 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxGetTimestampResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case StreamSocketSetTimestamp2Ordinal:
+		in_ := streamSocketWithCtxSetTimestamp2Request{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetTimestamp2(args_.Ctx, in_.Value)
+		out_ := streamSocketWithCtxSetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetTimestamp2Ordinal:
+		result, err_ := s_.Impl.GetTimestamp2(args_.Ctx)
+		out_ := streamSocketWithCtxGetTimestamp2Response{}
+		out_.Result = result
+		return &out_, true, err_
 	case StreamSocketBindOrdinal:
 		in_ := streamSocketWithCtxBindRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -26032,19 +20527,6 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		}
 		result, err_ := s_.Impl.Shutdown(args_.Ctx, in_.Mode)
 		out_ := streamSocketWithCtxShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketShutdown2Ordinal:
-		in_ := streamSocketWithCtxShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.Shutdown2(args_.Ctx, in_.Mode)
-		out_ := streamSocketWithCtxShutdown2Response{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketSetIpTypeOfServiceOrdinal:
@@ -26331,359 +20813,6 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 	case StreamSocketGetIpv6TrafficClassOrdinal:
 		result, err_ := s_.Impl.GetIpv6TrafficClass(args_.Ctx)
 		out_ := streamSocketWithCtxGetIpv6TrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketBindOrdinal:
-		in_ := streamSocketWithCtxBaseSocketBindRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketBind(args_.Ctx, in_.Addr)
-		out_ := streamSocketWithCtxBaseSocketBindResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketConnectOrdinal:
-		in_ := streamSocketWithCtxBaseSocketConnectRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketConnect(args_.Ctx, in_.Addr)
-		out_ := streamSocketWithCtxBaseSocketConnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketDisconnectOrdinal:
-		result, err_ := s_.Impl.BaseSocketDisconnect(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketDisconnectResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetSockNameOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetSockName(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetSockNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetPeerNameOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetPeerName(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetPeerNameResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketShutdownOrdinal:
-		in_ := streamSocketWithCtxBaseSocketShutdownRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown(args_.Ctx, in_.Mode)
-		out_ := streamSocketWithCtxBaseSocketShutdownResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketShutdown2Ordinal:
-		in_ := streamSocketWithCtxBaseSocketShutdown2Request{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketShutdown2(args_.Ctx, in_.Mode)
-		out_ := streamSocketWithCtxBaseSocketShutdown2Response{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpTypeOfServiceOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpTypeOfServiceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpTypeOfService(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpTypeOfServiceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpTypeOfService(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpTtlOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpTtlRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpTtl(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpTtlOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpTtl(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpPacketInfoOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpPacketInfoRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpPacketInfo(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpPacketInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpPacketInfoOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpPacketInfo(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpPacketInfoResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpReceiveTypeOfServiceOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpReceiveTypeOfService(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpReceiveTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpReceiveTypeOfServiceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpReceiveTypeOfService(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpReceiveTypeOfServiceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpMulticastInterfaceOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpMulticastInterfaceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastInterface(args_.Ctx, in_.Iface, in_.Address)
-		out_ := streamSocketWithCtxBaseSocketSetIpMulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpMulticastInterfaceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastInterface(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpMulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpMulticastTtlOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpMulticastTtlRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastTtl(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpMulticastTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpMulticastTtlOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastTtl(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpMulticastTtlResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpMulticastLoopbackOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpMulticastLoopbackRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpMulticastLoopback(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpMulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpMulticastLoopbackOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpMulticastLoopback(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpMulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketAddIpMembershipOrdinal:
-		in_ := streamSocketWithCtxBaseSocketAddIpMembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketAddIpMembership(args_.Ctx, in_.Membership)
-		out_ := streamSocketWithCtxBaseSocketAddIpMembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketDropIpMembershipOrdinal:
-		in_ := streamSocketWithCtxBaseSocketDropIpMembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketDropIpMembership(args_.Ctx, in_.Membership)
-		out_ := streamSocketWithCtxBaseSocketDropIpMembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketAddIpv6MembershipOrdinal:
-		in_ := streamSocketWithCtxBaseSocketAddIpv6MembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketAddIpv6Membership(args_.Ctx, in_.Membership)
-		out_ := streamSocketWithCtxBaseSocketAddIpv6MembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketDropIpv6MembershipOrdinal:
-		in_ := streamSocketWithCtxBaseSocketDropIpv6MembershipRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketDropIpv6Membership(args_.Ctx, in_.Membership)
-		out_ := streamSocketWithCtxBaseSocketDropIpv6MembershipResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpv6MulticastInterfaceOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastInterface(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpv6MulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpv6MulticastInterfaceOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastInterface(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpv6MulticastInterfaceResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpv6MulticastHopsOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpv6MulticastHopsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastHops(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpv6MulticastHopsResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpv6MulticastHopsOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastHops(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpv6MulticastHopsResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpv6MulticastLoopbackOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6MulticastLoopback(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpv6MulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpv6MulticastLoopbackOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6MulticastLoopback(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpv6MulticastLoopbackResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpv6OnlyOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpv6OnlyRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6Only(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpv6OnlyResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpv6OnlyOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6Only(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpv6OnlyResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpv6ReceiveTrafficClassOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6ReceiveTrafficClass(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpv6ReceiveTrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpv6ReceiveTrafficClassOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6ReceiveTrafficClass(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpv6ReceiveTrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketSetIpv6TrafficClassOrdinal:
-		in_ := streamSocketWithCtxBaseSocketSetIpv6TrafficClassRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.BaseSocketSetIpv6TrafficClass(args_.Ctx, in_.Value)
-		out_ := streamSocketWithCtxBaseSocketSetIpv6TrafficClassResponse{}
-		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketBaseSocketGetIpv6TrafficClassOrdinal:
-		result, err_ := s_.Impl.BaseSocketGetIpv6TrafficClass(args_.Ctx)
-		out_ := streamSocketWithCtxBaseSocketGetIpv6TrafficClassResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketListenOrdinal:
@@ -27009,8 +21138,8 @@ func (p *ProviderWithCtxInterface) DatagramSocket(ctx_ _bindings.Context, domain
 	return resp_.Result, err_
 }
 
-// Looks up an interface by its index and returns its name. Returns `ZX_ERR_NOT_FOUND` if the
-// specified index doesn't exist.
+// Looks up an interface by its index and returns its name. Returns
+// `ZX_ERR_NOT_FOUND` if the specified index doesn't exist.
 func (p *ProviderWithCtxInterface) InterfaceIndexToName(ctx_ _bindings.Context, index uint64) (ProviderInterfaceIndexToNameResult, error) {
 	req_ := &providerWithCtxInterfaceIndexToNameRequest{
 		Index: index,
@@ -27020,8 +21149,8 @@ func (p *ProviderWithCtxInterface) InterfaceIndexToName(ctx_ _bindings.Context, 
 	return resp_.Result, err_
 }
 
-// Looks up an interface by its name and returns its index. Returns `ZX_ERR_NOT_FOUND` if the
-// specified name doesn't exist.
+// Looks up an interface by its name and returns its index. Returns
+// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 func (p *ProviderWithCtxInterface) InterfaceNameToIndex(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToIndexResult, error) {
 	req_ := &providerWithCtxInterfaceNameToIndexRequest{
 		Name: name,
@@ -27031,8 +21160,8 @@ func (p *ProviderWithCtxInterface) InterfaceNameToIndex(ctx_ _bindings.Context, 
 	return resp_.Result, err_
 }
 
-// Looks up an interface by its name and returns its flags. Returns `ZX_ERR_NOT_FOUND` if the
-// specified name doesn't exist.
+// Looks up an interface by its name and returns its flags. Returns
+// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 func (p *ProviderWithCtxInterface) InterfaceNameToFlags(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToFlagsResult, error) {
 	req_ := &providerWithCtxInterfaceNameToFlagsRequest{
 		Name: name,
@@ -27053,22 +21182,23 @@ func (p *ProviderWithCtxInterface) GetInterfaceAddresses(ctx_ _bindings.Context)
 
 // Provider implements the POSIX sockets API.
 //
-// *Warning:* This protocol is not yet ready for direct use by clients. Instead, clients should
-// use the BSD sockets API to interact with sockets. We plan to change this protocol substantially
-// and clients that couple directly to this protocol will make those changes more difficult.
+// *Warning:* This protocol is not yet ready for direct use by clients.
+// Instead, clients should use the BSD sockets API to interact with sockets.
+// We plan to change this protocol substantially and clients that couple
+// directly to this protocol will make those changes more difficult.
 type ProviderWithCtx interface {
 	// Requests a stream socket with the specified parameters.
 	StreamSocket(ctx_ _bindings.Context, domain Domain, proto StreamSocketProtocol) (ProviderStreamSocketResult, error)
 	// Requests a datagram socket with the specified parameters.
 	DatagramSocket(ctx_ _bindings.Context, domain Domain, proto DatagramSocketProtocol) (ProviderDatagramSocketResult, error)
-	// Looks up an interface by its index and returns its name. Returns `ZX_ERR_NOT_FOUND` if the
-	// specified index doesn't exist.
+	// Looks up an interface by its index and returns its name. Returns
+	// `ZX_ERR_NOT_FOUND` if the specified index doesn't exist.
 	InterfaceIndexToName(ctx_ _bindings.Context, index uint64) (ProviderInterfaceIndexToNameResult, error)
-	// Looks up an interface by its name and returns its index. Returns `ZX_ERR_NOT_FOUND` if the
-	// specified name doesn't exist.
+	// Looks up an interface by its name and returns its index. Returns
+	// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 	InterfaceNameToIndex(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToIndexResult, error)
-	// Looks up an interface by its name and returns its flags. Returns `ZX_ERR_NOT_FOUND` if the
-	// specified name doesn't exist.
+	// Looks up an interface by its name and returns its flags. Returns
+	// `ZX_ERR_NOT_FOUND` if the specified name doesn't exist.
 	InterfaceNameToFlags(ctx_ _bindings.Context, name string) (ProviderInterfaceNameToFlagsResult, error)
 	// Requests a list of [`fuchsia.posix.socket.InterfaceAddresses`]
 	// describing the network interfaces on the system.

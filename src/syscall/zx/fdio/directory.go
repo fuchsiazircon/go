@@ -151,11 +151,11 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 			if err != nil {
 				return err
 			}
-			status, err := olddir.directoryInterface().Rename2(
+			status, err := olddir.directoryInterface().Rename(
 				context.Background(), oldname, zx.Event(token), newname)
 			if err != nil {
 				return err
-			} else if status.Which() == io.DirectoryRename2ResultErr {
+			} else if status.Which() == io.DirectoryRenameResultErr {
 				return zxStatusToError(status.Err, nil, "io.directory.Rename")
 			}
 			return nil

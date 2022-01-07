@@ -564,9 +564,8 @@ func (x Errno) IsUnknown() bool {
 		return false
 	case 133:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x Errno) String() string {
