@@ -76,8 +76,7 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeWithCtxInterface) (result FDIO
 	case io.NodeInfoFile:
 		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), info.File.Event)
 	case io.NodeInfoDevice:
-		// TODO(35068): Figure out the correct representation of info.Device.Event.
-		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), zx.Event(info.Device.Event))
+		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), zx.Event(0))
 	case io.NodeInfoDirectory:
 		result = NewDirectoryWithCtx((*io.DirectoryWithCtxInterface)(node))
 	case io.NodeInfoPipe:

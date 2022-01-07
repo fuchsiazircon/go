@@ -7,6 +7,7 @@
 package network
 
 import (
+	_strings "strings"
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 	fuchsianet "syscall/zx/net"
@@ -71,9 +72,8 @@ func (x FrameType) IsUnknown() bool {
 		return false
 	case 3:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x FrameType) String() string {
@@ -113,9 +113,8 @@ func (x InfoType) IsUnknown() bool {
 	switch x {
 	case 0:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x InfoType) String() string {
@@ -172,9 +171,8 @@ func (x RxAcceleration) IsUnknown() bool {
 		return false
 	case 3:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x RxAcceleration) String() string {
@@ -241,9 +239,8 @@ func (x TxAcceleration) IsUnknown() bool {
 		return false
 	case 3:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x TxAcceleration) String() string {
@@ -299,9 +296,8 @@ func (x MacFilterMode) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x MacFilterMode) String() string {
@@ -363,9 +359,8 @@ func (x DeviceClass) IsUnknown() bool {
 		return false
 	case 5:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x DeviceClass) String() string {
@@ -431,19 +426,41 @@ func (x EthernetFeatures) ClearBits(mask EthernetFeatures) EthernetFeatures {
 }
 
 func (x EthernetFeatures) String() string {
-	switch x {
-	case 1:
-		return "Raw"
-	case 2:
-		return "EthernetIi"
-	case 4:
-		return "E8021Q"
-	case 8:
-		return "E8021QInQ"
-	case 16:
-		return "E8023LlcSnap"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Raw")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("EthernetIi")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("E8021Q")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("E8021QInQ")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("E8023LlcSnap")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = RxFlags(0)
@@ -507,47 +524,125 @@ func (x RxFlags) ClearBits(mask RxFlags) RxFlags {
 }
 
 func (x RxFlags) String() string {
-	switch x {
-	case 1:
-		return "RxAccel0"
-	case 2:
-		return "RxAccel1"
-	case 4:
-		return "RxAccel2"
-	case 8:
-		return "RxAccel3"
-	case 16:
-		return "RxAccel4"
-	case 32:
-		return "RxAccel5"
-	case 64:
-		return "RxAccel6"
-	case 128:
-		return "RxAccel7"
-	case 256:
-		return "RxAccel8"
-	case 512:
-		return "RxAccel9"
-	case 1024:
-		return "RxAccel10"
-	case 2048:
-		return "RxAccel11"
-	case 4096:
-		return "RxAccel12"
-	case 8192:
-		return "RxAccel13"
-	case 16384:
-		return "RxAccel14"
-	case 32768:
-		return "RxAccel15"
-	case 536870912:
-		return "RxOverrun"
-	case 1073741824:
-		return "RxValidationError"
-	case 2147483648:
-		return "RxEchoedTx"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel0")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel1")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel2")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel3")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel4")
+	}
+	if 32&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel5")
+	}
+	if 64&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel6")
+	}
+	if 128&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel7")
+	}
+	if 256&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel8")
+	}
+	if 512&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel9")
+	}
+	if 1024&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel10")
+	}
+	if 2048&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel11")
+	}
+	if 4096&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel12")
+	}
+	if 8192&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel13")
+	}
+	if 16384&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel14")
+	}
+	if 32768&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxAccel15")
+	}
+	if 536870912&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxOverrun")
+	}
+	if 1073741824&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxValidationError")
+	}
+	if 2147483648&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RxEchoedTx")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = TxFlags(0)
@@ -608,41 +703,107 @@ func (x TxFlags) ClearBits(mask TxFlags) TxFlags {
 }
 
 func (x TxFlags) String() string {
-	switch x {
-	case 1:
-		return "TxAccel0"
-	case 2:
-		return "TxAccel1"
-	case 4:
-		return "TxAccel2"
-	case 8:
-		return "TxAccel3"
-	case 16:
-		return "TxAccel4"
-	case 32:
-		return "TxAccel5"
-	case 64:
-		return "TxAccel6"
-	case 128:
-		return "TxAccel7"
-	case 256:
-		return "TxAccel8"
-	case 512:
-		return "TxAccel9"
-	case 1024:
-		return "TxAccel10"
-	case 2048:
-		return "TxAccel11"
-	case 4096:
-		return "TxAccel12"
-	case 8192:
-		return "TxAccel13"
-	case 16384:
-		return "TxAccel14"
-	case 32768:
-		return "TxAccel15"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel0")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel1")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel2")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel3")
+	}
+	if 16&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel4")
+	}
+	if 32&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel5")
+	}
+	if 64&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel6")
+	}
+	if 128&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel7")
+	}
+	if 256&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel8")
+	}
+	if 512&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel9")
+	}
+	if 1024&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel10")
+	}
+	if 2048&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel11")
+	}
+	if 4096&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel12")
+	}
+	if 8192&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel13")
+	}
+	if 16384&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel14")
+	}
+	if 32768&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxAccel15")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = TxReturnFlags(0)
@@ -691,17 +852,35 @@ func (x TxReturnFlags) ClearBits(mask TxReturnFlags) TxReturnFlags {
 }
 
 func (x TxReturnFlags) String() string {
-	switch x {
-	case 1:
-		return "TxRetNotSupported"
-	case 2:
-		return "TxRetOutOfResources"
-	case 4:
-		return "TxRetNotAvailable"
-	case 2147483648:
-		return "TxRetError"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxRetNotSupported")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxRetOutOfResources")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxRetNotAvailable")
+	}
+	if 2147483648&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("TxRetError")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = StatusFlags(0)
@@ -745,11 +924,17 @@ func (x StatusFlags) ClearBits(mask StatusFlags) StatusFlags {
 }
 
 func (x StatusFlags) String() string {
-	switch x {
-	case 1:
-		return "Online"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Online")
 	}
-	return "Unknown"
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = SessionFlags(0)
@@ -795,15 +980,29 @@ func (x SessionFlags) ClearBits(mask SessionFlags) SessionFlags {
 }
 
 func (x SessionFlags) String() string {
-	switch x {
-	case 1:
-		return "Primary"
-	case 2:
-		return "ListenTx"
-	case 4:
-		return "ReportInvalidRx"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Primary")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ListenTx")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ReportInvalidRx")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 type DeviceOpenSessionResponse struct {
@@ -855,6 +1054,24 @@ var _mFrameTypeSupport = _bindings.CreateLazyMarshaler(FrameTypeSupport{})
 
 func (msg *FrameTypeSupport) Marshaler() _bindings.Marshaler {
 	return _mFrameTypeSupport
+}
+
+// A device port identifier.
+type PortId struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"1" fidl_size_v2:"2" fidl_alignment_v2:"1"`
+	// The base identifier for the port.
+	//
+	// Generally identifies a port instance in hardware.
+	Base uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// An implementation-defined identifier that is guaranteed to change on
+	// every instantiation of the identified port.
+	Salt uint8 `fidl_offset_v1:"1" fidl_offset_v2:"1"`
+}
+
+var _mPortId = _bindings.CreateLazyMarshaler(PortId{})
+
+func (msg *PortId) Marshaler() _bindings.Marshaler {
+	return _mPortId
 }
 
 type SessionAttachResponse struct {
@@ -934,7 +1151,7 @@ func (msg *deviceWithCtxOpenSessionResponse) Marshaler() _bindings.Marshaler {
 
 type deviceWithCtxGetPortRequest struct {
 	_    struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Id   uint8                       `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Id   PortId                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Port PortWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -953,6 +1170,17 @@ var _mdeviceWithCtxGetPortWatcherRequest = _bindings.CreateLazyMarshaler(deviceW
 
 func (msg *deviceWithCtxGetPortWatcherRequest) Marshaler() _bindings.Marshaler {
 	return _mdeviceWithCtxGetPortWatcherRequest
+}
+
+type deviceWithCtxCloneRequest struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Device DeviceWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mdeviceWithCtxCloneRequest = _bindings.CreateLazyMarshaler(deviceWithCtxCloneRequest{})
+
+func (msg *deviceWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mdeviceWithCtxCloneRequest
 }
 
 type portWatcherWithCtxWatchResponse struct {
@@ -1110,9 +1338,31 @@ func (msg *portWithCtxGetMacRequest) Marshaler() _bindings.Marshaler {
 	return _mportWithCtxGetMacRequest
 }
 
+type portWithCtxGetDeviceRequest struct {
+	_      struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Device DeviceWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mportWithCtxGetDeviceRequest = _bindings.CreateLazyMarshaler(portWithCtxGetDeviceRequest{})
+
+func (msg *portWithCtxGetDeviceRequest) Marshaler() _bindings.Marshaler {
+	return _mportWithCtxGetDeviceRequest
+}
+
+type portWithCtxCloneRequest struct {
+	_    struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Port PortWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mportWithCtxCloneRequest = _bindings.CreateLazyMarshaler(portWithCtxCloneRequest{})
+
+func (msg *portWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mportWithCtxCloneRequest
+}
+
 type sessionWithCtxAttachRequest struct {
 	_        struct{}    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	Port     uint8       `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Port     PortId      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	RxFrames []FrameType `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"4"`
 }
 
@@ -1135,7 +1385,7 @@ func (msg *sessionWithCtxAttachResponse) Marshaler() _bindings.Marshaler {
 
 type sessionWithCtxDetachRequest struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Port uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Port PortId   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _msessionWithCtxDetachRequest = _bindings.CreateLazyMarshaler(sessionWithCtxDetachRequest{})
@@ -1224,11 +1474,11 @@ const (
 type DevicePortEvent struct {
 	I_devicePortEventTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	// Port existed when watcher was created.
-	Existing uint8 `fidl_ordinal:"1"`
+	Existing PortId `fidl_ordinal:"1"`
 	// New port was added to device.
-	Added uint8 `fidl_ordinal:"2"`
+	Added PortId `fidl_ordinal:"2"`
 	// Port was removed from the device.
-	Removed uint8 `fidl_ordinal:"3"`
+	Removed PortId `fidl_ordinal:"3"`
 	// Exhausted list of existing ports.
 	Idle Empty `fidl_ordinal:"4"`
 }
@@ -1236,13 +1486,13 @@ type DevicePortEvent struct {
 func (_m *DevicePortEvent) reset() {
 	switch _m.I_devicePortEventTag {
 	case 1:
-		var _zeroed uint8
+		var _zeroed PortId
 		_m.Existing = _zeroed
 	case 2:
-		var _zeroed uint8
+		var _zeroed PortId
 		_m.Added = _zeroed
 	case 3:
-		var _zeroed uint8
+		var _zeroed PortId
 		_m.Removed = _zeroed
 	case 4:
 		var _zeroed Empty
@@ -1258,37 +1508,37 @@ func (_m *DevicePortEvent) Ordinal() uint64 {
 	return uint64(_m.I_devicePortEventTag)
 }
 
-func (_m *DevicePortEvent) SetExisting(existing uint8) {
+func (_m *DevicePortEvent) SetExisting(existing PortId) {
 	_m.reset()
 	_m.I_devicePortEventTag = DevicePortEventExisting
 	_m.Existing = existing
 }
 
-func DevicePortEventWithExisting(existing uint8) DevicePortEvent {
+func DevicePortEventWithExisting(existing PortId) DevicePortEvent {
 	var _u DevicePortEvent
 	_u.SetExisting(existing)
 	return _u
 }
 
-func (_m *DevicePortEvent) SetAdded(added uint8) {
+func (_m *DevicePortEvent) SetAdded(added PortId) {
 	_m.reset()
 	_m.I_devicePortEventTag = DevicePortEventAdded
 	_m.Added = added
 }
 
-func DevicePortEventWithAdded(added uint8) DevicePortEvent {
+func DevicePortEventWithAdded(added PortId) DevicePortEvent {
 	var _u DevicePortEvent
 	_u.SetAdded(added)
 	return _u
 }
 
-func (_m *DevicePortEvent) SetRemoved(removed uint8) {
+func (_m *DevicePortEvent) SetRemoved(removed PortId) {
 	_m.reset()
 	_m.I_devicePortEventTag = DevicePortEventRemoved
 	_m.Removed = removed
 }
 
-func DevicePortEventWithRemoved(removed uint8) DevicePortEvent {
+func DevicePortEventWithRemoved(removed PortId) DevicePortEvent {
 	var _u DevicePortEvent
 	_u.SetRemoved(removed)
 	return _u
@@ -1452,7 +1702,9 @@ type DeviceInfo struct {
 	// reported. Required.
 	BufferAlignment        uint32 `fidl_ordinal:"5"`
 	BufferAlignmentPresent bool
-	// Maximum supported length of buffers in the data VMO, in bytes. Required.
+	// Maximum supported length of buffers in the data VMO, in bytes.
+	//
+	// Absent if no maximum buffer length is defined. Must be nonzero.
 	MaxBufferLength        uint32 `fidl_ordinal:"6"`
 	MaxBufferLengthPresent bool
 	// The minimum rx buffer length required for device. Required.
@@ -1894,7 +2146,7 @@ type PortInfo struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Port's identifier. Required.
-	Id        uint8 `fidl_ordinal:"1"`
+	Id        PortId `fidl_ordinal:"1"`
 	IdPresent bool
 	// Port's class. Required.
 	Class        DeviceClass `fidl_ordinal:"2"`
@@ -1920,16 +2172,16 @@ type PortInfo struct {
 	TxTypesPresent bool
 }
 
-func (u *PortInfo) SetId(id uint8) {
+func (u *PortInfo) SetId(id PortId) {
 	u.Id = id
 	u.IdPresent = true
 }
 
-func (u *PortInfo) GetId() uint8 {
+func (u *PortInfo) GetId() PortId {
 	return u.Id
 }
 
-func (u *PortInfo) GetIdWithDefault(_default uint8) uint8 {
+func (u *PortInfo) GetIdWithDefault(_default PortId) PortId {
 	if !u.HasId() {
 		return _default
 	}
@@ -2221,6 +2473,7 @@ const (
 	DeviceOpenSessionOrdinal    uint64 = 0x25940b82146dcf67
 	DeviceGetPortOrdinal        uint64 = 0x340a852c955ba2a6
 	DeviceGetPortWatcherOrdinal uint64 = 0x104f43c937c39f0c
+	DeviceCloneOrdinal          uint64 = 0x5882ea09b3809af4
 )
 
 type DeviceWithCtxInterface _bindings.ChannelProxy
@@ -2247,6 +2500,8 @@ func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (DeviceInfo, er
 // frame types or descriptors set up.
 // * error `ZX_ERR_INVALID_ARGS` if `session_info` is missing fields or
 // contains invalid information.
+// * error `ZX_ERR_INTERNAL` if the data VMO is rejected by the underlying
+// device.
 func (p *DeviceWithCtxInterface) OpenSession(ctx_ _bindings.Context, sessionName string, sessionInfo SessionInfo) (DeviceOpenSessionResult, error) {
 	req_ := &deviceWithCtxOpenSessionRequest{
 		SessionName: sessionName,
@@ -2264,7 +2519,7 @@ func (p *DeviceWithCtxInterface) OpenSession(ctx_ _bindings.Context, sessionName
 //
 // `port` is closed with a `ZX_ERR_NOT_FOUND` epitaph if no port with `id`
 // exists.
-func (p *DeviceWithCtxInterface) GetPort(ctx_ _bindings.Context, id uint8, port PortWithCtxInterfaceRequest) error {
+func (p *DeviceWithCtxInterface) GetPort(ctx_ _bindings.Context, id PortId, port PortWithCtxInterfaceRequest) error {
 	req_ := &deviceWithCtxGetPortRequest{
 		Id:   id,
 		Port: port,
@@ -2281,6 +2536,17 @@ func (p *DeviceWithCtxInterface) GetPortWatcher(ctx_ _bindings.Context, watcher 
 		Watcher: watcher,
 	}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DeviceGetPortWatcherOrdinal, req_)
+	return err_
+}
+
+// Establishes a new connection to this device.
+//
+// + request `device` the server end for the new connection.
+func (p *DeviceWithCtxInterface) Clone(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error {
+	req_ := &deviceWithCtxCloneRequest{
+		Device: device,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DeviceCloneOrdinal, req_)
 	return err_
 }
 
@@ -2302,6 +2568,8 @@ type DeviceWithCtx interface {
 	// frame types or descriptors set up.
 	// * error `ZX_ERR_INVALID_ARGS` if `session_info` is missing fields or
 	// contains invalid information.
+	// * error `ZX_ERR_INTERNAL` if the data VMO is rejected by the underlying
+	// device.
 	OpenSession(ctx_ _bindings.Context, sessionName string, sessionInfo SessionInfo) (DeviceOpenSessionResult, error)
 	// Connects to a port the given `id`.
 	//
@@ -2310,11 +2578,15 @@ type DeviceWithCtx interface {
 	//
 	// `port` is closed with a `ZX_ERR_NOT_FOUND` epitaph if no port with `id`
 	// exists.
-	GetPort(ctx_ _bindings.Context, id uint8, port PortWithCtxInterfaceRequest) error
+	GetPort(ctx_ _bindings.Context, id PortId, port PortWithCtxInterfaceRequest) error
 	// Connects a [`PortWatcher`] to this device.
 	//
 	// + request `watcher` server end of watcher channel.
 	GetPortWatcher(ctx_ _bindings.Context, watcher PortWatcherWithCtxInterfaceRequest) error
+	// Establishes a new connection to this device.
+	//
+	// + request `device` the server end for the new connection.
+	Clone(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error
 }
 
 type DeviceWithCtxTransitionalBase struct{}
@@ -2371,6 +2643,17 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 			return nil, false, err_
 		}
 		err_ := s_.Impl.GetPortWatcher(args_.Ctx, in_.Watcher)
+		return nil, false, err_
+	case DeviceCloneOrdinal:
+		in_ := deviceWithCtxCloneRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(args_.Ctx, in_.Device)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -2779,6 +3062,8 @@ const (
 	PortGetStatusOrdinal        uint64 = 0x4235650aacca60b2
 	PortGetStatusWatcherOrdinal uint64 = 0x65511ab81c1bd8d4
 	PortGetMacOrdinal           uint64 = 0x2c6ec2988aefc0f6
+	PortGetDeviceOrdinal        uint64 = 0x7de34747235d2d80
+	PortCloneOrdinal            uint64 = 0x4e4764150b4942d3
 )
 
 type PortWithCtxInterface _bindings.ChannelProxy
@@ -2835,6 +3120,28 @@ func (p *PortWithCtxInterface) GetMac(ctx_ _bindings.Context, mac MacAddressingW
 	return err_
 }
 
+// Connects to the [`Device`] this port belongs to.
+//
+// + request `device` grants access to the parent device.
+func (p *PortWithCtxInterface) GetDevice(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error {
+	req_ := &portWithCtxGetDeviceRequest{
+		Device: device,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(PortGetDeviceOrdinal, req_)
+	return err_
+}
+
+// Establishes a new connection to this port.
+//
+// + request `port` the server end for the new connection.
+func (p *PortWithCtxInterface) Clone(ctx_ _bindings.Context, port PortWithCtxInterfaceRequest) error {
+	req_ := &portWithCtxCloneRequest{
+		Port: port,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(PortCloneOrdinal, req_)
+	return err_
+}
+
 // A logical port belonging to a [`Device`].
 type PortWithCtx interface {
 	// Obtain information about port.
@@ -2862,6 +3169,14 @@ type PortWithCtx interface {
 	// + request `mac` mac handle. Closed with `ZX_ERR_NOT_SUPPORTED` if this
 	// port does not support mac addressing.
 	GetMac(ctx_ _bindings.Context, mac MacAddressingWithCtxInterfaceRequest) error
+	// Connects to the [`Device`] this port belongs to.
+	//
+	// + request `device` grants access to the parent device.
+	GetDevice(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error
+	// Establishes a new connection to this port.
+	//
+	// + request `port` the server end for the new connection.
+	Clone(ctx_ _bindings.Context, port PortWithCtxInterfaceRequest) error
 }
 
 type PortWithCtxTransitionalBase struct{}
@@ -2911,6 +3226,28 @@ func (s_ *PortWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.GetMac(args_.Ctx, in_.Mac)
 		return nil, false, err_
+	case PortGetDeviceOrdinal:
+		in_ := portWithCtxGetDeviceRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.GetDevice(args_.Ctx, in_.Device)
+		return nil, false, err_
+	case PortCloneOrdinal:
+		in_ := portWithCtxCloneRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Clone(args_.Ctx, in_.Port)
+		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -2936,7 +3273,7 @@ type SessionWithCtxInterface _bindings.ChannelProxy
 // * error `ZX_ERR_INVALID_ARGS` if `rx_frames` is not a subset of the
 // port's supported frames.
 // * error `ZX_ERR_ALREADY_BOUND` if `port` is already attached.
-func (p *SessionWithCtxInterface) Attach(ctx_ _bindings.Context, port uint8, rxFrames []FrameType) (SessionAttachResult, error) {
+func (p *SessionWithCtxInterface) Attach(ctx_ _bindings.Context, port PortId, rxFrames []FrameType) (SessionAttachResult, error) {
 	req_ := &sessionWithCtxAttachRequest{
 		Port:     port,
 		RxFrames: rxFrames,
@@ -2956,7 +3293,7 @@ func (p *SessionWithCtxInterface) Attach(ctx_ _bindings.Context, port uint8, rxF
 // + request `port` port to subscribe to.
 // * error `ZX_ERR_NOT_FOUND` if the session is not currently attached to
 // the port.
-func (p *SessionWithCtxInterface) Detach(ctx_ _bindings.Context, port uint8) (SessionDetachResult, error) {
+func (p *SessionWithCtxInterface) Detach(ctx_ _bindings.Context, port PortId) (SessionDetachResult, error) {
 	req_ := &sessionWithCtxDetachRequest{
 		Port: port,
 	}
@@ -3016,7 +3353,7 @@ type SessionWithCtx interface {
 	// * error `ZX_ERR_INVALID_ARGS` if `rx_frames` is not a subset of the
 	// port's supported frames.
 	// * error `ZX_ERR_ALREADY_BOUND` if `port` is already attached.
-	Attach(ctx_ _bindings.Context, port uint8, rxFrames []FrameType) (SessionAttachResult, error)
+	Attach(ctx_ _bindings.Context, port PortId, rxFrames []FrameType) (SessionAttachResult, error)
 	// Detaches the session from `port`.
 	//
 	// Once detached, the session stops receiving frames from `port`. Frames
@@ -3027,7 +3364,7 @@ type SessionWithCtx interface {
 	// + request `port` port to subscribe to.
 	// * error `ZX_ERR_NOT_FOUND` if the session is not currently attached to
 	// the port.
-	Detach(ctx_ _bindings.Context, port uint8) (SessionDetachResult, error)
+	Detach(ctx_ _bindings.Context, port PortId) (SessionDetachResult, error)
 	// Cleanly closes a session.
 	//
 	// This will cause the session to send a `ZX_ERR_CANCELLED` epitaph and

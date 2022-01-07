@@ -29,8 +29,6 @@ const (
 	// the actual name of the logging component. If that name is unavailable, `LogSink`
 	// implementations should replace this value with `UNKNOWN`.
 	ComponentNamePlaceholderTag string = "COMPONENT_NAME"
-	// Max number of LogInterestSelectors that can be specified via a listener.
-	MaxLogSelectors uint8 = 5
 	// Max tags that will be attached to a LogMessage.
 	MaxTagsPerLogMessage uint8 = 5
 	// Max byte size for message payload.
@@ -114,9 +112,8 @@ func (x LogLevelFilter) IsUnknown() bool {
 		return false
 	case 127:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x LogLevelFilter) String() string {
@@ -176,20 +173,6 @@ func (msg *LogFilterOptions) Marshaler() _bindings.Marshaler {
 	return _mLogFilterOptions
 }
 
-// Conveyance to couple a specified Interest with its designated target,
-// specified via a ComponentSelector.
-type LogInterestSelector struct {
-	_        struct{}                             `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Selector fuchsiadiagnostics.ComponentSelector `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Interest fuchsiadiagnostics.Interest          `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-}
-
-var _mLogInterestSelector = _bindings.CreateLazyMarshaler(LogInterestSelector{})
-
-func (msg *LogInterestSelector) Marshaler() _bindings.Marshaler {
-	return _mLogInterestSelector
-}
-
 type LogMessage struct {
 	_   struct{} `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	Pid uint64   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -236,10 +219,10 @@ func (msg *logWithCtxDumpLogsSafeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type logWithCtxListenSafeWithSelectorsRequest struct {
-	_           struct{}                        `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions               `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-	Selectors   []LogInterestSelector           `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_bounds:"5"`
+	_           struct{}                                 `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	LogListener LogListenerSafeWithCtxInterface          `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	Options     *LogFilterOptions                        `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	Selectors   []fuchsiadiagnostics.LogInterestSelector `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_bounds:"64"`
 }
 
 var _mlogWithCtxListenSafeWithSelectorsRequest = _bindings.CreateLazyMarshaler(logWithCtxListenSafeWithSelectorsRequest{})
@@ -369,7 +352,7 @@ func (p *LogWithCtxInterface) DumpLogsSafe(ctx_ _bindings.Context, logListener L
 
 // Listens to new log entries by calling Log() on `log_listener`.
 // A null `options` indicates no filtering is requested.
-func (p *LogWithCtxInterface) ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []LogInterestSelector) error {
+func (p *LogWithCtxInterface) ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []fuchsiadiagnostics.LogInterestSelector) error {
 	req_ := &logWithCtxListenSafeWithSelectorsRequest{
 		LogListener: logListener,
 		Options:     options,
@@ -390,7 +373,7 @@ type LogWithCtx interface {
 	DumpLogsSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error
 	// Listens to new log entries by calling Log() on `log_listener`.
 	// A null `options` indicates no filtering is requested.
-	ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []LogInterestSelector) error
+	ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []fuchsiadiagnostics.LogInterestSelector) error
 }
 
 type LogWithCtxTransitionalBase struct{}
@@ -401,7 +384,7 @@ func (_ *LogWithCtxTransitionalBase) ListenSafe(ctx_ _bindings.Context, logListe
 func (_ *LogWithCtxTransitionalBase) DumpLogsSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error {
 	panic("Not Implemented")
 }
-func (_ *LogWithCtxTransitionalBase) ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []LogInterestSelector) error {
+func (_ *LogWithCtxTransitionalBase) ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []fuchsiadiagnostics.LogInterestSelector) error {
 	panic("Not Implemented")
 }
 

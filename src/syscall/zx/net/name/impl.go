@@ -57,9 +57,8 @@ func (x LookupError) IsUnknown() bool {
 		return false
 	case 4:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x LookupError) String() string {

@@ -13,6 +13,8 @@ import (
 )
 
 const (
+	// Max number of LogInterestSelectors that can be specified via a listener.
+	MaxLogSelectors uint8 = 64
 	//  The size bound of 1024 is a reasonably low size restriction that meets most
 	//  canonical selectors we've ecountered.
 	MaximumRawSelectorLength uint16 = 1024
@@ -57,9 +59,8 @@ func (x Format) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x Format) String() string {
@@ -96,9 +97,8 @@ func (x ReaderError) IsUnknown() bool {
 	switch x {
 	case 1:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x ReaderError) String() string {
@@ -150,9 +150,8 @@ func (x StreamMode) IsUnknown() bool {
 		return false
 	case 3:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x StreamMode) String() string {
@@ -203,9 +202,8 @@ func (x DataType) IsUnknown() bool {
 		return false
 	case 3:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x DataType) String() string {
@@ -275,9 +273,8 @@ func (x Severity) IsUnknown() bool {
 		return false
 	case 96:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x Severity) String() string {
@@ -296,6 +293,21 @@ func (x Severity) String() string {
 		return "Fatal"
 	}
 	return "Unknown"
+}
+
+// A specified Interest coupled with its designated target,
+type LogInterestSelector struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	// Matches the components for which the interest will be requested.
+	Selector ComponentSelector `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// The interest level that will be sent to components matching the selector.
+	Interest Interest `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+}
+
+var _mLogInterestSelector = _bindings.CreateLazyMarshaler(LogInterestSelector{})
+
+func (msg *LogInterestSelector) Marshaler() _bindings.Marshaler {
+	return _mLogInterestSelector
 }
 
 type BatchIteratorGetNextResponse struct {
@@ -363,6 +375,17 @@ var _mPropertySelector = _bindings.CreateLazyMarshaler(PropertySelector{})
 
 func (msg *PropertySelector) Marshaler() _bindings.Marshaler {
 	return _mPropertySelector
+}
+
+type logSettingsWithCtxRegisterInterestRequest struct {
+	_         struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Selectors []LogInterestSelector `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"64"`
+}
+
+var _mlogSettingsWithCtxRegisterInterestRequest = _bindings.CreateLazyMarshaler(logSettingsWithCtxRegisterInterestRequest{})
+
+func (msg *logSettingsWithCtxRegisterInterestRequest) Marshaler() _bindings.Marshaler {
+	return _mlogSettingsWithCtxRegisterInterestRequest
 }
 
 type archiveAccessorWithCtxStreamDiagnosticsRequest struct {
@@ -1312,6 +1335,98 @@ func (u *Selector) HasUnknownData() bool {
 func (u *Selector) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
+
+const (
+	LogSettingsRegisterInterestOrdinal uint64 = 0x49d7c14eec975fb
+)
+
+type LogSettingsWithCtxInterface _bindings.ChannelProxy
+
+// Requests a change in interest for the matched components.
+//
+// Each component holds a set of requested interests.
+//
+// When a new request on LogSettings#RegisterInterest is received,
+// the sets for matched components receive the new minimum interest.
+// If the interest is less than the previous minimum interest, then a
+// `RegisterInterest` request is sent with the new minimum interest.
+//
+// If a connection to `LogSettings` sends another `RegisterInterest`
+// request, its previous interest request will be undone.
+//
+// When the connection to `LogSettings` is finished, the interests are
+// undone. Each matched component minimum interest is updated with the
+// new minimum interest in the set.
+func (p *LogSettingsWithCtxInterface) RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error {
+	req_ := &logSettingsWithCtxRegisterInterestRequest{
+		Selectors: selectors,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSettingsRegisterInterestOrdinal, req_)
+	return err_
+}
+
+// This protocol allows clients to modify the logging behavior of components
+// in the system.
+type LogSettingsWithCtx interface {
+	// Requests a change in interest for the matched components.
+	//
+	// Each component holds a set of requested interests.
+	//
+	// When a new request on LogSettings#RegisterInterest is received,
+	// the sets for matched components receive the new minimum interest.
+	// If the interest is less than the previous minimum interest, then a
+	// `RegisterInterest` request is sent with the new minimum interest.
+	//
+	// If a connection to `LogSettings` sends another `RegisterInterest`
+	// request, its previous interest request will be undone.
+	//
+	// When the connection to `LogSettings` is finished, the interests are
+	// undone. Each matched component minimum interest is updated with the
+	// new minimum interest in the set.
+	RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error
+}
+
+type LogSettingsWithCtxTransitionalBase struct{}
+
+type LogSettingsWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewLogSettingsWithCtxInterfaceRequest() (LogSettingsWithCtxInterfaceRequest, *LogSettingsWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return LogSettingsWithCtxInterfaceRequest(req), (*LogSettingsWithCtxInterface)(cli), err
+}
+
+// Implements ServiceRequest.
+func (_ LogSettingsWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.diagnostics.LogSettings"
+}
+func (c LogSettingsWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const LogSettingsName = "fuchsia.diagnostics.LogSettings"
+
+type LogSettingsWithCtxStub struct {
+	Impl LogSettingsWithCtx
+}
+
+func (s_ *LogSettingsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case LogSettingsRegisterInterestOrdinal:
+		in_ := logSettingsWithCtxRegisterInterestRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.RegisterInterest(args_.Ctx, in_.Selectors)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type LogSettingsEventProxy _bindings.ChannelProxy
 
 const (
 	ArchiveAccessorStreamDiagnosticsOrdinal uint64 = 0x20c73e2ecd653c3e
