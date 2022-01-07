@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa1e95c_eb2679f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2022-01-07T21:23:57Z",
+      "side": 1,
+      "message": "can you put the command you ran or a link to the docs in here so the next person knows what happened?",
+      "revId": "320f9baaa805a3659de539bb91ac560fa721870d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
