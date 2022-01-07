@@ -7,6 +7,7 @@
 package ethernet
 
 import (
+	_strings "strings"
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 )
@@ -65,15 +66,29 @@ func (x Features) ClearBits(mask Features) Features {
 }
 
 func (x Features) String() string {
-	switch x {
-	case 1:
-		return "Wlan"
-	case 2:
-		return "Synthetic"
-	case 4:
-		return "Loopback"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Wlan")
 	}
-	return "Unknown"
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Synthetic")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Loopback")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 var _ _bindings.Bits = DeviceStatus(0)
@@ -116,11 +131,17 @@ func (x DeviceStatus) ClearBits(mask DeviceStatus) DeviceStatus {
 }
 
 func (x DeviceStatus) String() string {
-	switch x {
-	case 1:
-		return "Online"
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Online")
 	}
-	return "Unknown"
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
 }
 
 type MacAddress struct {

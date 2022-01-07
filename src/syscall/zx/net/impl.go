@@ -43,9 +43,8 @@ func (x IpVersion) IsUnknown() bool {
 		return false
 	case 2:
 		return false
-	default:
-		return true
 	}
+	return true
 }
 
 func (x IpVersion) String() string {

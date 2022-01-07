@@ -357,7 +357,7 @@ func (s *DatagramSocket) RecvMsg(maxLen int) ([]byte, net.SocketAddress, error) 
 }
 
 func (s *DatagramSocket) sendMsg(addr *net.SocketAddress, data []byte) (int, error) {
-	result, err := s.client.SendMsg(context.Background(), addr, data, socket.SendControlData{}, 0)
+	result, err := s.client.SendMsg(context.Background(), addr, data, socket.DatagramSocketSendControlData{}, 0)
 	if err != nil {
 		return 0, err
 	}
