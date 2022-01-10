@@ -48,6 +48,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "886e8630_a7553f76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-10T21:04:29Z",
+      "side": 1,
+      "message": "Fair enough; you don\u0027t need to close the thread handle there; it is not owned.",
+      "parentUuid": "1b5a68c2_4fceee01",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "37563267dc5721bf3fdd8c8ed7b12b35718de14a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0a8e2d_e32c5d7a",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "Done.\n\nFWIW, the skip on pprof_test.go:148 for https://bugs.fuchsia.dev/p/fuchsia/issues/detail?id\u003d72646 looks like there is a chance this is the same bug (I see _ExternalCode in the logs).\n\nI\u0027ve left the skip for now, but perhaps try removing it after this goes in?",
       "parentUuid": "1d0a8e2d_e32c5d7a",
+      "revId": "37563267dc5721bf3fdd8c8ed7b12b35718de14a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107d1591_a9d686a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-10T21:04:29Z",
+      "side": 1,
+      "message": "Let\u0027s try it and see what happens in this CL! If it\u0027s the same bug, awesome. If not, we\u0027ll learn something that we\u0027d otherwise have to bug you about anyway.",
+      "parentUuid": "7a7ec0ac_3a528d22",
       "revId": "37563267dc5721bf3fdd8c8ed7b12b35718de14a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
