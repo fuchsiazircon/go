@@ -94,10 +94,6 @@ func TestCPUProfile(t *testing.T) {
 }
 
 func TestCPUProfileMultithreaded(t *testing.T) {
-	if runtime.GOOS == "fuchsia" && runtime.GOARCH == "arm64" {
-		t.Skip("TODO(golang.org/issues/40823): skipping on Fuchsia")
-	}
-
 	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(2))
 	testCPUProfile(t, stackContains, []string{"runtime/pprof.cpuHog1", "runtime/pprof.cpuHog2"}, avoidFunctions(), func(dur time.Duration) {
 		c := make(chan int)
@@ -148,10 +144,6 @@ func findInlinedCall(f interface{}, maxBytes int) (pc uint64, found bool) {
 }
 
 func TestCPUProfileInlining(t *testing.T) {
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("TODO(https://fxbug.dev/72646): flaking on Fuchsia")
-	}
-
 	if !containsInlinedCall(inlinedCaller, 4<<10) {
 		t.Skip("Can't determine whether inlinedCallee was inlined into inlinedCaller.")
 	}
