@@ -94,10 +94,6 @@ func TestCPUProfile(t *testing.T) {
 }
 
 func TestCPUProfileMultithreaded(t *testing.T) {
-	if runtime.GOOS == "fuchsia" && runtime.GOARCH == "arm64" {
-		t.Skip("TODO(golang.org/issues/40823): skipping on Fuchsia")
-	}
-
 	defer runtime.GOMAXPROCS(runtime.GOMAXPROCS(2))
 	testCPUProfile(t, stackContains, []string{"runtime/pprof.cpuHog1", "runtime/pprof.cpuHog2"}, avoidFunctions(), func(dur time.Duration) {
 		c := make(chan int)
