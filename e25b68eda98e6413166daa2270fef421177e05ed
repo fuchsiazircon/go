@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00aa49e_31ee1100",
+        "filename": "src/runtime/pprof/pprof_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-01-10T21:07:01Z",
+      "side": 0,
+      "message": "consider adding this to the Fixed line in your commit message\n\nyou can write\n\nFixed: 12345, 12346\n\nOR\n\nFixed: 123\nFixed: 124",
+      "range": {
+        "startLine": 152,
+        "startChar": 33,
+        "endLine": 152,
+        "endChar": 38
+      },
+      "revId": "e25b68eda98e6413166daa2270fef421177e05ed",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
