@@ -72,6 +72,13 @@ func zx_set_vmar_root(h uint32)
 func zx_set_namespace(m map[string]uint32)
 
 type mOS struct {
+	// threadLock protects the fields below.
+	//
+	// This lock must be held to write the fields or read them from another
+	// thread. Other threads should hold threadLock to prevent the M from
+	// getting unminit'd from underneath them.
+	threadLock mutex
+
 	thread     uint32
 	threadKoid uint64
 }
@@ -264,6 +271,10 @@ var (
 
 //go:nosplit
 func minit() {
+	mp := getg().m
+
+	lock(&mp.threadLock)
+
 	var h uint32
 	asmcgocall(_cgo_get_thread_self_handle, unsafe.Pointer(&h))
 	getg().m.thread = h
@@ -273,14 +284,24 @@ func minit() {
 	var availSize uint64
 	if status := vdsoCall_zx_object_get_info(h, ZX_INFO_HANDLE_BASIC, unsafe.Pointer(&info), uint(unsafe.Sizeof(info)), unsafe.Pointer(&actualSize), unsafe.Pointer(&availSize)); status != ZX_OK {
 		println("failed to get the thread koid for tracing", status)
+		unlock(&mp.threadLock)
 		return
 	}
 	getg().m.threadKoid = info.koid
+
+	unlock(&mp.threadLock)
 }
 
 //go:nosplit
 func unminit() {
-	// TODO
+	mp := getg().m
+
+	lock(&mp.threadLock)
+
+	mp.thread = ZX_HANDLE_INVALID
+	mp.threadKoid = 0
+
+	unlock(&mp.threadLock)
 }
 
 func mdestroy(mp *m) {
@@ -364,8 +385,6 @@ func newosproc(mp *m) {
 		println("runtime: newosproc sys_thread_create failed:", h)
 		exit(2)
 	}
-
-	mp.thread = h
 
 	status = sys_thread_start(h, unsafe.Pointer(funcPC(threadinit)), stk, uintptr(unsafe.Pointer(mp)), 0)
 	if status < 0 {
@@ -636,11 +655,22 @@ func profilem(mp *m, thread uint32) {
 		return
 	}
 
-	if mp.curg != nil && mp.curg.m != nil {
-		sigprof(r.rPC(), r.rSP(), r.rLR(), mp.curg, mp)
-	} else {
-		sigprofNonGoPC(r.rPC())
+	gp := gFromSP(mp, r.rSP())
+
+	sigprof(r.rPC(), r.rSP(), r.rLR(), gp, mp)
+}
+
+func gFromSP(mp *m, sp uintptr) *g {
+	if gp := mp.g0; gp != nil && gp.stack.lo < sp && sp < gp.stack.hi {
+		return gp
 	}
+	if gp := mp.gsignal; gp != nil && gp.stack.lo < sp && sp < gp.stack.hi {
+		return gp
+	}
+	if gp := mp.curg; gp != nil && gp.stack.lo < sp && sp < gp.stack.hi {
+		return gp
+	}
+	return nil
 }
 
 // profileLoop is called when pprof CPU tracing is enabled. It runs without a p, hence nowritebarrierrec.
@@ -660,10 +690,22 @@ func profileLoop() {
 		// to deal with allocation here.
 		first := (*m)(atomic.Loadp(unsafe.Pointer(&allm)))
 		for mp := first; mp != nil; mp = mp.alllink {
+			if mp == getg().m {
+				// Don't profile ourselves.
+				continue
+			}
+
+			// We must synchronize with unminit to avoid profiling
+			// threads after unminit, at which point they may be in
+			// the calling C code which we can't extract a G from
+			// (as none exists).
+			lock(&mp.threadLock)
 			thread := mp.thread
-			// Do not profile threads blocked on Notes (this includes idle worker threads, idle timer thread,
-			// idle heap scavenger, etc.). Do not profile this thread.
-			if thread == ZX_HANDLE_INVALID || mp.profilehz == 0 || mp.blocked || mp == me {
+			// Do not profile threads blocked on Notes (this
+			// includes idle worker threads, idle timer thread,
+			// idle heap scavenger, etc.).
+			if thread == ZX_HANDLE_INVALID || mp.profilehz == 0 || mp.blocked {
+				unlock(&mp.threadLock)
 				continue
 			}
 
@@ -672,6 +714,7 @@ func profileLoop() {
 				profilem(mp, thread)
 			}
 			vdsoCall_zx_handle_close(token)
+			unlock(&mp.threadLock)
 
 		}
 
