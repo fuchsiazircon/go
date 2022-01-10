@@ -280,7 +280,10 @@ func minit() {
 
 //go:nosplit
 func unminit() {
-	// TODO
+	mp := getg().m
+
+	mp.thread = ZX_HANDLE_INVALID
+	mp.threadKoid = 0
 }
 
 func mdestroy(mp *m) {
@@ -636,11 +639,22 @@ func profilem(mp *m, thread uint32) {
 		return
 	}
 
-	if mp.curg != nil && mp.curg.m != nil {
-		sigprof(r.rPC(), r.rSP(), r.rLR(), mp.curg, mp)
-	} else {
-		sigprofNonGoPC(r.rPC())
+	gp := gFromSP(mp, r.rSP())
+
+	sigprof(r.rPC(), r.rSP(), r.rLR(), gp, mp)
+}
+
+func gFromSP(mp *m, sp uintptr) *g {
+	if gp := mp.g0; gp != nil && gp.stack.lo < sp && sp < gp.stack.hi {
+		return gp
 	}
+	if gp := mp.gsignal; gp != nil && gp.stack.lo < sp && sp < gp.stack.hi {
+		return gp
+	}
+	if gp := mp.curg; gp != nil && gp.stack.lo < sp && sp < gp.stack.hi {
+		return gp
+	}
+	return nil
 }
 
 // profileLoop is called when pprof CPU tracing is enabled. It runs without a p, hence nowritebarrierrec.
