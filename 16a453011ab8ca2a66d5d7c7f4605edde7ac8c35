@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2464f3c5_2fd147c2",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 17806
+      },
+      "writtenOn": "2022-01-11T15:29:19Z",
+      "side": 1,
+      "message": "defer can\u0027t be used in most places in the runtime since it might allocate. Definitely can\u0027t be used here where we are still setting up the M.",
+      "parentUuid": "59b0b9cd_97e2cf93",
+      "range": {
+        "startLine": 287,
+        "startChar": 2,
+        "endLine": 287,
+        "endChar": 8
+      },
+      "revId": "16a453011ab8ca2a66d5d7c7f4605edde7ac8c35",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b8859fc_9a484118",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Probably nicer to remove `me :\u003d getg().m` in the beginning of the function; that variable isn\u0027t holding any weight.",
       "parentUuid": "1b8859fc_9a484118",
+      "range": {
+        "startLine": 693,
+        "startChar": 12,
+        "endLine": 693,
+        "endChar": 21
+      },
+      "revId": "16a453011ab8ca2a66d5d7c7f4605edde7ac8c35",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2a189a_71540804",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 17806
+      },
+      "writtenOn": "2022-01-11T15:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87570356_caeb2d91",
       "range": {
         "startLine": 693,
         "startChar": 12,
