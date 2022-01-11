@@ -2078,6 +2078,18 @@ func (msg *baseSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshale
 	return _mbaseSocketWithCtxNodeSetFlagsResponse
 }
 
+type baseSocketWithCtxQueryFilesystemResponse struct {
+	_    struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32                     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *fuchsiaio.FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mbaseSocketWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxQueryFilesystemResponse{})
+
+func (msg *baseSocketWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxQueryFilesystemResponse
+}
+
 type baseSocketWithCtxSetReuseAddressRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -2732,6 +2744,18 @@ var _mbaseNetworkSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshal
 
 func (msg *baseNetworkSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxNodeSetFlagsResponse
+}
+
+type baseNetworkSocketWithCtxQueryFilesystemResponse struct {
+	_    struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32                     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *fuchsiaio.FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mbaseNetworkSocketWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxQueryFilesystemResponse{})
+
+func (msg *baseNetworkSocketWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxQueryFilesystemResponse
 }
 
 type baseNetworkSocketWithCtxSetReuseAddressRequest struct {
@@ -4005,6 +4029,18 @@ var _mdatagramSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(
 
 func (msg *datagramSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxNodeSetFlagsResponse
+}
+
+type datagramSocketWithCtxQueryFilesystemResponse struct {
+	_    struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32                     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *fuchsiaio.FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mdatagramSocketWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxQueryFilesystemResponse{})
+
+func (msg *datagramSocketWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxQueryFilesystemResponse
 }
 
 type datagramSocketWithCtxSetReuseAddressRequest struct {
@@ -5339,6 +5375,18 @@ var _mstreamSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(st
 
 func (msg *streamSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxNodeSetFlagsResponse
+}
+
+type streamSocketWithCtxQueryFilesystemResponse struct {
+	_    struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32                     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *fuchsiaio.FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mstreamSocketWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxQueryFilesystemResponse{})
+
+func (msg *streamSocketWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxQueryFilesystemResponse
 }
 
 type streamSocketWithCtxSetReuseAddressRequest struct {
@@ -13446,6 +13494,7 @@ const (
 	BaseSocketUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
 	BaseSocketNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
 	BaseSocketNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	BaseSocketQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 	BaseSocketSetReuseAddressOrdinal    uint64 = 0x1fd74ee8b9a4a876
 	BaseSocketGetReuseAddressOrdinal    uint64 = 0x67b7206b8d1bc0a5
 	BaseSocketGetErrorOrdinal           uint64 = 0x5aad39b33e5f6ebb
@@ -13727,6 +13776,14 @@ func (p *BaseSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags 
 	resp_ := &baseSocketWithCtxNodeSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Query the filesystem for filesystem-specific information.
+func (p *BaseSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &baseSocketWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
 }
 
 // Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -14102,6 +14159,8 @@ type BaseSocketWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
 	// Get `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -14323,6 +14382,12 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
 		out_ := baseSocketWithCtxNodeSetFlagsResponse{}
 		out_.S = s
+		return &out_, true, err_
+	case BaseSocketQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := baseSocketWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
 		return &out_, true, err_
 	case BaseSocketSetReuseAddressOrdinal:
 		in_ := baseSocketWithCtxSetReuseAddressRequest{}
@@ -14588,6 +14653,7 @@ const (
 	BaseNetworkSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
 	BaseNetworkSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
 	BaseNetworkSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	BaseNetworkSocketQueryFilesystemOrdinal            uint64 = 0x6f344a1c6b0a0610
 	BaseNetworkSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	BaseNetworkSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
 	BaseNetworkSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
@@ -14905,6 +14971,14 @@ func (p *BaseNetworkSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context,
 	resp_ := &baseNetworkSocketWithCtxNodeSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Query the filesystem for filesystem-specific information.
+func (p *BaseNetworkSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &baseNetworkSocketWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
 }
 
 // Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -15609,6 +15683,8 @@ type BaseNetworkSocketWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
 	// Get `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -15902,6 +15978,12 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
 		out_ := baseNetworkSocketWithCtxNodeSetFlagsResponse{}
 		out_.S = s
+		return &out_, true, err_
+	case BaseNetworkSocketQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
 		return &out_, true, err_
 	case BaseNetworkSocketSetReuseAddressOrdinal:
 		in_ := baseNetworkSocketWithCtxSetReuseAddressRequest{}
@@ -16507,6 +16589,7 @@ const (
 	DatagramSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
 	DatagramSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
 	DatagramSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	DatagramSocketQueryFilesystemOrdinal            uint64 = 0x6f344a1c6b0a0610
 	DatagramSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	DatagramSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
 	DatagramSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
@@ -16827,6 +16910,14 @@ func (p *DatagramSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, fl
 	resp_ := &datagramSocketWithCtxNodeSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Query the filesystem for filesystem-specific information.
+func (p *DatagramSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &datagramSocketWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
 }
 
 // Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -17600,6 +17691,8 @@ type DatagramSocketWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
 	// Get `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -17922,6 +18015,12 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
 		out_ := datagramSocketWithCtxNodeSetFlagsResponse{}
 		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := datagramSocketWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
 		return &out_, true, err_
 	case DatagramSocketSetReuseAddressOrdinal:
 		in_ := datagramSocketWithCtxSetReuseAddressRequest{}
@@ -18558,6 +18657,7 @@ const (
 	StreamSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
 	StreamSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
 	StreamSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	StreamSocketQueryFilesystemOrdinal            uint64 = 0x6f344a1c6b0a0610
 	StreamSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	StreamSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
 	StreamSocketGetErrorOrdinal                   uint64 = 0x5aad39b33e5f6ebb
@@ -18905,6 +19005,14 @@ func (p *StreamSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flag
 	resp_ := &streamSocketWithCtxNodeSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Query the filesystem for filesystem-specific information.
+func (p *StreamSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &streamSocketWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
 }
 
 // Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -19894,6 +20002,8 @@ type StreamSocketWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
 	SetReuseAddress(ctx_ _bindings.Context, value bool) (BaseSocketSetReuseAddressResult, error)
 	// Get `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -20248,6 +20358,12 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
 		out_ := streamSocketWithCtxNodeSetFlagsResponse{}
 		out_.S = s
+		return &out_, true, err_
+	case StreamSocketQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := streamSocketWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
 		return &out_, true, err_
 	case StreamSocketSetReuseAddressOrdinal:
 		in_ := streamSocketWithCtxSetReuseAddressRequest{}

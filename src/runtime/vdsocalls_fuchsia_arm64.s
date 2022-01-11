@@ -1727,6 +1727,29 @@ TEXT runtime·vdsoCall_zx_pager_op_range(SB),NOSPLIT,$0-44
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
+// func vdsoCall_zx_pager_query_dirty_ranges(pager uint32, pager_vmo uint32, offset uint64, length uint64, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer, avail unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_pager_query_dirty_ranges(SB),NOSPLIT,$0-60
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	DMB $0xe
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW pager+0(FP), R0
+	MOVW pager_vmo+4(FP), R1
+	MOVD offset+8(FP), R2
+	MOVD length+16(FP), R3
+	MOVD buffer+24(FP), R4
+	MOVD buffer_size+32(FP), R5
+	MOVD actual+40(FP), R6
+	MOVD avail+48(FP), R7
+	BL vdso_zx_pager_query_dirty_ranges(SB)
+	MOVW R0, ret+56(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
 // func vdsoCall_zx_pc_firmware_tables(handle uint32, acpi_rsdp unsafe.Pointer, smbios unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_pc_firmware_tables(SB),NOSPLIT,$0-28
 	GO_ARGS
@@ -2271,23 +2294,6 @@ TEXT runtime·vdsoCall_zx_socket_read(SB),NOSPLIT,$0-36
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_socket_shutdown(handle uint32, options uint32) int32
-TEXT runtime·vdsoCall_zx_socket_shutdown(SB),NOSPLIT,$0-12
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	DMB $0xe
-	MOVD RSP, R20
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVW options+4(FP), R1
-	BL vdso_zx_socket_shutdown(SB)
-	MOVW R0, ret+8(FP)
-	MOVD g_m(g), R21
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
 // func vdsoCall_zx_socket_set_disposition(handle uint32, disposition uint32, disposition_peer uint32) int32
 TEXT runtime·vdsoCall_zx_socket_set_disposition(SB),NOSPLIT,$0-20
 	GO_ARGS
@@ -2334,6 +2340,7 @@ TEXT runtime·vdsoCall_zx_stream_writev(SB),NOSPLIT,$0-36
 	DMB $0xe
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
+	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD vector+8(FP), R2
@@ -2341,6 +2348,7 @@ TEXT runtime·vdsoCall_zx_stream_writev(SB),NOSPLIT,$0-36
 	MOVD actual+24(FP), R4
 	BL vdso_zx_stream_writev(SB)
 	MOVW R0, ret+32(FP)
+	BL runtime·exitsyscall(SB)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
@@ -2354,6 +2362,7 @@ TEXT runtime·vdsoCall_zx_stream_writev_at(SB),NOSPLIT,$0-44
 	DMB $0xe
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
+	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD offset+8(FP), R2
@@ -2362,6 +2371,7 @@ TEXT runtime·vdsoCall_zx_stream_writev_at(SB),NOSPLIT,$0-44
 	MOVD actual+32(FP), R5
 	BL vdso_zx_stream_writev_at(SB)
 	MOVW R0, ret+40(FP)
+	BL runtime·exitsyscall(SB)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
@@ -2375,6 +2385,7 @@ TEXT runtime·vdsoCall_zx_stream_readv(SB),NOSPLIT,$0-36
 	DMB $0xe
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
+	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD vector+8(FP), R2
@@ -2382,6 +2393,7 @@ TEXT runtime·vdsoCall_zx_stream_readv(SB),NOSPLIT,$0-36
 	MOVD actual+24(FP), R4
 	BL vdso_zx_stream_readv(SB)
 	MOVW R0, ret+32(FP)
+	BL runtime·exitsyscall(SB)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
@@ -2395,6 +2407,7 @@ TEXT runtime·vdsoCall_zx_stream_readv_at(SB),NOSPLIT,$0-44
 	DMB $0xe
 	MOVD RSP, R20
 	MOVD R20, m_vdsoSP(R21)
+	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
 	MOVD offset+8(FP), R2
@@ -2403,6 +2416,7 @@ TEXT runtime·vdsoCall_zx_stream_readv_at(SB),NOSPLIT,$0-44
 	MOVD actual+32(FP), R5
 	BL vdso_zx_stream_readv_at(SB)
 	MOVW R0, ret+40(FP)
+	BL runtime·exitsyscall(SB)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET
@@ -3083,6 +3097,22 @@ TEXT runtime·vdsoCall_zx_thread_write_state(SB),NOSPLIT,$0-28
 	MOVD buffer_size+16(FP), R3
 	BL vdso_zx_thread_write_state(SB)
 	MOVW R0, ret+24(FP)
+	MOVD g_m(g), R21
+	MOVD $0, m_vdsoSP(R21)
+	RET
+
+// func vdsoCall_zx_thread_legacy_yield(options uint32) int32
+TEXT runtime·vdsoCall_zx_thread_legacy_yield(SB),NOSPLIT,$0-12
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	MOVD g_m(g), R21
+	MOVD LR, m_vdsoPC(R21)
+	DMB $0xe
+	MOVD RSP, R20
+	MOVD R20, m_vdsoSP(R21)
+	MOVW options+0(FP), R0
+	BL vdso_zx_thread_legacy_yield(SB)
+	MOVW R0, ret+8(FP)
 	MOVD g_m(g), R21
 	MOVD $0, m_vdsoSP(R21)
 	RET

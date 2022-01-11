@@ -13,47 +13,6 @@ import (
 	fuchsiaio2 "syscall/zx/io2"
 )
 
-const (
-	MaxFsNameBuffer uint64 = 32
-)
-
-type FilesystemInfo struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8" fidl_size_v2:"96" fidl_alignment_v2:"8"`
-	// The number of data bytes which may be stored in a filesystem. This does not count
-	// metadata or other filesystem overhead like block rounding.
-	TotalBytes uint64 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	// The number of data bytes which are in use by the filesystem. This does not count
-	// metadata or other filesystem overhead like block rounding.
-	UsedBytes uint64 `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-	// The number of nodes which may be stored in the filesystem.
-	TotalNodes uint64 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-	// The number of nodes used by the filesystem.
-	UsedNodes uint64 `fidl_offset_v1:"24" fidl_offset_v2:"24"`
-	// The amount of additional space which may be allocated from the underlying volume manager.
-	// If unsupported or there is no space for the filesystem to grow, this will be zero.
-	FreeSharedPoolBytes uint64 `fidl_offset_v1:"32" fidl_offset_v2:"32"`
-	// A unique identifier for this filesystem instance. Will not be preserved across reboots.
-	//
-	// Implementors should create a kernel object (normally an event) and use its koid for the
-	// filesystem ID. This koid guarantees uniqueness in the system.
-	FsId uint64 `fidl_offset_v1:"40" fidl_offset_v2:"40"`
-	// The size in bytes of a single filesystem block.
-	BlockSize uint32 `fidl_offset_v1:"48" fidl_offset_v2:"48"`
-	// The maximum length of a filesystem name.
-	MaxFilenameSize uint32 `fidl_offset_v1:"52" fidl_offset_v2:"52"`
-	// A unique identifier for the type of the underlying filesystem. These constants are the
-	// VFS_TYPE_* constants defined in zircon/device/vfs.h.
-	FsType  uint32   `fidl_offset_v1:"56" fidl_offset_v2:"56"`
-	Padding uint32   `fidl_offset_v1:"60" fidl_offset_v2:"60"`
-	Name    [32]int8 `fidl_offset_v1:"64" fidl_offset_v2:"64"`
-}
-
-var _mFilesystemInfo = _bindings.CreateLazyMarshaler(FilesystemInfo{})
-
-func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
-	return _mFilesystemInfo
-}
-
 type directoryAdminWithCtxCloneRequest struct {
 	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -291,6 +250,18 @@ func (msg *directoryAdminWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Mars
 	return _mdirectoryAdminWithCtxNodeSetFlagsResponse
 }
 
+type directoryAdminWithCtxQueryFilesystemResponse struct {
+	_    struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32                     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *fuchsiaio.FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mdirectoryAdminWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxQueryFilesystemResponse{})
+
+func (msg *directoryAdminWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryAdminWithCtxQueryFilesystemResponse
+}
+
 type directoryAdminWithCtxAdvisoryLockRequest struct {
 	_       struct{}                       `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Request fuchsiaio2.AdvisoryLockRequest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -496,18 +467,6 @@ func (msg *directoryAdminWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryAdminWithCtxWatchResponse
 }
 
-type directoryAdminWithCtxQueryFilesystemResponse struct {
-	_    struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	S    int32           `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Info *FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
-}
-
-var _mdirectoryAdminWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(directoryAdminWithCtxQueryFilesystemResponse{})
-
-func (msg *directoryAdminWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryAdminWithCtxQueryFilesystemResponse
-}
-
 type directoryAdminWithCtxGetDevicePathResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -538,6 +497,7 @@ const (
 	DirectoryAdminUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
 	DirectoryAdminNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
 	DirectoryAdminNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	DirectoryAdminQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 	DirectoryAdminAdvisoryLockOrdinal       uint64 = 0x6358e94c468026fa
 	DirectoryAdminOpenOrdinal               uint64 = 0x2c5044561d685ec0
 	DirectoryAdminOpen2Ordinal              uint64 = 0x2fbc4fbbff7c54d6
@@ -549,7 +509,6 @@ const (
 	DirectoryAdminRenameOrdinal             uint64 = 0x7060e7723b9928de
 	DirectoryAdminLinkOrdinal               uint64 = 0x740604c0c7c930e7
 	DirectoryAdminWatchOrdinal              uint64 = 0x5717193a59d66d91
-	DirectoryAdminQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 	DirectoryAdminGetDevicePathOrdinal      uint64 = 0xb67d0d4cd484dd7
 )
 
@@ -806,6 +765,14 @@ func (p *DirectoryAdminWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, fl
 	resp_ := &directoryAdminWithCtxNodeSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Query the filesystem for filesystem-specific information.
+func (p *DirectoryAdminWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &directoryAdminWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
 }
 
 // Acquires an advisory lock on the underlying file.
@@ -1116,14 +1083,6 @@ func (p *DirectoryAdminWithCtxInterface) Watch(ctx_ _bindings.Context, mask uint
 	return resp_.S, err_
 }
 
-// Query the filesystem for filesystem-specific information.
-func (p *DirectoryAdminWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryAdminWithCtxQueryFilesystemResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryAdminQueryFilesystemOrdinal, req_, resp_)
-	return resp_.S, resp_.Info, err_
-}
-
 // Acquire the path to the device backing this filesystem, if there is one.
 func (p *DirectoryAdminWithCtxInterface) GetDevicePath(ctx_ _bindings.Context) (int32, *string, error) {
 	var req_ _bindings.Message
@@ -1272,6 +1231,8 @@ type DirectoryAdminWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Acquires an advisory lock on the underlying file.
 	//
 	// The lock lasts until either this connection is closed or
@@ -1482,8 +1443,6 @@ type DirectoryAdminWithCtx interface {
 	//
 	// This method does not require any rights, similar to ReadDirents.
 	Watch(ctx_ _bindings.Context, mask uint32, options uint32, watcher _zx.Channel) (int32, error)
-	// Query the filesystem for filesystem-specific information.
-	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Acquire the path to the device backing this filesystem, if there is one.
 	GetDevicePath(ctx_ _bindings.Context) (int32, *string, error)
 }
@@ -1661,6 +1620,12 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := directoryAdminWithCtxNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
+	case DirectoryAdminQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := directoryAdminWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
+		return &out_, true, err_
 	case DirectoryAdminAdvisoryLockOrdinal:
 		in_ := directoryAdminWithCtxAdvisoryLockRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -1783,12 +1748,6 @@ func (s_ *DirectoryAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		s, err_ := s_.Impl.Watch(args_.Ctx, in_.Mask, in_.Options, in_.Watcher)
 		out_ := directoryAdminWithCtxWatchResponse{}
 		out_.S = s
-		return &out_, true, err_
-	case DirectoryAdminQueryFilesystemOrdinal:
-		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
-		out_ := directoryAdminWithCtxQueryFilesystemResponse{}
-		out_.S = s
-		out_.Info = info
 		return &out_, true, err_
 	case DirectoryAdminGetDevicePathOrdinal:
 		s, path, err_ := s_.Impl.GetDevicePath(args_.Ctx)

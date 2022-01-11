@@ -374,6 +374,10 @@ TEXT ·Sys_pager_supply_pages(SB),NOSPLIT,$0
 TEXT ·Sys_pager_op_range(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pager_op_range(SB)
 
+// func Sys_pager_query_dirty_ranges(pager Handle, pager_vmo Handle, offset uint64, length uint64, buffer unsafe.Pointer, buffer_size uint, actual *uint, avail *uint) Status
+TEXT ·Sys_pager_query_dirty_ranges(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_pager_query_dirty_ranges(SB)
+
 // func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
 TEXT ·Sys_pc_firmware_tables(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pc_firmware_tables(SB)
@@ -489,10 +493,6 @@ TEXT ·Sys_socket_write(SB),NOSPLIT,$0
 // func Sys_socket_read(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
 TEXT ·Sys_socket_read(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_socket_read(SB)
-
-// func Sys_socket_shutdown(handle Handle, options uint32) Status
-TEXT ·Sys_socket_shutdown(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_socket_shutdown(SB)
 
 // func Sys_socket_set_disposition(handle Handle, disposition uint32, disposition_peer uint32) Status
 TEXT ·Sys_socket_set_disposition(SB),NOSPLIT,$0
@@ -669,6 +669,10 @@ TEXT ·Sys_thread_read_state(SB),NOSPLIT,$0
 // func Sys_thread_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_thread_write_state(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_thread_write_state(SB)
+
+// func Sys_thread_legacy_yield(options uint32) Status
+TEXT ·Sys_thread_legacy_yield(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_thread_legacy_yield(SB)
 
 // func Sys_timer_create(options uint32, clock_id uint32, out *Handle) Status
 TEXT ·Sys_timer_create(SB),NOSPLIT,$0
