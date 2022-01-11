@@ -378,6 +378,10 @@ func Sys_pager_op_range(pager Handle, op uint32, pager_vmo Handle, offset uint64
 
 //go:noescape
 //go:nosplit
+func Sys_pager_query_dirty_ranges(pager Handle, pager_vmo Handle, offset uint64, length uint64, buffer unsafe.Pointer, buffer_size uint, actual *uint, avail *uint) Status
+
+//go:noescape
+//go:nosplit
 func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
 
 //go:noescape
@@ -491,10 +495,6 @@ func Sys_socket_write(handle Handle, options uint32, buffer unsafe.Pointer, buff
 //go:noescape
 //go:nosplit
 func Sys_socket_read(handle Handle, options uint32, buffer unsafe.Pointer, buffer_size uint, actual *uint) Status
-
-//go:noescape
-//go:nosplit
-func Sys_socket_shutdown(handle Handle, options uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -671,6 +671,10 @@ func Sys_thread_read_state(handle Handle, kind uint32, buffer unsafe.Pointer, bu
 //go:noescape
 //go:nosplit
 func Sys_thread_write_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
+
+//go:noescape
+//go:nosplit
+func Sys_thread_legacy_yield(options uint32) Status
 
 //go:noescape
 //go:nosplit

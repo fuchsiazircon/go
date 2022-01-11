@@ -190,6 +190,7 @@ const (
 	// by the 'flags' argument.
 	NodeAttributeFlagCreationTime     uint32 = 1
 	NodeAttributeFlagModificationTime uint32 = 2
+	MaxFsNameBuffer                   uint64 = 32
 	// Alias for directory permission alias r*
 	RStarDir Operations = 211
 	// Alias for directory permission alias rw*
@@ -1360,6 +1361,43 @@ func (msg *NodeAttributes) Marshaler() _bindings.Marshaler {
 	return _mNodeAttributes
 }
 
+type FilesystemInfo struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"96" fidl_alignment_v1:"8" fidl_size_v2:"96" fidl_alignment_v2:"8"`
+	// The number of data bytes which may be stored in a filesystem. This does not count
+	// metadata or other filesystem overhead like block rounding.
+	TotalBytes uint64 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// The number of data bytes which are in use by the filesystem. This does not count
+	// metadata or other filesystem overhead like block rounding.
+	UsedBytes uint64 `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	// The number of nodes which may be stored in the filesystem.
+	TotalNodes uint64 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+	// The number of nodes used by the filesystem.
+	UsedNodes uint64 `fidl_offset_v1:"24" fidl_offset_v2:"24"`
+	// The amount of additional space which may be allocated from the underlying volume manager.
+	// If unsupported or there is no space for the filesystem to grow, this will be zero.
+	FreeSharedPoolBytes uint64 `fidl_offset_v1:"32" fidl_offset_v2:"32"`
+	// A unique identifier for this filesystem instance. Will not be preserved across reboots.
+	//
+	// Implementors should create a kernel object (normally an event) and use its koid for the
+	// filesystem ID. This koid guarantees uniqueness in the system.
+	FsId uint64 `fidl_offset_v1:"40" fidl_offset_v2:"40"`
+	// The size in bytes of a single filesystem block.
+	BlockSize uint32 `fidl_offset_v1:"48" fidl_offset_v2:"48"`
+	// The maximum length of a filesystem name.
+	MaxFilenameSize uint32 `fidl_offset_v1:"52" fidl_offset_v2:"52"`
+	// A unique identifier for the type of the underlying filesystem. These constants are the
+	// VFS_TYPE_* constants defined in zircon/device/vfs.h.
+	FsType  uint32   `fidl_offset_v1:"56" fidl_offset_v2:"56"`
+	Padding uint32   `fidl_offset_v1:"60" fidl_offset_v2:"60"`
+	Name    [32]int8 `fidl_offset_v1:"64" fidl_offset_v2:"64"`
+}
+
+var _mFilesystemInfo = _bindings.CreateLazyMarshaler(FilesystemInfo{})
+
+func (msg *FilesystemInfo) Marshaler() _bindings.Marshaler {
+	return _mFilesystemInfo
+}
+
 type directoryWatcherWithCtxOnEventRequest struct {
 	_      struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Events []uint8  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"8192"`
@@ -1606,6 +1644,18 @@ var _mdirectoryWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(direc
 
 func (msg *directoryWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxNodeSetFlagsResponse
+}
+
+type directoryWithCtxQueryFilesystemResponse struct {
+	_    struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32           `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mdirectoryWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(directoryWithCtxQueryFilesystemResponse{})
+
+func (msg *directoryWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxQueryFilesystemResponse
 }
 
 type directoryWithCtxAdvisoryLockRequest struct {
@@ -2048,6 +2098,18 @@ var _mfileWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCt
 
 func (msg *fileWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxNodeSetFlagsResponse
+}
+
+type fileWithCtxQueryFilesystemResponse struct {
+	_    struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32           `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mfileWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(fileWithCtxQueryFilesystemResponse{})
+
+func (msg *fileWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxQueryFilesystemResponse
 }
 
 type fileWithCtxAdvisoryLockRequest struct {
@@ -2661,6 +2723,18 @@ var _mnodeWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCt
 
 func (msg *nodeWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxNodeSetFlagsResponse
+}
+
+type nodeWithCtxQueryFilesystemResponse struct {
+	_    struct{}        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	S    int32           `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Info *FilesystemInfo `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+}
+
+var _mnodeWithCtxQueryFilesystemResponse = _bindings.CreateLazyMarshaler(nodeWithCtxQueryFilesystemResponse{})
+
+func (msg *nodeWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxQueryFilesystemResponse
 }
 
 type I_representationTag uint64
@@ -4968,6 +5042,7 @@ const (
 	DirectoryUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
 	DirectoryNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
 	DirectoryNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	DirectoryQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 	DirectoryAdvisoryLockOrdinal       uint64 = 0x6358e94c468026fa
 	DirectoryOpenOrdinal               uint64 = 0x2c5044561d685ec0
 	DirectoryOpen2Ordinal              uint64 = 0x2fbc4fbbff7c54d6
@@ -5234,6 +5309,14 @@ func (p *DirectoryWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags u
 	resp_ := &directoryWithCtxNodeSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Query the filesystem for filesystem-specific information.
+func (p *DirectoryWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &directoryWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
 }
 
 // Acquires an advisory lock on the underlying file.
@@ -5683,6 +5766,8 @@ type DirectoryWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Acquires an advisory lock on the underlying file.
 	//
 	// The lock lasts until either this connection is closed or
@@ -6068,6 +6153,12 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		out_ := directoryWithCtxNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
+	case DirectoryQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := directoryWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
+		return &out_, true, err_
 	case DirectoryAdvisoryLockOrdinal:
 		in_ := directoryWithCtxAdvisoryLockRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -6229,6 +6320,7 @@ const (
 	FileUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
 	FileNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
 	FileNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	FileQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 	FileAdvisoryLockOrdinal       uint64 = 0x6358e94c468026fa
 	FileReadOrdinal               uint64 = 0x29b2b7074c95208c
 	FileRead2Ordinal              uint64 = 0x57e419a298c8ede
@@ -6501,6 +6593,14 @@ func (p *FileWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32
 	resp_ := &fileWithCtxNodeSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileNodeSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
+}
+
+// Query the filesystem for filesystem-specific information.
+func (p *FileWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &fileWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
 }
 
 // Acquires an advisory lock on the underlying file.
@@ -6976,6 +7076,8 @@ type FileWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Acquires an advisory lock on the underlying file.
 	//
 	// The lock lasts until either this connection is closed or
@@ -7363,6 +7465,12 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		out_ := fileWithCtxNodeSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
+	case FileQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := fileWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
+		return &out_, true, err_
 	case FileAdvisoryLockOrdinal:
 		in_ := fileWithCtxAdvisoryLockRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -7621,6 +7729,7 @@ const (
 	NodeUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
 	NodeNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
 	NodeNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	NodeQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 )
 
 type NodeWithCtxInterface _bindings.ChannelProxy
@@ -7878,6 +7987,14 @@ func (p *NodeWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32
 	return resp_.S, err_
 }
 
+// Query the filesystem for filesystem-specific information.
+func (p *NodeWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error) {
+	var req_ _bindings.Message
+	resp_ := &nodeWithCtxQueryFilesystemResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeQueryFilesystemOrdinal, req_, resp_)
+	return resp_.S, resp_.Info, err_
+}
+
 // Node defines the minimal interface for entities which can be accessed in a filesystem.
 type NodeWithCtx interface {
 	// This message should never be sent or received.
@@ -8017,6 +8134,8 @@ type NodeWithCtx interface {
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
 	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	// Query the filesystem for filesystem-specific information.
+	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 }
 
 type NodeWithCtxTransitionalBase struct{}
@@ -8185,6 +8304,12 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
 		out_ := nodeWithCtxNodeSetFlagsResponse{}
 		out_.S = s
+		return &out_, true, err_
+	case NodeQueryFilesystemOrdinal:
+		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
+		out_ := nodeWithCtxQueryFilesystemResponse{}
+		out_.S = s
+		out_.Info = info
 		return &out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal

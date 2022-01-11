@@ -107,6 +107,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_pager_detach_vmo", 0x2072c15d, &vdso_zx_pager_detach_vmo},
 	{"_zx_pager_supply_pages", 0x69d1fc7f, &vdso_zx_pager_supply_pages},
 	{"_zx_pager_op_range", 0x5e8195ae, &vdso_zx_pager_op_range},
+	{"_zx_pager_query_dirty_ranges", 0x1e13a323, &vdso_zx_pager_query_dirty_ranges},
 	{"_zx_pc_firmware_tables", 0x1a05d1fe, &vdso_zx_pc_firmware_tables},
 	{"_zx_pci_get_nth_device", 0x32106f08, &vdso_zx_pci_get_nth_device},
 	{"_zx_pci_enable_bus_master", 0x76091cab, &vdso_zx_pci_enable_bus_master},
@@ -136,7 +137,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_socket_create", 0xf536e851, &vdso_zx_socket_create},
 	{"_zx_socket_write", 0x5e2d97e8, &vdso_zx_socket_write},
 	{"_zx_socket_read", 0xb5443cd9, &vdso_zx_socket_read},
-	{"_zx_socket_shutdown", 0x78afef9, &vdso_zx_socket_shutdown},
 	{"_zx_socket_set_disposition", 0x63347abd, &vdso_zx_socket_set_disposition},
 	{"_zx_stream_create", 0x5a685d14, &vdso_zx_stream_create},
 	{"_zx_stream_writev", 0x89120a21, &vdso_zx_stream_writev},
@@ -181,6 +181,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_thread_start", 0xea59505a, &vdso_zx_thread_start},
 	{"_zx_thread_read_state", 0x82fd0a88, &vdso_zx_thread_read_state},
 	{"_zx_thread_write_state", 0xb9265eb7, &vdso_zx_thread_write_state},
+	{"_zx_thread_legacy_yield", 0x1b146d17, &vdso_zx_thread_legacy_yield},
 	{"_zx_timer_create", 0x943773a9, &vdso_zx_timer_create},
 	{"_zx_timer_set", 0xa2689081, &vdso_zx_timer_set},
 	{"_zx_timer_cancel", 0x9308c91b, &vdso_zx_timer_cancel},
@@ -301,6 +302,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_pager_detach_vmo zx_pager_detach_vmo
 //go:cgo_import_dynamic vdso_zx_pager_supply_pages zx_pager_supply_pages
 //go:cgo_import_dynamic vdso_zx_pager_op_range zx_pager_op_range
+//go:cgo_import_dynamic vdso_zx_pager_query_dirty_ranges zx_pager_query_dirty_ranges
 //go:cgo_import_dynamic vdso_zx_pc_firmware_tables zx_pc_firmware_tables
 //go:cgo_import_dynamic vdso_zx_pci_get_nth_device zx_pci_get_nth_device
 //go:cgo_import_dynamic vdso_zx_pci_enable_bus_master zx_pci_enable_bus_master
@@ -330,7 +332,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_socket_create zx_socket_create
 //go:cgo_import_dynamic vdso_zx_socket_write zx_socket_write
 //go:cgo_import_dynamic vdso_zx_socket_read zx_socket_read
-//go:cgo_import_dynamic vdso_zx_socket_shutdown zx_socket_shutdown
 //go:cgo_import_dynamic vdso_zx_socket_set_disposition zx_socket_set_disposition
 //go:cgo_import_dynamic vdso_zx_stream_create zx_stream_create
 //go:cgo_import_dynamic vdso_zx_stream_writev zx_stream_writev
@@ -375,6 +376,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_thread_start zx_thread_start
 //go:cgo_import_dynamic vdso_zx_thread_read_state zx_thread_read_state
 //go:cgo_import_dynamic vdso_zx_thread_write_state zx_thread_write_state
+//go:cgo_import_dynamic vdso_zx_thread_legacy_yield zx_thread_legacy_yield
 //go:cgo_import_dynamic vdso_zx_timer_create zx_timer_create
 //go:cgo_import_dynamic vdso_zx_timer_set zx_timer_set
 //go:cgo_import_dynamic vdso_zx_timer_cancel zx_timer_cancel
@@ -494,6 +496,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_pager_detach_vmo vdso_zx_pager_detach_vmo
 //go:linkname vdso_zx_pager_supply_pages vdso_zx_pager_supply_pages
 //go:linkname vdso_zx_pager_op_range vdso_zx_pager_op_range
+//go:linkname vdso_zx_pager_query_dirty_ranges vdso_zx_pager_query_dirty_ranges
 //go:linkname vdso_zx_pc_firmware_tables vdso_zx_pc_firmware_tables
 //go:linkname vdso_zx_pci_get_nth_device vdso_zx_pci_get_nth_device
 //go:linkname vdso_zx_pci_enable_bus_master vdso_zx_pci_enable_bus_master
@@ -523,7 +526,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_socket_create vdso_zx_socket_create
 //go:linkname vdso_zx_socket_write vdso_zx_socket_write
 //go:linkname vdso_zx_socket_read vdso_zx_socket_read
-//go:linkname vdso_zx_socket_shutdown vdso_zx_socket_shutdown
 //go:linkname vdso_zx_socket_set_disposition vdso_zx_socket_set_disposition
 //go:linkname vdso_zx_stream_create vdso_zx_stream_create
 //go:linkname vdso_zx_stream_writev vdso_zx_stream_writev
@@ -568,6 +570,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_thread_start vdso_zx_thread_start
 //go:linkname vdso_zx_thread_read_state vdso_zx_thread_read_state
 //go:linkname vdso_zx_thread_write_state vdso_zx_thread_write_state
+//go:linkname vdso_zx_thread_legacy_yield vdso_zx_thread_legacy_yield
 //go:linkname vdso_zx_timer_create vdso_zx_timer_create
 //go:linkname vdso_zx_timer_set vdso_zx_timer_set
 //go:linkname vdso_zx_timer_cancel vdso_zx_timer_cancel
@@ -965,6 +968,10 @@ func vdsoCall_zx_pager_op_range(pager uint32, op uint32, pager_vmo uint32, offse
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_pager_query_dirty_ranges(pager uint32, pager_vmo uint32, offset uint64, length uint64, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer, avail unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_pc_firmware_tables(handle uint32, acpi_rsdp unsafe.Pointer, smbios unsafe.Pointer) int32
 
 //go:noescape
@@ -1078,10 +1085,6 @@ func vdsoCall_zx_socket_write(handle uint32, options uint32, buffer unsafe.Point
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_socket_read(handle uint32, options uint32, buffer unsafe.Pointer, buffer_size uint, actual unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_socket_shutdown(handle uint32, options uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -1258,6 +1261,10 @@ func vdsoCall_zx_thread_read_state(handle uint32, kind uint32, buffer unsafe.Poi
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_thread_write_state(handle uint32, kind uint32, buffer unsafe.Pointer, buffer_size uint) int32
+
+//go:noescape
+//go:nosplit
+func vdsoCall_zx_thread_legacy_yield(options uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -1456,6 +1463,7 @@ var (
 	vdso_zx_pager_detach_vmo                      uintptr
 	vdso_zx_pager_supply_pages                    uintptr
 	vdso_zx_pager_op_range                        uintptr
+	vdso_zx_pager_query_dirty_ranges              uintptr
 	vdso_zx_pc_firmware_tables                    uintptr
 	vdso_zx_pci_get_nth_device                    uintptr
 	vdso_zx_pci_enable_bus_master                 uintptr
@@ -1485,7 +1493,6 @@ var (
 	vdso_zx_socket_create                         uintptr
 	vdso_zx_socket_write                          uintptr
 	vdso_zx_socket_read                           uintptr
-	vdso_zx_socket_shutdown                       uintptr
 	vdso_zx_socket_set_disposition                uintptr
 	vdso_zx_stream_create                         uintptr
 	vdso_zx_stream_writev                         uintptr
@@ -1530,6 +1537,7 @@ var (
 	vdso_zx_thread_start                          uintptr
 	vdso_zx_thread_read_state                     uintptr
 	vdso_zx_thread_write_state                    uintptr
+	vdso_zx_thread_legacy_yield                   uintptr
 	vdso_zx_timer_create                          uintptr
 	vdso_zx_timer_set                             uintptr
 	vdso_zx_timer_cancel                          uintptr
