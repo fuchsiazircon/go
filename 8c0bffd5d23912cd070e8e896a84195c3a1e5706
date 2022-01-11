@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cc6f60_85c1ba86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 17806
+      },
+      "writtenOn": "2022-01-11T15:47:18Z",
+      "side": 1,
+      "message": "\u003e     BUG: An internal command error occurred.\n\u003e     Can\u0027t read json file \"./sdk/manifest/core\": Error(\"EOF while parsing a string\", line: 1392, column: 48)\n\nUnless I\u0027m missing something in the logs, I don\u0027t think this is me? Unless I broke things so bad that some downstream Go-built tool is crashing in a strange way.",
+      "revId": "8c0bffd5d23912cd070e8e896a84195c3a1e5706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
