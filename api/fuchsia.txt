@@ -2136,6 +2136,8 @@ pkg syscall/zx/io, const DirectoryOpen2Ordinal = 3439711884268033238
 pkg syscall/zx/io, const DirectoryOpen2Ordinal uint64
 pkg syscall/zx/io, const DirectoryOpenOrdinal = 3193127272456937152
 pkg syscall/zx/io, const DirectoryOpenOrdinal uint64
+pkg syscall/zx/io, const DirectoryQueryFilesystemOrdinal = 8013111122914313744
+pkg syscall/zx/io, const DirectoryQueryFilesystemOrdinal uint64
 pkg syscall/zx/io, const DirectoryReadDirentsOrdinal = 3855785432100874762
 pkg syscall/zx/io, const DirectoryReadDirentsOrdinal uint64
 pkg syscall/zx/io, const DirectoryRenameOrdinal = 8097726607824333022
@@ -2214,6 +2216,8 @@ pkg syscall/zx/io, const FileOnConnectionInfoOrdinal = 2778308031139461178
 pkg syscall/zx/io, const FileOnConnectionInfoOrdinal uint64
 pkg syscall/zx/io, const FileOnOpenOrdinal = 9207534335756671346
 pkg syscall/zx/io, const FileOnOpenOrdinal uint64
+pkg syscall/zx/io, const FileQueryFilesystemOrdinal = 8013111122914313744
+pkg syscall/zx/io, const FileQueryFilesystemOrdinal uint64
 pkg syscall/zx/io, const FileRead2Ordinal = 395825947633028830
 pkg syscall/zx/io, const FileRead2Ordinal uint64
 pkg syscall/zx/io, const FileRead2ResultErr = 2
@@ -2284,6 +2288,8 @@ pkg syscall/zx/io, const MaxBuf = 8192
 pkg syscall/zx/io, const MaxBuf uint64
 pkg syscall/zx/io, const MaxFilename = 255
 pkg syscall/zx/io, const MaxFilename uint64
+pkg syscall/zx/io, const MaxFsNameBuffer = 32
+pkg syscall/zx/io, const MaxFsNameBuffer uint64
 pkg syscall/zx/io, const MaxPath = 4096
 pkg syscall/zx/io, const MaxPath uint64
 pkg syscall/zx/io, const MaxPathLength = 4095
@@ -2402,6 +2408,8 @@ pkg syscall/zx/io, const NodeProtocolsTty = 536870912
 pkg syscall/zx/io, const NodeProtocolsTty NodeProtocols
 pkg syscall/zx/io, const NodeProtocols_Mask = 805306623
 pkg syscall/zx/io, const NodeProtocols_Mask NodeProtocols
+pkg syscall/zx/io, const NodeQueryFilesystemOrdinal = 8013111122914313744
+pkg syscall/zx/io, const NodeQueryFilesystemOrdinal uint64
 pkg syscall/zx/io, const NodeReopenOrdinal = 7675434429343513249
 pkg syscall/zx/io, const NodeReopenOrdinal uint64
 pkg syscall/zx/io, const NodeSetAttrOrdinal = 4721673413776871238
@@ -2720,6 +2728,7 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) NodeGetFlags(context.Cont
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open(context.Context, uint32, uint32, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open2(context.Context, string, OpenMode, ConnectionOptions, zx.Channel) error
+pkg syscall/zx/io, method (*DirectoryWithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Rename(context.Context, string, zx.Event, string) (DirectoryRenameResult, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Reopen(context.Context, ConnectionOptions, zx.Channel) error
@@ -2805,6 +2814,7 @@ pkg syscall/zx/io, method (*FileWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*FileWithCtxInterface) IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/io, method (*FileWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*FileWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/io, method (*FileWithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, method (*FileWithCtxInterface) Read(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, method (*FileWithCtxInterface) Read2(context.Context, uint64) (FileRead2Result, error)
 pkg syscall/zx/io, method (*FileWithCtxInterface) ReadAt(context.Context, uint64, uint64) (int32, []uint8, error)
@@ -2851,6 +2861,7 @@ pkg syscall/zx/io, method (*FileWriteAt2Result) Ordinal() uint64
 pkg syscall/zx/io, method (*FileWriteAt2Result) SetErr(int32)
 pkg syscall/zx/io, method (*FileWriteAt2Result) SetResponse(FileWriteAt2Response)
 pkg syscall/zx/io, method (*FileWriteAt2Result) Which() I_fileWriteAt2ResultTag
+pkg syscall/zx/io, method (*FilesystemInfo) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*MemoryInfo) ClearBuffer()
 pkg syscall/zx/io, method (*MemoryInfo) GetBuffer() mem.Range
 pkg syscall/zx/io, method (*MemoryInfo) GetBufferWithDefault(mem.Range) mem.Range
@@ -2950,6 +2961,7 @@ pkg syscall/zx/io, method (*NodeWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*NodeWithCtxInterface) IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/io, method (*NodeWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, method (*NodeWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/io, method (*NodeWithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, method (*NodeWithCtxInterface) Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io, method (*NodeWithCtxInterface) SetAttr(context.Context, uint32, NodeAttributes) (int32, error)
 pkg syscall/zx/io, method (*NodeWithCtxInterface) Sync(context.Context) (int32, error)
@@ -3137,7 +3149,7 @@ pkg syscall/zx/io, type DirectoryWatcherWithCtxInterfaceRequest struct, embedded
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct, Impl DirectoryWatcherWithCtx
 pkg syscall/zx/io, type DirectoryWatcherWithCtxTransitionalBase struct
-pkg syscall/zx/io, type DirectoryWithCtx interface { AddInotifyFilter, AdvisoryLock, Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, GetToken, IoToIo2Placeholder, Link, NodeGetFlags, NodeSetFlags, Open, Open2, ReadDirents, Rename, Reopen, Rewind, SetAttr, Sync, Sync2, Unlink, UpdateAttributes, Watch }
+pkg syscall/zx/io, type DirectoryWithCtx interface { AddInotifyFilter, AdvisoryLock, Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, GetToken, IoToIo2Placeholder, Link, NodeGetFlags, NodeSetFlags, Open, Open2, QueryFilesystem, ReadDirents, Rename, Reopen, Rewind, SetAttr, Sync, Sync2, Unlink, UpdateAttributes, Watch }
 pkg syscall/zx/io, type DirectoryWithCtx interface, AddInotifyFilter(context.Context, string, io2.InotifyWatchMask, uint32, zx.Socket) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, AdvisoryLock(context.Context, io2.AdvisoryLockRequest) (io2.AdvisoryLockingAdvisoryLockResult, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
@@ -3154,6 +3166,7 @@ pkg syscall/zx/io, type DirectoryWithCtx interface, NodeGetFlags(context.Context
 pkg syscall/zx/io, type DirectoryWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Open(context.Context, uint32, uint32, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Open2(context.Context, string, OpenMode, ConnectionOptions, zx.Channel) error
+pkg syscall/zx/io, type DirectoryWithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Rename(context.Context, string, zx.Event, string) (DirectoryRenameResult, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Reopen(context.Context, ConnectionOptions, zx.Channel) error
@@ -3213,7 +3226,7 @@ pkg syscall/zx/io, type FileSeek2Result struct
 pkg syscall/zx/io, type FileSeek2Result struct, Err int32
 pkg syscall/zx/io, type FileSeek2Result struct, Response FileSeek2Response
 pkg syscall/zx/io, type FileSeek2Result struct, embedded I_fileSeek2ResultTag
-pkg syscall/zx/io, type FileWithCtx interface { AdvisoryLock, Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, GetBackingMemory, GetBuffer, GetFlags, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, Read, Read2, ReadAt, ReadAt2, Reopen, Resize, Seek, Seek2, SetAttr, SetFlags, Sync, Sync2, Truncate, UpdateAttributes, Write, Write2, WriteAt, WriteAt2 }
+pkg syscall/zx/io, type FileWithCtx interface { AdvisoryLock, Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, GetBackingMemory, GetBuffer, GetFlags, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, Read, Read2, ReadAt, ReadAt2, Reopen, Resize, Seek, Seek2, SetAttr, SetFlags, Sync, Sync2, Truncate, UpdateAttributes, Write, Write2, WriteAt, WriteAt2 }
 pkg syscall/zx/io, type FileWithCtx interface, AdvisoryLock(context.Context, io2.AdvisoryLockRequest) (io2.AdvisoryLockingAdvisoryLockResult, error)
 pkg syscall/zx/io, type FileWithCtx interface, Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type FileWithCtx interface, Close(context.Context) (int32, error)
@@ -3228,6 +3241,7 @@ pkg syscall/zx/io, type FileWithCtx interface, GetFlags(context.Context) (int32,
 pkg syscall/zx/io, type FileWithCtx interface, IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/io, type FileWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, type FileWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/io, type FileWithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, type FileWithCtx interface, Read(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, type FileWithCtx interface, Read2(context.Context, uint64) (FileRead2Result, error)
 pkg syscall/zx/io, type FileWithCtx interface, ReadAt(context.Context, uint64, uint64) (int32, []uint8, error)
@@ -3265,6 +3279,18 @@ pkg syscall/zx/io, type FileWriteAt2Result struct
 pkg syscall/zx/io, type FileWriteAt2Result struct, Err int32
 pkg syscall/zx/io, type FileWriteAt2Result struct, Response FileWriteAt2Response
 pkg syscall/zx/io, type FileWriteAt2Result struct, embedded I_fileWriteAt2ResultTag
+pkg syscall/zx/io, type FilesystemInfo struct
+pkg syscall/zx/io, type FilesystemInfo struct, BlockSize uint32
+pkg syscall/zx/io, type FilesystemInfo struct, FreeSharedPoolBytes uint64
+pkg syscall/zx/io, type FilesystemInfo struct, FsId uint64
+pkg syscall/zx/io, type FilesystemInfo struct, FsType uint32
+pkg syscall/zx/io, type FilesystemInfo struct, MaxFilenameSize uint32
+pkg syscall/zx/io, type FilesystemInfo struct, Name [32]int8
+pkg syscall/zx/io, type FilesystemInfo struct, Padding uint32
+pkg syscall/zx/io, type FilesystemInfo struct, TotalBytes uint64
+pkg syscall/zx/io, type FilesystemInfo struct, TotalNodes uint64
+pkg syscall/zx/io, type FilesystemInfo struct, UsedBytes uint64
+pkg syscall/zx/io, type FilesystemInfo struct, UsedNodes uint64
 pkg syscall/zx/io, type I_directoryRenameResultTag uint64
 pkg syscall/zx/io, type I_directoryUnlinkResultTag uint64
 pkg syscall/zx/io, type I_fileGetBackingMemoryResultTag uint64
@@ -3348,7 +3374,7 @@ pkg syscall/zx/io, type NodeUpdateAttributesResult struct
 pkg syscall/zx/io, type NodeUpdateAttributesResult struct, Err int32
 pkg syscall/zx/io, type NodeUpdateAttributesResult struct, Response NodeUpdateAttributesResponse
 pkg syscall/zx/io, type NodeUpdateAttributesResult struct, embedded I_nodeUpdateAttributesResultTag
-pkg syscall/zx/io, type NodeWithCtx interface { Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/io, type NodeWithCtx interface { Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/io, type NodeWithCtx interface, Clone(context.Context, uint32, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type NodeWithCtx interface, Close(context.Context) (int32, error)
 pkg syscall/zx/io, type NodeWithCtx interface, Close2(context.Context) (NodeClose2Result, error)
@@ -3359,6 +3385,7 @@ pkg syscall/zx/io, type NodeWithCtx interface, GetAttributes(context.Context, No
 pkg syscall/zx/io, type NodeWithCtx interface, IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/io, type NodeWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/io, type NodeWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/io, type NodeWithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, type NodeWithCtx interface, Reopen(context.Context, ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io, type NodeWithCtx interface, SetAttr(context.Context, uint32, NodeAttributes) (int32, error)
 pkg syscall/zx/io, type NodeWithCtx interface, Sync(context.Context) (int32, error)
@@ -3488,8 +3515,6 @@ pkg syscall/zx/io/admin, const DirectoryAdminUpdateAttributesOrdinal = 367740223
 pkg syscall/zx/io/admin, const DirectoryAdminUpdateAttributesOrdinal uint64
 pkg syscall/zx/io/admin, const DirectoryAdminWatchOrdinal = 6275512344170098065
 pkg syscall/zx/io/admin, const DirectoryAdminWatchOrdinal uint64
-pkg syscall/zx/io/admin, const MaxFsNameBuffer = 32
-pkg syscall/zx/io/admin, const MaxFsNameBuffer uint64
 pkg syscall/zx/io/admin, func NewDirectoryAdminWithCtxInterfaceRequest() (DirectoryAdminWithCtxInterfaceRequest, *DirectoryAdminWithCtxInterface, error)
 pkg syscall/zx/io/admin, method (*DirectoryAdminEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io/admin, method (*DirectoryAdminEventProxy) OnConnectionInfo(io.ConnectionInfo) error
@@ -3514,7 +3539,7 @@ pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) NodeGetFlags(c
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Open(context.Context, uint32, uint32, string, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Open2(context.Context, string, io.OpenMode, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
+pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Rename(context.Context, string, zx.Event, string) (io.DirectoryRenameResult, error)
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxInterface) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
@@ -3537,7 +3562,6 @@ pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) Open2(c
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) Sync2(context.Context) (io.NodeSync2Result, error)
 pkg syscall/zx/io/admin, method (*DirectoryAdminWithCtxTransitionalBase) UpdateAttributes(context.Context, io.NodeAttributes2) (io.NodeUpdateAttributesResult, error)
-pkg syscall/zx/io/admin, method (*FilesystemInfo) Marshaler() fidl.Marshaler
 pkg syscall/zx/io/admin, type DirectoryAdminEventProxy struct
 pkg syscall/zx/io/admin, type DirectoryAdminEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface { AddInotifyFilter, AdvisoryLock, Clone, Close, Close2, Describe, Describe2, GetAttr, GetAttributes, GetDevicePath, GetToken, IoToIo2Placeholder, Link, NodeGetFlags, NodeSetFlags, Open, Open2, QueryFilesystem, ReadDirents, Rename, Reopen, Rewind, SetAttr, Sync, Sync2, Unlink, UpdateAttributes, Watch }
@@ -3558,7 +3582,7 @@ pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, NodeGetFlags(cont
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Open(context.Context, uint32, uint32, string, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Open2(context.Context, string, io.OpenMode, io.ConnectionOptions, zx.Channel) error
-pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
+pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Rename(context.Context, string, zx.Event, string) (io.DirectoryRenameResult, error)
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtx interface, Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
@@ -3576,18 +3600,6 @@ pkg syscall/zx/io/admin, type DirectoryAdminWithCtxInterfaceRequest struct, embe
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtxStub struct
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtxStub struct, Impl DirectoryAdminWithCtx
 pkg syscall/zx/io/admin, type DirectoryAdminWithCtxTransitionalBase struct
-pkg syscall/zx/io/admin, type FilesystemInfo struct
-pkg syscall/zx/io/admin, type FilesystemInfo struct, BlockSize uint32
-pkg syscall/zx/io/admin, type FilesystemInfo struct, FreeSharedPoolBytes uint64
-pkg syscall/zx/io/admin, type FilesystemInfo struct, FsId uint64
-pkg syscall/zx/io/admin, type FilesystemInfo struct, FsType uint32
-pkg syscall/zx/io/admin, type FilesystemInfo struct, MaxFilenameSize uint32
-pkg syscall/zx/io/admin, type FilesystemInfo struct, Name [32]int8
-pkg syscall/zx/io/admin, type FilesystemInfo struct, Padding uint32
-pkg syscall/zx/io/admin, type FilesystemInfo struct, TotalBytes uint64
-pkg syscall/zx/io/admin, type FilesystemInfo struct, TotalNodes uint64
-pkg syscall/zx/io/admin, type FilesystemInfo struct, UsedBytes uint64
-pkg syscall/zx/io/admin, type FilesystemInfo struct, UsedNodes uint64
 pkg syscall/zx/io2, const AdvisoryLockTypeRead = 1
 pkg syscall/zx/io2, const AdvisoryLockTypeRead AdvisoryLockType
 pkg syscall/zx/io2, const AdvisoryLockTypeUnlock = 3
@@ -6393,6 +6405,8 @@ pkg syscall/zx/posix/socket, const BaseNetworkSocketOnConnectionInfoOrdinal = 27
 pkg syscall/zx/posix/socket, const BaseNetworkSocketOnConnectionInfoOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketOnOpenOrdinal = 9207534335756671346
 pkg syscall/zx/posix/socket, const BaseNetworkSocketOnOpenOrdinal uint64
+pkg syscall/zx/posix/socket, const BaseNetworkSocketQueryFilesystemOrdinal = 8013111122914313744
+pkg syscall/zx/posix/socket, const BaseNetworkSocketQueryFilesystemOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketReopenOrdinal = 7675434429343513249
 pkg syscall/zx/posix/socket, const BaseNetworkSocketReopenOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetAttrOrdinal = 4721673413776871238
@@ -6619,6 +6633,8 @@ pkg syscall/zx/posix/socket, const BaseSocketOnConnectionInfoOrdinal = 277830803
 pkg syscall/zx/posix/socket, const BaseSocketOnConnectionInfoOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketOnOpenOrdinal = 9207534335756671346
 pkg syscall/zx/posix/socket, const BaseSocketOnOpenOrdinal uint64
+pkg syscall/zx/posix/socket, const BaseSocketQueryFilesystemOrdinal = 8013111122914313744
+pkg syscall/zx/posix/socket, const BaseSocketQueryFilesystemOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketReopenOrdinal = 7675434429343513249
 pkg syscall/zx/posix/socket, const BaseSocketReopenOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseSocketSetAttrOrdinal = 4721673413776871238
@@ -6807,6 +6823,8 @@ pkg syscall/zx/posix/socket, const DatagramSocketProtocolIcmpEcho = 2
 pkg syscall/zx/posix/socket, const DatagramSocketProtocolIcmpEcho DatagramSocketProtocol
 pkg syscall/zx/posix/socket, const DatagramSocketProtocolUdp = 1
 pkg syscall/zx/posix/socket, const DatagramSocketProtocolUdp DatagramSocketProtocol
+pkg syscall/zx/posix/socket, const DatagramSocketQueryFilesystemOrdinal = 8013111122914313744
+pkg syscall/zx/posix/socket, const DatagramSocketQueryFilesystemOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketRecvMsgOrdinal = 8165942820816825210
 pkg syscall/zx/posix/socket, const DatagramSocketRecvMsgOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketRecvMsgResultErr = 2
@@ -7175,6 +7193,8 @@ pkg syscall/zx/posix/socket, const StreamSocketOnOpenOrdinal = 92075343357566713
 pkg syscall/zx/posix/socket, const StreamSocketOnOpenOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketProtocolTcp = 0
 pkg syscall/zx/posix/socket, const StreamSocketProtocolTcp StreamSocketProtocol
+pkg syscall/zx/posix/socket, const StreamSocketQueryFilesystemOrdinal = 8013111122914313744
+pkg syscall/zx/posix/socket, const StreamSocketQueryFilesystemOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketReopenOrdinal = 7675434429343513249
 pkg syscall/zx/posix/socket, const StreamSocketReopenOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSetAttrOrdinal = 4721673413776871238
@@ -7804,6 +7824,7 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Handle(
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
@@ -8005,6 +8026,7 @@ pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Handle() *zx.H
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, method (*BaseSocketWithCtxInterface) SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
@@ -8114,6 +8136,7 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Handle() *
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) RecvMsg(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SendMsg(context.Context, *net.SocketAddress, []uint8, DatagramSocketSendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
@@ -8482,6 +8505,7 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) IoToIo2Place
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Listen(context.Context, int16) (StreamSocketListenResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
@@ -8841,7 +8865,7 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, Response BaseNetworkSocketShutdownResponse
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, embedded I_baseNetworkSocketShutdownResultTag
-pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
@@ -8888,6 +8912,7 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetTimesta
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
@@ -9072,7 +9097,7 @@ pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct, Response BaseSocketSetTimestampResponse
 pkg syscall/zx/posix/socket, type BaseSocketSetTimestampResult struct, embedded I_baseSocketSetTimestampResultTag
-pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface { Clone, Close, Close2, Describe, Describe2, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface { Clone, Close, Close2, Describe, Describe2, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Clone(context.Context, uint32, io.NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Close(context.Context) (int32, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Close2(context.Context) (io.NodeClose2Result, error)
@@ -9097,6 +9122,7 @@ pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, GetTimestamp2(con
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, type BaseSocketWithCtx interface, SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
@@ -9154,7 +9180,7 @@ pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Response DatagramSocketSendMsgResponse
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, embedded I_datagramSocketSendMsgResultTag
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, RecvMsg, Reopen, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, RecvMsg, Reopen, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
@@ -9202,6 +9228,7 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetTimestamp2
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, IoToIo2Placeholder(context.Context) error
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, RecvMsg(context.Context, bool, uint32, bool, RecvMsgFlags) (DatagramSocketRecvMsgResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SendMsg(context.Context, *net.SocketAddress, []uint8, DatagramSocketSendControlData, SendMsgFlags) (DatagramSocketSendMsgResult, error)
@@ -9613,7 +9640,7 @@ pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Response StreamSocketSetTcpWindowClampResponse
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, embedded I_streamSocketSetTcpWindowClampResultTag
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, Listen, NodeGetFlags, NodeSetFlags, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, Listen, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Accept(context.Context, bool) (StreamSocketAcceptResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
@@ -9677,6 +9704,7 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, IoToIo2Placehol
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Listen(context.Context, int16) (StreamSocketListenResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, NodeGetFlags(context.Context) (int32, uint32, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, NodeSetFlags(context.Context, uint32) (int32, error)
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, QueryFilesystem(context.Context) (int32, *io.FilesystemInfo, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Reopen(context.Context, io.ConnectionOptions, zx.Channel) error
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetAttr(context.Context, uint32, io.NodeAttributes) (int32, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetBindToDevice(context.Context, string) (BaseSocketSetBindToDeviceResult, error)
