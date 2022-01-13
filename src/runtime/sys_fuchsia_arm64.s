@@ -57,3 +57,11 @@ TEXT runtime·osyield(SB),NOSPLIT,$0
 	MOVD $0, R0
 	BL vdso_zx_nanosleep(SB)
 	RET
+
+TEXT runtime·crash(SB),NOSPLIT,$0
+	MOVD $0xee726573756d65ee, R0
+	BRK $0
+
+	// Crash if above didn't work.
+	MOVD $0, R0
+	MOVD (R0), R0
