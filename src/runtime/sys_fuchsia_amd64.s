@@ -92,3 +92,11 @@ TEXT runtime·osyield(SB),NOSPLIT,$0
 	MOVQ vdso_zx_nanosleep(SB), AX
 	CALL AX
 	RET
+
+TEXT runtime·crash(SB),NOSPLIT,$0
+	MOVQ $0xee726573756d65ee, AX
+	BYTE $0xcc
+
+	// Crash if above didn't work.
+	MOVD $0, R0
+	MOVD (R0), R0
