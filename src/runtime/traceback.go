@@ -244,7 +244,35 @@ func gentraceback(pc0, sp0, lr0 uintptr, gp *g, skip int, pcbuf *uintptr, max in
 			if usesLR {
 				if n == 0 && frame.sp < frame.fp || frame.lr == 0 {
 					lrPtr = frame.sp
+					d := dlog()
+					if d != nil {
+						d.s("loading lr")
+						d.s("pc")
+						d.hex(uint64(frame.pc))
+						d.s("sp")
+						d.hex(uint64(frame.sp))
+						d.s("fname")
+						f := f._Func()
+						if f != nil {
+							d.s(f.Name())
+						} else {
+							d.s("nil f_")
+						}
+						d.s("fp")
+						d.hex(uint64(frame.fp))
+						d.s("lr")
+						d.hex(uint64(frame.lr))
+						d.s("n")
+						d.i(n)
+						d.end()
+					}
 					frame.lr = *(*uintptr)(unsafe.Pointer(lrPtr))
+					d = dlog()
+					if d != nil {
+						d.s("loaded lr")
+						d.hex(uint64(frame.lr))
+						d.end()
+					}
 				}
 			} else {
 				if frame.lr == 0 {
