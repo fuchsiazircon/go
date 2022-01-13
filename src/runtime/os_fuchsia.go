@@ -191,6 +191,13 @@ func watchexceptions() {
 				exit(2)
 			}
 
+			println("fatal page fault")
+			d := dlog()
+			d.s("fatal page fault")
+			d.end()
+			ctx.regs.dump()
+			setTraceback("crash")
+
 			// Prepare a panic, we'll call sigpanic on the dead thread.
 			ctx.prepareExceptionPanic()
 			if status := vdsoCall_zx_thread_write_state(
@@ -367,9 +374,7 @@ func sigignore(sig uint32) {
 	// TODO
 }
 
-func crash() {
-	*(*int32)(nil) = 0
-}
+func crash()
 
 func threadinit(mp *m)
 
@@ -654,6 +659,11 @@ func profilem(mp *m, thread uint32) {
 	if status := vdsoCall_zx_thread_read_state(thread, ZX_THREAD_STATE_GENERAL_REGS, unsafe.Pointer(&r), uint(unsafe.Sizeof(r))); status != ZX_OK {
 		return
 	}
+
+	d := dlog()
+	d.s("profilem")
+	d.end()
+	r.dump()
 
 	gp := gFromSP(mp, r.rSP())
 
