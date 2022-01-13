@@ -44,6 +44,26 @@ func (c *sigctxt) fs() uint64      { return c.regs.fs_base }
 func (c *sigctxt) gs() uint64      { return c.regs.fs_base }
 func (c *sigctxt) sigaddr() uint64 { return 0 }
 
+func (c *sigctxt) dump() {
+	println("RIP", hex(c.rip()))
+	println("RSP", hex(c.rsp()))
+	println("RBP", hex(c.rbp()))
+	println("RFLAGS", hex(c.rflags()))
+	println("RAX", hex(c.rax()))
+	println("RBX", hex(c.rbx()))
+	println("RCX", hex(c.rcx()))
+	println("RDI", hex(c.rdi()))
+	println("RSI", hex(c.rsi()))
+	println("R8", hex(c.r8()))
+	println("R9", hex(c.r9()))
+	println("R10", hex(c.r10()))
+	println("R11", hex(c.r11()))
+	println("R12", hex(c.r12()))
+	println("R13", hex(c.r13()))
+	println("R14", hex(c.r14()))
+	println("R15", hex(c.r15()))
+}
+
 func (c *sigctxt) set_rip(x uint64) { c.regs.rip = x }
 func (c *sigctxt) set_rsp(x uint64) { c.regs.rsp = x }
 
