@@ -4708,6 +4708,33 @@ func sigprof(pc, sp, lr uintptr, gp *g, mp *m) {
 		}
 	}
 
+	d := dlog()
+	if d != nil {
+		d.s("sigprof pc")
+		d.hex(uint64(pc))
+		d.s("sp")
+		d.hex(uint64(sp))
+		d.s("lr")
+		d.hex(uint64(lr))
+		d.s("gp")
+		d.p(gp)
+		d.s("mp")
+		d.p(mp)
+
+		if mp != nil {
+			d.s("vdsoPC")
+			d.hex(uint64(mp.vdsoPC))
+			d.s("vdsoSP")
+			d.hex(uint64(mp.vdsoSP))
+		}
+
+		d.s("my mp")
+		d.p(getg().m)
+		d.s("my sp")
+		d.hex(uint64(getcallersp()))
+		d.end()
+	}
+
 	// Profiling runs concurrently with GC, so it must not allocate.
 	// Set a trap in case the code does allocate.
 	// Note that on windows, one thread takes profiles of all the
