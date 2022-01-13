@@ -191,6 +191,9 @@ func watchexceptions() {
 				exit(2)
 			}
 
+			println("fatal page fault")
+			ctx.dump()
+
 			// Prepare a panic, we'll call sigpanic on the dead thread.
 			ctx.prepareExceptionPanic()
 			if status := vdsoCall_zx_thread_write_state(

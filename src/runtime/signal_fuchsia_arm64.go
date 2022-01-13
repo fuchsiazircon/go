@@ -48,6 +48,42 @@ func (c *sigctxt) sp() uint64  { return c.regs.sp }
 //go:nowritebarrierrec
 func (c *sigctxt) pc() uint64 { return c.regs.pc }
 
+func (c *sigctxt) dump() {
+	println("PC", hex(c.pc()))
+	println("SP", hex(c.sp()))
+	println("LR", hex(c.lr()))
+	println("R0", hex(c.r0()))
+	println("R1", hex(c.r1()))
+	println("R2", hex(c.r2()))
+	println("R3", hex(c.r3()))
+	println("R4", hex(c.r4()))
+	println("R5", hex(c.r5()))
+	println("R6", hex(c.r6()))
+	println("R7", hex(c.r7()))
+	println("R8", hex(c.r8()))
+	println("R9", hex(c.r9()))
+	println("R10", hex(c.r10()))
+	println("R11", hex(c.r11()))
+	println("R12", hex(c.r12()))
+	println("R13", hex(c.r13()))
+	println("R14", hex(c.r14()))
+	println("R15", hex(c.r15()))
+	println("R16", hex(c.r16()))
+	println("R17", hex(c.r17()))
+	println("R18", hex(c.r18()))
+	println("R19", hex(c.r19()))
+	println("R20", hex(c.r20()))
+	println("R21", hex(c.r21()))
+	println("R22", hex(c.r22()))
+	println("R23", hex(c.r23()))
+	println("R24", hex(c.r24()))
+	println("R25", hex(c.r25()))
+	println("R26", hex(c.r26()))
+	println("R27", hex(c.r27()))
+	println("R28", hex(c.r28()))
+	println("R29", hex(c.r29()))
+}
+
 // TODO brunodalbo these only seem to be used to dump regs, what's the right
 // value here?
 func (c *sigctxt) pstate() uint64  { return 0 }
