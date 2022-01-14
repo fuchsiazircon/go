@@ -22,6 +22,30 @@
       },
       "revId": "3b27564b26eefd422d5034b3b4edd55eefd1edf6",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4002bf_d5472e5c",
+        "filename": "src/syscall/zx/fdio/node.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 47319
+      },
+      "writtenOn": "2022-01-14T07:27:00Z",
+      "side": 1,
+      "message": "Seems as though someone else removed it.",
+      "parentUuid": "0c869c89_b30bf1f8",
+      "range": {
+        "startLine": 80,
+        "startChar": 69,
+        "endLine": 80,
+        "endChar": 85
+      },
+      "revId": "3b27564b26eefd422d5034b3b4edd55eefd1edf6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
