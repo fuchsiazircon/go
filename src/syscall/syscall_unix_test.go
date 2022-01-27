@@ -316,9 +316,6 @@ func TestUnixRightsRoundtrip(t *testing.T) {
 }
 
 func TestRlimit(t *testing.T) {
-	if runtime.GOOS == "darwin" {
-		t.Skip("TODO(https://fxbug.dev/78603): this test fails on Fuchsia's mac bots")
-	}
 	var rlimit, zero syscall.Rlimit
 	err := syscall.Getrlimit(syscall.RLIMIT_NOFILE, &rlimit)
 	if err != nil {
@@ -329,11 +326,15 @@ func TestRlimit(t *testing.T) {
 	}
 	set := rlimit
 	set.Cur = set.Max - 1
-	if (runtime.GOOS == "darwin" || runtime.GOOS == "ios") && set.Cur > 4096 {
+	maxfilelimit, err := MaxFileLimit()
+	if err != nil {
+		t.Fatalf("MaxFileLimit: %s", err)
+	}
+	if maxfilelimit != 0 && set.Cur > maxfilelimit {
 		// rlim_min for RLIMIT_NOFILE should be equal to
 		// or lower than kern.maxfilesperproc, which on
 		// some machines are 4096. See #40564.
-		set.Cur = 4096
+		set.Cur = maxfilelimit
 	}
 	err = syscall.Setrlimit(syscall.RLIMIT_NOFILE, &set)
 	if err != nil {
@@ -346,8 +347,8 @@ func TestRlimit(t *testing.T) {
 	}
 	set = rlimit
 	set.Cur = set.Max - 1
-	if (runtime.GOOS == "darwin" || runtime.GOOS == "ios") && set.Cur > 4096 {
-		set.Cur = 4096
+	if maxfilelimit != 0 && set.Cur > maxfilelimit {
+		set.Cur = maxfilelimit
 	}
 	if set != get {
 		t.Fatalf("Rlimit: change failed: wanted %#v got %#v", set, get)
