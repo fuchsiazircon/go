@@ -325,9 +325,6 @@ func TestUnixRightsRoundtrip(t *testing.T) {
 }
 
 func TestRlimit(t *testing.T) {
-	if runtime.GOOS == "darwin" {
-		t.Skip("TODO(https://fxbug.dev/78603): this test fails on Fuchsia's mac bots")
-	}
 	var rlimit, zero syscall.Rlimit
 	err := syscall.Getrlimit(syscall.RLIMIT_NOFILE, &rlimit)
 	if err != nil {
