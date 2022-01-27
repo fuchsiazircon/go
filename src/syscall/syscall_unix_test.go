@@ -316,44 +316,36 @@ func TestUnixRightsRoundtrip(t *testing.T) {
 }
 
 func TestRlimit(t *testing.T) {
-	if runtime.GOOS == "darwin" {
-		t.Skip("TODO(https://fxbug.dev/78603): this test fails on Fuchsia's mac bots")
-	}
-	var rlimit, zero syscall.Rlimit
-	err := syscall.Getrlimit(syscall.RLIMIT_NOFILE, &rlimit)
-	if err != nil {
+	var rlimit syscall.Rlimit
+	if err := syscall.Getrlimit(syscall.RLIMIT_NOFILE, &rlimit); err != nil {
 		t.Fatalf("Getrlimit: save failed: %v", err)
 	}
-	if zero == rlimit {
+	if rlimit == (syscall.Rlimit{}) {
 		t.Fatalf("Getrlimit: save failed: got zero value %#v", rlimit)
+	}
+	maxfilelimit, err := MaxFileLimit()
+	if err != nil {
+		t.Fatalf("MaxFileLimit: %s", err)
 	}
 	set := rlimit
 	set.Cur = set.Max - 1
-	if (runtime.GOOS == "darwin" || runtime.GOOS == "ios") && set.Cur > 4096 {
+	if maxfilelimit != 0 && set.Cur > uint64(maxfilelimit) {
 		// rlim_min for RLIMIT_NOFILE should be equal to
-		// or lower than kern.maxfilesperproc, which on
-		// some machines are 4096. See #40564.
-		set.Cur = 4096
+		// or lower than kern.maxfilesperproc.
+		set.Cur = uint64(maxfilelimit)
 	}
-	err = syscall.Setrlimit(syscall.RLIMIT_NOFILE, &set)
-	if err != nil {
+	if err := syscall.Setrlimit(syscall.RLIMIT_NOFILE, &set); err != nil {
 		t.Fatalf("Setrlimit: set failed: %#v %v", set, err)
 	}
 	var get syscall.Rlimit
-	err = syscall.Getrlimit(syscall.RLIMIT_NOFILE, &get)
-	if err != nil {
+	if err := syscall.Getrlimit(syscall.RLIMIT_NOFILE, &get); err != nil {
 		t.Fatalf("Getrlimit: get failed: %v", err)
-	}
-	set = rlimit
-	set.Cur = set.Max - 1
-	if (runtime.GOOS == "darwin" || runtime.GOOS == "ios") && set.Cur > 4096 {
-		set.Cur = 4096
 	}
 	if set != get {
 		t.Fatalf("Rlimit: change failed: wanted %#v got %#v", set, get)
 	}
-	err = syscall.Setrlimit(syscall.RLIMIT_NOFILE, &rlimit)
-	if err != nil {
+	if err := syscall.Setrlimit(syscall.RLIMIT_NOFILE, &rlimit); err != nil {
+		t.Logf("maxfilelimit = %d set = %#v get = %#v", maxfilelimit, set, get)
 		t.Fatalf("Setrlimit: restore failed: %#v %v", rlimit, err)
 	}
 }
