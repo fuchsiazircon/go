@@ -1284,6 +1284,27 @@ func (msg *BaseNetworkSocketGetIpv6MulticastInterfaceResponse) Marshaler() _bind
 	return _mBaseNetworkSocketGetIpv6MulticastInterfaceResponse
 }
 
+type BaseNetworkSocketSetIpv6UnicastHopsResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mBaseNetworkSocketSetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketSetIpv6UnicastHopsResponse{})
+
+func (msg *BaseNetworkSocketSetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mBaseNetworkSocketSetIpv6UnicastHopsResponse
+}
+
+type BaseNetworkSocketGetIpv6UnicastHopsResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mBaseNetworkSocketGetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(BaseNetworkSocketGetIpv6UnicastHopsResponse{})
+
+func (msg *BaseNetworkSocketGetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mBaseNetworkSocketGetIpv6UnicastHopsResponse
+}
+
 type BaseNetworkSocketSetIpv6MulticastHopsResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -1842,7 +1863,7 @@ func (msg *Empty) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -1866,7 +1887,7 @@ func (msg *baseSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1944,7 +1965,7 @@ func (msg *baseSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Mars
 }
 
 type baseSocketWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2012,7 +2033,7 @@ func (msg *baseSocketWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2045,7 +2066,7 @@ func (msg *baseSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Mars
 }
 
 type baseSocketWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -2057,7 +2078,7 @@ func (msg *baseSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshale
 }
 
 type baseSocketWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2068,7 +2089,7 @@ func (msg *baseSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler
 }
 
 type baseSocketWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2091,7 +2112,7 @@ func (msg *baseSocketWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marsh
 }
 
 type baseSocketWithCtxSetReuseAddressRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2135,7 +2156,7 @@ func (msg *baseSocketWithCtxGetErrorResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketWithCtxSetBroadcastRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2234,7 +2255,7 @@ func (msg *baseSocketWithCtxGetReceiveBufferResponse) Marshaler() _bindings.Mars
 }
 
 type baseSocketWithCtxSetKeepAliveRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2267,7 +2288,7 @@ func (msg *baseSocketWithCtxGetKeepAliveResponse) Marshaler() _bindings.Marshale
 }
 
 type baseSocketWithCtxSetOutOfBandInlineRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2300,7 +2321,7 @@ func (msg *baseSocketWithCtxGetOutOfBandInlineResponse) Marshaler() _bindings.Ma
 }
 
 type baseSocketWithCtxSetNoCheckRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2333,7 +2354,7 @@ func (msg *baseSocketWithCtxGetNoCheckResponse) Marshaler() _bindings.Marshaler 
 }
 
 type baseSocketWithCtxSetLingerRequest struct {
-	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Linger     bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	LengthSecs uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -2367,7 +2388,7 @@ func (msg *baseSocketWithCtxGetLingerResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketWithCtxSetReusePortRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2444,7 +2465,7 @@ func (msg *baseSocketWithCtxGetBindToDeviceResponse) Marshaler() _bindings.Marsh
 }
 
 type baseSocketWithCtxSetTimestampRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2477,7 +2498,7 @@ func (msg *baseSocketWithCtxGetTimestampResponse) Marshaler() _bindings.Marshale
 }
 
 type baseSocketWithCtxSetTimestamp2Request struct {
-	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{}        `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2510,7 +2531,7 @@ func (msg *baseSocketWithCtxGetTimestamp2Response) Marshaler() _bindings.Marshal
 }
 
 type baseNetworkSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -2534,7 +2555,7 @@ func (msg *baseNetworkSocketWithCtxReopenRequest) Marshaler() _bindings.Marshale
 }
 
 type baseNetworkSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2612,7 +2633,7 @@ func (msg *baseNetworkSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindin
 }
 
 type baseNetworkSocketWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2680,7 +2701,7 @@ func (msg *baseNetworkSocketWithCtxSetAttrRequest) Marshaler() _bindings.Marshal
 }
 
 type baseNetworkSocketWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2713,7 +2734,7 @@ func (msg *baseNetworkSocketWithCtxUpdateAttributesResponse) Marshaler() _bindin
 }
 
 type baseNetworkSocketWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -2725,7 +2746,7 @@ func (msg *baseNetworkSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.M
 }
 
 type baseNetworkSocketWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2736,7 +2757,7 @@ func (msg *baseNetworkSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Ma
 }
 
 type baseNetworkSocketWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2759,7 +2780,7 @@ func (msg *baseNetworkSocketWithCtxQueryFilesystemResponse) Marshaler() _binding
 }
 
 type baseNetworkSocketWithCtxSetReuseAddressRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2803,7 +2824,7 @@ func (msg *baseNetworkSocketWithCtxGetErrorResponse) Marshaler() _bindings.Marsh
 }
 
 type baseNetworkSocketWithCtxSetBroadcastRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2902,7 +2923,7 @@ func (msg *baseNetworkSocketWithCtxGetReceiveBufferResponse) Marshaler() _bindin
 }
 
 type baseNetworkSocketWithCtxSetKeepAliveRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2935,7 +2956,7 @@ func (msg *baseNetworkSocketWithCtxGetKeepAliveResponse) Marshaler() _bindings.M
 }
 
 type baseNetworkSocketWithCtxSetOutOfBandInlineRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2968,7 +2989,7 @@ func (msg *baseNetworkSocketWithCtxGetOutOfBandInlineResponse) Marshaler() _bind
 }
 
 type baseNetworkSocketWithCtxSetNoCheckRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3001,7 +3022,7 @@ func (msg *baseNetworkSocketWithCtxGetNoCheckResponse) Marshaler() _bindings.Mar
 }
 
 type baseNetworkSocketWithCtxSetLingerRequest struct {
-	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Linger     bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	LengthSecs uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -3035,7 +3056,7 @@ func (msg *baseNetworkSocketWithCtxGetLingerResponse) Marshaler() _bindings.Mars
 }
 
 type baseNetworkSocketWithCtxSetReusePortRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3112,7 +3133,7 @@ func (msg *baseNetworkSocketWithCtxGetBindToDeviceResponse) Marshaler() _binding
 }
 
 type baseNetworkSocketWithCtxSetTimestampRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3145,7 +3166,7 @@ func (msg *baseNetworkSocketWithCtxGetTimestampResponse) Marshaler() _bindings.M
 }
 
 type baseNetworkSocketWithCtxSetTimestamp2Request struct {
-	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{}        `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3255,7 +3276,7 @@ func (msg *baseNetworkSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Ma
 }
 
 type baseNetworkSocketWithCtxShutdownRequest struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}     `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"2" fidl_size_v2:"2" fidl_alignment_v2:"2"`
 	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3277,7 +3298,7 @@ func (msg *baseNetworkSocketWithCtxShutdownResponse) Marshaler() _bindings.Marsh
 }
 
 type baseNetworkSocketWithCtxSetIpTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3343,7 +3364,7 @@ func (msg *baseNetworkSocketWithCtxGetIpTtlResponse) Marshaler() _bindings.Marsh
 }
 
 type baseNetworkSocketWithCtxSetIpPacketInfoRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3376,7 +3397,7 @@ func (msg *baseNetworkSocketWithCtxGetIpPacketInfoResponse) Marshaler() _binding
 }
 
 type baseNetworkSocketWithCtxSetIpReceiveTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3476,7 +3497,7 @@ func (msg *baseNetworkSocketWithCtxGetIpMulticastTtlResponse) Marshaler() _bindi
 }
 
 type baseNetworkSocketWithCtxSetIpMulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3629,6 +3650,39 @@ func (msg *baseNetworkSocketWithCtxGetIpv6MulticastInterfaceResponse) Marshaler(
 	return _mbaseNetworkSocketWithCtxGetIpv6MulticastInterfaceResponse
 }
 
+type baseNetworkSocketWithCtxSetIpv6UnicastHopsRequest struct {
+	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxSetIpv6UnicastHopsRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSetIpv6UnicastHopsRequest{})
+
+func (msg *baseNetworkSocketWithCtxSetIpv6UnicastHopsRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSetIpv6UnicastHopsRequest
+}
+
+type baseNetworkSocketWithCtxSetIpv6UnicastHopsResponse struct {
+	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseNetworkSocketSetIpv6UnicastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxSetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSetIpv6UnicastHopsResponse{})
+
+func (msg *baseNetworkSocketWithCtxSetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSetIpv6UnicastHopsResponse
+}
+
+type baseNetworkSocketWithCtxGetIpv6UnicastHopsResponse struct {
+	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseNetworkSocketGetIpv6UnicastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxGetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetIpv6UnicastHopsResponse{})
+
+func (msg *baseNetworkSocketWithCtxGetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxGetIpv6UnicastHopsResponse
+}
+
 type baseNetworkSocketWithCtxSetIpv6MulticastHopsRequest struct {
 	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -3663,7 +3717,7 @@ func (msg *baseNetworkSocketWithCtxGetIpv6MulticastHopsResponse) Marshaler() _bi
 }
 
 type baseNetworkSocketWithCtxSetIpv6MulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3696,7 +3750,7 @@ func (msg *baseNetworkSocketWithCtxGetIpv6MulticastLoopbackResponse) Marshaler()
 }
 
 type baseNetworkSocketWithCtxSetIpv6OnlyRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3729,7 +3783,7 @@ func (msg *baseNetworkSocketWithCtxGetIpv6OnlyResponse) Marshaler() _bindings.Ma
 }
 
 type baseNetworkSocketWithCtxSetIpv6ReceiveTrafficClassRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3795,7 +3849,7 @@ func (msg *baseNetworkSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bin
 }
 
 type datagramSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -3819,7 +3873,7 @@ func (msg *datagramSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3897,7 +3951,7 @@ func (msg *datagramSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.
 }
 
 type datagramSocketWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3965,7 +4019,7 @@ func (msg *datagramSocketWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler 
 }
 
 type datagramSocketWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -3998,7 +4052,7 @@ func (msg *datagramSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.
 }
 
 type datagramSocketWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -4010,7 +4064,7 @@ func (msg *datagramSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Mars
 }
 
 type datagramSocketWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4021,7 +4075,7 @@ func (msg *datagramSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marsh
 }
 
 type datagramSocketWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4044,7 +4098,7 @@ func (msg *datagramSocketWithCtxQueryFilesystemResponse) Marshaler() _bindings.M
 }
 
 type datagramSocketWithCtxSetReuseAddressRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4088,7 +4142,7 @@ func (msg *datagramSocketWithCtxGetErrorResponse) Marshaler() _bindings.Marshale
 }
 
 type datagramSocketWithCtxSetBroadcastRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4187,7 +4241,7 @@ func (msg *datagramSocketWithCtxGetReceiveBufferResponse) Marshaler() _bindings.
 }
 
 type datagramSocketWithCtxSetKeepAliveRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4220,7 +4274,7 @@ func (msg *datagramSocketWithCtxGetKeepAliveResponse) Marshaler() _bindings.Mars
 }
 
 type datagramSocketWithCtxSetOutOfBandInlineRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4253,7 +4307,7 @@ func (msg *datagramSocketWithCtxGetOutOfBandInlineResponse) Marshaler() _binding
 }
 
 type datagramSocketWithCtxSetNoCheckRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4286,7 +4340,7 @@ func (msg *datagramSocketWithCtxGetNoCheckResponse) Marshaler() _bindings.Marsha
 }
 
 type datagramSocketWithCtxSetLingerRequest struct {
-	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Linger     bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	LengthSecs uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -4320,7 +4374,7 @@ func (msg *datagramSocketWithCtxGetLingerResponse) Marshaler() _bindings.Marshal
 }
 
 type datagramSocketWithCtxSetReusePortRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4397,7 +4451,7 @@ func (msg *datagramSocketWithCtxGetBindToDeviceResponse) Marshaler() _bindings.M
 }
 
 type datagramSocketWithCtxSetTimestampRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4430,7 +4484,7 @@ func (msg *datagramSocketWithCtxGetTimestampResponse) Marshaler() _bindings.Mars
 }
 
 type datagramSocketWithCtxSetTimestamp2Request struct {
-	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{}        `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4540,7 +4594,7 @@ func (msg *datagramSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marsh
 }
 
 type datagramSocketWithCtxShutdownRequest struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}     `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"2" fidl_size_v2:"2" fidl_alignment_v2:"2"`
 	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4562,7 +4616,7 @@ func (msg *datagramSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshale
 }
 
 type datagramSocketWithCtxSetIpTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4628,7 +4682,7 @@ func (msg *datagramSocketWithCtxGetIpTtlResponse) Marshaler() _bindings.Marshale
 }
 
 type datagramSocketWithCtxSetIpPacketInfoRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4661,7 +4715,7 @@ func (msg *datagramSocketWithCtxGetIpPacketInfoResponse) Marshaler() _bindings.M
 }
 
 type datagramSocketWithCtxSetIpReceiveTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4761,7 +4815,7 @@ func (msg *datagramSocketWithCtxGetIpMulticastTtlResponse) Marshaler() _bindings
 }
 
 type datagramSocketWithCtxSetIpMulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4914,6 +4968,39 @@ func (msg *datagramSocketWithCtxGetIpv6MulticastInterfaceResponse) Marshaler() _
 	return _mdatagramSocketWithCtxGetIpv6MulticastInterfaceResponse
 }
 
+type datagramSocketWithCtxSetIpv6UnicastHopsRequest struct {
+	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxSetIpv6UnicastHopsRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetIpv6UnicastHopsRequest{})
+
+func (msg *datagramSocketWithCtxSetIpv6UnicastHopsRequest) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSetIpv6UnicastHopsRequest
+}
+
+type datagramSocketWithCtxSetIpv6UnicastHopsResponse struct {
+	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseNetworkSocketSetIpv6UnicastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxSetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetIpv6UnicastHopsResponse{})
+
+func (msg *datagramSocketWithCtxSetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSetIpv6UnicastHopsResponse
+}
+
+type datagramSocketWithCtxGetIpv6UnicastHopsResponse struct {
+	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseNetworkSocketGetIpv6UnicastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxGetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetIpv6UnicastHopsResponse{})
+
+func (msg *datagramSocketWithCtxGetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxGetIpv6UnicastHopsResponse
+}
+
 type datagramSocketWithCtxSetIpv6MulticastHopsRequest struct {
 	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -4948,7 +5035,7 @@ func (msg *datagramSocketWithCtxGetIpv6MulticastHopsResponse) Marshaler() _bindi
 }
 
 type datagramSocketWithCtxSetIpv6MulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -4981,7 +5068,7 @@ func (msg *datagramSocketWithCtxGetIpv6MulticastLoopbackResponse) Marshaler() _b
 }
 
 type datagramSocketWithCtxSetIpv6OnlyRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5014,7 +5101,7 @@ func (msg *datagramSocketWithCtxGetIpv6OnlyResponse) Marshaler() _bindings.Marsh
 }
 
 type datagramSocketWithCtxSetIpv6ReceiveTrafficClassRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5080,7 +5167,7 @@ func (msg *datagramSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bindin
 }
 
 type datagramSocketWithCtxRecvMsgRequest struct {
-	_           struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	_           struct{}     `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4" fidl_size_v2:"12" fidl_alignment_v2:"4"`
 	WantAddr    bool         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	DataLen     uint32       `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 	WantControl bool         `fidl_offset_v1:"8" fidl_offset_v2:"8"`
@@ -5141,7 +5228,7 @@ func (msg *datagramSocketWithCtxGetInfoResponse) Marshaler() _bindings.Marshaler
 }
 
 type streamSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -5165,7 +5252,7 @@ func (msg *streamSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5243,7 +5330,7 @@ func (msg *streamSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Ma
 }
 
 type streamSocketWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5311,7 +5398,7 @@ func (msg *streamSocketWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5344,7 +5431,7 @@ func (msg *streamSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Ma
 }
 
 type streamSocketWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -5356,7 +5443,7 @@ func (msg *streamSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marsha
 }
 
 type streamSocketWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5367,7 +5454,7 @@ func (msg *streamSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshal
 }
 
 type streamSocketWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5390,7 +5477,7 @@ func (msg *streamSocketWithCtxQueryFilesystemResponse) Marshaler() _bindings.Mar
 }
 
 type streamSocketWithCtxSetReuseAddressRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5434,7 +5521,7 @@ func (msg *streamSocketWithCtxGetErrorResponse) Marshaler() _bindings.Marshaler 
 }
 
 type streamSocketWithCtxSetBroadcastRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5533,7 +5620,7 @@ func (msg *streamSocketWithCtxGetReceiveBufferResponse) Marshaler() _bindings.Ma
 }
 
 type streamSocketWithCtxSetKeepAliveRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5566,7 +5653,7 @@ func (msg *streamSocketWithCtxGetKeepAliveResponse) Marshaler() _bindings.Marsha
 }
 
 type streamSocketWithCtxSetOutOfBandInlineRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5599,7 +5686,7 @@ func (msg *streamSocketWithCtxGetOutOfBandInlineResponse) Marshaler() _bindings.
 }
 
 type streamSocketWithCtxSetNoCheckRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5632,7 +5719,7 @@ func (msg *streamSocketWithCtxGetNoCheckResponse) Marshaler() _bindings.Marshale
 }
 
 type streamSocketWithCtxSetLingerRequest struct {
-	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Linger     bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	LengthSecs uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -5666,7 +5753,7 @@ func (msg *streamSocketWithCtxGetLingerResponse) Marshaler() _bindings.Marshaler
 }
 
 type streamSocketWithCtxSetReusePortRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5743,7 +5830,7 @@ func (msg *streamSocketWithCtxGetBindToDeviceResponse) Marshaler() _bindings.Mar
 }
 
 type streamSocketWithCtxSetTimestampRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5776,7 +5863,7 @@ func (msg *streamSocketWithCtxGetTimestampResponse) Marshaler() _bindings.Marsha
 }
 
 type streamSocketWithCtxSetTimestamp2Request struct {
-	_     struct{}        `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{}        `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value TimestampOption `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5886,7 +5973,7 @@ func (msg *streamSocketWithCtxGetPeerNameResponse) Marshaler() _bindings.Marshal
 }
 
 type streamSocketWithCtxShutdownRequest struct {
-	_    struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}     `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"2" fidl_size_v2:"2" fidl_alignment_v2:"2"`
 	Mode ShutdownMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5908,7 +5995,7 @@ func (msg *streamSocketWithCtxShutdownResponse) Marshaler() _bindings.Marshaler 
 }
 
 type streamSocketWithCtxSetIpTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value uint8    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5974,7 +6061,7 @@ func (msg *streamSocketWithCtxGetIpTtlResponse) Marshaler() _bindings.Marshaler 
 }
 
 type streamSocketWithCtxSetIpPacketInfoRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6007,7 +6094,7 @@ func (msg *streamSocketWithCtxGetIpPacketInfoResponse) Marshaler() _bindings.Mar
 }
 
 type streamSocketWithCtxSetIpReceiveTypeOfServiceRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6107,7 +6194,7 @@ func (msg *streamSocketWithCtxGetIpMulticastTtlResponse) Marshaler() _bindings.M
 }
 
 type streamSocketWithCtxSetIpMulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6260,6 +6347,39 @@ func (msg *streamSocketWithCtxGetIpv6MulticastInterfaceResponse) Marshaler() _bi
 	return _mstreamSocketWithCtxGetIpv6MulticastInterfaceResponse
 }
 
+type streamSocketWithCtxSetIpv6UnicastHopsRequest struct {
+	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxSetIpv6UnicastHopsRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetIpv6UnicastHopsRequest{})
+
+func (msg *streamSocketWithCtxSetIpv6UnicastHopsRequest) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSetIpv6UnicastHopsRequest
+}
+
+type streamSocketWithCtxSetIpv6UnicastHopsResponse struct {
+	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseNetworkSocketSetIpv6UnicastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxSetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetIpv6UnicastHopsResponse{})
+
+func (msg *streamSocketWithCtxSetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSetIpv6UnicastHopsResponse
+}
+
+type streamSocketWithCtxGetIpv6UnicastHopsResponse struct {
+	_      struct{}                                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result BaseNetworkSocketGetIpv6UnicastHopsResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxGetIpv6UnicastHopsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetIpv6UnicastHopsResponse{})
+
+func (msg *streamSocketWithCtxGetIpv6UnicastHopsResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxGetIpv6UnicastHopsResponse
+}
+
 type streamSocketWithCtxSetIpv6MulticastHopsRequest struct {
 	_     struct{}      `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Value OptionalUint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -6294,7 +6414,7 @@ func (msg *streamSocketWithCtxGetIpv6MulticastHopsResponse) Marshaler() _binding
 }
 
 type streamSocketWithCtxSetIpv6MulticastLoopbackRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6327,7 +6447,7 @@ func (msg *streamSocketWithCtxGetIpv6MulticastLoopbackResponse) Marshaler() _bin
 }
 
 type streamSocketWithCtxSetIpv6OnlyRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6360,7 +6480,7 @@ func (msg *streamSocketWithCtxGetIpv6OnlyResponse) Marshaler() _bindings.Marshal
 }
 
 type streamSocketWithCtxSetIpv6ReceiveTrafficClassRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6426,7 +6546,7 @@ func (msg *streamSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bindings
 }
 
 type streamSocketWithCtxListenRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{} `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"2" fidl_size_v2:"2" fidl_alignment_v2:"2"`
 	Backlog int16    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6448,7 +6568,7 @@ func (msg *streamSocketWithCtxListenResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketWithCtxAcceptRequest struct {
-	_        struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_        struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	WantAddr bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6481,7 +6601,7 @@ func (msg *streamSocketWithCtxGetInfoResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketWithCtxSetTcpNoDelayRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6514,7 +6634,7 @@ func (msg *streamSocketWithCtxGetTcpNoDelayResponse) Marshaler() _bindings.Marsh
 }
 
 type streamSocketWithCtxSetTcpMaxSegmentRequest struct {
-	_          struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_          struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	ValueBytes uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6547,7 +6667,7 @@ func (msg *streamSocketWithCtxGetTcpMaxSegmentResponse) Marshaler() _bindings.Ma
 }
 
 type streamSocketWithCtxSetTcpCorkRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6580,7 +6700,7 @@ func (msg *streamSocketWithCtxGetTcpCorkResponse) Marshaler() _bindings.Marshale
 }
 
 type streamSocketWithCtxSetTcpKeepAliveIdleRequest struct {
-	_         struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_         struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	ValueSecs uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6613,7 +6733,7 @@ func (msg *streamSocketWithCtxGetTcpKeepAliveIdleResponse) Marshaler() _bindings
 }
 
 type streamSocketWithCtxSetTcpKeepAliveIntervalRequest struct {
-	_         struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_         struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	ValueSecs uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6646,7 +6766,7 @@ func (msg *streamSocketWithCtxGetTcpKeepAliveIntervalResponse) Marshaler() _bind
 }
 
 type streamSocketWithCtxSetTcpKeepAliveCountRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6679,7 +6799,7 @@ func (msg *streamSocketWithCtxGetTcpKeepAliveCountResponse) Marshaler() _binding
 }
 
 type streamSocketWithCtxSetTcpSynCountRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6745,7 +6865,7 @@ func (msg *streamSocketWithCtxGetTcpLingerResponse) Marshaler() _bindings.Marsha
 }
 
 type streamSocketWithCtxSetTcpDeferAcceptRequest struct {
-	_         struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_         struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	ValueSecs uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6778,7 +6898,7 @@ func (msg *streamSocketWithCtxGetTcpDeferAcceptResponse) Marshaler() _bindings.M
 }
 
 type streamSocketWithCtxSetTcpWindowClampRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6822,7 +6942,7 @@ func (msg *streamSocketWithCtxGetTcpInfoResponse) Marshaler() _bindings.Marshale
 }
 
 type streamSocketWithCtxSetTcpQuickAckRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6855,7 +6975,7 @@ func (msg *streamSocketWithCtxGetTcpQuickAckResponse) Marshaler() _bindings.Mars
 }
 
 type streamSocketWithCtxSetTcpCongestionRequest struct {
-	_     struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{}             `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Value TcpCongestionControl `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6888,7 +7008,7 @@ func (msg *streamSocketWithCtxGetTcpCongestionResponse) Marshaler() _bindings.Ma
 }
 
 type streamSocketWithCtxSetTcpUserTimeoutRequest struct {
-	_           struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_           struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	ValueMillis uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -6921,7 +7041,7 @@ func (msg *streamSocketWithCtxGetTcpUserTimeoutResponse) Marshaler() _bindings.M
 }
 
 type providerWithCtxStreamSocketRequest struct {
-	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Domain Domain               `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Proto  StreamSocketProtocol `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -6944,7 +7064,7 @@ func (msg *providerWithCtxStreamSocketResponse) Marshaler() _bindings.Marshaler 
 }
 
 type providerWithCtxDatagramSocketRequest struct {
-	_      struct{}               `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}               `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Domain Domain                 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Proto  DatagramSocketProtocol `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -9951,6 +10071,118 @@ func (_m *BaseNetworkSocketGetIpv6MulticastInterfaceResult) SetErr(err fuchsiapo
 
 func BaseNetworkSocketGetIpv6MulticastInterfaceResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketGetIpv6MulticastInterfaceResult {
 	var _u BaseNetworkSocketGetIpv6MulticastInterfaceResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_baseNetworkSocketSetIpv6UnicastHopsResultTag uint64
+
+const (
+	BaseNetworkSocketSetIpv6UnicastHopsResultResponse = 1 // 0x00000001
+	BaseNetworkSocketSetIpv6UnicastHopsResultErr      = 2 // 0x00000002
+)
+
+type BaseNetworkSocketSetIpv6UnicastHopsResult struct {
+	I_baseNetworkSocketSetIpv6UnicastHopsResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                                       BaseNetworkSocketSetIpv6UnicastHopsResponse `fidl_ordinal:"1"`
+	Err                                            fuchsiaposix.Errno                          `fidl_ordinal:"2"`
+}
+
+func (_m *BaseNetworkSocketSetIpv6UnicastHopsResult) reset() {
+	switch _m.I_baseNetworkSocketSetIpv6UnicastHopsResultTag {
+	case 1:
+		var _zeroed BaseNetworkSocketSetIpv6UnicastHopsResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseNetworkSocketSetIpv6UnicastHopsResult) Which() I_baseNetworkSocketSetIpv6UnicastHopsResultTag {
+	return _m.I_baseNetworkSocketSetIpv6UnicastHopsResultTag
+}
+
+func (_m *BaseNetworkSocketSetIpv6UnicastHopsResult) Ordinal() uint64 {
+	return uint64(_m.I_baseNetworkSocketSetIpv6UnicastHopsResultTag)
+}
+
+func (_m *BaseNetworkSocketSetIpv6UnicastHopsResult) SetResponse(response BaseNetworkSocketSetIpv6UnicastHopsResponse) {
+	_m.reset()
+	_m.I_baseNetworkSocketSetIpv6UnicastHopsResultTag = BaseNetworkSocketSetIpv6UnicastHopsResultResponse
+	_m.Response = response
+}
+
+func BaseNetworkSocketSetIpv6UnicastHopsResultWithResponse(response BaseNetworkSocketSetIpv6UnicastHopsResponse) BaseNetworkSocketSetIpv6UnicastHopsResult {
+	var _u BaseNetworkSocketSetIpv6UnicastHopsResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseNetworkSocketSetIpv6UnicastHopsResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseNetworkSocketSetIpv6UnicastHopsResultTag = BaseNetworkSocketSetIpv6UnicastHopsResultErr
+	_m.Err = err
+}
+
+func BaseNetworkSocketSetIpv6UnicastHopsResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketSetIpv6UnicastHopsResult {
+	var _u BaseNetworkSocketSetIpv6UnicastHopsResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_baseNetworkSocketGetIpv6UnicastHopsResultTag uint64
+
+const (
+	BaseNetworkSocketGetIpv6UnicastHopsResultResponse = 1 // 0x00000001
+	BaseNetworkSocketGetIpv6UnicastHopsResultErr      = 2 // 0x00000002
+)
+
+type BaseNetworkSocketGetIpv6UnicastHopsResult struct {
+	I_baseNetworkSocketGetIpv6UnicastHopsResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                                       BaseNetworkSocketGetIpv6UnicastHopsResponse `fidl_ordinal:"1"`
+	Err                                            fuchsiaposix.Errno                          `fidl_ordinal:"2"`
+}
+
+func (_m *BaseNetworkSocketGetIpv6UnicastHopsResult) reset() {
+	switch _m.I_baseNetworkSocketGetIpv6UnicastHopsResultTag {
+	case 1:
+		var _zeroed BaseNetworkSocketGetIpv6UnicastHopsResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseNetworkSocketGetIpv6UnicastHopsResult) Which() I_baseNetworkSocketGetIpv6UnicastHopsResultTag {
+	return _m.I_baseNetworkSocketGetIpv6UnicastHopsResultTag
+}
+
+func (_m *BaseNetworkSocketGetIpv6UnicastHopsResult) Ordinal() uint64 {
+	return uint64(_m.I_baseNetworkSocketGetIpv6UnicastHopsResultTag)
+}
+
+func (_m *BaseNetworkSocketGetIpv6UnicastHopsResult) SetResponse(response BaseNetworkSocketGetIpv6UnicastHopsResponse) {
+	_m.reset()
+	_m.I_baseNetworkSocketGetIpv6UnicastHopsResultTag = BaseNetworkSocketGetIpv6UnicastHopsResultResponse
+	_m.Response = response
+}
+
+func BaseNetworkSocketGetIpv6UnicastHopsResultWithResponse(response BaseNetworkSocketGetIpv6UnicastHopsResponse) BaseNetworkSocketGetIpv6UnicastHopsResult {
+	var _u BaseNetworkSocketGetIpv6UnicastHopsResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseNetworkSocketGetIpv6UnicastHopsResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseNetworkSocketGetIpv6UnicastHopsResultTag = BaseNetworkSocketGetIpv6UnicastHopsResultErr
+	_m.Err = err
+}
+
+func BaseNetworkSocketGetIpv6UnicastHopsResultWithErr(err fuchsiaposix.Errno) BaseNetworkSocketGetIpv6UnicastHopsResult {
+	var _u BaseNetworkSocketGetIpv6UnicastHopsResult
 	_u.SetErr(err)
 	return _u
 }
@@ -12974,20 +13206,6 @@ func (u *SocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownDat
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Network socket (L3) ancillary data that can be sent.
-type NetworkSocketSendControlData struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData interface{}
-}
-
-func (u *NetworkSocketSendControlData) HasUnknownData() bool {
-	return u.I_unknownData != nil
-}
-
-func (u *NetworkSocketSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
-	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
-}
-
 type IpRecvControlData struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -13097,6 +13315,147 @@ func (u *NetworkSocketRecvControlData) HasUnknownData() bool {
 }
 
 func (u *NetworkSocketRecvControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Socket level ancillary data that can be sent.
+//
+// These match the POSIX `SOL_SOCKET` control messages.
+type SocketSendControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+}
+
+func (u *SocketSendControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *SocketSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+type IpSendControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+}
+
+func (u *IpSendControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *IpSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+type Ipv6SendControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+}
+
+func (u *Ipv6SendControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Ipv6SendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Network socket (L3) ancillary data that can be sent.
+type NetworkSocketSendControlData struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Socket level ancillary data.
+	Socket        SocketSendControlData `fidl_ordinal:"1"`
+	SocketPresent bool
+	// IPv4 level ancillary data.
+	//
+	// These match POSIX `SOL_IP` control messages.
+	Ip        IpSendControlData `fidl_ordinal:"2"`
+	IpPresent bool
+	// IPv6 level ancillary data.
+	//
+	// These match POSIX `SOL_IPV6` control messages.
+	Ipv6        Ipv6SendControlData `fidl_ordinal:"3"`
+	Ipv6Present bool
+}
+
+func (u *NetworkSocketSendControlData) SetSocket(socket SocketSendControlData) {
+	u.Socket = socket
+	u.SocketPresent = true
+}
+
+func (u *NetworkSocketSendControlData) GetSocket() SocketSendControlData {
+	return u.Socket
+}
+
+func (u *NetworkSocketSendControlData) GetSocketWithDefault(_default SocketSendControlData) SocketSendControlData {
+	if !u.HasSocket() {
+		return _default
+	}
+	return u.Socket
+}
+
+func (u *NetworkSocketSendControlData) HasSocket() bool {
+	return u.SocketPresent
+}
+
+func (u *NetworkSocketSendControlData) ClearSocket() {
+	u.SocketPresent = false
+}
+
+func (u *NetworkSocketSendControlData) SetIp(ip IpSendControlData) {
+	u.Ip = ip
+	u.IpPresent = true
+}
+
+func (u *NetworkSocketSendControlData) GetIp() IpSendControlData {
+	return u.Ip
+}
+
+func (u *NetworkSocketSendControlData) GetIpWithDefault(_default IpSendControlData) IpSendControlData {
+	if !u.HasIp() {
+		return _default
+	}
+	return u.Ip
+}
+
+func (u *NetworkSocketSendControlData) HasIp() bool {
+	return u.IpPresent
+}
+
+func (u *NetworkSocketSendControlData) ClearIp() {
+	u.IpPresent = false
+}
+
+func (u *NetworkSocketSendControlData) SetIpv6(ipv6 Ipv6SendControlData) {
+	u.Ipv6 = ipv6
+	u.Ipv6Present = true
+}
+
+func (u *NetworkSocketSendControlData) GetIpv6() Ipv6SendControlData {
+	return u.Ipv6
+}
+
+func (u *NetworkSocketSendControlData) GetIpv6WithDefault(_default Ipv6SendControlData) Ipv6SendControlData {
+	if !u.HasIpv6() {
+		return _default
+	}
+	return u.Ipv6
+}
+
+func (u *NetworkSocketSendControlData) HasIpv6() bool {
+	return u.Ipv6Present
+}
+
+func (u *NetworkSocketSendControlData) ClearIpv6() {
+	u.Ipv6Present = false
+}
+
+func (u *NetworkSocketSendControlData) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *NetworkSocketSendControlData) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -14706,6 +15065,8 @@ const (
 	BaseNetworkSocketDropIpv6MembershipOrdinal         uint64 = 0x42104c70ccaba304
 	BaseNetworkSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x135f76db3774ab3b
 	BaseNetworkSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x1f26fcdd348f1882
+	BaseNetworkSocketSetIpv6UnicastHopsOrdinal         uint64 = 0x157d51e98f462859
+	BaseNetworkSocketGetIpv6UnicastHopsOrdinal         uint64 = 0x21f4641cad8bd8d2
 	BaseNetworkSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x25b9cd4d181f82c1
 	BaseNetworkSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x52916948a365012a
 	BaseNetworkSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x55701c409ff41b40
@@ -15454,6 +15815,24 @@ func (p *BaseNetworkSocketWithCtxInterface) GetIpv6MulticastInterface(ctx_ _bind
 	return resp_.Result, err_
 }
 
+// Set `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+func (p *BaseNetworkSocketWithCtxInterface) SetIpv6UnicastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error) {
+	req_ := &baseNetworkSocketWithCtxSetIpv6UnicastHopsRequest{
+		Value: value,
+	}
+	resp_ := &baseNetworkSocketWithCtxSetIpv6UnicastHopsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSetIpv6UnicastHopsOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Get `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+func (p *BaseNetworkSocketWithCtxInterface) GetIpv6UnicastHops(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error) {
+	var req_ _bindings.Message
+	resp_ := &baseNetworkSocketWithCtxGetIpv6UnicastHopsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetIpv6UnicastHopsOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Set `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
 func (p *BaseNetworkSocketWithCtxInterface) SetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6MulticastHopsResult, error) {
 	req_ := &baseNetworkSocketWithCtxSetIpv6MulticastHopsRequest{
@@ -15790,6 +16169,10 @@ type BaseNetworkSocketWithCtx interface {
 	SetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketSetIpv6MulticastInterfaceResult, error)
 	// Get `SOL_IPV6` -> `IPV6_MULTICAST_IF`.
 	GetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6MulticastInterfaceResult, error)
+	// Set `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+	SetIpv6UnicastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
+	// Get `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+	GetIpv6UnicastHops(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 	// Set `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
 	SetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6MulticastHopsResult, error)
 	// Get `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
@@ -16461,6 +16844,24 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxGetIpv6MulticastInterfaceResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case BaseNetworkSocketSetIpv6UnicastHopsOrdinal:
+		in_ := baseNetworkSocketWithCtxSetIpv6UnicastHopsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetIpv6UnicastHops(args_.Ctx, in_.Value)
+		out_ := baseNetworkSocketWithCtxSetIpv6UnicastHopsResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case BaseNetworkSocketGetIpv6UnicastHopsOrdinal:
+		result, err_ := s_.Impl.GetIpv6UnicastHops(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxGetIpv6UnicastHopsResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case BaseNetworkSocketSetIpv6MulticastHopsOrdinal:
 		in_ := baseNetworkSocketWithCtxSetIpv6MulticastHopsRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -16642,6 +17043,8 @@ const (
 	DatagramSocketDropIpv6MembershipOrdinal         uint64 = 0x42104c70ccaba304
 	DatagramSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x135f76db3774ab3b
 	DatagramSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x1f26fcdd348f1882
+	DatagramSocketSetIpv6UnicastHopsOrdinal         uint64 = 0x157d51e98f462859
+	DatagramSocketGetIpv6UnicastHopsOrdinal         uint64 = 0x21f4641cad8bd8d2
 	DatagramSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x25b9cd4d181f82c1
 	DatagramSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x52916948a365012a
 	DatagramSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x55701c409ff41b40
@@ -17393,6 +17796,24 @@ func (p *DatagramSocketWithCtxInterface) GetIpv6MulticastInterface(ctx_ _binding
 	return resp_.Result, err_
 }
 
+// Set `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+func (p *DatagramSocketWithCtxInterface) SetIpv6UnicastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error) {
+	req_ := &datagramSocketWithCtxSetIpv6UnicastHopsRequest{
+		Value: value,
+	}
+	resp_ := &datagramSocketWithCtxSetIpv6UnicastHopsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSetIpv6UnicastHopsOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Get `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+func (p *DatagramSocketWithCtxInterface) GetIpv6UnicastHops(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error) {
+	var req_ _bindings.Message
+	resp_ := &datagramSocketWithCtxGetIpv6UnicastHopsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetIpv6UnicastHopsOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Set `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
 func (p *DatagramSocketWithCtxInterface) SetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6MulticastHopsResult, error) {
 	req_ := &datagramSocketWithCtxSetIpv6MulticastHopsRequest{
@@ -17798,6 +18219,10 @@ type DatagramSocketWithCtx interface {
 	SetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketSetIpv6MulticastInterfaceResult, error)
 	// Get `SOL_IPV6` -> `IPV6_MULTICAST_IF`.
 	GetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6MulticastInterfaceResult, error)
+	// Set `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+	SetIpv6UnicastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
+	// Get `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+	GetIpv6UnicastHops(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 	// Set `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
 	SetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6MulticastHopsResult, error)
 	// Get `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
@@ -18498,6 +18923,24 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxGetIpv6MulticastInterfaceResponse{}
 		out_.Result = result
 		return &out_, true, err_
+	case DatagramSocketSetIpv6UnicastHopsOrdinal:
+		in_ := datagramSocketWithCtxSetIpv6UnicastHopsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetIpv6UnicastHops(args_.Ctx, in_.Value)
+		out_ := datagramSocketWithCtxSetIpv6UnicastHopsResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case DatagramSocketGetIpv6UnicastHopsOrdinal:
+		result, err_ := s_.Impl.GetIpv6UnicastHops(args_.Ctx)
+		out_ := datagramSocketWithCtxGetIpv6UnicastHopsResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case DatagramSocketSetIpv6MulticastHopsOrdinal:
 		in_ := datagramSocketWithCtxSetIpv6MulticastHopsRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -18710,6 +19153,8 @@ const (
 	StreamSocketDropIpv6MembershipOrdinal         uint64 = 0x42104c70ccaba304
 	StreamSocketSetIpv6MulticastInterfaceOrdinal  uint64 = 0x135f76db3774ab3b
 	StreamSocketGetIpv6MulticastInterfaceOrdinal  uint64 = 0x1f26fcdd348f1882
+	StreamSocketSetIpv6UnicastHopsOrdinal         uint64 = 0x157d51e98f462859
+	StreamSocketGetIpv6UnicastHopsOrdinal         uint64 = 0x21f4641cad8bd8d2
 	StreamSocketSetIpv6MulticastHopsOrdinal       uint64 = 0x25b9cd4d181f82c1
 	StreamSocketGetIpv6MulticastHopsOrdinal       uint64 = 0x52916948a365012a
 	StreamSocketSetIpv6MulticastLoopbackOrdinal   uint64 = 0x55701c409ff41b40
@@ -19488,6 +19933,24 @@ func (p *StreamSocketWithCtxInterface) GetIpv6MulticastInterface(ctx_ _bindings.
 	return resp_.Result, err_
 }
 
+// Set `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+func (p *StreamSocketWithCtxInterface) SetIpv6UnicastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error) {
+	req_ := &streamSocketWithCtxSetIpv6UnicastHopsRequest{
+		Value: value,
+	}
+	resp_ := &streamSocketWithCtxSetIpv6UnicastHopsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSetIpv6UnicastHopsOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Get `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+func (p *StreamSocketWithCtxInterface) GetIpv6UnicastHops(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error) {
+	var req_ _bindings.Message
+	resp_ := &streamSocketWithCtxGetIpv6UnicastHopsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetIpv6UnicastHopsOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // Set `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
 func (p *StreamSocketWithCtxInterface) SetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6MulticastHopsResult, error) {
 	req_ := &streamSocketWithCtxSetIpv6MulticastHopsRequest{
@@ -20109,6 +20572,10 @@ type StreamSocketWithCtx interface {
 	SetIpv6MulticastInterface(ctx_ _bindings.Context, value uint64) (BaseNetworkSocketSetIpv6MulticastInterfaceResult, error)
 	// Get `SOL_IPV6` -> `IPV6_MULTICAST_IF`.
 	GetIpv6MulticastInterface(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6MulticastInterfaceResult, error)
+	// Set `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+	SetIpv6UnicastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
+	// Get `SOL_IPV6` -> `IPV6_UNICAST_HOPS`.
+	GetIpv6UnicastHops(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 	// Set `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
 	SetIpv6MulticastHops(ctx_ _bindings.Context, value OptionalUint8) (BaseNetworkSocketSetIpv6MulticastHopsResult, error)
 	// Get `SOL_IPV6` -> `IPV6_MULTICAST_HOPS`.
@@ -20839,6 +21306,24 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 	case StreamSocketGetIpv6MulticastInterfaceOrdinal:
 		result, err_ := s_.Impl.GetIpv6MulticastInterface(args_.Ctx)
 		out_ := streamSocketWithCtxGetIpv6MulticastInterfaceResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketSetIpv6UnicastHopsOrdinal:
+		in_ := streamSocketWithCtxSetIpv6UnicastHopsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		result, err_ := s_.Impl.SetIpv6UnicastHops(args_.Ctx, in_.Value)
+		out_ := streamSocketWithCtxSetIpv6UnicastHopsResponse{}
+		out_.Result = result
+		return &out_, true, err_
+	case StreamSocketGetIpv6UnicastHopsOrdinal:
+		result, err_ := s_.Impl.GetIpv6UnicastHops(args_.Ctx)
+		out_ := streamSocketWithCtxGetIpv6UnicastHopsResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketSetIpv6MulticastHopsOrdinal:

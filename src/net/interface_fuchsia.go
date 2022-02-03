@@ -4,64 +4,95 @@
 
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and fdio doesn't build on not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package net
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"syscall/zx"
 	"syscall/zx/fdio"
-	"syscall/zx/net/stack"
+	"syscall/zx/hardware/network"
+	"syscall/zx/net/interfaces"
 )
 
-var stackHandle struct {
+var state struct {
 	mu struct {
 		sync.Mutex
-		h zx.Handle
+		proxy *interfaces.StateWithCtxInterface
 	}
 }
 
-func stackClient() (stack.StackWithCtxInterface, error) {
-	stackHandle.mu.Lock()
-	defer stackHandle.mu.Unlock()
+func stateClient() (*interfaces.StateWithCtxInterface, error) {
+	state.mu.Lock()
+	defer state.mu.Unlock()
 
-	if stackHandle.mu.h == zx.HandleInvalid {
-		local, remote, err := zx.NewChannel(0)
+	if state.mu.proxy == nil {
+		request, proxy, err := interfaces.NewStateWithCtxInterfaceRequest()
 		if err != nil {
-			return stack.StackWithCtxInterface{}, err
+			return nil, err
 		}
-		if err := fdio.ServiceConnect("/svc/"+stack.StackName, zx.Handle(remote)); err != nil {
-			return stack.StackWithCtxInterface{}, err
+		if err := fdio.ServiceConnect("/svc/"+interfaces.StateName, zx.Handle(request.ToChannel())); err != nil {
+			return nil, err
 		}
-		stackHandle.mu.h = zx.Handle(local)
+		state.mu.proxy = proxy
 	}
-	return stack.StackWithCtxInterface{Channel: zx.Channel(stackHandle.mu.h)}, nil
+	return state.mu.proxy, nil
 }
 
 // If the ifindex is zero, interfaceTable returns mappings of all
 // network interfaces. Otherwise it returns a mapping of a specific interface.
 func interfaceTable(ifindex int) ([]Interface, error) {
-	c, err := stackClient()
+	c, err := stateClient()
 	if err != nil {
 		return nil, err
 	}
-	ifInfos, err := c.ListInterfaces(context.Background())
+	request, watcher, err := interfaces.NewWatcherWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
-	ifs := make([]Interface, 0, len(ifInfos))
-	for _, info := range ifInfos {
-		ifs = append(ifs, Interface{
-			// TODO(jayzhuang): fill `Flags` when they are all available in stack.InterfaceInfo.
-			Index:        int(info.Id),
-			MTU:          int(info.Properties.Mtu),
-			Name:         info.Properties.Name,
-			HardwareAddr: info.Properties.Mac.Octets[:],
-		})
+	if err := c.GetWatcher(context.Background(), interfaces.WatcherOptions{}, request); err != nil {
+		return nil, err
 	}
-	return ifs, nil
+	var ifs []Interface
+	for {
+		event, err := watcher.Watch(context.Background())
+		if err != nil {
+			return nil, err
+		}
+		switch w := event.Which(); w {
+		case interfaces.EventIdle:
+			return ifs, nil
+		case interfaces.EventExisting:
+			i := Interface{
+				Index:        int(event.Existing.GetId()),
+				MTU:          0,
+				Name:         event.Existing.GetName(),
+				HardwareAddr: nil,
+			}
+			if event.Existing.GetOnline() {
+				// TODO(https://fxbug.dev/44532): uncomment this; some tests are gated
+				// on this and will need to be updated.
+				// i.Flags |= FlagUp
+			}
+			switch class := event.Existing.GetDeviceClass(); class.Which() {
+			case interfaces.DeviceClassLoopback:
+				i.Flags |= FlagLoopback
+			case interfaces.DeviceClassDevice:
+				// TODO(https://fxbug.dev/44532): Set Flag{Broadcast,Multicast}.
+				switch class.Device {
+				case network.DeviceClassPpp:
+					i.Flags |= FlagPointToPoint
+				}
+			}
+			ifs = append(ifs, i)
+		default:
+			return nil, fmt.Errorf("unexpected event %d: %#v", w, event)
+		}
+	}
 }
 
 // If the ifi is nil, interfaceAddrTable returns addresses for all
