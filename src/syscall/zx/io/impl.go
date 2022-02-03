@@ -1401,7 +1401,7 @@ func (msg *directoryWatcherWithCtxOnEventRequest) Marshaler() _bindings.Marshale
 }
 
 type directoryWithCtxCloneRequest struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -1425,7 +1425,7 @@ func (msg *directoryWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1503,7 +1503,7 @@ func (msg *directoryWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marsh
 }
 
 type directoryWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1571,7 +1571,7 @@ func (msg *directoryWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1604,7 +1604,7 @@ func (msg *directoryWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marsh
 }
 
 type directoryWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -1616,7 +1616,7 @@ func (msg *directoryWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler
 }
 
 type directoryWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1627,7 +1627,7 @@ func (msg *directoryWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler 
 }
 
 type directoryWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1760,7 +1760,7 @@ func (msg *directoryWithCtxReadDirentsResponse) Marshaler() _bindings.Marshaler 
 }
 
 type directoryWithCtxRewindResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1771,7 +1771,7 @@ func (msg *directoryWithCtxRewindResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxGetTokenResponse struct {
-	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Token _zx.Handle `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"0" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
 }
@@ -1820,7 +1820,7 @@ func (msg *directoryWithCtxLinkRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxLinkResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1831,7 +1831,7 @@ func (msg *directoryWithCtxLinkResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxWatchRequest struct {
-	_       struct{}    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	_       struct{}    `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4" fidl_size_v2:"12" fidl_alignment_v2:"4"`
 	Mask    uint32      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Options uint32      `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 	Watcher _zx.Channel `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -1844,7 +1844,7 @@ func (msg *directoryWithCtxWatchRequest) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxWatchResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1855,7 +1855,7 @@ func (msg *directoryWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxCloneRequest struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -1879,7 +1879,7 @@ func (msg *fileWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1957,7 +1957,7 @@ func (msg *fileWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler 
 }
 
 type fileWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2025,7 +2025,7 @@ func (msg *fileWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2058,7 +2058,7 @@ func (msg *fileWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler 
 }
 
 type fileWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -2070,7 +2070,7 @@ func (msg *fileWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2081,7 +2081,7 @@ func (msg *fileWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2368,7 +2368,7 @@ func (msg *fileWithCtxTruncateRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxTruncateResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2401,7 +2401,7 @@ func (msg *fileWithCtxResizeResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -2413,7 +2413,7 @@ func (msg *fileWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2424,7 +2424,7 @@ func (msg *fileWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2435,7 +2435,7 @@ func (msg *fileWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxGetBufferRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2480,7 +2480,7 @@ func (msg *fileWithCtxGetBackingMemoryResponse) Marshaler() _bindings.Marshaler 
 }
 
 type nodeWithCtxCloneRequest struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -2504,7 +2504,7 @@ func (msg *nodeWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2582,7 +2582,7 @@ func (msg *nodeWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler 
 }
 
 type nodeWithCtxSyncResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2650,7 +2650,7 @@ func (msg *nodeWithCtxSetAttrRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2683,7 +2683,7 @@ func (msg *nodeWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler 
 }
 
 type nodeWithCtxNodeGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -2695,7 +2695,7 @@ func (msg *nodeWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxNodeSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -2706,7 +2706,7 @@ func (msg *nodeWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxNodeSetFlagsResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -5364,9 +5364,6 @@ func (p *DirectoryWithCtxInterface) AdvisoryLock(ctx_ _bindings.Context, request
 // Exceeding those rights causes an access denied error to be transmitted in the
 // `OnOpen` event if applicable, and the `object` connection closed.
 //
-// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
-// the `OPEN_FLAG_NODE_REFERENCE` flag.
-//
 // `mode` is only used if an object is created and indicates the type of object to be
 // created. An unsupported mode will cause the connection to be closed.
 // The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
@@ -5804,9 +5801,6 @@ type DirectoryWithCtx interface {
 	// request the same rights as what the directory connection already has, or a subset of those.
 	// Exceeding those rights causes an access denied error to be transmitted in the
 	// `OnOpen` event if applicable, and the `object` connection closed.
-	//
-	// The caller must specify either one or more of the `OPEN_RIGHT_*` flags, or
-	// the `OPEN_FLAG_NODE_REFERENCE` flag.
 	//
 	// `mode` is only used if an object is created and indicates the type of object to be
 	// created. An unsupported mode will cause the connection to be closed.

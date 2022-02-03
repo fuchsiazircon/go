@@ -183,7 +183,7 @@ func (msg *Fifos) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetInfoResponse struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4" fidl_size_v2:"16" fidl_alignment_v2:"4"`
 	Info Info     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -206,7 +206,7 @@ func (msg *deviceWithCtxGetFifosResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxSetIoBufferRequest struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	H _zx.VMO  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
@@ -217,7 +217,7 @@ func (msg *deviceWithCtxSetIoBufferRequest) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxSetIoBufferResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -228,7 +228,7 @@ func (msg *deviceWithCtxSetIoBufferResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxStartResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -239,7 +239,7 @@ func (msg *deviceWithCtxStartResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxListenStartResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -261,7 +261,7 @@ func (msg *deviceWithCtxSetClientNameRequest) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxSetClientNameResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -272,7 +272,7 @@ func (msg *deviceWithCtxSetClientNameResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetStatusResponse struct {
-	_            struct{}     `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_            struct{}     `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	DeviceStatus DeviceStatus `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -283,7 +283,7 @@ func (msg *deviceWithCtxGetStatusResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxSetPromiscuousModeRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Enabled bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -294,7 +294,7 @@ func (msg *deviceWithCtxSetPromiscuousModeRequest) Marshaler() _bindings.Marshal
 }
 
 type deviceWithCtxSetPromiscuousModeResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -305,7 +305,7 @@ func (msg *deviceWithCtxSetPromiscuousModeResponse) Marshaler() _bindings.Marsha
 }
 
 type deviceWithCtxConfigMulticastAddMacRequest struct {
-	_    struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}   `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
 	Addr MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -316,7 +316,7 @@ func (msg *deviceWithCtxConfigMulticastAddMacRequest) Marshaler() _bindings.Mars
 }
 
 type deviceWithCtxConfigMulticastAddMacResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -327,7 +327,7 @@ func (msg *deviceWithCtxConfigMulticastAddMacResponse) Marshaler() _bindings.Mar
 }
 
 type deviceWithCtxConfigMulticastDeleteMacRequest struct {
-	_    struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}   `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
 	Addr MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -338,7 +338,7 @@ func (msg *deviceWithCtxConfigMulticastDeleteMacRequest) Marshaler() _bindings.M
 }
 
 type deviceWithCtxConfigMulticastDeleteMacResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -349,7 +349,7 @@ func (msg *deviceWithCtxConfigMulticastDeleteMacResponse) Marshaler() _bindings.
 }
 
 type deviceWithCtxConfigMulticastSetPromiscuousModeRequest struct {
-	_       struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Enabled bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -360,7 +360,7 @@ func (msg *deviceWithCtxConfigMulticastSetPromiscuousModeRequest) Marshaler() _b
 }
 
 type deviceWithCtxConfigMulticastSetPromiscuousModeResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -371,7 +371,7 @@ func (msg *deviceWithCtxConfigMulticastSetPromiscuousModeResponse) Marshaler() _
 }
 
 type deviceWithCtxConfigMulticastTestFilterResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -382,7 +382,7 @@ func (msg *deviceWithCtxConfigMulticastTestFilterResponse) Marshaler() _bindings
 }
 
 type deviceWithCtxDumpRegistersResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
