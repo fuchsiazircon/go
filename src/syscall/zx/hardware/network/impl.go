@@ -1150,7 +1150,7 @@ func (msg *deviceWithCtxOpenSessionResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetPortRequest struct {
-	_    struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Id   PortId                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Port PortWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -1162,7 +1162,7 @@ func (msg *deviceWithCtxGetPortRequest) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxGetPortWatcherRequest struct {
-	_       struct{}                           `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{}                           `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Watcher PortWatcherWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -1173,7 +1173,7 @@ func (msg *deviceWithCtxGetPortWatcherRequest) Marshaler() _bindings.Marshaler {
 }
 
 type deviceWithCtxCloneRequest struct {
-	_      struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                      `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Device DeviceWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -1195,7 +1195,7 @@ func (msg *portWatcherWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 }
 
 type deviceInstanceWithCtxGetDeviceRequest struct {
-	_      struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                      `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Device DeviceWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -1206,7 +1206,7 @@ func (msg *deviceInstanceWithCtxGetDeviceRequest) Marshaler() _bindings.Marshale
 }
 
 type macAddressingWithCtxGetUnicastAddressResponse struct {
-	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{}              `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
 	Address fuchsianet.MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1217,7 +1217,7 @@ func (msg *macAddressingWithCtxGetUnicastAddressResponse) Marshaler() _bindings.
 }
 
 type macAddressingWithCtxSetModeRequest struct {
-	_    struct{}      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}      `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Mode MacFilterMode `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1228,7 +1228,7 @@ func (msg *macAddressingWithCtxSetModeRequest) Marshaler() _bindings.Marshaler {
 }
 
 type macAddressingWithCtxSetModeResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1239,7 +1239,7 @@ func (msg *macAddressingWithCtxSetModeResponse) Marshaler() _bindings.Marshaler 
 }
 
 type macAddressingWithCtxAddMulticastAddressRequest struct {
-	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{}              `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
 	Address fuchsianet.MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1250,7 +1250,7 @@ func (msg *macAddressingWithCtxAddMulticastAddressRequest) Marshaler() _bindings
 }
 
 type macAddressingWithCtxAddMulticastAddressResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1261,7 +1261,7 @@ func (msg *macAddressingWithCtxAddMulticastAddressResponse) Marshaler() _binding
 }
 
 type macAddressingWithCtxRemoveMulticastAddressRequest struct {
-	_       struct{}              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{}              `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
 	Address fuchsianet.MacAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1272,7 +1272,7 @@ func (msg *macAddressingWithCtxRemoveMulticastAddressRequest) Marshaler() _bindi
 }
 
 type macAddressingWithCtxRemoveMulticastAddressResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Status int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
@@ -1316,7 +1316,7 @@ func (msg *portWithCtxGetStatusResponse) Marshaler() _bindings.Marshaler {
 }
 
 type portWithCtxGetStatusWatcherRequest struct {
-	_       struct{}                             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_       struct{}                             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Watcher StatusWatcherWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 	Buffer  uint32                               `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
@@ -1328,7 +1328,7 @@ func (msg *portWithCtxGetStatusWatcherRequest) Marshaler() _bindings.Marshaler {
 }
 
 type portWithCtxGetMacRequest struct {
-	_   struct{}                             `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_   struct{}                             `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Mac MacAddressingWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -1339,7 +1339,7 @@ func (msg *portWithCtxGetMacRequest) Marshaler() _bindings.Marshaler {
 }
 
 type portWithCtxGetDeviceRequest struct {
-	_      struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}                      `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Device DeviceWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -1350,7 +1350,7 @@ func (msg *portWithCtxGetDeviceRequest) Marshaler() _bindings.Marshaler {
 }
 
 type portWithCtxCloneRequest struct {
-	_    struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{}                    `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Port PortWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -1384,7 +1384,7 @@ func (msg *sessionWithCtxAttachResponse) Marshaler() _bindings.Marshaler {
 }
 
 type sessionWithCtxDetachRequest struct {
-	_    struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_    struct{} `fidl:"s" fidl_size_v1:"2" fidl_alignment_v1:"1" fidl_size_v2:"2" fidl_alignment_v2:"1"`
 	Port PortId   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
