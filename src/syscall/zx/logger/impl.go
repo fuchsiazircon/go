@@ -148,6 +148,54 @@ func (x LogLevelFilter) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = InterestChangeError(0)
+
+type InterestChangeError uint32
+
+const (
+
+	// Incorrectly called WaitForInterestChange twice
+	// without waiting for the first call to return.
+	InterestChangeErrorCalledTwice InterestChangeError = 1
+)
+
+func (_ InterestChangeError) I_EnumValues() []InterestChangeError {
+	return []InterestChangeError{
+		InterestChangeErrorCalledTwice,
+	}
+}
+
+func (_ InterestChangeError) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x InterestChangeError) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	}
+	return true
+}
+
+func (x InterestChangeError) String() string {
+	switch x {
+	case 1:
+		return "CalledTwice"
+	}
+	return "Unknown"
+}
+
+type LogSinkWaitForInterestChangeResponse struct {
+	_    struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data fuchsiadiagnostics.Interest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mLogSinkWaitForInterestChangeResponse = _bindings.CreateLazyMarshaler(LogSinkWaitForInterestChangeResponse{})
+
+func (msg *LogSinkWaitForInterestChangeResponse) Marshaler() _bindings.Marshaler {
+	return _mLogSinkWaitForInterestChangeResponse
+}
+
 type LogFilterOptions struct {
 	_           struct{} `fidl:"s" fidl_size_v1:"56" fidl_alignment_v1:"8" fidl_size_v2:"56" fidl_alignment_v2:"8"`
 	FilterByPid bool     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -232,7 +280,7 @@ func (msg *logWithCtxListenSafeWithSelectorsRequest) Marshaler() _bindings.Marsh
 }
 
 type logSinkWithCtxConnectRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
@@ -242,8 +290,19 @@ func (msg *logSinkWithCtxConnectRequest) Marshaler() _bindings.Marshaler {
 	return _mlogSinkWithCtxConnectRequest
 }
 
+type logSinkWithCtxWaitForInterestChangeResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result LogSinkWaitForInterestChangeResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mlogSinkWithCtxWaitForInterestChangeResponse = _bindings.CreateLazyMarshaler(logSinkWithCtxWaitForInterestChangeResponse{})
+
+func (msg *logSinkWithCtxWaitForInterestChangeResponse) Marshaler() _bindings.Marshaler {
+	return _mlogSinkWithCtxWaitForInterestChangeResponse
+}
+
 type logSinkWithCtxConnectStructuredRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
 }
 
@@ -317,6 +376,62 @@ var _mlogListenerSafeWithCtxLogManyRequest = _bindings.CreateLazyMarshaler(logLi
 
 func (msg *logListenerSafeWithCtxLogManyRequest) Marshaler() _bindings.Marshaler {
 	return _mlogListenerSafeWithCtxLogManyRequest
+}
+
+type I_logSinkWaitForInterestChangeResultTag uint64
+
+const (
+	LogSinkWaitForInterestChangeResultResponse = 1 // 0x00000001
+	LogSinkWaitForInterestChangeResultErr      = 2 // 0x00000002
+)
+
+type LogSinkWaitForInterestChangeResult struct {
+	I_logSinkWaitForInterestChangeResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                                LogSinkWaitForInterestChangeResponse `fidl_ordinal:"1"`
+	Err                                     InterestChangeError                  `fidl_ordinal:"2"`
+}
+
+func (_m *LogSinkWaitForInterestChangeResult) reset() {
+	switch _m.I_logSinkWaitForInterestChangeResultTag {
+	case 1:
+		var _zeroed LogSinkWaitForInterestChangeResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed InterestChangeError
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *LogSinkWaitForInterestChangeResult) Which() I_logSinkWaitForInterestChangeResultTag {
+	return _m.I_logSinkWaitForInterestChangeResultTag
+}
+
+func (_m *LogSinkWaitForInterestChangeResult) Ordinal() uint64 {
+	return uint64(_m.I_logSinkWaitForInterestChangeResultTag)
+}
+
+func (_m *LogSinkWaitForInterestChangeResult) SetResponse(response LogSinkWaitForInterestChangeResponse) {
+	_m.reset()
+	_m.I_logSinkWaitForInterestChangeResultTag = LogSinkWaitForInterestChangeResultResponse
+	_m.Response = response
+}
+
+func LogSinkWaitForInterestChangeResultWithResponse(response LogSinkWaitForInterestChangeResponse) LogSinkWaitForInterestChangeResult {
+	var _u LogSinkWaitForInterestChangeResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *LogSinkWaitForInterestChangeResult) SetErr(err InterestChangeError) {
+	_m.reset()
+	_m.I_logSinkWaitForInterestChangeResultTag = LogSinkWaitForInterestChangeResultErr
+	_m.Err = err
+}
+
+func LogSinkWaitForInterestChangeResultWithErr(err InterestChangeError) LogSinkWaitForInterestChangeResult {
+	var _u LogSinkWaitForInterestChangeResult
+	_u.SetErr(err)
+	return _u
 }
 
 const (
@@ -451,10 +566,11 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 type LogEventProxy _bindings.ChannelProxy
 
 const (
-	LogSinkConnectOrdinal            uint64 = 0x64cc4b58ae95c61b
-	LogSinkConnectStructuredOrdinal  uint64 = 0x635424b504b2a74c
-	LogSinkOnRegisterInterestOrdinal uint64 = 0x1d63381c1eedaab7
-	LogSinkOnInterestChangedOrdinal  uint64 = 0x66fd34c652fef3e
+	LogSinkConnectOrdinal               uint64 = 0x64cc4b58ae95c61b
+	LogSinkWaitForInterestChangeOrdinal uint64 = 0x1dad20560c197242
+	LogSinkConnectStructuredOrdinal     uint64 = 0x635424b504b2a74c
+	LogSinkOnRegisterInterestOrdinal    uint64 = 0x1d63381c1eedaab7
+	LogSinkOnInterestChangedOrdinal     uint64 = 0x66fd34c652fef3e
 )
 
 type LogSinkWithCtxInterface _bindings.ChannelProxy
@@ -469,6 +585,20 @@ func (p *LogSinkWithCtxInterface) Connect(ctx_ _bindings.Context, socket _zx.Soc
 	}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectOrdinal, req_)
 	return err_
+}
+
+// LogSink implementers will return to this hanging-get whenever the scope of
+// their interest changes. Clients are expected to emit messages based on
+// the registered Interest. In the event that an empty interest is
+// conveyed, clients should emit messages based on their default
+// e.g. compile time configuration. Each client may only poll this once at a time.
+// Invoking WaitForInterestChange a second time before the first call returns will
+// result in an error being returned.
+func (p *LogSinkWithCtxInterface) WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error) {
+	var req_ _bindings.Message
+	resp_ := &logSinkWithCtxWaitForInterestChangeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSinkWaitForInterestChangeOrdinal, req_, resp_)
+	return resp_.Result, err_
 }
 
 // Send this socket to be drained, using the structured logs format.
@@ -508,6 +638,14 @@ type LogSinkWithCtx interface {
 	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
 	// received over the socket.
 	Connect(ctx_ _bindings.Context, socket _zx.Socket) error
+	// LogSink implementers will return to this hanging-get whenever the scope of
+	// their interest changes. Clients are expected to emit messages based on
+	// the registered Interest. In the event that an empty interest is
+	// conveyed, clients should emit messages based on their default
+	// e.g. compile time configuration. Each client may only poll this once at a time.
+	// Invoking WaitForInterestChange a second time before the first call returns will
+	// result in an error being returned.
+	WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error)
 	// Send this socket to be drained, using the structured logs format.
 	//
 	// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be recieved over
@@ -523,6 +661,9 @@ type LogSinkWithCtx interface {
 
 type LogSinkWithCtxTransitionalBase struct{}
 
+func (_ *LogSinkWithCtxTransitionalBase) WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error) {
+	panic("Not Implemented")
+}
 func (_ *LogSinkWithCtxTransitionalBase) ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error {
 	panic("Not Implemented")
 }
@@ -561,6 +702,11 @@ func (s_ *LogSinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 		}
 		err_ := s_.Impl.Connect(args_.Ctx, in_.Socket)
 		return nil, false, err_
+	case LogSinkWaitForInterestChangeOrdinal:
+		result, err_ := s_.Impl.WaitForInterestChange(args_.Ctx)
+		out_ := logSinkWithCtxWaitForInterestChangeResponse{}
+		out_.Result = result
+		return &out_, true, err_
 	case LogSinkConnectStructuredOrdinal:
 		in_ := logSinkWithCtxConnectStructuredRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)

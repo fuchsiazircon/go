@@ -4868,6 +4868,8 @@ pkg syscall/zx/io2, type UnlinkOptions struct, I_unknownData interface{}
 pkg syscall/zx/io2, type VmoFlags uint64
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag = "COMPONENT_NAME"
 pkg syscall/zx/logger, const ComponentNamePlaceholderTag string
+pkg syscall/zx/logger, const InterestChangeErrorCalledTwice = 1
+pkg syscall/zx/logger, const InterestChangeErrorCalledTwice InterestChangeError
 pkg syscall/zx/logger, const LogDumpLogsSafeOrdinal = 1505222195749004569
 pkg syscall/zx/logger, const LogDumpLogsSafeOrdinal uint64
 pkg syscall/zx/logger, const LogLevelDefault = 48
@@ -4930,6 +4932,12 @@ pkg syscall/zx/logger, const LogSinkOnInterestChangedOrdinal = 46382161171106591
 pkg syscall/zx/logger, const LogSinkOnInterestChangedOrdinal uint64
 pkg syscall/zx/logger, const LogSinkOnRegisterInterestOrdinal = 2117597943223397047
 pkg syscall/zx/logger, const LogSinkOnRegisterInterestOrdinal uint64
+pkg syscall/zx/logger, const LogSinkWaitForInterestChangeOrdinal = 2138400952013124162
+pkg syscall/zx/logger, const LogSinkWaitForInterestChangeOrdinal uint64
+pkg syscall/zx/logger, const LogSinkWaitForInterestChangeResultErr = 2
+pkg syscall/zx/logger, const LogSinkWaitForInterestChangeResultErr ideal-int
+pkg syscall/zx/logger, const LogSinkWaitForInterestChangeResultResponse = 1
+pkg syscall/zx/logger, const LogSinkWaitForInterestChangeResultResponse ideal-int
 pkg syscall/zx/logger, const LogVerbosityStepSize = 1
 pkg syscall/zx/logger, const LogVerbosityStepSize uint8
 pkg syscall/zx/logger, const MaxDatagramLenBytes = 32768
@@ -4942,6 +4950,8 @@ pkg syscall/zx/logger, const MaxTags = 16
 pkg syscall/zx/logger, const MaxTags uint8
 pkg syscall/zx/logger, const MaxTagsPerLogMessage = 5
 pkg syscall/zx/logger, const MaxTagsPerLogMessage uint8
+pkg syscall/zx/logger, func LogSinkWaitForInterestChangeResultWithErr(InterestChangeError) LogSinkWaitForInterestChangeResult
+pkg syscall/zx/logger, func LogSinkWaitForInterestChangeResultWithResponse(LogSinkWaitForInterestChangeResponse) LogSinkWaitForInterestChangeResult
 pkg syscall/zx/logger, func NewLogListenerSafeWithCtxInterfaceRequest() (LogListenerSafeWithCtxInterfaceRequest, *LogListenerSafeWithCtxInterface, error)
 pkg syscall/zx/logger, func NewLogListenerWithCtxInterfaceRequest() (LogListenerWithCtxInterfaceRequest, *LogListenerWithCtxInterface, error)
 pkg syscall/zx/logger, func NewLogSinkWithCtxInterfaceRequest() (LogSinkWithCtxInterfaceRequest, *LogSinkWithCtxInterface, error)
@@ -4966,14 +4976,21 @@ pkg syscall/zx/logger, method (*LogMessage) Marshaler() fidl.Marshaler
 pkg syscall/zx/logger, method (*LogSinkEventProxy) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogSinkEventProxy) OnInterestChanged(diagnostics.Interest) error
 pkg syscall/zx/logger, method (*LogSinkEventProxy) OnRegisterInterest(diagnostics.Interest) error
+pkg syscall/zx/logger, method (*LogSinkWaitForInterestChangeResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/logger, method (*LogSinkWaitForInterestChangeResult) Ordinal() uint64
+pkg syscall/zx/logger, method (*LogSinkWaitForInterestChangeResult) SetErr(InterestChangeError)
+pkg syscall/zx/logger, method (*LogSinkWaitForInterestChangeResult) SetResponse(LogSinkWaitForInterestChangeResponse)
+pkg syscall/zx/logger, method (*LogSinkWaitForInterestChangeResult) Which() I_logSinkWaitForInterestChangeResultTag
 pkg syscall/zx/logger, method (*LogSinkWithCtxInterface) Connect(context.Context, zx.Socket) error
 pkg syscall/zx/logger, method (*LogSinkWithCtxInterface) ConnectStructured(context.Context, zx.Socket) error
 pkg syscall/zx/logger, method (*LogSinkWithCtxInterface) ExpectOnInterestChanged(context.Context) (diagnostics.Interest, error)
 pkg syscall/zx/logger, method (*LogSinkWithCtxInterface) ExpectOnRegisterInterest(context.Context) (diagnostics.Interest, error)
 pkg syscall/zx/logger, method (*LogSinkWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/logger, method (*LogSinkWithCtxInterface) WaitForInterestChange(context.Context) (LogSinkWaitForInterestChangeResult, error)
 pkg syscall/zx/logger, method (*LogSinkWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogSinkWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/logger, method (*LogSinkWithCtxTransitionalBase) ConnectStructured(context.Context, zx.Socket) error
+pkg syscall/zx/logger, method (*LogSinkWithCtxTransitionalBase) WaitForInterestChange(context.Context) (LogSinkWaitForInterestChangeResult, error)
 pkg syscall/zx/logger, method (*LogWithCtxInterface) DumpLogsSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/logger, method (*LogWithCtxInterface) ListenSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
@@ -4983,6 +5000,10 @@ pkg syscall/zx/logger, method (*LogWithCtxStub) Dispatch(fidl.DispatchArgs) (fid
 pkg syscall/zx/logger, method (*LogWithCtxTransitionalBase) DumpLogsSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxTransitionalBase) ListenSafe(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions) error
 pkg syscall/zx/logger, method (*LogWithCtxTransitionalBase) ListenSafeWithSelectors(context.Context, LogListenerSafeWithCtxInterface, *LogFilterOptions, []diagnostics.LogInterestSelector) error
+pkg syscall/zx/logger, method (InterestChangeError) I_EnumIsStrict() bool
+pkg syscall/zx/logger, method (InterestChangeError) I_EnumValues() []InterestChangeError
+pkg syscall/zx/logger, method (InterestChangeError) IsUnknown() bool
+pkg syscall/zx/logger, method (InterestChangeError) String() string
 pkg syscall/zx/logger, method (LogLevelFilter) I_EnumIsStrict() bool
 pkg syscall/zx/logger, method (LogLevelFilter) I_EnumValues() []LogLevelFilter
 pkg syscall/zx/logger, method (LogLevelFilter) IsUnknown() bool
@@ -4991,6 +5012,8 @@ pkg syscall/zx/logger, method (LogSinkWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/logger, method (LogSinkWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/logger, method (LogWithCtxInterfaceRequest) Name() string
 pkg syscall/zx/logger, method (LogWithCtxInterfaceRequest) ToChannel() zx.Channel
+pkg syscall/zx/logger, type I_logSinkWaitForInterestChangeResultTag uint64
+pkg syscall/zx/logger, type InterestChangeError uint32
 pkg syscall/zx/logger, type LogEventProxy struct
 pkg syscall/zx/logger, type LogEventProxy struct, embedded zx.Channel
 pkg syscall/zx/logger, type LogFilterOptions struct
@@ -5038,9 +5061,16 @@ pkg syscall/zx/logger, type LogMessage struct, Tid uint64
 pkg syscall/zx/logger, type LogMessage struct, Time int64
 pkg syscall/zx/logger, type LogSinkEventProxy struct
 pkg syscall/zx/logger, type LogSinkEventProxy struct, embedded zx.Channel
-pkg syscall/zx/logger, type LogSinkWithCtx interface { Connect, ConnectStructured }
+pkg syscall/zx/logger, type LogSinkWaitForInterestChangeResponse struct
+pkg syscall/zx/logger, type LogSinkWaitForInterestChangeResponse struct, Data diagnostics.Interest
+pkg syscall/zx/logger, type LogSinkWaitForInterestChangeResult struct
+pkg syscall/zx/logger, type LogSinkWaitForInterestChangeResult struct, Err InterestChangeError
+pkg syscall/zx/logger, type LogSinkWaitForInterestChangeResult struct, Response LogSinkWaitForInterestChangeResponse
+pkg syscall/zx/logger, type LogSinkWaitForInterestChangeResult struct, embedded I_logSinkWaitForInterestChangeResultTag
+pkg syscall/zx/logger, type LogSinkWithCtx interface { Connect, ConnectStructured, WaitForInterestChange }
 pkg syscall/zx/logger, type LogSinkWithCtx interface, Connect(context.Context, zx.Socket) error
 pkg syscall/zx/logger, type LogSinkWithCtx interface, ConnectStructured(context.Context, zx.Socket) error
+pkg syscall/zx/logger, type LogSinkWithCtx interface, WaitForInterestChange(context.Context) (LogSinkWaitForInterestChangeResult, error)
 pkg syscall/zx/logger, type LogSinkWithCtxInterface struct
 pkg syscall/zx/logger, type LogSinkWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/logger, type LogSinkWithCtxInterfaceRequest struct
@@ -5173,6 +5203,172 @@ pkg syscall/zx/net, type SocketAddress struct, embedded I_socketAddressTag
 pkg syscall/zx/net, type Subnet struct
 pkg syscall/zx/net, type Subnet struct, Addr IpAddress
 pkg syscall/zx/net, type Subnet struct, PrefixLen uint8
+pkg syscall/zx/net/interfaces, const DeviceClassDevice = 2
+pkg syscall/zx/net/interfaces, const DeviceClassDevice ideal-int
+pkg syscall/zx/net/interfaces, const DeviceClassLoopback = 1
+pkg syscall/zx/net/interfaces, const DeviceClassLoopback ideal-int
+pkg syscall/zx/net/interfaces, const EventAdded = 2
+pkg syscall/zx/net/interfaces, const EventAdded ideal-int
+pkg syscall/zx/net/interfaces, const EventChanged = 4
+pkg syscall/zx/net/interfaces, const EventChanged ideal-int
+pkg syscall/zx/net/interfaces, const EventExisting = 1
+pkg syscall/zx/net/interfaces, const EventExisting ideal-int
+pkg syscall/zx/net/interfaces, const EventIdle = 5
+pkg syscall/zx/net/interfaces, const EventIdle ideal-int
+pkg syscall/zx/net/interfaces, const EventRemoved = 3
+pkg syscall/zx/net/interfaces, const EventRemoved ideal-int
+pkg syscall/zx/net/interfaces, const InterfaceNameLength = 15
+pkg syscall/zx/net/interfaces, const InterfaceNameLength uint8
+pkg syscall/zx/net/interfaces, const StateGetWatcherOrdinal = 5756202622262852323
+pkg syscall/zx/net/interfaces, const StateGetWatcherOrdinal uint64
+pkg syscall/zx/net/interfaces, const StateName = "fuchsia.net.interfaces.State"
+pkg syscall/zx/net/interfaces, const StateName ideal-string
+pkg syscall/zx/net/interfaces, const WatcherWatchOrdinal = 6126979800581992179
+pkg syscall/zx/net/interfaces, const WatcherWatchOrdinal uint64
+pkg syscall/zx/net/interfaces, func DeviceClassWithDevice(network.DeviceClass) DeviceClass
+pkg syscall/zx/net/interfaces, func DeviceClassWithLoopback(Empty) DeviceClass
+pkg syscall/zx/net/interfaces, func EventWithAdded(Properties) Event
+pkg syscall/zx/net/interfaces, func EventWithChanged(Properties) Event
+pkg syscall/zx/net/interfaces, func EventWithExisting(Properties) Event
+pkg syscall/zx/net/interfaces, func EventWithIdle(Empty) Event
+pkg syscall/zx/net/interfaces, func EventWithRemoved(uint64) Event
+pkg syscall/zx/net/interfaces, func NewStateWithCtxInterfaceRequest() (StateWithCtxInterfaceRequest, *StateWithCtxInterface, error)
+pkg syscall/zx/net/interfaces, func NewWatcherWithCtxInterfaceRequest() (WatcherWithCtxInterfaceRequest, *WatcherWithCtxInterface, error)
+pkg syscall/zx/net/interfaces, method (*Address) ClearAddr()
+pkg syscall/zx/net/interfaces, method (*Address) ClearValidUntil()
+pkg syscall/zx/net/interfaces, method (*Address) GetAddr() net.Subnet
+pkg syscall/zx/net/interfaces, method (*Address) GetAddrWithDefault(net.Subnet) net.Subnet
+pkg syscall/zx/net/interfaces, method (*Address) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net/interfaces, method (*Address) GetValidUntil() int64
+pkg syscall/zx/net/interfaces, method (*Address) GetValidUntilWithDefault(int64) int64
+pkg syscall/zx/net/interfaces, method (*Address) HasAddr() bool
+pkg syscall/zx/net/interfaces, method (*Address) HasUnknownData() bool
+pkg syscall/zx/net/interfaces, method (*Address) HasValidUntil() bool
+pkg syscall/zx/net/interfaces, method (*Address) SetAddr(net.Subnet)
+pkg syscall/zx/net/interfaces, method (*Address) SetValidUntil(int64)
+pkg syscall/zx/net/interfaces, method (*DeviceClass) Ordinal() uint64
+pkg syscall/zx/net/interfaces, method (*DeviceClass) SetDevice(network.DeviceClass)
+pkg syscall/zx/net/interfaces, method (*DeviceClass) SetLoopback(Empty)
+pkg syscall/zx/net/interfaces, method (*DeviceClass) Which() I_deviceClassTag
+pkg syscall/zx/net/interfaces, method (*Empty) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/interfaces, method (*Event) Ordinal() uint64
+pkg syscall/zx/net/interfaces, method (*Event) SetAdded(Properties)
+pkg syscall/zx/net/interfaces, method (*Event) SetChanged(Properties)
+pkg syscall/zx/net/interfaces, method (*Event) SetExisting(Properties)
+pkg syscall/zx/net/interfaces, method (*Event) SetIdle(Empty)
+pkg syscall/zx/net/interfaces, method (*Event) SetRemoved(uint64)
+pkg syscall/zx/net/interfaces, method (*Event) Which() I_eventTag
+pkg syscall/zx/net/interfaces, method (*Properties) ClearAddresses()
+pkg syscall/zx/net/interfaces, method (*Properties) ClearDeviceClass()
+pkg syscall/zx/net/interfaces, method (*Properties) ClearHasDefaultIpv4Route()
+pkg syscall/zx/net/interfaces, method (*Properties) ClearHasDefaultIpv6Route()
+pkg syscall/zx/net/interfaces, method (*Properties) ClearId()
+pkg syscall/zx/net/interfaces, method (*Properties) ClearName()
+pkg syscall/zx/net/interfaces, method (*Properties) ClearOnline()
+pkg syscall/zx/net/interfaces, method (*Properties) GetAddresses() []Address
+pkg syscall/zx/net/interfaces, method (*Properties) GetAddressesWithDefault([]Address) []Address
+pkg syscall/zx/net/interfaces, method (*Properties) GetDeviceClass() DeviceClass
+pkg syscall/zx/net/interfaces, method (*Properties) GetDeviceClassWithDefault(DeviceClass) DeviceClass
+pkg syscall/zx/net/interfaces, method (*Properties) GetHasDefaultIpv4Route() bool
+pkg syscall/zx/net/interfaces, method (*Properties) GetHasDefaultIpv4RouteWithDefault(bool) bool
+pkg syscall/zx/net/interfaces, method (*Properties) GetHasDefaultIpv6Route() bool
+pkg syscall/zx/net/interfaces, method (*Properties) GetHasDefaultIpv6RouteWithDefault(bool) bool
+pkg syscall/zx/net/interfaces, method (*Properties) GetId() uint64
+pkg syscall/zx/net/interfaces, method (*Properties) GetIdWithDefault(uint64) uint64
+pkg syscall/zx/net/interfaces, method (*Properties) GetName() string
+pkg syscall/zx/net/interfaces, method (*Properties) GetNameWithDefault(string) string
+pkg syscall/zx/net/interfaces, method (*Properties) GetOnline() bool
+pkg syscall/zx/net/interfaces, method (*Properties) GetOnlineWithDefault(bool) bool
+pkg syscall/zx/net/interfaces, method (*Properties) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net/interfaces, method (*Properties) HasAddresses() bool
+pkg syscall/zx/net/interfaces, method (*Properties) HasDeviceClass() bool
+pkg syscall/zx/net/interfaces, method (*Properties) HasHasDefaultIpv4Route() bool
+pkg syscall/zx/net/interfaces, method (*Properties) HasHasDefaultIpv6Route() bool
+pkg syscall/zx/net/interfaces, method (*Properties) HasId() bool
+pkg syscall/zx/net/interfaces, method (*Properties) HasName() bool
+pkg syscall/zx/net/interfaces, method (*Properties) HasOnline() bool
+pkg syscall/zx/net/interfaces, method (*Properties) HasUnknownData() bool
+pkg syscall/zx/net/interfaces, method (*Properties) SetAddresses([]Address)
+pkg syscall/zx/net/interfaces, method (*Properties) SetDeviceClass(DeviceClass)
+pkg syscall/zx/net/interfaces, method (*Properties) SetHasDefaultIpv4Route(bool)
+pkg syscall/zx/net/interfaces, method (*Properties) SetHasDefaultIpv6Route(bool)
+pkg syscall/zx/net/interfaces, method (*Properties) SetId(uint64)
+pkg syscall/zx/net/interfaces, method (*Properties) SetName(string)
+pkg syscall/zx/net/interfaces, method (*Properties) SetOnline(bool)
+pkg syscall/zx/net/interfaces, method (*StateEventProxy) Handle() *zx.Handle
+pkg syscall/zx/net/interfaces, method (*StateWithCtxInterface) GetWatcher(context.Context, WatcherOptions, WatcherWithCtxInterfaceRequest) error
+pkg syscall/zx/net/interfaces, method (*StateWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/net/interfaces, method (*StateWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/net/interfaces, method (*StateWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/net/interfaces, method (*WatcherEventProxy) Handle() *zx.Handle
+pkg syscall/zx/net/interfaces, method (*WatcherOptions) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net/interfaces, method (*WatcherOptions) HasUnknownData() bool
+pkg syscall/zx/net/interfaces, method (*WatcherWithCtxInterface) Handle() *zx.Handle
+pkg syscall/zx/net/interfaces, method (*WatcherWithCtxInterface) Watch(context.Context) (Event, error)
+pkg syscall/zx/net/interfaces, method (*WatcherWithCtxInterfaceRequest) Handle() *zx.Handle
+pkg syscall/zx/net/interfaces, method (*WatcherWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/net/interfaces, method (StateWithCtxInterfaceRequest) Name() string
+pkg syscall/zx/net/interfaces, method (StateWithCtxInterfaceRequest) ToChannel() zx.Channel
+pkg syscall/zx/net/interfaces, type Address struct
+pkg syscall/zx/net/interfaces, type Address struct, Addr net.Subnet
+pkg syscall/zx/net/interfaces, type Address struct, AddrPresent bool
+pkg syscall/zx/net/interfaces, type Address struct, I_unknownData interface{}
+pkg syscall/zx/net/interfaces, type Address struct, ValidUntil int64
+pkg syscall/zx/net/interfaces, type Address struct, ValidUntilPresent bool
+pkg syscall/zx/net/interfaces, type DeviceClass struct
+pkg syscall/zx/net/interfaces, type DeviceClass struct, Device network.DeviceClass
+pkg syscall/zx/net/interfaces, type DeviceClass struct, Loopback Empty
+pkg syscall/zx/net/interfaces, type DeviceClass struct, embedded I_deviceClassTag
+pkg syscall/zx/net/interfaces, type Empty struct
+pkg syscall/zx/net/interfaces, type Event struct
+pkg syscall/zx/net/interfaces, type Event struct, Added Properties
+pkg syscall/zx/net/interfaces, type Event struct, Changed Properties
+pkg syscall/zx/net/interfaces, type Event struct, Existing Properties
+pkg syscall/zx/net/interfaces, type Event struct, Idle Empty
+pkg syscall/zx/net/interfaces, type Event struct, Removed uint64
+pkg syscall/zx/net/interfaces, type Event struct, embedded I_eventTag
+pkg syscall/zx/net/interfaces, type I_deviceClassTag uint64
+pkg syscall/zx/net/interfaces, type I_eventTag uint64
+pkg syscall/zx/net/interfaces, type Properties struct
+pkg syscall/zx/net/interfaces, type Properties struct, Addresses []Address
+pkg syscall/zx/net/interfaces, type Properties struct, AddressesPresent bool
+pkg syscall/zx/net/interfaces, type Properties struct, DeviceClass DeviceClass
+pkg syscall/zx/net/interfaces, type Properties struct, DeviceClassPresent bool
+pkg syscall/zx/net/interfaces, type Properties struct, HasDefaultIpv4Route bool
+pkg syscall/zx/net/interfaces, type Properties struct, HasDefaultIpv4RoutePresent bool
+pkg syscall/zx/net/interfaces, type Properties struct, HasDefaultIpv6Route bool
+pkg syscall/zx/net/interfaces, type Properties struct, HasDefaultIpv6RoutePresent bool
+pkg syscall/zx/net/interfaces, type Properties struct, I_unknownData interface{}
+pkg syscall/zx/net/interfaces, type Properties struct, Id uint64
+pkg syscall/zx/net/interfaces, type Properties struct, IdPresent bool
+pkg syscall/zx/net/interfaces, type Properties struct, Name string
+pkg syscall/zx/net/interfaces, type Properties struct, NamePresent bool
+pkg syscall/zx/net/interfaces, type Properties struct, Online bool
+pkg syscall/zx/net/interfaces, type Properties struct, OnlinePresent bool
+pkg syscall/zx/net/interfaces, type StateEventProxy struct
+pkg syscall/zx/net/interfaces, type StateEventProxy struct, embedded zx.Channel
+pkg syscall/zx/net/interfaces, type StateWithCtx interface { GetWatcher }
+pkg syscall/zx/net/interfaces, type StateWithCtx interface, GetWatcher(context.Context, WatcherOptions, WatcherWithCtxInterfaceRequest) error
+pkg syscall/zx/net/interfaces, type StateWithCtxInterface struct
+pkg syscall/zx/net/interfaces, type StateWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/net/interfaces, type StateWithCtxInterfaceRequest struct
+pkg syscall/zx/net/interfaces, type StateWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/net/interfaces, type StateWithCtxStub struct
+pkg syscall/zx/net/interfaces, type StateWithCtxStub struct, Impl StateWithCtx
+pkg syscall/zx/net/interfaces, type StateWithCtxTransitionalBase struct
+pkg syscall/zx/net/interfaces, type WatcherEventProxy struct
+pkg syscall/zx/net/interfaces, type WatcherEventProxy struct, embedded zx.Channel
+pkg syscall/zx/net/interfaces, type WatcherOptions struct
+pkg syscall/zx/net/interfaces, type WatcherOptions struct, I_unknownData interface{}
+pkg syscall/zx/net/interfaces, type WatcherWithCtx interface { Watch }
+pkg syscall/zx/net/interfaces, type WatcherWithCtx interface, Watch(context.Context) (Event, error)
+pkg syscall/zx/net/interfaces, type WatcherWithCtxInterface struct
+pkg syscall/zx/net/interfaces, type WatcherWithCtxInterface struct, embedded zx.Channel
+pkg syscall/zx/net/interfaces, type WatcherWithCtxInterfaceRequest struct
+pkg syscall/zx/net/interfaces, type WatcherWithCtxInterfaceRequest struct, embedded zx.Channel
+pkg syscall/zx/net/interfaces, type WatcherWithCtxStub struct
+pkg syscall/zx/net/interfaces, type WatcherWithCtxStub struct, Impl WatcherWithCtx
+pkg syscall/zx/net/interfaces, type WatcherWithCtxTransitionalBase struct
 pkg syscall/zx/net/name, const DnsServerSourceDhcp = 2
 pkg syscall/zx/net/name, const DnsServerSourceDhcp ideal-int
 pkg syscall/zx/net/name, const DnsServerSourceDhcpv6 = 4
@@ -5428,375 +5624,6 @@ pkg syscall/zx/net/name, type NdpDnsServerSource struct, SourceInterface uint64
 pkg syscall/zx/net/name, type NdpDnsServerSource struct, SourceInterfacePresent bool
 pkg syscall/zx/net/name, type StaticDnsServerSource struct
 pkg syscall/zx/net/name, type StaticDnsServerSource struct, I_unknownData interface{}
-pkg syscall/zx/net/stack, const AdministrativeStatusDisabled = 1
-pkg syscall/zx/net/stack, const AdministrativeStatusDisabled AdministrativeStatus
-pkg syscall/zx/net/stack, const AdministrativeStatusEnabled = 2
-pkg syscall/zx/net/stack, const AdministrativeStatusEnabled AdministrativeStatus
-pkg syscall/zx/net/stack, const ErrorAlreadyExists = 7
-pkg syscall/zx/net/stack, const ErrorAlreadyExists Error
-pkg syscall/zx/net/stack, const ErrorBadState = 4
-pkg syscall/zx/net/stack, const ErrorBadState Error
-pkg syscall/zx/net/stack, const ErrorInternal = 1
-pkg syscall/zx/net/stack, const ErrorInternal Error
-pkg syscall/zx/net/stack, const ErrorInvalidArgs = 3
-pkg syscall/zx/net/stack, const ErrorInvalidArgs Error
-pkg syscall/zx/net/stack, const ErrorIo = 8
-pkg syscall/zx/net/stack, const ErrorIo Error
-pkg syscall/zx/net/stack, const ErrorNotFound = 6
-pkg syscall/zx/net/stack, const ErrorNotFound Error
-pkg syscall/zx/net/stack, const ErrorNotSupported = 2
-pkg syscall/zx/net/stack, const ErrorNotSupported Error
-pkg syscall/zx/net/stack, const ErrorTimeOut = 5
-pkg syscall/zx/net/stack, const ErrorTimeOut Error
-pkg syscall/zx/net/stack, const ForwardingDestinationDeviceId = 1
-pkg syscall/zx/net/stack, const ForwardingDestinationDeviceId ideal-int
-pkg syscall/zx/net/stack, const ForwardingDestinationNextHop = 2
-pkg syscall/zx/net/stack, const ForwardingDestinationNextHop ideal-int
-pkg syscall/zx/net/stack, const LogName = "fuchsia.net.stack.Log"
-pkg syscall/zx/net/stack, const LogName ideal-string
-pkg syscall/zx/net/stack, const LogSetLogPacketsOrdinal = 2411119378094307214
-pkg syscall/zx/net/stack, const LogSetLogPacketsOrdinal uint64
-pkg syscall/zx/net/stack, const PhysicalStatusDown = 1
-pkg syscall/zx/net/stack, const PhysicalStatusDown PhysicalStatus
-pkg syscall/zx/net/stack, const PhysicalStatusUp = 2
-pkg syscall/zx/net/stack, const PhysicalStatusUp PhysicalStatus
-pkg syscall/zx/net/stack, const StackAddEthernetInterfaceOrdinal = 6870016835876846171
-pkg syscall/zx/net/stack, const StackAddEthernetInterfaceOrdinal uint64
-pkg syscall/zx/net/stack, const StackAddEthernetInterfaceResultErr = 2
-pkg syscall/zx/net/stack, const StackAddEthernetInterfaceResultErr ideal-int
-pkg syscall/zx/net/stack, const StackAddEthernetInterfaceResultResponse = 1
-pkg syscall/zx/net/stack, const StackAddEthernetInterfaceResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackAddForwardingEntryOrdinal = 6909087013720324361
-pkg syscall/zx/net/stack, const StackAddForwardingEntryOrdinal uint64
-pkg syscall/zx/net/stack, const StackAddForwardingEntryResultErr = 2
-pkg syscall/zx/net/stack, const StackAddForwardingEntryResultErr ideal-int
-pkg syscall/zx/net/stack, const StackAddForwardingEntryResultResponse = 1
-pkg syscall/zx/net/stack, const StackAddForwardingEntryResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackAddInterfaceAddressOrdinal = 7791732415791509155
-pkg syscall/zx/net/stack, const StackAddInterfaceAddressOrdinal uint64
-pkg syscall/zx/net/stack, const StackAddInterfaceAddressResultErr = 2
-pkg syscall/zx/net/stack, const StackAddInterfaceAddressResultErr ideal-int
-pkg syscall/zx/net/stack, const StackAddInterfaceAddressResultResponse = 1
-pkg syscall/zx/net/stack, const StackAddInterfaceAddressResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackDelEthernetInterfaceOrdinal = 2197540151352338667
-pkg syscall/zx/net/stack, const StackDelEthernetInterfaceOrdinal uint64
-pkg syscall/zx/net/stack, const StackDelEthernetInterfaceResultErr = 2
-pkg syscall/zx/net/stack, const StackDelEthernetInterfaceResultErr ideal-int
-pkg syscall/zx/net/stack, const StackDelEthernetInterfaceResultResponse = 1
-pkg syscall/zx/net/stack, const StackDelEthernetInterfaceResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackDelForwardingEntryOrdinal = 6201238179434680765
-pkg syscall/zx/net/stack, const StackDelForwardingEntryOrdinal uint64
-pkg syscall/zx/net/stack, const StackDelForwardingEntryResultErr = 2
-pkg syscall/zx/net/stack, const StackDelForwardingEntryResultErr ideal-int
-pkg syscall/zx/net/stack, const StackDelForwardingEntryResultResponse = 1
-pkg syscall/zx/net/stack, const StackDelForwardingEntryResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackDelInterfaceAddressOrdinal = 8292708660070809325
-pkg syscall/zx/net/stack, const StackDelInterfaceAddressOrdinal uint64
-pkg syscall/zx/net/stack, const StackDelInterfaceAddressResultErr = 2
-pkg syscall/zx/net/stack, const StackDelInterfaceAddressResultErr ideal-int
-pkg syscall/zx/net/stack, const StackDelInterfaceAddressResultResponse = 1
-pkg syscall/zx/net/stack, const StackDelInterfaceAddressResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackDisableInterfaceOrdinal = 1658386580839026055
-pkg syscall/zx/net/stack, const StackDisableInterfaceOrdinal uint64
-pkg syscall/zx/net/stack, const StackDisableInterfaceResultErr = 2
-pkg syscall/zx/net/stack, const StackDisableInterfaceResultErr ideal-int
-pkg syscall/zx/net/stack, const StackDisableInterfaceResultResponse = 1
-pkg syscall/zx/net/stack, const StackDisableInterfaceResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackDisableIpForwardingOrdinal = 5151906024393601524
-pkg syscall/zx/net/stack, const StackDisableIpForwardingOrdinal uint64
-pkg syscall/zx/net/stack, const StackEnableInterfaceOrdinal = 2820352783247255794
-pkg syscall/zx/net/stack, const StackEnableInterfaceOrdinal uint64
-pkg syscall/zx/net/stack, const StackEnableInterfaceResultErr = 2
-pkg syscall/zx/net/stack, const StackEnableInterfaceResultErr ideal-int
-pkg syscall/zx/net/stack, const StackEnableInterfaceResultResponse = 1
-pkg syscall/zx/net/stack, const StackEnableInterfaceResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackEnableIpForwardingOrdinal = 2945795449612107372
-pkg syscall/zx/net/stack, const StackEnableIpForwardingOrdinal uint64
-pkg syscall/zx/net/stack, const StackGetDnsServerWatcherOrdinal = 1499426100045738886
-pkg syscall/zx/net/stack, const StackGetDnsServerWatcherOrdinal uint64
-pkg syscall/zx/net/stack, const StackGetForwardingTableOrdinal = 7921890673159623407
-pkg syscall/zx/net/stack, const StackGetForwardingTableOrdinal uint64
-pkg syscall/zx/net/stack, const StackGetInterfaceInfoOrdinal = 6149228131642639155
-pkg syscall/zx/net/stack, const StackGetInterfaceInfoOrdinal uint64
-pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultErr = 2
-pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultErr ideal-int
-pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultResponse = 1
-pkg syscall/zx/net/stack, const StackGetInterfaceInfoResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingOrdinal = 2650870805144406172
-pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingOrdinal uint64
-pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultErr = 2
-pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultErr ideal-int
-pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultResponse = 1
-pkg syscall/zx/net/stack, const StackGetInterfaceIpForwardingResultResponse ideal-int
-pkg syscall/zx/net/stack, const StackListInterfacesOrdinal = 8671789085580757092
-pkg syscall/zx/net/stack, const StackListInterfacesOrdinal uint64
-pkg syscall/zx/net/stack, const StackName = "fuchsia.net.stack.Stack"
-pkg syscall/zx/net/stack, const StackName ideal-string
-pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingOrdinal = 8768076537535215817
-pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingOrdinal uint64
-pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultErr = 2
-pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultErr ideal-int
-pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultResponse = 1
-pkg syscall/zx/net/stack, const StackSetInterfaceIpForwardingResultResponse ideal-int
-pkg syscall/zx/net/stack, func ForwardingDestinationWithDeviceId(uint64) ForwardingDestination
-pkg syscall/zx/net/stack, func ForwardingDestinationWithNextHop(net.IpAddress) ForwardingDestination
-pkg syscall/zx/net/stack, func NewLogWithCtxInterfaceRequest() (LogWithCtxInterfaceRequest, *LogWithCtxInterface, error)
-pkg syscall/zx/net/stack, func NewStackWithCtxInterfaceRequest() (StackWithCtxInterfaceRequest, *StackWithCtxInterface, error)
-pkg syscall/zx/net/stack, func StackAddEthernetInterfaceResultWithErr(Error) StackAddEthernetInterfaceResult
-pkg syscall/zx/net/stack, func StackAddEthernetInterfaceResultWithResponse(StackAddEthernetInterfaceResponse) StackAddEthernetInterfaceResult
-pkg syscall/zx/net/stack, func StackAddForwardingEntryResultWithErr(Error) StackAddForwardingEntryResult
-pkg syscall/zx/net/stack, func StackAddForwardingEntryResultWithResponse(StackAddForwardingEntryResponse) StackAddForwardingEntryResult
-pkg syscall/zx/net/stack, func StackAddInterfaceAddressResultWithErr(Error) StackAddInterfaceAddressResult
-pkg syscall/zx/net/stack, func StackAddInterfaceAddressResultWithResponse(StackAddInterfaceAddressResponse) StackAddInterfaceAddressResult
-pkg syscall/zx/net/stack, func StackDelEthernetInterfaceResultWithErr(Error) StackDelEthernetInterfaceResult
-pkg syscall/zx/net/stack, func StackDelEthernetInterfaceResultWithResponse(StackDelEthernetInterfaceResponse) StackDelEthernetInterfaceResult
-pkg syscall/zx/net/stack, func StackDelForwardingEntryResultWithErr(Error) StackDelForwardingEntryResult
-pkg syscall/zx/net/stack, func StackDelForwardingEntryResultWithResponse(StackDelForwardingEntryResponse) StackDelForwardingEntryResult
-pkg syscall/zx/net/stack, func StackDelInterfaceAddressResultWithErr(Error) StackDelInterfaceAddressResult
-pkg syscall/zx/net/stack, func StackDelInterfaceAddressResultWithResponse(StackDelInterfaceAddressResponse) StackDelInterfaceAddressResult
-pkg syscall/zx/net/stack, func StackDisableInterfaceResultWithErr(Error) StackDisableInterfaceResult
-pkg syscall/zx/net/stack, func StackDisableInterfaceResultWithResponse(StackDisableInterfaceResponse) StackDisableInterfaceResult
-pkg syscall/zx/net/stack, func StackEnableInterfaceResultWithErr(Error) StackEnableInterfaceResult
-pkg syscall/zx/net/stack, func StackEnableInterfaceResultWithResponse(StackEnableInterfaceResponse) StackEnableInterfaceResult
-pkg syscall/zx/net/stack, func StackGetInterfaceInfoResultWithErr(Error) StackGetInterfaceInfoResult
-pkg syscall/zx/net/stack, func StackGetInterfaceInfoResultWithResponse(StackGetInterfaceInfoResponse) StackGetInterfaceInfoResult
-pkg syscall/zx/net/stack, func StackGetInterfaceIpForwardingResultWithErr(Error) StackGetInterfaceIpForwardingResult
-pkg syscall/zx/net/stack, func StackGetInterfaceIpForwardingResultWithResponse(StackGetInterfaceIpForwardingResponse) StackGetInterfaceIpForwardingResult
-pkg syscall/zx/net/stack, func StackSetInterfaceIpForwardingResultWithErr(Error) StackSetInterfaceIpForwardingResult
-pkg syscall/zx/net/stack, func StackSetInterfaceIpForwardingResultWithResponse(StackSetInterfaceIpForwardingResponse) StackSetInterfaceIpForwardingResult
-pkg syscall/zx/net/stack, method (*ForwardingDestination) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*ForwardingDestination) SetDeviceId(uint64)
-pkg syscall/zx/net/stack, method (*ForwardingDestination) SetNextHop(net.IpAddress)
-pkg syscall/zx/net/stack, method (*ForwardingDestination) Which() I_forwardingDestinationTag
-pkg syscall/zx/net/stack, method (*ForwardingEntry) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*InterfaceInfo) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*InterfaceProperties) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*LogEventProxy) Handle() *zx.Handle
-pkg syscall/zx/net/stack, method (*LogWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/net/stack, method (*LogWithCtxInterface) SetLogPackets(context.Context, bool) error
-pkg syscall/zx/net/stack, method (*LogWithCtxInterfaceRequest) Handle() *zx.Handle
-pkg syscall/zx/net/stack, method (*LogWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) SetResponse(StackAddEthernetInterfaceResponse)
-pkg syscall/zx/net/stack, method (*StackAddEthernetInterfaceResult) Which() I_stackAddEthernetInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) SetResponse(StackAddForwardingEntryResponse)
-pkg syscall/zx/net/stack, method (*StackAddForwardingEntryResult) Which() I_stackAddForwardingEntryResultTag
-pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) SetResponse(StackAddInterfaceAddressResponse)
-pkg syscall/zx/net/stack, method (*StackAddInterfaceAddressResult) Which() I_stackAddInterfaceAddressResultTag
-pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) SetResponse(StackDelEthernetInterfaceResponse)
-pkg syscall/zx/net/stack, method (*StackDelEthernetInterfaceResult) Which() I_stackDelEthernetInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) SetResponse(StackDelForwardingEntryResponse)
-pkg syscall/zx/net/stack, method (*StackDelForwardingEntryResult) Which() I_stackDelForwardingEntryResultTag
-pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) SetResponse(StackDelInterfaceAddressResponse)
-pkg syscall/zx/net/stack, method (*StackDelInterfaceAddressResult) Which() I_stackDelInterfaceAddressResultTag
-pkg syscall/zx/net/stack, method (*StackDisableInterfaceResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) SetResponse(StackDisableInterfaceResponse)
-pkg syscall/zx/net/stack, method (*StackDisableInterfaceResult) Which() I_stackDisableInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackEnableInterfaceResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) SetResponse(StackEnableInterfaceResponse)
-pkg syscall/zx/net/stack, method (*StackEnableInterfaceResult) Which() I_stackEnableInterfaceResultTag
-pkg syscall/zx/net/stack, method (*StackEventProxy) Handle() *zx.Handle
-pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) SetResponse(StackGetInterfaceInfoResponse)
-pkg syscall/zx/net/stack, method (*StackGetInterfaceInfoResult) Which() I_stackGetInterfaceInfoResultTag
-pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) SetResponse(StackGetInterfaceIpForwardingResponse)
-pkg syscall/zx/net/stack, method (*StackGetInterfaceIpForwardingResult) Which() I_stackGetInterfaceIpForwardingResultTag
-pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) Ordinal() uint64
-pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) SetErr(Error)
-pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) SetResponse(StackSetInterfaceIpForwardingResponse)
-pkg syscall/zx/net/stack, method (*StackSetInterfaceIpForwardingResult) Which() I_stackSetInterfaceIpForwardingResultTag
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) AddEthernetInterface(context.Context, string, ethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) AddForwardingEntry(context.Context, ForwardingEntry) (StackAddForwardingEntryResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) AddInterfaceAddress(context.Context, uint64, net.Subnet) (StackAddInterfaceAddressResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) DelEthernetInterface(context.Context, uint64) (StackDelEthernetInterfaceResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) DelForwardingEntry(context.Context, net.Subnet) (StackDelForwardingEntryResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) DelInterfaceAddress(context.Context, uint64, net.Subnet) (StackDelInterfaceAddressResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) DisableInterface(context.Context, uint64) (StackDisableInterfaceResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) DisableIpForwarding(context.Context) error
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) EnableInterface(context.Context, uint64) (StackEnableInterfaceResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) EnableIpForwarding(context.Context) error
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetDnsServerWatcher(context.Context, name.DnsServerWatcherWithCtxInterfaceRequest) error
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetForwardingTable(context.Context) ([]ForwardingEntry, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetInterfaceInfo(context.Context, uint64) (StackGetInterfaceInfoResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) GetInterfaceIpForwarding(context.Context, uint64, net.IpVersion) (StackGetInterfaceIpForwardingResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) ListInterfaces(context.Context) ([]InterfaceInfo, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterface) SetInterfaceIpForwarding(context.Context, uint64, net.IpVersion, bool) (StackSetInterfaceIpForwardingResult, error)
-pkg syscall/zx/net/stack, method (*StackWithCtxInterfaceRequest) Handle() *zx.Handle
-pkg syscall/zx/net/stack, method (*StackWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/net/stack, method (AdministrativeStatus) I_EnumIsStrict() bool
-pkg syscall/zx/net/stack, method (AdministrativeStatus) I_EnumValues() []AdministrativeStatus
-pkg syscall/zx/net/stack, method (AdministrativeStatus) IsUnknown() bool
-pkg syscall/zx/net/stack, method (AdministrativeStatus) String() string
-pkg syscall/zx/net/stack, method (Error) I_EnumIsStrict() bool
-pkg syscall/zx/net/stack, method (Error) I_EnumValues() []Error
-pkg syscall/zx/net/stack, method (Error) IsUnknown() bool
-pkg syscall/zx/net/stack, method (Error) String() string
-pkg syscall/zx/net/stack, method (LogWithCtxInterfaceRequest) Name() string
-pkg syscall/zx/net/stack, method (LogWithCtxInterfaceRequest) ToChannel() zx.Channel
-pkg syscall/zx/net/stack, method (PhysicalStatus) I_EnumIsStrict() bool
-pkg syscall/zx/net/stack, method (PhysicalStatus) I_EnumValues() []PhysicalStatus
-pkg syscall/zx/net/stack, method (PhysicalStatus) IsUnknown() bool
-pkg syscall/zx/net/stack, method (PhysicalStatus) String() string
-pkg syscall/zx/net/stack, method (StackWithCtxInterfaceRequest) Name() string
-pkg syscall/zx/net/stack, method (StackWithCtxInterfaceRequest) ToChannel() zx.Channel
-pkg syscall/zx/net/stack, type AdministrativeStatus uint32
-pkg syscall/zx/net/stack, type Error uint32
-pkg syscall/zx/net/stack, type ForwardingDestination struct
-pkg syscall/zx/net/stack, type ForwardingDestination struct, DeviceId uint64
-pkg syscall/zx/net/stack, type ForwardingDestination struct, NextHop net.IpAddress
-pkg syscall/zx/net/stack, type ForwardingDestination struct, embedded I_forwardingDestinationTag
-pkg syscall/zx/net/stack, type ForwardingEntry struct
-pkg syscall/zx/net/stack, type ForwardingEntry struct, Destination ForwardingDestination
-pkg syscall/zx/net/stack, type ForwardingEntry struct, Subnet net.Subnet
-pkg syscall/zx/net/stack, type I_forwardingDestinationTag uint64
-pkg syscall/zx/net/stack, type I_stackAddEthernetInterfaceResultTag uint64
-pkg syscall/zx/net/stack, type I_stackAddForwardingEntryResultTag uint64
-pkg syscall/zx/net/stack, type I_stackAddInterfaceAddressResultTag uint64
-pkg syscall/zx/net/stack, type I_stackDelEthernetInterfaceResultTag uint64
-pkg syscall/zx/net/stack, type I_stackDelForwardingEntryResultTag uint64
-pkg syscall/zx/net/stack, type I_stackDelInterfaceAddressResultTag uint64
-pkg syscall/zx/net/stack, type I_stackDisableInterfaceResultTag uint64
-pkg syscall/zx/net/stack, type I_stackEnableInterfaceResultTag uint64
-pkg syscall/zx/net/stack, type I_stackGetInterfaceInfoResultTag uint64
-pkg syscall/zx/net/stack, type I_stackGetInterfaceIpForwardingResultTag uint64
-pkg syscall/zx/net/stack, type I_stackSetInterfaceIpForwardingResultTag uint64
-pkg syscall/zx/net/stack, type InterfaceInfo struct
-pkg syscall/zx/net/stack, type InterfaceInfo struct, Id uint64
-pkg syscall/zx/net/stack, type InterfaceInfo struct, Properties InterfaceProperties
-pkg syscall/zx/net/stack, type InterfaceProperties struct
-pkg syscall/zx/net/stack, type InterfaceProperties struct, Addresses []net.Subnet
-pkg syscall/zx/net/stack, type InterfaceProperties struct, AdministrativeStatus AdministrativeStatus
-pkg syscall/zx/net/stack, type InterfaceProperties struct, Features ethernet.Features
-pkg syscall/zx/net/stack, type InterfaceProperties struct, Filepath string
-pkg syscall/zx/net/stack, type InterfaceProperties struct, Mac *ethernet.MacAddress
-pkg syscall/zx/net/stack, type InterfaceProperties struct, Mtu uint32
-pkg syscall/zx/net/stack, type InterfaceProperties struct, Name string
-pkg syscall/zx/net/stack, type InterfaceProperties struct, PhysicalStatus PhysicalStatus
-pkg syscall/zx/net/stack, type InterfaceProperties struct, Topopath string
-pkg syscall/zx/net/stack, type LogEventProxy struct
-pkg syscall/zx/net/stack, type LogEventProxy struct, embedded zx.Channel
-pkg syscall/zx/net/stack, type LogWithCtx interface { SetLogPackets }
-pkg syscall/zx/net/stack, type LogWithCtx interface, SetLogPackets(context.Context, bool) error
-pkg syscall/zx/net/stack, type LogWithCtxInterface struct
-pkg syscall/zx/net/stack, type LogWithCtxInterface struct, embedded zx.Channel
-pkg syscall/zx/net/stack, type LogWithCtxInterfaceRequest struct
-pkg syscall/zx/net/stack, type LogWithCtxInterfaceRequest struct, embedded zx.Channel
-pkg syscall/zx/net/stack, type LogWithCtxStub struct
-pkg syscall/zx/net/stack, type LogWithCtxStub struct, Impl LogWithCtx
-pkg syscall/zx/net/stack, type LogWithCtxTransitionalBase struct
-pkg syscall/zx/net/stack, type PhysicalStatus uint32
-pkg syscall/zx/net/stack, type StackAddEthernetInterfaceResponse struct
-pkg syscall/zx/net/stack, type StackAddEthernetInterfaceResponse struct, Id uint64
-pkg syscall/zx/net/stack, type StackAddEthernetInterfaceResult struct
-pkg syscall/zx/net/stack, type StackAddEthernetInterfaceResult struct, Err Error
-pkg syscall/zx/net/stack, type StackAddEthernetInterfaceResult struct, Response StackAddEthernetInterfaceResponse
-pkg syscall/zx/net/stack, type StackAddEthernetInterfaceResult struct, embedded I_stackAddEthernetInterfaceResultTag
-pkg syscall/zx/net/stack, type StackAddForwardingEntryResponse struct
-pkg syscall/zx/net/stack, type StackAddForwardingEntryResult struct
-pkg syscall/zx/net/stack, type StackAddForwardingEntryResult struct, Err Error
-pkg syscall/zx/net/stack, type StackAddForwardingEntryResult struct, Response StackAddForwardingEntryResponse
-pkg syscall/zx/net/stack, type StackAddForwardingEntryResult struct, embedded I_stackAddForwardingEntryResultTag
-pkg syscall/zx/net/stack, type StackAddInterfaceAddressResponse struct
-pkg syscall/zx/net/stack, type StackAddInterfaceAddressResult struct
-pkg syscall/zx/net/stack, type StackAddInterfaceAddressResult struct, Err Error
-pkg syscall/zx/net/stack, type StackAddInterfaceAddressResult struct, Response StackAddInterfaceAddressResponse
-pkg syscall/zx/net/stack, type StackAddInterfaceAddressResult struct, embedded I_stackAddInterfaceAddressResultTag
-pkg syscall/zx/net/stack, type StackDelEthernetInterfaceResponse struct
-pkg syscall/zx/net/stack, type StackDelEthernetInterfaceResult struct
-pkg syscall/zx/net/stack, type StackDelEthernetInterfaceResult struct, Err Error
-pkg syscall/zx/net/stack, type StackDelEthernetInterfaceResult struct, Response StackDelEthernetInterfaceResponse
-pkg syscall/zx/net/stack, type StackDelEthernetInterfaceResult struct, embedded I_stackDelEthernetInterfaceResultTag
-pkg syscall/zx/net/stack, type StackDelForwardingEntryResponse struct
-pkg syscall/zx/net/stack, type StackDelForwardingEntryResult struct
-pkg syscall/zx/net/stack, type StackDelForwardingEntryResult struct, Err Error
-pkg syscall/zx/net/stack, type StackDelForwardingEntryResult struct, Response StackDelForwardingEntryResponse
-pkg syscall/zx/net/stack, type StackDelForwardingEntryResult struct, embedded I_stackDelForwardingEntryResultTag
-pkg syscall/zx/net/stack, type StackDelInterfaceAddressResponse struct
-pkg syscall/zx/net/stack, type StackDelInterfaceAddressResult struct
-pkg syscall/zx/net/stack, type StackDelInterfaceAddressResult struct, Err Error
-pkg syscall/zx/net/stack, type StackDelInterfaceAddressResult struct, Response StackDelInterfaceAddressResponse
-pkg syscall/zx/net/stack, type StackDelInterfaceAddressResult struct, embedded I_stackDelInterfaceAddressResultTag
-pkg syscall/zx/net/stack, type StackDisableInterfaceResponse struct
-pkg syscall/zx/net/stack, type StackDisableInterfaceResult struct
-pkg syscall/zx/net/stack, type StackDisableInterfaceResult struct, Err Error
-pkg syscall/zx/net/stack, type StackDisableInterfaceResult struct, Response StackDisableInterfaceResponse
-pkg syscall/zx/net/stack, type StackDisableInterfaceResult struct, embedded I_stackDisableInterfaceResultTag
-pkg syscall/zx/net/stack, type StackEnableInterfaceResponse struct
-pkg syscall/zx/net/stack, type StackEnableInterfaceResult struct
-pkg syscall/zx/net/stack, type StackEnableInterfaceResult struct, Err Error
-pkg syscall/zx/net/stack, type StackEnableInterfaceResult struct, Response StackEnableInterfaceResponse
-pkg syscall/zx/net/stack, type StackEnableInterfaceResult struct, embedded I_stackEnableInterfaceResultTag
-pkg syscall/zx/net/stack, type StackEventProxy struct
-pkg syscall/zx/net/stack, type StackEventProxy struct, embedded zx.Channel
-pkg syscall/zx/net/stack, type StackGetInterfaceInfoResponse struct
-pkg syscall/zx/net/stack, type StackGetInterfaceInfoResponse struct, Info InterfaceInfo
-pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct
-pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct, Err Error
-pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct, Response StackGetInterfaceInfoResponse
-pkg syscall/zx/net/stack, type StackGetInterfaceInfoResult struct, embedded I_stackGetInterfaceInfoResultTag
-pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResponse struct
-pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResponse struct, Enabled bool
-pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct
-pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct, Err Error
-pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct, Response StackGetInterfaceIpForwardingResponse
-pkg syscall/zx/net/stack, type StackGetInterfaceIpForwardingResult struct, embedded I_stackGetInterfaceIpForwardingResultTag
-pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResponse struct
-pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct
-pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct, Err Error
-pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct, Response StackSetInterfaceIpForwardingResponse
-pkg syscall/zx/net/stack, type StackSetInterfaceIpForwardingResult struct, embedded I_stackSetInterfaceIpForwardingResultTag
-pkg syscall/zx/net/stack, type StackWithCtx interface { AddEthernetInterface, AddForwardingEntry, AddInterfaceAddress, DelEthernetInterface, DelForwardingEntry, DelInterfaceAddress, DisableInterface, DisableIpForwarding, EnableInterface, EnableIpForwarding, GetDnsServerWatcher, GetForwardingTable, GetInterfaceInfo, GetInterfaceIpForwarding, ListInterfaces, SetInterfaceIpForwarding }
-pkg syscall/zx/net/stack, type StackWithCtx interface, AddEthernetInterface(context.Context, string, ethernet.DeviceWithCtxInterface) (StackAddEthernetInterfaceResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, AddForwardingEntry(context.Context, ForwardingEntry) (StackAddForwardingEntryResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, AddInterfaceAddress(context.Context, uint64, net.Subnet) (StackAddInterfaceAddressResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, DelEthernetInterface(context.Context, uint64) (StackDelEthernetInterfaceResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, DelForwardingEntry(context.Context, net.Subnet) (StackDelForwardingEntryResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, DelInterfaceAddress(context.Context, uint64, net.Subnet) (StackDelInterfaceAddressResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, DisableInterface(context.Context, uint64) (StackDisableInterfaceResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, DisableIpForwarding(context.Context) error
-pkg syscall/zx/net/stack, type StackWithCtx interface, EnableInterface(context.Context, uint64) (StackEnableInterfaceResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, EnableIpForwarding(context.Context) error
-pkg syscall/zx/net/stack, type StackWithCtx interface, GetDnsServerWatcher(context.Context, name.DnsServerWatcherWithCtxInterfaceRequest) error
-pkg syscall/zx/net/stack, type StackWithCtx interface, GetForwardingTable(context.Context) ([]ForwardingEntry, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, GetInterfaceInfo(context.Context, uint64) (StackGetInterfaceInfoResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, GetInterfaceIpForwarding(context.Context, uint64, net.IpVersion) (StackGetInterfaceIpForwardingResult, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, ListInterfaces(context.Context) ([]InterfaceInfo, error)
-pkg syscall/zx/net/stack, type StackWithCtx interface, SetInterfaceIpForwarding(context.Context, uint64, net.IpVersion, bool) (StackSetInterfaceIpForwardingResult, error)
-pkg syscall/zx/net/stack, type StackWithCtxInterface struct
-pkg syscall/zx/net/stack, type StackWithCtxInterface struct, embedded zx.Channel
-pkg syscall/zx/net/stack, type StackWithCtxInterfaceRequest struct
-pkg syscall/zx/net/stack, type StackWithCtxInterfaceRequest struct, embedded zx.Channel
-pkg syscall/zx/net/stack, type StackWithCtxStub struct
-pkg syscall/zx/net/stack, type StackWithCtxStub struct, Impl StackWithCtx
-pkg syscall/zx/net/stack, type StackWithCtxTransitionalBase struct
 pkg syscall/zx/posix, const Edeadlock = 35
 pkg syscall/zx/posix, const Edeadlock Errno
 pkg syscall/zx/posix, const Enotsup = 95
@@ -6212,6 +6039,12 @@ pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6TrafficClassResultErr
 pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6TrafficClassResultErr ideal-int
 pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6TrafficClassResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6TrafficClassResultResponse ideal-int
+pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6UnicastHopsOrdinal = 2446690571902507218
+pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6UnicastHopsOrdinal uint64
+pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6UnicastHopsResultErr = 2
+pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6UnicastHopsResultErr ideal-int
+pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6UnicastHopsResultResponse = 1
+pkg syscall/zx/posix/socket, const BaseNetworkSocketGetIpv6UnicastHopsResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseNetworkSocketGetKeepAliveOrdinal = 3301874315258153426
 pkg syscall/zx/posix/socket, const BaseNetworkSocketGetKeepAliveOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketGetLingerOrdinal = 5254329658518474309
@@ -6342,6 +6175,12 @@ pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6TrafficClassResultErr
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6TrafficClassResultErr ideal-int
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6TrafficClassResultResponse = 1
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6TrafficClassResultResponse ideal-int
+pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6UnicastHopsOrdinal = 1548483910458288217
+pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6UnicastHopsOrdinal uint64
+pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6UnicastHopsResultErr = 2
+pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6UnicastHopsResultErr ideal-int
+pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6UnicastHopsResultResponse = 1
+pkg syscall/zx/posix/socket, const BaseNetworkSocketSetIpv6UnicastHopsResultResponse ideal-int
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetKeepAliveOrdinal = 6281950768033485511
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetKeepAliveOrdinal uint64
 pkg syscall/zx/posix/socket, const BaseNetworkSocketSetLingerOrdinal = 4987845787467553166
@@ -6634,6 +6473,8 @@ pkg syscall/zx/posix/socket, const DatagramSocketGetIpv6ReceiveTrafficClassOrdin
 pkg syscall/zx/posix/socket, const DatagramSocketGetIpv6ReceiveTrafficClassOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetIpv6TrafficClassOrdinal = 484971415598804740
 pkg syscall/zx/posix/socket, const DatagramSocketGetIpv6TrafficClassOrdinal uint64
+pkg syscall/zx/posix/socket, const DatagramSocketGetIpv6UnicastHopsOrdinal = 2446690571902507218
+pkg syscall/zx/posix/socket, const DatagramSocketGetIpv6UnicastHopsOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetKeepAliveOrdinal = 3301874315258153426
 pkg syscall/zx/posix/socket, const DatagramSocketGetKeepAliveOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketGetLingerOrdinal = 5254329658518474309
@@ -6720,6 +6561,8 @@ pkg syscall/zx/posix/socket, const DatagramSocketSetIpv6ReceiveTrafficClassOrdin
 pkg syscall/zx/posix/socket, const DatagramSocketSetIpv6ReceiveTrafficClassOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSetIpv6TrafficClassOrdinal = 7705790354277665615
 pkg syscall/zx/posix/socket, const DatagramSocketSetIpv6TrafficClassOrdinal uint64
+pkg syscall/zx/posix/socket, const DatagramSocketSetIpv6UnicastHopsOrdinal = 1548483910458288217
+pkg syscall/zx/posix/socket, const DatagramSocketSetIpv6UnicastHopsOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSetKeepAliveOrdinal = 6281950768033485511
 pkg syscall/zx/posix/socket, const DatagramSocketSetKeepAliveOrdinal uint64
 pkg syscall/zx/posix/socket, const DatagramSocketSetLingerOrdinal = 4987845787467553166
@@ -6916,6 +6759,8 @@ pkg syscall/zx/posix/socket, const StreamSocketGetIpv6ReceiveTrafficClassOrdinal
 pkg syscall/zx/posix/socket, const StreamSocketGetIpv6ReceiveTrafficClassOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetIpv6TrafficClassOrdinal = 484971415598804740
 pkg syscall/zx/posix/socket, const StreamSocketGetIpv6TrafficClassOrdinal uint64
+pkg syscall/zx/posix/socket, const StreamSocketGetIpv6UnicastHopsOrdinal = 2446690571902507218
+pkg syscall/zx/posix/socket, const StreamSocketGetIpv6UnicastHopsOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetKeepAliveOrdinal = 3301874315258153426
 pkg syscall/zx/posix/socket, const StreamSocketGetKeepAliveOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketGetLingerOrdinal = 5254329658518474309
@@ -7078,6 +6923,8 @@ pkg syscall/zx/posix/socket, const StreamSocketSetIpv6ReceiveTrafficClassOrdinal
 pkg syscall/zx/posix/socket, const StreamSocketSetIpv6ReceiveTrafficClassOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSetIpv6TrafficClassOrdinal = 7705790354277665615
 pkg syscall/zx/posix/socket, const StreamSocketSetIpv6TrafficClassOrdinal uint64
+pkg syscall/zx/posix/socket, const StreamSocketSetIpv6UnicastHopsOrdinal = 1548483910458288217
+pkg syscall/zx/posix/socket, const StreamSocketSetIpv6UnicastHopsOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSetKeepAliveOrdinal = 6281950768033485511
 pkg syscall/zx/posix/socket, const StreamSocketSetKeepAliveOrdinal uint64
 pkg syscall/zx/posix/socket, const StreamSocketSetLingerOrdinal = 4987845787467553166
@@ -7270,6 +7117,8 @@ pkg syscall/zx/posix/socket, func BaseNetworkSocketGetIpv6ReceiveTrafficClassRes
 pkg syscall/zx/posix/socket, func BaseNetworkSocketGetIpv6ReceiveTrafficClassResultWithResponse(BaseNetworkSocketGetIpv6ReceiveTrafficClassResponse) BaseNetworkSocketGetIpv6ReceiveTrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketGetIpv6TrafficClassResultWithErr(posix.Errno) BaseNetworkSocketGetIpv6TrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketGetIpv6TrafficClassResultWithResponse(BaseNetworkSocketGetIpv6TrafficClassResponse) BaseNetworkSocketGetIpv6TrafficClassResult
+pkg syscall/zx/posix/socket, func BaseNetworkSocketGetIpv6UnicastHopsResultWithErr(posix.Errno) BaseNetworkSocketGetIpv6UnicastHopsResult
+pkg syscall/zx/posix/socket, func BaseNetworkSocketGetIpv6UnicastHopsResultWithResponse(BaseNetworkSocketGetIpv6UnicastHopsResponse) BaseNetworkSocketGetIpv6UnicastHopsResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketGetPeerNameResultWithErr(posix.Errno) BaseNetworkSocketGetPeerNameResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketGetPeerNameResultWithResponse(BaseNetworkSocketGetPeerNameResponse) BaseNetworkSocketGetPeerNameResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketGetSockNameResultWithErr(posix.Errno) BaseNetworkSocketGetSockNameResult
@@ -7300,6 +7149,8 @@ pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6ReceiveTrafficClassRes
 pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6ReceiveTrafficClassResultWithResponse(BaseNetworkSocketSetIpv6ReceiveTrafficClassResponse) BaseNetworkSocketSetIpv6ReceiveTrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6TrafficClassResultWithErr(posix.Errno) BaseNetworkSocketSetIpv6TrafficClassResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6TrafficClassResultWithResponse(BaseNetworkSocketSetIpv6TrafficClassResponse) BaseNetworkSocketSetIpv6TrafficClassResult
+pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6UnicastHopsResultWithErr(posix.Errno) BaseNetworkSocketSetIpv6UnicastHopsResult
+pkg syscall/zx/posix/socket, func BaseNetworkSocketSetIpv6UnicastHopsResultWithResponse(BaseNetworkSocketSetIpv6UnicastHopsResponse) BaseNetworkSocketSetIpv6UnicastHopsResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketShutdownResultWithErr(posix.Errno) BaseNetworkSocketShutdownResult
 pkg syscall/zx/posix/socket, func BaseNetworkSocketShutdownResultWithResponse(BaseNetworkSocketShutdownResponse) BaseNetworkSocketShutdownResult
 pkg syscall/zx/posix/socket, func BaseSocketGetAcceptConnResultWithErr(posix.Errno) BaseSocketGetAcceptConnResult
@@ -7544,6 +7395,11 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6TrafficClassResult
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6TrafficClassResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6TrafficClassResult) SetResponse(BaseNetworkSocketGetIpv6TrafficClassResponse)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6TrafficClassResult) Which() I_baseNetworkSocketGetIpv6TrafficClassResultTag
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6UnicastHopsResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6UnicastHopsResult) Ordinal() uint64
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6UnicastHopsResult) SetErr(posix.Errno)
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6UnicastHopsResult) SetResponse(BaseNetworkSocketGetIpv6UnicastHopsResponse)
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetIpv6UnicastHopsResult) Which() I_baseNetworkSocketGetIpv6UnicastHopsResultTag
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetPeerNameResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetPeerNameResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketGetPeerNameResult) SetErr(posix.Errno)
@@ -7619,6 +7475,11 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult) SetErr(posix.Errno)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult) SetResponse(BaseNetworkSocketSetIpv6TrafficClassResponse)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6TrafficClassResult) Which() I_baseNetworkSocketSetIpv6TrafficClassResultTag
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6UnicastHopsResponse) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6UnicastHopsResult) Ordinal() uint64
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6UnicastHopsResult) SetErr(posix.Errno)
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6UnicastHopsResult) SetResponse(BaseNetworkSocketSetIpv6UnicastHopsResponse)
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketSetIpv6UnicastHopsResult) Which() I_baseNetworkSocketSetIpv6UnicastHopsResultTag
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdownResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdownResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketShutdownResult) SetErr(posix.Errno)
@@ -7657,6 +7518,7 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetIpv6
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetIpv6Only(context.Context) (BaseNetworkSocketGetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetIpv6ReceiveTrafficClass(context.Context) (BaseNetworkSocketGetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetIpv6TrafficClass(context.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetIpv6UnicastHops(context.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetKeepAlive(context.Context) (BaseSocketGetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetLinger(context.Context) (BaseSocketGetLingerResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) GetNoCheck(context.Context) (BaseSocketGetNoCheckResult, error)
@@ -7691,6 +7553,7 @@ pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetIpv6
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetIpv6Only(context.Context, bool) (BaseNetworkSocketSetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetIpv6UnicastHops(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetKeepAlive(context.Context, bool) (BaseSocketSetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetLinger(context.Context, bool, uint32) (BaseSocketSetLingerResult, error)
 pkg syscall/zx/posix/socket, method (*BaseNetworkSocketWithCtxInterface) SetNoCheck(context.Context, bool) (BaseSocketSetNoCheckResult, error)
@@ -7969,6 +7832,7 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetIpv6Mul
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetIpv6Only(context.Context) (BaseNetworkSocketGetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetIpv6ReceiveTrafficClass(context.Context) (BaseNetworkSocketGetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetIpv6TrafficClass(context.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetIpv6UnicastHops(context.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetKeepAlive(context.Context) (BaseSocketGetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetLinger(context.Context) (BaseSocketGetLingerResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) GetNoCheck(context.Context) (BaseSocketGetNoCheckResult, error)
@@ -8005,6 +7869,7 @@ pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetIpv6Mul
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetIpv6Only(context.Context, bool) (BaseNetworkSocketSetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetIpv6UnicastHops(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetKeepAlive(context.Context, bool) (BaseSocketSetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetLinger(context.Context, bool, uint32) (BaseSocketSetLingerResult, error)
 pkg syscall/zx/posix/socket, method (*DatagramSocketWithCtxInterface) SetNoCheck(context.Context, bool) (BaseSocketSetNoCheckResult, error)
@@ -8065,7 +7930,11 @@ pkg syscall/zx/posix/socket, method (*IpRecvControlData) GetUnknownData() map[ui
 pkg syscall/zx/posix/socket, method (*IpRecvControlData) HasTos() bool
 pkg syscall/zx/posix/socket, method (*IpRecvControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*IpRecvControlData) SetTos(uint8)
+pkg syscall/zx/posix/socket, method (*IpSendControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*IpSendControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*Ipv6MulticastMembership) Marshaler() fidl.Marshaler
+pkg syscall/zx/posix/socket, method (*Ipv6SendControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*Ipv6SendControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) ClearIp()
 pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) ClearSocket()
 pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) GetIp() IpRecvControlData
@@ -8078,8 +7947,23 @@ pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) HasSocket() 
 pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) SetIp(IpRecvControlData)
 pkg syscall/zx/posix/socket, method (*NetworkSocketRecvControlData) SetSocket(SocketRecvControlData)
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) ClearIp()
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) ClearIpv6()
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) ClearSocket()
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetIp() IpSendControlData
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetIpWithDefault(IpSendControlData) IpSendControlData
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetIpv6() Ipv6SendControlData
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetIpv6WithDefault(Ipv6SendControlData) Ipv6SendControlData
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetSocket() SocketSendControlData
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetSocketWithDefault(SocketSendControlData) SocketSendControlData
 pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) HasIp() bool
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) HasIpv6() bool
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) HasSocket() bool
 pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) HasUnknownData() bool
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) SetIp(IpSendControlData)
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) SetIpv6(Ipv6SendControlData)
+pkg syscall/zx/posix/socket, method (*NetworkSocketSendControlData) SetSocket(SocketSendControlData)
 pkg syscall/zx/posix/socket, method (*OptionalUint32) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*OptionalUint32) SetUnset(Empty)
 pkg syscall/zx/posix/socket, method (*OptionalUint32) SetValue(uint32)
@@ -8135,6 +8019,8 @@ pkg syscall/zx/posix/socket, method (*SocketRecvControlData) HasTimestampNs() bo
 pkg syscall/zx/posix/socket, method (*SocketRecvControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*SocketRecvControlData) SetTimestamp(Timestamp)
 pkg syscall/zx/posix/socket, method (*SocketRecvControlData) SetTimestampNs(int64)
+pkg syscall/zx/posix/socket, method (*SocketSendControlData) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/posix/socket, method (*SocketSendControlData) HasUnknownData() bool
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) Ordinal() uint64
 pkg syscall/zx/posix/socket, method (*StreamSocketAcceptResult) SetErr(posix.Errno)
@@ -8323,6 +8209,7 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetIpv6Multi
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetIpv6Only(context.Context) (BaseNetworkSocketGetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetIpv6ReceiveTrafficClass(context.Context) (BaseNetworkSocketGetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetIpv6TrafficClass(context.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetIpv6UnicastHops(context.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetKeepAlive(context.Context) (BaseSocketGetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetLinger(context.Context) (BaseSocketGetLingerResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) GetNoCheck(context.Context) (BaseSocketGetNoCheckResult, error)
@@ -8372,6 +8259,7 @@ pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetIpv6Multi
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetIpv6Only(context.Context, bool) (BaseNetworkSocketSetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetIpv6UnicastHops(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetKeepAlive(context.Context, bool) (BaseSocketSetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetLinger(context.Context, bool, uint32) (BaseSocketSetLingerResult, error)
 pkg syscall/zx/posix/socket, method (*StreamSocketWithCtxInterface) SetNoCheck(context.Context, bool) (BaseSocketSetNoCheckResult, error)
@@ -8632,6 +8520,12 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6TrafficClassResult str
 pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6TrafficClassResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6TrafficClassResult struct, Response BaseNetworkSocketGetIpv6TrafficClassResponse
 pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6TrafficClassResult struct, embedded I_baseNetworkSocketGetIpv6TrafficClassResultTag
+pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6UnicastHopsResponse struct
+pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6UnicastHopsResponse struct, Value uint8
+pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6UnicastHopsResult struct
+pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6UnicastHopsResult struct, Err posix.Errno
+pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6UnicastHopsResult struct, Response BaseNetworkSocketGetIpv6UnicastHopsResponse
+pkg syscall/zx/posix/socket, type BaseNetworkSocketGetIpv6UnicastHopsResult struct, embedded I_baseNetworkSocketGetIpv6UnicastHopsResultTag
 pkg syscall/zx/posix/socket, type BaseNetworkSocketGetPeerNameResponse struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketGetPeerNameResponse struct, Addr net.SocketAddress
 pkg syscall/zx/posix/socket, type BaseNetworkSocketGetPeerNameResult struct
@@ -8709,12 +8603,17 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult str
 pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult struct, Response BaseNetworkSocketSetIpv6TrafficClassResponse
 pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6TrafficClassResult struct, embedded I_baseNetworkSocketSetIpv6TrafficClassResultTag
+pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6UnicastHopsResponse struct
+pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6UnicastHopsResult struct
+pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6UnicastHopsResult struct, Err posix.Errno
+pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6UnicastHopsResult struct, Response BaseNetworkSocketSetIpv6UnicastHopsResponse
+pkg syscall/zx/posix/socket, type BaseNetworkSocketSetIpv6UnicastHopsResult struct, embedded I_baseNetworkSocketSetIpv6UnicastHopsResultTag
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResponse struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, Response BaseNetworkSocketShutdownResponse
 pkg syscall/zx/posix/socket, type BaseNetworkSocketShutdownResult struct, embedded I_baseNetworkSocketShutdownResultTag
-pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetIpv6UnicastHops, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetIpv6UnicastHops, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
@@ -8746,6 +8645,7 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetIpv6Mul
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetIpv6Only(context.Context) (BaseNetworkSocketGetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetIpv6ReceiveTrafficClass(context.Context) (BaseNetworkSocketGetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetIpv6TrafficClass(context.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetIpv6UnicastHops(context.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetKeepAlive(context.Context) (BaseSocketGetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetLinger(context.Context) (BaseSocketGetLingerResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, GetNoCheck(context.Context) (BaseSocketGetNoCheckResult, error)
@@ -8779,6 +8679,7 @@ pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetIpv6Mul
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetIpv6Only(context.Context, bool) (BaseNetworkSocketSetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetIpv6UnicastHops(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetKeepAlive(context.Context, bool) (BaseSocketSetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetLinger(context.Context, bool, uint32) (BaseSocketSetLingerResult, error)
 pkg syscall/zx/posix/socket, type BaseNetworkSocketWithCtx interface, SetNoCheck(context.Context, bool) (BaseSocketSetNoCheckResult, error)
@@ -9029,7 +8930,7 @@ pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, Response DatagramSocketSendMsgResponse
 pkg syscall/zx/posix/socket, type DatagramSocketSendMsgResult struct, embedded I_datagramSocketSendMsgResultTag
-pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, RecvMsg, Reopen, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface { AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetIpv6UnicastHops, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, NodeGetFlags, NodeSetFlags, QueryFilesystem, RecvMsg, Reopen, SendMsg, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetIpv6UnicastHops, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, Bind(context.Context, net.SocketAddress) (BaseNetworkSocketBindResult, error)
@@ -9062,6 +8963,7 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetIpv6Multic
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetIpv6Only(context.Context) (BaseNetworkSocketGetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetIpv6ReceiveTrafficClass(context.Context) (BaseNetworkSocketGetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetIpv6TrafficClass(context.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetIpv6UnicastHops(context.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetKeepAlive(context.Context) (BaseSocketGetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetLinger(context.Context) (BaseSocketGetLingerResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, GetNoCheck(context.Context) (BaseSocketGetNoCheckResult, error)
@@ -9097,6 +8999,7 @@ pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetIpv6Multic
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetIpv6Only(context.Context, bool) (BaseNetworkSocketSetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetIpv6UnicastHops(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetKeepAlive(context.Context, bool) (BaseSocketSetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetLinger(context.Context, bool, uint32) (BaseSocketSetLingerResult, error)
 pkg syscall/zx/posix/socket, type DatagramSocketWithCtx interface, SetNoCheck(context.Context, bool) (BaseSocketSetNoCheckResult, error)
@@ -9140,6 +9043,7 @@ pkg syscall/zx/posix/socket, type I_baseNetworkSocketGetIpv6MulticastLoopbackRes
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketGetIpv6OnlyResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketGetIpv6ReceiveTrafficClassResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketGetIpv6TrafficClassResultTag uint64
+pkg syscall/zx/posix/socket, type I_baseNetworkSocketGetIpv6UnicastHopsResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketGetPeerNameResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketGetSockNameResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpMulticastInterfaceResultTag uint64
@@ -9155,6 +9059,7 @@ pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6MulticastLoopbackRes
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6OnlyResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6ReceiveTrafficClassResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6TrafficClassResultTag uint64
+pkg syscall/zx/posix/socket, type I_baseNetworkSocketSetIpv6UnicastHopsResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseNetworkSocketShutdownResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetAcceptConnResultTag uint64
 pkg syscall/zx/posix/socket, type I_baseSocketGetBindToDeviceResultTag uint64
@@ -9244,9 +9149,13 @@ pkg syscall/zx/posix/socket, type IpRecvControlData struct
 pkg syscall/zx/posix/socket, type IpRecvControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type IpRecvControlData struct, Tos uint8
 pkg syscall/zx/posix/socket, type IpRecvControlData struct, TosPresent bool
+pkg syscall/zx/posix/socket, type IpSendControlData struct
+pkg syscall/zx/posix/socket, type IpSendControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type Ipv6MulticastMembership struct
 pkg syscall/zx/posix/socket, type Ipv6MulticastMembership struct, Iface uint64
 pkg syscall/zx/posix/socket, type Ipv6MulticastMembership struct, McastAddr net.Ipv6Address
+pkg syscall/zx/posix/socket, type Ipv6SendControlData struct
+pkg syscall/zx/posix/socket, type Ipv6SendControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct
 pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct, Ip IpRecvControlData
@@ -9255,6 +9164,12 @@ pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct, Socket So
 pkg syscall/zx/posix/socket, type NetworkSocketRecvControlData struct, SocketPresent bool
 pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct
 pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, I_unknownData interface{}
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, Ip IpSendControlData
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, IpPresent bool
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, Ipv6 Ipv6SendControlData
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, Ipv6Present bool
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, Socket SocketSendControlData
+pkg syscall/zx/posix/socket, type NetworkSocketSendControlData struct, SocketPresent bool
 pkg syscall/zx/posix/socket, type OptionalUint32 struct
 pkg syscall/zx/posix/socket, type OptionalUint32 struct, Unset Empty
 pkg syscall/zx/posix/socket, type OptionalUint32 struct, Value uint32
@@ -9318,6 +9233,8 @@ pkg syscall/zx/posix/socket, type SocketRecvControlData struct, Timestamp Timest
 pkg syscall/zx/posix/socket, type SocketRecvControlData struct, TimestampNs int64
 pkg syscall/zx/posix/socket, type SocketRecvControlData struct, TimestampNsPresent bool
 pkg syscall/zx/posix/socket, type SocketRecvControlData struct, TimestampPresent bool
+pkg syscall/zx/posix/socket, type SocketSendControlData struct
+pkg syscall/zx/posix/socket, type SocketSendControlData struct, I_unknownData interface{}
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct, Addr *net.SocketAddress
 pkg syscall/zx/posix/socket, type StreamSocketAcceptResponse struct, S StreamSocketWithCtxInterface
@@ -9489,7 +9406,7 @@ pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Err posix.Errno
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, Response StreamSocketSetTcpWindowClampResponse
 pkg syscall/zx/posix/socket, type StreamSocketSetTcpWindowClampResult struct, embedded I_streamSocketSetTcpWindowClampResultTag
-pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, Listen, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface { Accept, AddIpMembership, AddIpv6Membership, Bind, Clone, Close, Close2, Connect, Describe, Describe2, Disconnect, DropIpMembership, DropIpv6Membership, GetAcceptConn, GetAttr, GetAttributes, GetBindToDevice, GetBroadcast, GetError, GetInfo, GetIpMulticastInterface, GetIpMulticastLoopback, GetIpMulticastTtl, GetIpPacketInfo, GetIpReceiveTypeOfService, GetIpTtl, GetIpTypeOfService, GetIpv6MulticastHops, GetIpv6MulticastInterface, GetIpv6MulticastLoopback, GetIpv6Only, GetIpv6ReceiveTrafficClass, GetIpv6TrafficClass, GetIpv6UnicastHops, GetKeepAlive, GetLinger, GetNoCheck, GetOutOfBandInline, GetPeerName, GetReceiveBuffer, GetReuseAddress, GetReusePort, GetSendBuffer, GetSockName, GetTcpCongestion, GetTcpCork, GetTcpDeferAccept, GetTcpInfo, GetTcpKeepAliveCount, GetTcpKeepAliveIdle, GetTcpKeepAliveInterval, GetTcpLinger, GetTcpMaxSegment, GetTcpNoDelay, GetTcpQuickAck, GetTcpSynCount, GetTcpUserTimeout, GetTcpWindowClamp, GetTimestamp, GetTimestamp2, IoToIo2Placeholder, Listen, NodeGetFlags, NodeSetFlags, QueryFilesystem, Reopen, SetAttr, SetBindToDevice, SetBroadcast, SetIpMulticastInterface, SetIpMulticastLoopback, SetIpMulticastTtl, SetIpPacketInfo, SetIpReceiveTypeOfService, SetIpTtl, SetIpTypeOfService, SetIpv6MulticastHops, SetIpv6MulticastInterface, SetIpv6MulticastLoopback, SetIpv6Only, SetIpv6ReceiveTrafficClass, SetIpv6TrafficClass, SetIpv6UnicastHops, SetKeepAlive, SetLinger, SetNoCheck, SetOutOfBandInline, SetReceiveBuffer, SetReuseAddress, SetReusePort, SetSendBuffer, SetTcpCongestion, SetTcpCork, SetTcpDeferAccept, SetTcpKeepAliveCount, SetTcpKeepAliveIdle, SetTcpKeepAliveInterval, SetTcpLinger, SetTcpMaxSegment, SetTcpNoDelay, SetTcpQuickAck, SetTcpSynCount, SetTcpUserTimeout, SetTcpWindowClamp, SetTimestamp, SetTimestamp2, Shutdown, Sync, Sync2, UpdateAttributes }
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, Accept(context.Context, bool) (StreamSocketAcceptResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpMembership(context.Context, IpMulticastMembership) (BaseNetworkSocketAddIpMembershipResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, AddIpv6Membership(context.Context, Ipv6MulticastMembership) (BaseNetworkSocketAddIpv6MembershipResult, error)
@@ -9523,6 +9440,7 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetIpv6Multicas
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetIpv6Only(context.Context) (BaseNetworkSocketGetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetIpv6ReceiveTrafficClass(context.Context) (BaseNetworkSocketGetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetIpv6TrafficClass(context.Context) (BaseNetworkSocketGetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetIpv6UnicastHops(context.Context) (BaseNetworkSocketGetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetKeepAlive(context.Context) (BaseSocketGetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetLinger(context.Context) (BaseSocketGetLingerResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, GetNoCheck(context.Context) (BaseSocketGetNoCheckResult, error)
@@ -9571,6 +9489,7 @@ pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetIpv6Multicas
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetIpv6Only(context.Context, bool) (BaseNetworkSocketSetIpv6OnlyResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetIpv6ReceiveTrafficClass(context.Context, bool) (BaseNetworkSocketSetIpv6ReceiveTrafficClassResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetIpv6TrafficClass(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6TrafficClassResult, error)
+pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetIpv6UnicastHops(context.Context, OptionalUint8) (BaseNetworkSocketSetIpv6UnicastHopsResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetKeepAlive(context.Context, bool) (BaseSocketSetKeepAliveResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetLinger(context.Context, bool, uint32) (BaseSocketSetLingerResult, error)
 pkg syscall/zx/posix/socket, type StreamSocketWithCtx interface, SetNoCheck(context.Context, bool) (BaseSocketSetNoCheckResult, error)

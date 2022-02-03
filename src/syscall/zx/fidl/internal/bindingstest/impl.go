@@ -81,7 +81,7 @@ func (msg *test1WithCtxSurpriseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type test1WithCtxEchoHandleRightsRequest struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	H _zx.Port `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7" fidl_bounds:"0"`
 }
 
@@ -92,7 +92,7 @@ func (msg *test1WithCtxEchoHandleRightsRequest) Marshaler() _bindings.Marshaler 
 }
 
 type test1WithCtxEchoHandleRightsResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Rights uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
