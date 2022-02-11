@@ -1874,15 +1874,15 @@ func (msg *baseSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxReopenRequest
 }
 
-type baseSocketWithCtxClose2Response struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type baseSocketWithCtxCloseResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxClose2Response{})
+var _mbaseSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloseResponse{})
 
-func (msg *baseSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxClose2Response
+func (msg *baseSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxCloseResponse
 }
 
 type baseSocketWithCtxDescribe2Request struct {
@@ -1976,15 +1976,15 @@ func (msg *baseSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Mars
 	return _mbaseSocketWithCtxUpdateAttributesResponse
 }
 
-type baseSocketWithCtxSync2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type baseSocketWithCtxSyncResponse struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxSync2Response{})
+var _mbaseSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSyncResponse{})
 
-func (msg *baseSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxSync2Response
+func (msg *baseSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxSyncResponse
 }
 
 type baseSocketWithCtxCloneRequest struct {
@@ -1999,15 +1999,15 @@ func (msg *baseSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxCloneRequest
 }
 
-type baseSocketWithCtxCloseResponse struct {
+type baseSocketWithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloseResponse{})
+var _mbaseSocketWithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloseDeprecatedResponse{})
 
-func (msg *baseSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxCloseResponse
+func (msg *baseSocketWithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxCloseDeprecatedResponse
 }
 
 type baseSocketWithCtxDescribeResponse struct {
@@ -2033,15 +2033,15 @@ func (msg *baseSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxOnOpenResponse
 }
 
-type baseSocketWithCtxSyncResponse struct {
+type baseSocketWithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSyncResponse{})
+var _mbaseSocketWithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSyncDeprecatedResponse{})
 
-func (msg *baseSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxSyncResponse
+func (msg *baseSocketWithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxSyncDeprecatedResponse
 }
 
 type baseSocketWithCtxGetAttrResponse struct {
@@ -2556,15 +2556,15 @@ func (msg *baseNetworkSocketWithCtxReopenRequest) Marshaler() _bindings.Marshale
 	return _mbaseNetworkSocketWithCtxReopenRequest
 }
 
-type baseNetworkSocketWithCtxClose2Response struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type baseNetworkSocketWithCtxCloseResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseNetworkSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxClose2Response{})
+var _mbaseNetworkSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxCloseResponse{})
 
-func (msg *baseNetworkSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxClose2Response
+func (msg *baseNetworkSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxCloseResponse
 }
 
 type baseNetworkSocketWithCtxDescribe2Request struct {
@@ -2658,15 +2658,15 @@ func (msg *baseNetworkSocketWithCtxUpdateAttributesResponse) Marshaler() _bindin
 	return _mbaseNetworkSocketWithCtxUpdateAttributesResponse
 }
 
-type baseNetworkSocketWithCtxSync2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type baseNetworkSocketWithCtxSyncResponse struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseNetworkSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSync2Response{})
+var _mbaseNetworkSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSyncResponse{})
 
-func (msg *baseNetworkSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxSync2Response
+func (msg *baseNetworkSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSyncResponse
 }
 
 type baseNetworkSocketWithCtxCloneRequest struct {
@@ -2681,15 +2681,15 @@ func (msg *baseNetworkSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler
 	return _mbaseNetworkSocketWithCtxCloneRequest
 }
 
-type baseNetworkSocketWithCtxCloseResponse struct {
+type baseNetworkSocketWithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseNetworkSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxCloseResponse{})
+var _mbaseNetworkSocketWithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxCloseDeprecatedResponse{})
 
-func (msg *baseNetworkSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxCloseResponse
+func (msg *baseNetworkSocketWithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxCloseDeprecatedResponse
 }
 
 type baseNetworkSocketWithCtxDescribeResponse struct {
@@ -2715,15 +2715,15 @@ func (msg *baseNetworkSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshal
 	return _mbaseNetworkSocketWithCtxOnOpenResponse
 }
 
-type baseNetworkSocketWithCtxSyncResponse struct {
+type baseNetworkSocketWithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseNetworkSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSyncResponse{})
+var _mbaseNetworkSocketWithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSyncDeprecatedResponse{})
 
-func (msg *baseNetworkSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxSyncResponse
+func (msg *baseNetworkSocketWithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSyncDeprecatedResponse
 }
 
 type baseNetworkSocketWithCtxGetAttrResponse struct {
@@ -3888,15 +3888,15 @@ func (msg *datagramSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxReopenRequest
 }
 
-type datagramSocketWithCtxClose2Response struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type datagramSocketWithCtxCloseResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdatagramSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxClose2Response{})
+var _mdatagramSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloseResponse{})
 
-func (msg *datagramSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxClose2Response
+func (msg *datagramSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxCloseResponse
 }
 
 type datagramSocketWithCtxDescribe2Request struct {
@@ -3990,15 +3990,15 @@ func (msg *datagramSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.
 	return _mdatagramSocketWithCtxUpdateAttributesResponse
 }
 
-type datagramSocketWithCtxSync2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type datagramSocketWithCtxSyncResponse struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdatagramSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSync2Response{})
+var _mdatagramSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSyncResponse{})
 
-func (msg *datagramSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxSync2Response
+func (msg *datagramSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSyncResponse
 }
 
 type datagramSocketWithCtxCloneRequest struct {
@@ -4013,15 +4013,15 @@ func (msg *datagramSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxCloneRequest
 }
 
-type datagramSocketWithCtxCloseResponse struct {
+type datagramSocketWithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdatagramSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloseResponse{})
+var _mdatagramSocketWithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloseDeprecatedResponse{})
 
-func (msg *datagramSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxCloseResponse
+func (msg *datagramSocketWithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxCloseDeprecatedResponse
 }
 
 type datagramSocketWithCtxDescribeResponse struct {
@@ -4047,15 +4047,15 @@ func (msg *datagramSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler 
 	return _mdatagramSocketWithCtxOnOpenResponse
 }
 
-type datagramSocketWithCtxSyncResponse struct {
+type datagramSocketWithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdatagramSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSyncResponse{})
+var _mdatagramSocketWithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSyncDeprecatedResponse{})
 
-func (msg *datagramSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxSyncResponse
+func (msg *datagramSocketWithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSyncDeprecatedResponse
 }
 
 type datagramSocketWithCtxGetAttrResponse struct {
@@ -5281,15 +5281,15 @@ func (msg *streamSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxReopenRequest
 }
 
-type streamSocketWithCtxClose2Response struct {
-	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type streamSocketWithCtxCloseResponse struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mstreamSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxClose2Response{})
+var _mstreamSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloseResponse{})
 
-func (msg *streamSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxClose2Response
+func (msg *streamSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxCloseResponse
 }
 
 type streamSocketWithCtxDescribe2Request struct {
@@ -5383,15 +5383,15 @@ func (msg *streamSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Ma
 	return _mstreamSocketWithCtxUpdateAttributesResponse
 }
 
-type streamSocketWithCtxSync2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type streamSocketWithCtxSyncResponse struct {
+	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mstreamSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxSync2Response{})
+var _mstreamSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSyncResponse{})
 
-func (msg *streamSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxSync2Response
+func (msg *streamSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSyncResponse
 }
 
 type streamSocketWithCtxCloneRequest struct {
@@ -5406,15 +5406,15 @@ func (msg *streamSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxCloneRequest
 }
 
-type streamSocketWithCtxCloseResponse struct {
+type streamSocketWithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mstreamSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloseResponse{})
+var _mstreamSocketWithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloseDeprecatedResponse{})
 
-func (msg *streamSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxCloseResponse
+func (msg *streamSocketWithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxCloseDeprecatedResponse
 }
 
 type streamSocketWithCtxDescribeResponse struct {
@@ -5440,15 +5440,15 @@ func (msg *streamSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxOnOpenResponse
 }
 
-type streamSocketWithCtxSyncResponse struct {
+type streamSocketWithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mstreamSocketWithCtxSyncResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSyncResponse{})
+var _mstreamSocketWithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSyncDeprecatedResponse{})
 
-func (msg *streamSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxSyncResponse
+func (msg *streamSocketWithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSyncDeprecatedResponse
 }
 
 type streamSocketWithCtxGetAttrResponse struct {
@@ -13893,19 +13893,19 @@ func (u *InterfaceAddresses) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 const (
 	BaseSocketReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	BaseSocketClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	BaseSocketCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
 	BaseSocketDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
 	BaseSocketOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
 	BaseSocketGetToken2Ordinal          uint64 = 0x5054f0ade7076cec
 	BaseSocketGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
 	BaseSocketUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	BaseSocketSync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	BaseSocketSyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
 	BaseSocketIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
 	BaseSocketCloneOrdinal              uint64 = 0x5a61678f293ce16f
-	BaseSocketCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	BaseSocketCloseDeprecatedOrdinal    uint64 = 0x5309c5bd1c33dc44
 	BaseSocketDescribeOrdinal           uint64 = 0xffcec215078dea0
 	BaseSocketOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	BaseSocketSyncOrdinal               uint64 = 0x189d88326c18b519
+	BaseSocketSyncDeprecatedOrdinal     uint64 = 0x189d88326c18b519
 	BaseSocketGetAttrOrdinal            uint64 = 0x78985e216314dafd
 	BaseSocketSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
 	BaseSocketGetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
@@ -13971,10 +13971,10 @@ func (p *BaseSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuch
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+func (p *BaseSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketClose2Ordinal, req_, resp_)
+	resp_ := &baseSocketWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketCloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -14071,10 +14071,10 @@ func (p *BaseSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, at
 // between operations.
 //
 // This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (p *BaseSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSync2Ordinal, req_, resp_)
+	resp_ := &baseSocketWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -14121,10 +14121,10 @@ func (p *BaseSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32,
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *BaseSocketWithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketCloseOrdinal, req_, resp_)
+	resp_ := &baseSocketWithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketCloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -14153,10 +14153,10 @@ func (p *BaseSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *BaseSocketWithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSyncOrdinal, req_, resp_)
+	resp_ := &baseSocketWithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -14479,7 +14479,7 @@ type BaseSocketWithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -14537,7 +14537,7 @@ type BaseSocketWithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -14568,7 +14568,7 @@ type BaseSocketWithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -14582,7 +14582,7 @@ type BaseSocketWithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -14681,7 +14681,7 @@ func (_ *BaseSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context
 func (_ *BaseSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (_ *BaseSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *BaseSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -14712,9 +14712,9 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case BaseSocketClose2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := baseSocketWithCtxClose2Response{}
+	case BaseSocketCloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := baseSocketWithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseSocketDescribe2Ordinal:
@@ -14761,9 +14761,9 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := baseSocketWithCtxSync2Response{}
+	case BaseSocketSyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := baseSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseSocketIoToIo2PlaceholderOrdinal:
@@ -14780,9 +14780,9 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case BaseSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := baseSocketWithCtxCloseResponse{}
+	case BaseSocketCloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := baseSocketWithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case BaseSocketDescribeOrdinal:
@@ -14790,9 +14790,9 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case BaseSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := baseSocketWithCtxSyncResponse{}
+	case BaseSocketSyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := baseSocketWithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case BaseSocketGetAttrOrdinal:
@@ -15087,19 +15087,19 @@ func (p *BaseSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 
 const (
 	BaseNetworkSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
-	BaseNetworkSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	BaseNetworkSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	BaseNetworkSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	BaseNetworkSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
 	BaseNetworkSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
 	BaseNetworkSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	BaseNetworkSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
-	BaseNetworkSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
+	BaseNetworkSocketSyncOrdinal                       uint64 = 0x2c5c27ca0ab5dc49
 	BaseNetworkSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	BaseNetworkSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	BaseNetworkSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
+	BaseNetworkSocketCloseDeprecatedOrdinal            uint64 = 0x5309c5bd1c33dc44
 	BaseNetworkSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
 	BaseNetworkSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
-	BaseNetworkSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
+	BaseNetworkSocketSyncDeprecatedOrdinal             uint64 = 0x189d88326c18b519
 	BaseNetworkSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	BaseNetworkSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
 	BaseNetworkSocketGetFlagsOrdinal                   uint64 = 0x5b88fffb8eda3aa1
@@ -15203,10 +15203,10 @@ func (p *BaseNetworkSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, optio
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+func (p *BaseNetworkSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketClose2Ordinal, req_, resp_)
+	resp_ := &baseNetworkSocketWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketCloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -15303,10 +15303,10 @@ func (p *BaseNetworkSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Cont
 // between operations.
 //
 // This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (p *BaseNetworkSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSync2Ordinal, req_, resp_)
+	resp_ := &baseNetworkSocketWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -15353,10 +15353,10 @@ func (p *BaseNetworkSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags 
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *BaseNetworkSocketWithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketCloseOrdinal, req_, resp_)
+	resp_ := &baseNetworkSocketWithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketCloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -15385,10 +15385,10 @@ func (p *BaseNetworkSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context)
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *BaseNetworkSocketWithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSyncOrdinal, req_, resp_)
+	resp_ := &baseNetworkSocketWithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -16058,7 +16058,7 @@ type BaseNetworkSocketWithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -16116,7 +16116,7 @@ type BaseNetworkSocketWithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -16147,7 +16147,7 @@ type BaseNetworkSocketWithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -16161,7 +16161,7 @@ type BaseNetworkSocketWithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -16336,7 +16336,7 @@ func (_ *BaseNetworkSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (_ *BaseNetworkSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -16367,9 +16367,9 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case BaseNetworkSocketClose2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxClose2Response{}
+	case BaseNetworkSocketCloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseNetworkSocketDescribe2Ordinal:
@@ -16416,9 +16416,9 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseNetworkSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxSync2Response{}
+	case BaseNetworkSocketSyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case BaseNetworkSocketIoToIo2PlaceholderOrdinal:
@@ -16435,9 +16435,9 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case BaseNetworkSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxCloseResponse{}
+	case BaseNetworkSocketCloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case BaseNetworkSocketDescribeOrdinal:
@@ -16445,9 +16445,9 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case BaseNetworkSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxSyncResponse{}
+	case BaseNetworkSocketSyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case BaseNetworkSocketGetAttrOrdinal:
@@ -17100,19 +17100,19 @@ func (p *BaseNetworkSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) 
 
 const (
 	DatagramSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
-	DatagramSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	DatagramSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	DatagramSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	DatagramSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
 	DatagramSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
 	DatagramSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	DatagramSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
-	DatagramSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
+	DatagramSocketSyncOrdinal                       uint64 = 0x2c5c27ca0ab5dc49
 	DatagramSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	DatagramSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	DatagramSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
+	DatagramSocketCloseDeprecatedOrdinal            uint64 = 0x5309c5bd1c33dc44
 	DatagramSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
 	DatagramSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
-	DatagramSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
+	DatagramSocketSyncDeprecatedOrdinal             uint64 = 0x189d88326c18b519
 	DatagramSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	DatagramSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
 	DatagramSocketGetFlagsOrdinal                   uint64 = 0x5b88fffb8eda3aa1
@@ -17219,10 +17219,10 @@ func (p *DatagramSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options 
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+func (p *DatagramSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketClose2Ordinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketCloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -17319,10 +17319,10 @@ func (p *DatagramSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context
 // between operations.
 //
 // This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (p *DatagramSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSync2Ordinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -17369,10 +17369,10 @@ func (p *DatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags uin
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *DatagramSocketWithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketCloseOrdinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketCloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -17401,10 +17401,10 @@ func (p *DatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (i
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *DatagramSocketWithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSyncOrdinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -18143,7 +18143,7 @@ type DatagramSocketWithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -18201,7 +18201,7 @@ type DatagramSocketWithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -18232,7 +18232,7 @@ type DatagramSocketWithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -18246,7 +18246,7 @@ type DatagramSocketWithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -18450,7 +18450,7 @@ func (_ *DatagramSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Con
 func (_ *DatagramSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *DatagramSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (_ *DatagramSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *DatagramSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -18481,9 +18481,9 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case DatagramSocketClose2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := datagramSocketWithCtxClose2Response{}
+	case DatagramSocketCloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := datagramSocketWithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case DatagramSocketDescribe2Ordinal:
@@ -18530,9 +18530,9 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := datagramSocketWithCtxSync2Response{}
+	case DatagramSocketSyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := datagramSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case DatagramSocketIoToIo2PlaceholderOrdinal:
@@ -18549,9 +18549,9 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case DatagramSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := datagramSocketWithCtxCloseResponse{}
+	case DatagramSocketCloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := datagramSocketWithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case DatagramSocketDescribeOrdinal:
@@ -18559,9 +18559,9 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case DatagramSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := datagramSocketWithCtxSyncResponse{}
+	case DatagramSocketSyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := datagramSocketWithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case DatagramSocketGetAttrOrdinal:
@@ -19245,19 +19245,19 @@ func (p *DatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) err
 
 const (
 	StreamSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
-	StreamSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	StreamSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	StreamSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	StreamSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
 	StreamSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
 	StreamSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	StreamSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
-	StreamSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
+	StreamSocketSyncOrdinal                       uint64 = 0x2c5c27ca0ab5dc49
 	StreamSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	StreamSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	StreamSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
+	StreamSocketCloseDeprecatedOrdinal            uint64 = 0x5309c5bd1c33dc44
 	StreamSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
 	StreamSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
-	StreamSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
+	StreamSocketSyncDeprecatedOrdinal             uint64 = 0x189d88326c18b519
 	StreamSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	StreamSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
 	StreamSocketGetFlagsOrdinal                   uint64 = 0x5b88fffb8eda3aa1
@@ -19391,10 +19391,10 @@ func (p *StreamSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fu
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+func (p *StreamSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketClose2Ordinal, req_, resp_)
+	resp_ := &streamSocketWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketCloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -19491,10 +19491,10 @@ func (p *StreamSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, 
 // between operations.
 //
 // This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (p *StreamSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSync2Ordinal, req_, resp_)
+	resp_ := &streamSocketWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -19541,10 +19541,10 @@ func (p *StreamSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint3
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *StreamSocketWithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketCloseOrdinal, req_, resp_)
+	resp_ := &streamSocketWithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketCloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -19573,10 +19573,10 @@ func (p *StreamSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *StreamSocketWithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSyncOrdinal, req_, resp_)
+	resp_ := &streamSocketWithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -20531,7 +20531,7 @@ type StreamSocketWithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (fuchsiaio.Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -20589,7 +20589,7 @@ type StreamSocketWithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -20620,7 +20620,7 @@ type StreamSocketWithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -20634,7 +20634,7 @@ type StreamSocketWithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -20870,7 +20870,7 @@ func (_ *StreamSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Conte
 func (_ *StreamSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *StreamSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+func (_ *StreamSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *StreamSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -20901,9 +20901,9 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case StreamSocketClose2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := streamSocketWithCtxClose2Response{}
+	case StreamSocketCloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := streamSocketWithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketDescribe2Ordinal:
@@ -20950,9 +20950,9 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case StreamSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := streamSocketWithCtxSync2Response{}
+	case StreamSocketSyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := streamSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case StreamSocketIoToIo2PlaceholderOrdinal:
@@ -20969,9 +20969,9 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case StreamSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := streamSocketWithCtxCloseResponse{}
+	case StreamSocketCloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := streamSocketWithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case StreamSocketDescribeOrdinal:
@@ -20979,9 +20979,9 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case StreamSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := streamSocketWithCtxSyncResponse{}
+	case StreamSocketSyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := streamSocketWithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case StreamSocketGetAttrOrdinal:
