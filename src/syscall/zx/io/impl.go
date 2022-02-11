@@ -1647,14 +1647,14 @@ func (msg *AdvisoryLockRange) Marshaler() _bindings.Marshaler {
 	return _mAdvisoryLockRange
 }
 
-type Node2Close2Response struct {
+type Node2CloseResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
-var _mNode2Close2Response = _bindings.CreateLazyMarshaler(Node2Close2Response{})
+var _mNode2CloseResponse = _bindings.CreateLazyMarshaler(Node2CloseResponse{})
 
-func (msg *Node2Close2Response) Marshaler() _bindings.Marshaler {
-	return _mNode2Close2Response
+func (msg *Node2CloseResponse) Marshaler() _bindings.Marshaler {
+	return _mNode2CloseResponse
 }
 
 type Node2GetToken2Response struct {
@@ -1689,14 +1689,14 @@ func (msg *Node2UpdateAttributesResponse) Marshaler() _bindings.Marshaler {
 	return _mNode2UpdateAttributesResponse
 }
 
-type Node2Sync2Response struct {
+type Node2SyncResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
-var _mNode2Sync2Response = _bindings.CreateLazyMarshaler(Node2Sync2Response{})
+var _mNode2SyncResponse = _bindings.CreateLazyMarshaler(Node2SyncResponse{})
 
-func (msg *Node2Sync2Response) Marshaler() _bindings.Marshaler {
-	return _mNode2Sync2Response
+func (msg *Node2SyncResponse) Marshaler() _bindings.Marshaler {
+	return _mNode2SyncResponse
 }
 
 type Service struct {
@@ -1924,15 +1924,15 @@ func (msg *directory2WithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectory2WithCtxReopenRequest
 }
 
-type directory2WithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directory2WithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectory2WithCtxClose2Response = _bindings.CreateLazyMarshaler(directory2WithCtxClose2Response{})
+var _mdirectory2WithCtxCloseResponse = _bindings.CreateLazyMarshaler(directory2WithCtxCloseResponse{})
 
-func (msg *directory2WithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectory2WithCtxClose2Response
+func (msg *directory2WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectory2WithCtxCloseResponse
 }
 
 type directory2WithCtxDescribe2Request struct {
@@ -2026,15 +2026,15 @@ func (msg *directory2WithCtxUpdateAttributesResponse) Marshaler() _bindings.Mars
 	return _mdirectory2WithCtxUpdateAttributesResponse
 }
 
-type directory2WithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directory2WithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectory2WithCtxSync2Response = _bindings.CreateLazyMarshaler(directory2WithCtxSync2Response{})
+var _mdirectory2WithCtxSyncResponse = _bindings.CreateLazyMarshaler(directory2WithCtxSyncResponse{})
 
-func (msg *directory2WithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectory2WithCtxSync2Response
+func (msg *directory2WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectory2WithCtxSyncResponse
 }
 
 type directory2WithCtxAdvisoryLockRequest struct {
@@ -2193,15 +2193,15 @@ func (msg *directoryWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxReopenRequest
 }
 
-type directoryWithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directoryWithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryWithCtxClose2Response = _bindings.CreateLazyMarshaler(directoryWithCtxClose2Response{})
+var _mdirectoryWithCtxCloseResponse = _bindings.CreateLazyMarshaler(directoryWithCtxCloseResponse{})
 
-func (msg *directoryWithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxClose2Response
+func (msg *directoryWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxCloseResponse
 }
 
 type directoryWithCtxDescribe2Request struct {
@@ -2295,15 +2295,15 @@ func (msg *directoryWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marsh
 	return _mdirectoryWithCtxUpdateAttributesResponse
 }
 
-type directoryWithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directoryWithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryWithCtxSync2Response = _bindings.CreateLazyMarshaler(directoryWithCtxSync2Response{})
+var _mdirectoryWithCtxSyncResponse = _bindings.CreateLazyMarshaler(directoryWithCtxSyncResponse{})
 
-func (msg *directoryWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxSync2Response
+func (msg *directoryWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxSyncResponse
 }
 
 type directoryWithCtxCloneRequest struct {
@@ -2318,15 +2318,15 @@ func (msg *directoryWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxCloneRequest
 }
 
-type directoryWithCtxCloseResponse struct {
+type directoryWithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryWithCtxCloseResponse = _bindings.CreateLazyMarshaler(directoryWithCtxCloseResponse{})
+var _mdirectoryWithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(directoryWithCtxCloseDeprecatedResponse{})
 
-func (msg *directoryWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxCloseResponse
+func (msg *directoryWithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxCloseDeprecatedResponse
 }
 
 type directoryWithCtxDescribeResponse struct {
@@ -2352,15 +2352,15 @@ func (msg *directoryWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxOnOpenResponse
 }
 
-type directoryWithCtxSyncResponse struct {
+type directoryWithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectoryWithCtxSyncResponse = _bindings.CreateLazyMarshaler(directoryWithCtxSyncResponse{})
+var _mdirectoryWithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(directoryWithCtxSyncDeprecatedResponse{})
 
-func (msg *directoryWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxSyncResponse
+func (msg *directoryWithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectoryWithCtxSyncDeprecatedResponse
 }
 
 type directoryWithCtxGetAttrResponse struct {
@@ -2697,15 +2697,15 @@ func (msg *directory1WithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectory1WithCtxReopenRequest
 }
 
-type directory1WithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directory1WithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectory1WithCtxClose2Response = _bindings.CreateLazyMarshaler(directory1WithCtxClose2Response{})
+var _mdirectory1WithCtxCloseResponse = _bindings.CreateLazyMarshaler(directory1WithCtxCloseResponse{})
 
-func (msg *directory1WithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectory1WithCtxClose2Response
+func (msg *directory1WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectory1WithCtxCloseResponse
 }
 
 type directory1WithCtxDescribe2Request struct {
@@ -2799,15 +2799,15 @@ func (msg *directory1WithCtxUpdateAttributesResponse) Marshaler() _bindings.Mars
 	return _mdirectory1WithCtxUpdateAttributesResponse
 }
 
-type directory1WithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type directory1WithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectory1WithCtxSync2Response = _bindings.CreateLazyMarshaler(directory1WithCtxSync2Response{})
+var _mdirectory1WithCtxSyncResponse = _bindings.CreateLazyMarshaler(directory1WithCtxSyncResponse{})
 
-func (msg *directory1WithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mdirectory1WithCtxSync2Response
+func (msg *directory1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectory1WithCtxSyncResponse
 }
 
 type directory1WithCtxCloneRequest struct {
@@ -2822,15 +2822,15 @@ func (msg *directory1WithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectory1WithCtxCloneRequest
 }
 
-type directory1WithCtxCloseResponse struct {
+type directory1WithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectory1WithCtxCloseResponse = _bindings.CreateLazyMarshaler(directory1WithCtxCloseResponse{})
+var _mdirectory1WithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(directory1WithCtxCloseDeprecatedResponse{})
 
-func (msg *directory1WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectory1WithCtxCloseResponse
+func (msg *directory1WithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectory1WithCtxCloseDeprecatedResponse
 }
 
 type directory1WithCtxDescribeResponse struct {
@@ -2856,15 +2856,15 @@ func (msg *directory1WithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdirectory1WithCtxOnOpenResponse
 }
 
-type directory1WithCtxSyncResponse struct {
+type directory1WithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdirectory1WithCtxSyncResponse = _bindings.CreateLazyMarshaler(directory1WithCtxSyncResponse{})
+var _mdirectory1WithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(directory1WithCtxSyncDeprecatedResponse{})
 
-func (msg *directory1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectory1WithCtxSyncResponse
+func (msg *directory1WithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mdirectory1WithCtxSyncDeprecatedResponse
 }
 
 type directory1WithCtxGetAttrResponse struct {
@@ -3068,15 +3068,15 @@ func (msg *file2WithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mfile2WithCtxReopenRequest
 }
 
-type file2WithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type file2WithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfile2WithCtxClose2Response = _bindings.CreateLazyMarshaler(file2WithCtxClose2Response{})
+var _mfile2WithCtxCloseResponse = _bindings.CreateLazyMarshaler(file2WithCtxCloseResponse{})
 
-func (msg *file2WithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mfile2WithCtxClose2Response
+func (msg *file2WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mfile2WithCtxCloseResponse
 }
 
 type file2WithCtxDescribe2Request struct {
@@ -3170,15 +3170,15 @@ func (msg *file2WithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler
 	return _mfile2WithCtxUpdateAttributesResponse
 }
 
-type file2WithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type file2WithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfile2WithCtxSync2Response = _bindings.CreateLazyMarshaler(file2WithCtxSync2Response{})
+var _mfile2WithCtxSyncResponse = _bindings.CreateLazyMarshaler(file2WithCtxSyncResponse{})
 
-func (msg *file2WithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mfile2WithCtxSync2Response
+func (msg *file2WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mfile2WithCtxSyncResponse
 }
 
 type file2WithCtxAdvisoryLockRequest struct {
@@ -3372,15 +3372,15 @@ func (msg *fileWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxReopenRequest
 }
 
-type fileWithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type fileWithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfileWithCtxClose2Response = _bindings.CreateLazyMarshaler(fileWithCtxClose2Response{})
+var _mfileWithCtxCloseResponse = _bindings.CreateLazyMarshaler(fileWithCtxCloseResponse{})
 
-func (msg *fileWithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxClose2Response
+func (msg *fileWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxCloseResponse
 }
 
 type fileWithCtxDescribe2Request struct {
@@ -3474,15 +3474,15 @@ func (msg *fileWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler 
 	return _mfileWithCtxUpdateAttributesResponse
 }
 
-type fileWithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type fileWithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfileWithCtxSync2Response = _bindings.CreateLazyMarshaler(fileWithCtxSync2Response{})
+var _mfileWithCtxSyncResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncResponse{})
 
-func (msg *fileWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSync2Response
+func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSyncResponse
 }
 
 type fileWithCtxCloneRequest struct {
@@ -3497,15 +3497,15 @@ func (msg *fileWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxCloneRequest
 }
 
-type fileWithCtxCloseResponse struct {
+type fileWithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfileWithCtxCloseResponse = _bindings.CreateLazyMarshaler(fileWithCtxCloseResponse{})
+var _mfileWithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(fileWithCtxCloseDeprecatedResponse{})
 
-func (msg *fileWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxCloseResponse
+func (msg *fileWithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxCloseDeprecatedResponse
 }
 
 type fileWithCtxDescribeResponse struct {
@@ -3531,15 +3531,15 @@ func (msg *fileWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxOnOpenResponse
 }
 
-type fileWithCtxSyncResponse struct {
+type fileWithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfileWithCtxSyncResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncResponse{})
+var _mfileWithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(fileWithCtxSyncDeprecatedResponse{})
 
-func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxSyncResponse
+func (msg *fileWithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mfileWithCtxSyncDeprecatedResponse
 }
 
 type fileWithCtxGetAttrResponse struct {
@@ -4011,15 +4011,15 @@ func (msg *file1WithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mfile1WithCtxReopenRequest
 }
 
-type file1WithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type file1WithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfile1WithCtxClose2Response = _bindings.CreateLazyMarshaler(file1WithCtxClose2Response{})
+var _mfile1WithCtxCloseResponse = _bindings.CreateLazyMarshaler(file1WithCtxCloseResponse{})
 
-func (msg *file1WithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mfile1WithCtxClose2Response
+func (msg *file1WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mfile1WithCtxCloseResponse
 }
 
 type file1WithCtxDescribe2Request struct {
@@ -4113,15 +4113,15 @@ func (msg *file1WithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler
 	return _mfile1WithCtxUpdateAttributesResponse
 }
 
-type file1WithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type file1WithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfile1WithCtxSync2Response = _bindings.CreateLazyMarshaler(file1WithCtxSync2Response{})
+var _mfile1WithCtxSyncResponse = _bindings.CreateLazyMarshaler(file1WithCtxSyncResponse{})
 
-func (msg *file1WithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mfile1WithCtxSync2Response
+func (msg *file1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mfile1WithCtxSyncResponse
 }
 
 type file1WithCtxCloneRequest struct {
@@ -4136,15 +4136,15 @@ func (msg *file1WithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mfile1WithCtxCloneRequest
 }
 
-type file1WithCtxCloseResponse struct {
+type file1WithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfile1WithCtxCloseResponse = _bindings.CreateLazyMarshaler(file1WithCtxCloseResponse{})
+var _mfile1WithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(file1WithCtxCloseDeprecatedResponse{})
 
-func (msg *file1WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mfile1WithCtxCloseResponse
+func (msg *file1WithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mfile1WithCtxCloseDeprecatedResponse
 }
 
 type file1WithCtxDescribeResponse struct {
@@ -4170,15 +4170,15 @@ func (msg *file1WithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mfile1WithCtxOnOpenResponse
 }
 
-type file1WithCtxSyncResponse struct {
+type file1WithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mfile1WithCtxSyncResponse = _bindings.CreateLazyMarshaler(file1WithCtxSyncResponse{})
+var _mfile1WithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(file1WithCtxSyncDeprecatedResponse{})
 
-func (msg *file1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mfile1WithCtxSyncResponse
+func (msg *file1WithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mfile1WithCtxSyncDeprecatedResponse
 }
 
 type file1WithCtxGetAttrResponse struct {
@@ -4493,15 +4493,15 @@ func (msg *node2WithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mnode2WithCtxReopenRequest
 }
 
-type node2WithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type node2WithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnode2WithCtxClose2Response = _bindings.CreateLazyMarshaler(node2WithCtxClose2Response{})
+var _mnode2WithCtxCloseResponse = _bindings.CreateLazyMarshaler(node2WithCtxCloseResponse{})
 
-func (msg *node2WithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mnode2WithCtxClose2Response
+func (msg *node2WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mnode2WithCtxCloseResponse
 }
 
 type node2WithCtxDescribe2Request struct {
@@ -4595,15 +4595,15 @@ func (msg *node2WithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler
 	return _mnode2WithCtxUpdateAttributesResponse
 }
 
-type node2WithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type node2WithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnode2WithCtxSync2Response = _bindings.CreateLazyMarshaler(node2WithCtxSync2Response{})
+var _mnode2WithCtxSyncResponse = _bindings.CreateLazyMarshaler(node2WithCtxSyncResponse{})
 
-func (msg *node2WithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mnode2WithCtxSync2Response
+func (msg *node2WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mnode2WithCtxSyncResponse
 }
 
 type nodeWithCtxReopenRequest struct {
@@ -4618,15 +4618,15 @@ func (msg *nodeWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxReopenRequest
 }
 
-type nodeWithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type nodeWithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnodeWithCtxClose2Response = _bindings.CreateLazyMarshaler(nodeWithCtxClose2Response{})
+var _mnodeWithCtxCloseResponse = _bindings.CreateLazyMarshaler(nodeWithCtxCloseResponse{})
 
-func (msg *nodeWithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxClose2Response
+func (msg *nodeWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxCloseResponse
 }
 
 type nodeWithCtxDescribe2Request struct {
@@ -4720,15 +4720,15 @@ func (msg *nodeWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler 
 	return _mnodeWithCtxUpdateAttributesResponse
 }
 
-type nodeWithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type nodeWithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnodeWithCtxSync2Response = _bindings.CreateLazyMarshaler(nodeWithCtxSync2Response{})
+var _mnodeWithCtxSyncResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSyncResponse{})
 
-func (msg *nodeWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxSync2Response
+func (msg *nodeWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxSyncResponse
 }
 
 type nodeWithCtxCloneRequest struct {
@@ -4743,15 +4743,15 @@ func (msg *nodeWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxCloneRequest
 }
 
-type nodeWithCtxCloseResponse struct {
+type nodeWithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnodeWithCtxCloseResponse = _bindings.CreateLazyMarshaler(nodeWithCtxCloseResponse{})
+var _mnodeWithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(nodeWithCtxCloseDeprecatedResponse{})
 
-func (msg *nodeWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxCloseResponse
+func (msg *nodeWithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxCloseDeprecatedResponse
 }
 
 type nodeWithCtxDescribeResponse struct {
@@ -4777,15 +4777,15 @@ func (msg *nodeWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxOnOpenResponse
 }
 
-type nodeWithCtxSyncResponse struct {
+type nodeWithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnodeWithCtxSyncResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSyncResponse{})
+var _mnodeWithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(nodeWithCtxSyncDeprecatedResponse{})
 
-func (msg *nodeWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxSyncResponse
+func (msg *nodeWithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mnodeWithCtxSyncDeprecatedResponse
 }
 
 type nodeWithCtxGetAttrResponse struct {
@@ -4881,15 +4881,15 @@ func (msg *node1WithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mnode1WithCtxReopenRequest
 }
 
-type node1WithCtxClose2Response struct {
-	_      struct{}          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type node1WithCtxCloseResponse struct {
+	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2CloseResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnode1WithCtxClose2Response = _bindings.CreateLazyMarshaler(node1WithCtxClose2Response{})
+var _mnode1WithCtxCloseResponse = _bindings.CreateLazyMarshaler(node1WithCtxCloseResponse{})
 
-func (msg *node1WithCtxClose2Response) Marshaler() _bindings.Marshaler {
-	return _mnode1WithCtxClose2Response
+func (msg *node1WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mnode1WithCtxCloseResponse
 }
 
 type node1WithCtxDescribe2Request struct {
@@ -4983,15 +4983,15 @@ func (msg *node1WithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler
 	return _mnode1WithCtxUpdateAttributesResponse
 }
 
-type node1WithCtxSync2Response struct {
-	_      struct{}         `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+type node1WithCtxSyncResponse struct {
+	_      struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result Node2SyncResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnode1WithCtxSync2Response = _bindings.CreateLazyMarshaler(node1WithCtxSync2Response{})
+var _mnode1WithCtxSyncResponse = _bindings.CreateLazyMarshaler(node1WithCtxSyncResponse{})
 
-func (msg *node1WithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mnode1WithCtxSync2Response
+func (msg *node1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
+	return _mnode1WithCtxSyncResponse
 }
 
 type node1WithCtxCloneRequest struct {
@@ -5006,15 +5006,15 @@ func (msg *node1WithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mnode1WithCtxCloneRequest
 }
 
-type node1WithCtxCloseResponse struct {
+type node1WithCtxCloseDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnode1WithCtxCloseResponse = _bindings.CreateLazyMarshaler(node1WithCtxCloseResponse{})
+var _mnode1WithCtxCloseDeprecatedResponse = _bindings.CreateLazyMarshaler(node1WithCtxCloseDeprecatedResponse{})
 
-func (msg *node1WithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mnode1WithCtxCloseResponse
+func (msg *node1WithCtxCloseDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mnode1WithCtxCloseDeprecatedResponse
 }
 
 type node1WithCtxDescribeResponse struct {
@@ -5040,15 +5040,15 @@ func (msg *node1WithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mnode1WithCtxOnOpenResponse
 }
 
-type node1WithCtxSyncResponse struct {
+type node1WithCtxSyncDeprecatedResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mnode1WithCtxSyncResponse = _bindings.CreateLazyMarshaler(node1WithCtxSyncResponse{})
+var _mnode1WithCtxSyncDeprecatedResponse = _bindings.CreateLazyMarshaler(node1WithCtxSyncDeprecatedResponse{})
 
-func (msg *node1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
-	return _mnode1WithCtxSyncResponse
+func (msg *node1WithCtxSyncDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mnode1WithCtxSyncDeprecatedResponse
 }
 
 type node1WithCtxGetAttrResponse struct {
@@ -6068,23 +6068,23 @@ func AdvisoryLockingAdvisoryLockResultWithErr(err int32) AdvisoryLockingAdvisory
 	return _u
 }
 
-type I_node2Close2ResultTag uint64
+type I_node2CloseResultTag uint64
 
 const (
-	Node2Close2ResultResponse = 1 // 0x00000001
-	Node2Close2ResultErr      = 2 // 0x00000002
+	Node2CloseResultResponse = 1 // 0x00000001
+	Node2CloseResultErr      = 2 // 0x00000002
 )
 
-type Node2Close2Result struct {
-	I_node2Close2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response               Node2Close2Response `fidl_ordinal:"1"`
-	Err                    int32               `fidl_ordinal:"2"`
+type Node2CloseResult struct {
+	I_node2CloseResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response              Node2CloseResponse `fidl_ordinal:"1"`
+	Err                   int32              `fidl_ordinal:"2"`
 }
 
-func (_m *Node2Close2Result) reset() {
-	switch _m.I_node2Close2ResultTag {
+func (_m *Node2CloseResult) reset() {
+	switch _m.I_node2CloseResultTag {
 	case 1:
-		var _zeroed Node2Close2Response
+		var _zeroed Node2CloseResponse
 		_m.Response = _zeroed
 	case 2:
 		var _zeroed int32
@@ -6092,34 +6092,34 @@ func (_m *Node2Close2Result) reset() {
 	}
 }
 
-func (_m *Node2Close2Result) Which() I_node2Close2ResultTag {
-	return _m.I_node2Close2ResultTag
+func (_m *Node2CloseResult) Which() I_node2CloseResultTag {
+	return _m.I_node2CloseResultTag
 }
 
-func (_m *Node2Close2Result) Ordinal() uint64 {
-	return uint64(_m.I_node2Close2ResultTag)
+func (_m *Node2CloseResult) Ordinal() uint64 {
+	return uint64(_m.I_node2CloseResultTag)
 }
 
-func (_m *Node2Close2Result) SetResponse(response Node2Close2Response) {
+func (_m *Node2CloseResult) SetResponse(response Node2CloseResponse) {
 	_m.reset()
-	_m.I_node2Close2ResultTag = Node2Close2ResultResponse
+	_m.I_node2CloseResultTag = Node2CloseResultResponse
 	_m.Response = response
 }
 
-func Node2Close2ResultWithResponse(response Node2Close2Response) Node2Close2Result {
-	var _u Node2Close2Result
+func Node2CloseResultWithResponse(response Node2CloseResponse) Node2CloseResult {
+	var _u Node2CloseResult
 	_u.SetResponse(response)
 	return _u
 }
 
-func (_m *Node2Close2Result) SetErr(err int32) {
+func (_m *Node2CloseResult) SetErr(err int32) {
 	_m.reset()
-	_m.I_node2Close2ResultTag = Node2Close2ResultErr
+	_m.I_node2CloseResultTag = Node2CloseResultErr
 	_m.Err = err
 }
 
-func Node2Close2ResultWithErr(err int32) Node2Close2Result {
-	var _u Node2Close2Result
+func Node2CloseResultWithErr(err int32) Node2CloseResult {
+	var _u Node2CloseResult
 	_u.SetErr(err)
 	return _u
 }
@@ -6292,23 +6292,23 @@ func Node2UpdateAttributesResultWithErr(err int32) Node2UpdateAttributesResult {
 	return _u
 }
 
-type I_node2Sync2ResultTag uint64
+type I_node2SyncResultTag uint64
 
 const (
-	Node2Sync2ResultResponse = 1 // 0x00000001
-	Node2Sync2ResultErr      = 2 // 0x00000002
+	Node2SyncResultResponse = 1 // 0x00000001
+	Node2SyncResultErr      = 2 // 0x00000002
 )
 
-type Node2Sync2Result struct {
-	I_node2Sync2ResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response              Node2Sync2Response `fidl_ordinal:"1"`
-	Err                   int32              `fidl_ordinal:"2"`
+type Node2SyncResult struct {
+	I_node2SyncResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response             Node2SyncResponse `fidl_ordinal:"1"`
+	Err                  int32             `fidl_ordinal:"2"`
 }
 
-func (_m *Node2Sync2Result) reset() {
-	switch _m.I_node2Sync2ResultTag {
+func (_m *Node2SyncResult) reset() {
+	switch _m.I_node2SyncResultTag {
 	case 1:
-		var _zeroed Node2Sync2Response
+		var _zeroed Node2SyncResponse
 		_m.Response = _zeroed
 	case 2:
 		var _zeroed int32
@@ -6316,34 +6316,34 @@ func (_m *Node2Sync2Result) reset() {
 	}
 }
 
-func (_m *Node2Sync2Result) Which() I_node2Sync2ResultTag {
-	return _m.I_node2Sync2ResultTag
+func (_m *Node2SyncResult) Which() I_node2SyncResultTag {
+	return _m.I_node2SyncResultTag
 }
 
-func (_m *Node2Sync2Result) Ordinal() uint64 {
-	return uint64(_m.I_node2Sync2ResultTag)
+func (_m *Node2SyncResult) Ordinal() uint64 {
+	return uint64(_m.I_node2SyncResultTag)
 }
 
-func (_m *Node2Sync2Result) SetResponse(response Node2Sync2Response) {
+func (_m *Node2SyncResult) SetResponse(response Node2SyncResponse) {
 	_m.reset()
-	_m.I_node2Sync2ResultTag = Node2Sync2ResultResponse
+	_m.I_node2SyncResultTag = Node2SyncResultResponse
 	_m.Response = response
 }
 
-func Node2Sync2ResultWithResponse(response Node2Sync2Response) Node2Sync2Result {
-	var _u Node2Sync2Result
+func Node2SyncResultWithResponse(response Node2SyncResponse) Node2SyncResult {
+	var _u Node2SyncResult
 	_u.SetResponse(response)
 	return _u
 }
 
-func (_m *Node2Sync2Result) SetErr(err int32) {
+func (_m *Node2SyncResult) SetErr(err int32) {
 	_m.reset()
-	_m.I_node2Sync2ResultTag = Node2Sync2ResultErr
+	_m.I_node2SyncResultTag = Node2SyncResultErr
 	_m.Err = err
 }
 
-func Node2Sync2ResultWithErr(err int32) Node2Sync2Result {
-	var _u Node2Sync2Result
+func Node2SyncResultWithErr(err int32) Node2SyncResult {
+	var _u Node2SyncResult
 	_u.SetErr(err)
 	return _u
 }
@@ -7929,14 +7929,14 @@ type DirectoryIteratorEventProxy _bindings.ChannelProxy
 
 const (
 	Directory2ReopenOrdinal           uint64 = 0x6a849ef281d2baa1
-	Directory2Close2Ordinal           uint64 = 0x5ac5d459ad7f657e
+	Directory2CloseOrdinal            uint64 = 0x5ac5d459ad7f657e
 	Directory2Describe2Ordinal        uint64 = 0x5177a24c3bd1230
 	Directory2OnConnectionInfoOrdinal uint64 = 0x268e886f28aeb83a
 	Directory2GetToken2Ordinal        uint64 = 0x5054f0ade7076cec
 	Directory2GetAttributesOrdinal    uint64 = 0x3d4396a638ea053b
 	Directory2UpdateAttributesOrdinal uint64 = 0x3308c1da5a89bf08
-	Directory2Sync2Ordinal            uint64 = 0x2c5c27ca0ab5dc49
-	Directory2AdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
+	Directory2SyncOrdinal             uint64 = 0x2c5c27ca0ab5dc49
+	Directory2AdvisoryLockOrdinal     uint64 = 0x6ee9c0ad53ec87aa
 	Directory2Open2Ordinal            uint64 = 0x2fbc4fbbff7c54d6
 	Directory2AddInotifyFilterOrdinal uint64 = 0x1fcddfeabd4b932a
 	Directory2UnlinkOrdinal           uint64 = 0x750a0326a78d7bed
@@ -7977,10 +7977,10 @@ func (p *Directory2WithCtxInterface) Reopen(ctx_ _bindings.Context, options Conn
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *Directory2WithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *Directory2WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &directory2WithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory2Close2Ordinal, req_, resp_)
+	resp_ := &directory2WithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory2CloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -8077,10 +8077,10 @@ func (p *Directory2WithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, at
 // between operations.
 //
 // This method does not require any rights.
-func (p *Directory2WithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *Directory2WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &directory2WithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory2Sync2Ordinal, req_, resp_)
+	resp_ := &directory2WithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory2SyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -8307,7 +8307,7 @@ type Directory2WithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -8365,7 +8365,7 @@ type Directory2WithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// Acquires an advisory lock on the underlying file.
 	//
 	// The lock lasts until either this connection is closed or
@@ -8518,7 +8518,7 @@ func (_ *Directory2WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context
 func (_ *Directory2WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *Directory2WithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *Directory2WithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *Directory2WithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error) {
@@ -8558,9 +8558,9 @@ func (s_ *Directory2WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case Directory2Close2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := directory2WithCtxClose2Response{}
+	case Directory2CloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := directory2WithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case Directory2Describe2Ordinal:
@@ -8607,9 +8607,9 @@ func (s_ *Directory2WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := directory2WithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case Directory2Sync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := directory2WithCtxSync2Response{}
+	case Directory2SyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := directory2WithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case Directory2AdvisoryLockOrdinal:
@@ -8766,19 +8766,19 @@ type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
 	DirectoryReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	DirectoryClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	DirectoryCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
 	DirectoryDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
 	DirectoryOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
 	DirectoryGetToken2Ordinal          uint64 = 0x5054f0ade7076cec
 	DirectoryGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
 	DirectoryUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	DirectorySync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	DirectorySyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
 	DirectoryIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
 	DirectoryCloneOrdinal              uint64 = 0x5a61678f293ce16f
-	DirectoryCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	DirectoryCloseDeprecatedOrdinal    uint64 = 0x5309c5bd1c33dc44
 	DirectoryDescribeOrdinal           uint64 = 0xffcec215078dea0
 	DirectoryOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	DirectorySyncOrdinal               uint64 = 0x189d88326c18b519
+	DirectorySyncDeprecatedOrdinal     uint64 = 0x189d88326c18b519
 	DirectoryGetAttrOrdinal            uint64 = 0x78985e216314dafd
 	DirectorySetAttrOrdinal            uint64 = 0x4186c0f40d938f46
 	DirectoryGetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
@@ -8790,7 +8790,7 @@ const (
 	DirectoryGetTokenOrdinal           uint64 = 0x26ae9d18763c8655
 	DirectoryLinkOrdinal               uint64 = 0x740604c0c7c930e7
 	DirectoryWatchOrdinal              uint64 = 0x5717193a59d66d91
-	DirectoryAdvisoryLockOrdinal       uint64 = 0x6358e94c468026fa
+	DirectoryAdvisoryLockOrdinal       uint64 = 0x6ee9c0ad53ec87aa
 	DirectoryOpen2Ordinal              uint64 = 0x2fbc4fbbff7c54d6
 	DirectoryAddInotifyFilterOrdinal   uint64 = 0x1fcddfeabd4b932a
 	DirectoryUnlinkOrdinal             uint64 = 0x750a0326a78d7bed
@@ -8831,10 +8831,10 @@ func (p *DirectoryWithCtxInterface) Reopen(ctx_ _bindings.Context, options Conne
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *DirectoryWithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *DirectoryWithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryClose2Ordinal, req_, resp_)
+	resp_ := &directoryWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -8931,10 +8931,10 @@ func (p *DirectoryWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, att
 // between operations.
 //
 // This method does not require any rights.
-func (p *DirectoryWithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *DirectoryWithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySync2Ordinal, req_, resp_)
+	resp_ := &directoryWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -8981,10 +8981,10 @@ func (p *DirectoryWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, 
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *DirectoryWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *DirectoryWithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseOrdinal, req_, resp_)
+	resp_ := &directoryWithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryCloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -9013,10 +9013,10 @@ func (p *DirectoryWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32,
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *DirectoryWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *DirectoryWithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &directoryWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncOrdinal, req_, resp_)
+	resp_ := &directoryWithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -9450,7 +9450,7 @@ type DirectoryWithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -9508,7 +9508,7 @@ type DirectoryWithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -9539,7 +9539,7 @@ type DirectoryWithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -9553,7 +9553,7 @@ type DirectoryWithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -9829,7 +9829,7 @@ func (_ *DirectoryWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context,
 func (_ *DirectoryWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *DirectoryWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *DirectoryWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *DirectoryWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -9872,9 +9872,9 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case DirectoryClose2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := directoryWithCtxClose2Response{}
+	case DirectoryCloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := directoryWithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case DirectoryDescribe2Ordinal:
@@ -9921,9 +9921,9 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		out_ := directoryWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DirectorySync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := directoryWithCtxSync2Response{}
+	case DirectorySyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := directoryWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case DirectoryIoToIo2PlaceholderOrdinal:
@@ -9940,9 +9940,9 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case DirectoryCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := directoryWithCtxCloseResponse{}
+	case DirectoryCloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := directoryWithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case DirectoryDescribeOrdinal:
@@ -9950,9 +9950,9 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		out_ := directoryWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case DirectorySyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := directoryWithCtxSyncResponse{}
+	case DirectorySyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := directoryWithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case DirectoryGetAttrOrdinal:
@@ -10168,19 +10168,19 @@ func (p *DirectoryEventProxy) OnOpen(s int32, info *NodeInfo) error {
 
 const (
 	Directory1ReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	Directory1Close2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	Directory1CloseOrdinal              uint64 = 0x5ac5d459ad7f657e
 	Directory1Describe2Ordinal          uint64 = 0x5177a24c3bd1230
 	Directory1OnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
 	Directory1GetToken2Ordinal          uint64 = 0x5054f0ade7076cec
 	Directory1GetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
 	Directory1UpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	Directory1Sync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	Directory1SyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
 	Directory1IoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
 	Directory1CloneOrdinal              uint64 = 0x5a61678f293ce16f
-	Directory1CloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	Directory1CloseDeprecatedOrdinal    uint64 = 0x5309c5bd1c33dc44
 	Directory1DescribeOrdinal           uint64 = 0xffcec215078dea0
 	Directory1OnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	Directory1SyncOrdinal               uint64 = 0x189d88326c18b519
+	Directory1SyncDeprecatedOrdinal     uint64 = 0x189d88326c18b519
 	Directory1GetAttrOrdinal            uint64 = 0x78985e216314dafd
 	Directory1SetAttrOrdinal            uint64 = 0x4186c0f40d938f46
 	Directory1GetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
@@ -10226,10 +10226,10 @@ func (p *Directory1WithCtxInterface) Reopen(ctx_ _bindings.Context, options Conn
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *Directory1WithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *Directory1WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &directory1WithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1Close2Ordinal, req_, resp_)
+	resp_ := &directory1WithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1CloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -10326,10 +10326,10 @@ func (p *Directory1WithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, at
 // between operations.
 //
 // This method does not require any rights.
-func (p *Directory1WithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *Directory1WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &directory1WithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1Sync2Ordinal, req_, resp_)
+	resp_ := &directory1WithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1SyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -10376,10 +10376,10 @@ func (p *Directory1WithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32,
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *Directory1WithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *Directory1WithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &directory1WithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1CloseOrdinal, req_, resp_)
+	resp_ := &directory1WithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1CloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -10408,10 +10408,10 @@ func (p *Directory1WithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *Directory1WithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *Directory1WithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &directory1WithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1SyncOrdinal, req_, resp_)
+	resp_ := &directory1WithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1SyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -10647,7 +10647,7 @@ type Directory1WithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -10705,7 +10705,7 @@ type Directory1WithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -10736,7 +10736,7 @@ type Directory1WithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -10750,7 +10750,7 @@ type Directory1WithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -10893,7 +10893,7 @@ func (_ *Directory1WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context
 func (_ *Directory1WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *Directory1WithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *Directory1WithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *Directory1WithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -10924,9 +10924,9 @@ func (s_ *Directory1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case Directory1Close2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := directory1WithCtxClose2Response{}
+	case Directory1CloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := directory1WithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case Directory1Describe2Ordinal:
@@ -10973,9 +10973,9 @@ func (s_ *Directory1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := directory1WithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case Directory1Sync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := directory1WithCtxSync2Response{}
+	case Directory1SyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := directory1WithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case Directory1IoToIo2PlaceholderOrdinal:
@@ -10992,9 +10992,9 @@ func (s_ *Directory1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case Directory1CloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := directory1WithCtxCloseResponse{}
+	case Directory1CloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := directory1WithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case Directory1DescribeOrdinal:
@@ -11002,9 +11002,9 @@ func (s_ *Directory1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := directory1WithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case Directory1SyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := directory1WithCtxSyncResponse{}
+	case Directory1SyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := directory1WithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case Directory1GetAttrOrdinal:
@@ -11135,14 +11135,14 @@ func (p *Directory1EventProxy) OnOpen(s int32, info *NodeInfo) error {
 
 const (
 	File2ReopenOrdinal           uint64 = 0x6a849ef281d2baa1
-	File2Close2Ordinal           uint64 = 0x5ac5d459ad7f657e
+	File2CloseOrdinal            uint64 = 0x5ac5d459ad7f657e
 	File2Describe2Ordinal        uint64 = 0x5177a24c3bd1230
 	File2OnConnectionInfoOrdinal uint64 = 0x268e886f28aeb83a
 	File2GetToken2Ordinal        uint64 = 0x5054f0ade7076cec
 	File2GetAttributesOrdinal    uint64 = 0x3d4396a638ea053b
 	File2UpdateAttributesOrdinal uint64 = 0x3308c1da5a89bf08
-	File2Sync2Ordinal            uint64 = 0x2c5c27ca0ab5dc49
-	File2AdvisoryLockOrdinal     uint64 = 0x6358e94c468026fa
+	File2SyncOrdinal             uint64 = 0x2c5c27ca0ab5dc49
+	File2AdvisoryLockOrdinal     uint64 = 0x6ee9c0ad53ec87aa
 	File2Seek2Ordinal            uint64 = 0x78079168162c5207
 	File2Read2Ordinal            uint64 = 0x57e419a298c8ede
 	File2Write2Ordinal           uint64 = 0x6a31437832469f82
@@ -11184,10 +11184,10 @@ func (p *File2WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *File2WithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *File2WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &file2WithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(File2Close2Ordinal, req_, resp_)
+	resp_ := &file2WithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(File2CloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -11284,10 +11284,10 @@ func (p *File2WithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attribu
 // between operations.
 //
 // This method does not require any rights.
-func (p *File2WithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *File2WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &file2WithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(File2Sync2Ordinal, req_, resp_)
+	resp_ := &file2WithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(File2SyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -11518,7 +11518,7 @@ type File2WithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -11576,7 +11576,7 @@ type File2WithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// Acquires an advisory lock on the underlying file.
 	//
 	// The lock lasts until either this connection is closed or
@@ -11731,7 +11731,7 @@ func (_ *File2WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, que
 func (_ *File2WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *File2WithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *File2WithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *File2WithCtxTransitionalBase) AdvisoryLock(ctx_ _bindings.Context, request AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error) {
@@ -11783,9 +11783,9 @@ func (s_ *File2WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case File2Close2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := file2WithCtxClose2Response{}
+	case File2CloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := file2WithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case File2Describe2Ordinal:
@@ -11832,9 +11832,9 @@ func (s_ *File2WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_ := file2WithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case File2Sync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := file2WithCtxSync2Response{}
+	case File2SyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := file2WithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case File2AdvisoryLockOrdinal:
@@ -11956,19 +11956,19 @@ func (p *File2EventProxy) OnConnectionInfo(info ConnectionInfo) error {
 
 const (
 	FileReopenOrdinal                    uint64 = 0x6a849ef281d2baa1
-	FileClose2Ordinal                    uint64 = 0x5ac5d459ad7f657e
+	FileCloseOrdinal                     uint64 = 0x5ac5d459ad7f657e
 	FileDescribe2Ordinal                 uint64 = 0x5177a24c3bd1230
 	FileOnConnectionInfoOrdinal          uint64 = 0x268e886f28aeb83a
 	FileGetToken2Ordinal                 uint64 = 0x5054f0ade7076cec
 	FileGetAttributesOrdinal             uint64 = 0x3d4396a638ea053b
 	FileUpdateAttributesOrdinal          uint64 = 0x3308c1da5a89bf08
-	FileSync2Ordinal                     uint64 = 0x2c5c27ca0ab5dc49
+	FileSyncOrdinal                      uint64 = 0x2c5c27ca0ab5dc49
 	FileIoToIo2PlaceholderOrdinal        uint64 = 0x1acc69abd0a1feca
 	FileCloneOrdinal                     uint64 = 0x5a61678f293ce16f
-	FileCloseOrdinal                     uint64 = 0x5309c5bd1c33dc44
+	FileCloseDeprecatedOrdinal           uint64 = 0x5309c5bd1c33dc44
 	FileDescribeOrdinal                  uint64 = 0xffcec215078dea0
 	FileOnOpenOrdinal                    uint64 = 0x7fc7bbb1dbfd1972
-	FileSyncOrdinal                      uint64 = 0x189d88326c18b519
+	FileSyncDeprecatedOrdinal            uint64 = 0x189d88326c18b519
 	FileGetAttrOrdinal                   uint64 = 0x78985e216314dafd
 	FileSetAttrOrdinal                   uint64 = 0x4186c0f40d938f46
 	FileGetFlagsOrdinal                  uint64 = 0x5b88fffb8eda3aa1
@@ -11983,7 +11983,7 @@ const (
 	FileGetFlagsDeprecatedUseNodeOrdinal uint64 = 0x200be82ca523ab96
 	FileSetFlagsDeprecatedUseNodeOrdinal uint64 = 0x713f375258671141
 	FileGetBufferOrdinal                 uint64 = 0x4b93b8486666d951
-	FileAdvisoryLockOrdinal              uint64 = 0x6358e94c468026fa
+	FileAdvisoryLockOrdinal              uint64 = 0x6ee9c0ad53ec87aa
 	FileSeek2Ordinal                     uint64 = 0x78079168162c5207
 	FileRead2Ordinal                     uint64 = 0x57e419a298c8ede
 	FileWrite2Ordinal                    uint64 = 0x6a31437832469f82
@@ -12025,10 +12025,10 @@ func (p *FileWithCtxInterface) Reopen(ctx_ _bindings.Context, options Connection
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *FileWithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *FileWithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &fileWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileClose2Ordinal, req_, resp_)
+	resp_ := &fileWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileCloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -12125,10 +12125,10 @@ func (p *FileWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attribut
 // between operations.
 //
 // This method does not require any rights.
-func (p *FileWithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *FileWithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &fileWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSync2Ordinal, req_, resp_)
+	resp_ := &fileWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -12175,10 +12175,10 @@ func (p *FileWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, objec
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *FileWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *FileWithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &fileWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileCloseOrdinal, req_, resp_)
+	resp_ := &fileWithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileCloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -12207,10 +12207,10 @@ func (p *FileWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *Nod
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *FileWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *FileWithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &fileWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSyncOrdinal, req_, resp_)
+	resp_ := &fileWithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -12632,7 +12632,7 @@ type FileWithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -12690,7 +12690,7 @@ type FileWithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -12721,7 +12721,7 @@ type FileWithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -12735,7 +12735,7 @@ type FileWithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -12975,7 +12975,7 @@ func (_ *FileWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, quer
 func (_ *FileWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *FileWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *FileWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *FileWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -13030,9 +13030,9 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case FileClose2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := fileWithCtxClose2Response{}
+	case FileCloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := fileWithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case FileDescribe2Ordinal:
@@ -13079,9 +13079,9 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		out_ := fileWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case FileSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := fileWithCtxSync2Response{}
+	case FileSyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := fileWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case FileIoToIo2PlaceholderOrdinal:
@@ -13098,9 +13098,9 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case FileCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := fileWithCtxCloseResponse{}
+	case FileCloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := fileWithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case FileDescribeOrdinal:
@@ -13108,9 +13108,9 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		out_ := fileWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case FileSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := fileWithCtxSyncResponse{}
+	case FileSyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := fileWithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case FileGetAttrOrdinal:
@@ -13399,19 +13399,19 @@ func (p *FileEventProxy) OnOpen(s int32, info *NodeInfo) error {
 
 const (
 	File1ReopenOrdinal                    uint64 = 0x6a849ef281d2baa1
-	File1Close2Ordinal                    uint64 = 0x5ac5d459ad7f657e
+	File1CloseOrdinal                     uint64 = 0x5ac5d459ad7f657e
 	File1Describe2Ordinal                 uint64 = 0x5177a24c3bd1230
 	File1OnConnectionInfoOrdinal          uint64 = 0x268e886f28aeb83a
 	File1GetToken2Ordinal                 uint64 = 0x5054f0ade7076cec
 	File1GetAttributesOrdinal             uint64 = 0x3d4396a638ea053b
 	File1UpdateAttributesOrdinal          uint64 = 0x3308c1da5a89bf08
-	File1Sync2Ordinal                     uint64 = 0x2c5c27ca0ab5dc49
+	File1SyncOrdinal                      uint64 = 0x2c5c27ca0ab5dc49
 	File1IoToIo2PlaceholderOrdinal        uint64 = 0x1acc69abd0a1feca
 	File1CloneOrdinal                     uint64 = 0x5a61678f293ce16f
-	File1CloseOrdinal                     uint64 = 0x5309c5bd1c33dc44
+	File1CloseDeprecatedOrdinal           uint64 = 0x5309c5bd1c33dc44
 	File1DescribeOrdinal                  uint64 = 0xffcec215078dea0
 	File1OnOpenOrdinal                    uint64 = 0x7fc7bbb1dbfd1972
-	File1SyncOrdinal                      uint64 = 0x189d88326c18b519
+	File1SyncDeprecatedOrdinal            uint64 = 0x189d88326c18b519
 	File1GetAttrOrdinal                   uint64 = 0x78985e216314dafd
 	File1SetAttrOrdinal                   uint64 = 0x4186c0f40d938f46
 	File1GetFlagsOrdinal                  uint64 = 0x5b88fffb8eda3aa1
@@ -13460,10 +13460,10 @@ func (p *File1WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *File1WithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *File1WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &file1WithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1Close2Ordinal, req_, resp_)
+	resp_ := &file1WithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1CloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -13560,10 +13560,10 @@ func (p *File1WithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attribu
 // between operations.
 //
 // This method does not require any rights.
-func (p *File1WithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *File1WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &file1WithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1Sync2Ordinal, req_, resp_)
+	resp_ := &file1WithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1SyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -13610,10 +13610,10 @@ func (p *File1WithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, obje
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *File1WithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *File1WithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &file1WithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1CloseOrdinal, req_, resp_)
+	resp_ := &file1WithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1CloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -13642,10 +13642,10 @@ func (p *File1WithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *No
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *File1WithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *File1WithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &file1WithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1SyncOrdinal, req_, resp_)
+	resp_ := &file1WithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1SyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -13866,7 +13866,7 @@ type File1WithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -13924,7 +13924,7 @@ type File1WithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -13955,7 +13955,7 @@ type File1WithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -13969,7 +13969,7 @@ type File1WithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -14074,7 +14074,7 @@ func (_ *File1WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, que
 func (_ *File1WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *File1WithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *File1WithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *File1WithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -14105,9 +14105,9 @@ func (s_ *File1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case File1Close2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := file1WithCtxClose2Response{}
+	case File1CloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := file1WithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case File1Describe2Ordinal:
@@ -14154,9 +14154,9 @@ func (s_ *File1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_ := file1WithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case File1Sync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := file1WithCtxSync2Response{}
+	case File1SyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := file1WithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case File1IoToIo2PlaceholderOrdinal:
@@ -14173,9 +14173,9 @@ func (s_ *File1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case File1CloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := file1WithCtxCloseResponse{}
+	case File1CloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := file1WithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case File1DescribeOrdinal:
@@ -14183,9 +14183,9 @@ func (s_ *File1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_ := file1WithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case File1SyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := file1WithCtxSyncResponse{}
+	case File1SyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := file1WithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case File1GetAttrOrdinal:
@@ -14401,7 +14401,7 @@ func (s_ *InotifierWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 type InotifierEventProxy _bindings.ChannelProxy
 
 const (
-	AdvisoryLockingAdvisoryLockOrdinal uint64 = 0x6358e94c468026fa
+	AdvisoryLockingAdvisoryLockOrdinal uint64 = 0x6ee9c0ad53ec87aa
 )
 
 type AdvisoryLockingWithCtxInterface _bindings.ChannelProxy
@@ -14517,13 +14517,13 @@ type AdvisoryLockingEventProxy _bindings.ChannelProxy
 
 const (
 	Node2ReopenOrdinal           uint64 = 0x6a849ef281d2baa1
-	Node2Close2Ordinal           uint64 = 0x5ac5d459ad7f657e
+	Node2CloseOrdinal            uint64 = 0x5ac5d459ad7f657e
 	Node2Describe2Ordinal        uint64 = 0x5177a24c3bd1230
 	Node2OnConnectionInfoOrdinal uint64 = 0x268e886f28aeb83a
 	Node2GetToken2Ordinal        uint64 = 0x5054f0ade7076cec
 	Node2GetAttributesOrdinal    uint64 = 0x3d4396a638ea053b
 	Node2UpdateAttributesOrdinal uint64 = 0x3308c1da5a89bf08
-	Node2Sync2Ordinal            uint64 = 0x2c5c27ca0ab5dc49
+	Node2SyncOrdinal             uint64 = 0x2c5c27ca0ab5dc49
 )
 
 type Node2WithCtxInterface _bindings.ChannelProxy
@@ -14558,10 +14558,10 @@ func (p *Node2WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *Node2WithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *Node2WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &node2WithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node2Close2Ordinal, req_, resp_)
+	resp_ := &node2WithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node2CloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -14658,10 +14658,10 @@ func (p *Node2WithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attribu
 // between operations.
 //
 // This method does not require any rights.
-func (p *Node2WithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *Node2WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &node2WithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node2Sync2Ordinal, req_, resp_)
+	resp_ := &node2WithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node2SyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -14690,7 +14690,7 @@ type Node2WithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -14748,7 +14748,7 @@ type Node2WithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 }
 
 type Node2WithCtxTransitionalBase struct{}
@@ -14768,7 +14768,7 @@ func (_ *Node2WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, que
 func (_ *Node2WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *Node2WithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *Node2WithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 
@@ -14796,9 +14796,9 @@ func (s_ *Node2WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case Node2Close2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := node2WithCtxClose2Response{}
+	case Node2CloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := node2WithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case Node2Describe2Ordinal:
@@ -14845,9 +14845,9 @@ func (s_ *Node2WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_ := node2WithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case Node2Sync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := node2WithCtxSync2Response{}
+	case Node2SyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := node2WithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	}
@@ -14865,19 +14865,19 @@ func (p *Node2EventProxy) OnConnectionInfo(info ConnectionInfo) error {
 
 const (
 	NodeReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	NodeClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	NodeCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
 	NodeDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
 	NodeOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
 	NodeGetToken2Ordinal          uint64 = 0x5054f0ade7076cec
 	NodeGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
 	NodeUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	NodeSync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	NodeSyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
 	NodeIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
 	NodeCloneOrdinal              uint64 = 0x5a61678f293ce16f
-	NodeCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	NodeCloseDeprecatedOrdinal    uint64 = 0x5309c5bd1c33dc44
 	NodeDescribeOrdinal           uint64 = 0xffcec215078dea0
 	NodeOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	NodeSyncOrdinal               uint64 = 0x189d88326c18b519
+	NodeSyncDeprecatedOrdinal     uint64 = 0x189d88326c18b519
 	NodeGetAttrOrdinal            uint64 = 0x78985e216314dafd
 	NodeSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
 	NodeGetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
@@ -14917,10 +14917,10 @@ func (p *NodeWithCtxInterface) Reopen(ctx_ _bindings.Context, options Connection
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *NodeWithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *NodeWithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &nodeWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeClose2Ordinal, req_, resp_)
+	resp_ := &nodeWithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -15017,10 +15017,10 @@ func (p *NodeWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attribut
 // between operations.
 //
 // This method does not require any rights.
-func (p *NodeWithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *NodeWithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &nodeWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSync2Ordinal, req_, resp_)
+	resp_ := &nodeWithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -15067,10 +15067,10 @@ func (p *NodeWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, objec
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *NodeWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *NodeWithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &nodeWithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseOrdinal, req_, resp_)
+	resp_ := &nodeWithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeCloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -15099,10 +15099,10 @@ func (p *NodeWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *Nod
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *NodeWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *NodeWithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &nodeWithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncOrdinal, req_, resp_)
+	resp_ := &nodeWithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -15190,7 +15190,7 @@ type NodeWithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -15248,7 +15248,7 @@ type NodeWithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -15279,7 +15279,7 @@ type NodeWithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -15293,7 +15293,7 @@ type NodeWithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -15339,7 +15339,7 @@ func (_ *NodeWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, quer
 func (_ *NodeWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *NodeWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *NodeWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *NodeWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -15370,9 +15370,9 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case NodeClose2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := nodeWithCtxClose2Response{}
+	case NodeCloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := nodeWithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case NodeDescribe2Ordinal:
@@ -15419,9 +15419,9 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		out_ := nodeWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case NodeSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := nodeWithCtxSync2Response{}
+	case NodeSyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := nodeWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case NodeIoToIo2PlaceholderOrdinal:
@@ -15438,9 +15438,9 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case NodeCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := nodeWithCtxCloseResponse{}
+	case NodeCloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := nodeWithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case NodeDescribeOrdinal:
@@ -15448,9 +15448,9 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		out_ := nodeWithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case NodeSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := nodeWithCtxSyncResponse{}
+	case NodeSyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := nodeWithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case NodeGetAttrOrdinal:
@@ -15519,19 +15519,19 @@ func (p *NodeEventProxy) OnOpen(s int32, info *NodeInfo) error {
 
 const (
 	Node1ReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	Node1Close2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	Node1CloseOrdinal              uint64 = 0x5ac5d459ad7f657e
 	Node1Describe2Ordinal          uint64 = 0x5177a24c3bd1230
 	Node1OnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
 	Node1GetToken2Ordinal          uint64 = 0x5054f0ade7076cec
 	Node1GetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
 	Node1UpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	Node1Sync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
+	Node1SyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
 	Node1IoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
 	Node1CloneOrdinal              uint64 = 0x5a61678f293ce16f
-	Node1CloseOrdinal              uint64 = 0x5309c5bd1c33dc44
+	Node1CloseDeprecatedOrdinal    uint64 = 0x5309c5bd1c33dc44
 	Node1DescribeOrdinal           uint64 = 0xffcec215078dea0
 	Node1OnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	Node1SyncOrdinal               uint64 = 0x189d88326c18b519
+	Node1SyncDeprecatedOrdinal     uint64 = 0x189d88326c18b519
 	Node1GetAttrOrdinal            uint64 = 0x78985e216314dafd
 	Node1SetAttrOrdinal            uint64 = 0x4186c0f40d938f46
 	Node1GetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
@@ -15571,10 +15571,10 @@ func (p *Node1WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // to calling `Close` without monitoring the status epitaph.
 //
 // This method does not require any rights.
-func (p *Node1WithCtxInterface) Close2(ctx_ _bindings.Context) (Node2Close2Result, error) {
+func (p *Node1WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
 	var req_ _bindings.Message
-	resp_ := &node1WithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1Close2Ordinal, req_, resp_)
+	resp_ := &node1WithCtxCloseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1CloseOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -15671,10 +15671,10 @@ func (p *Node1WithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attribu
 // between operations.
 //
 // This method does not require any rights.
-func (p *Node1WithCtxInterface) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (p *Node1WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	var req_ _bindings.Message
-	resp_ := &node1WithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1Sync2Ordinal, req_, resp_)
+	resp_ := &node1WithCtxSyncResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1SyncOrdinal, req_, resp_)
 	return resp_.Result, err_
 }
 
@@ -15721,10 +15721,10 @@ func (p *Node1WithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, obje
 // Terminates connection with object.
 //
 // This method does not require any rights.
-func (p *Node1WithCtxInterface) Close(ctx_ _bindings.Context) (int32, error) {
+func (p *Node1WithCtxInterface) CloseDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &node1WithCtxCloseResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1CloseOrdinal, req_, resp_)
+	resp_ := &node1WithCtxCloseDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1CloseDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -15753,10 +15753,10 @@ func (p *Node1WithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *No
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
-func (p *Node1WithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error) {
+func (p *Node1WithCtxInterface) SyncDeprecated(ctx_ _bindings.Context) (int32, error) {
 	var req_ _bindings.Message
-	resp_ := &node1WithCtxSyncResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1SyncOrdinal, req_, resp_)
+	resp_ := &node1WithCtxSyncDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1SyncDeprecatedOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -15845,7 +15845,7 @@ type Node1WithCtx interface {
 	// to calling `Close` without monitoring the status epitaph.
 	//
 	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (Node2Close2Result, error)
+	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
 	// Returns extra connection information and auxiliary handles.
 	//
 	// + `query` specifies the fields in `ConnectionInfo` that the caller is
@@ -15903,7 +15903,7 @@ type Node1WithCtx interface {
 	// between operations.
 	//
 	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error)
+	Sync(ctx_ _bindings.Context) (Node2SyncResult, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -15934,7 +15934,7 @@ type Node1WithCtx interface {
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
-	Close(ctx_ _bindings.Context) (int32, error)
+	CloseDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
@@ -15948,7 +15948,7 @@ type Node1WithCtx interface {
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
-	Sync(ctx_ _bindings.Context) (int32, error)
+	SyncDeprecated(ctx_ _bindings.Context) (int32, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
@@ -15994,7 +15994,7 @@ func (_ *Node1WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, que
 func (_ *Node1WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes NodeAttributes2) (Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *Node1WithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (Node2Sync2Result, error) {
+func (_ *Node1WithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (Node2SyncResult, error) {
 	panic("Not Implemented")
 }
 func (_ *Node1WithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
@@ -16025,9 +16025,9 @@ func (s_ *Node1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case Node1Close2Ordinal:
-		result, err_ := s_.Impl.Close2(args_.Ctx)
-		out_ := node1WithCtxClose2Response{}
+	case Node1CloseOrdinal:
+		result, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := node1WithCtxCloseResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case Node1Describe2Ordinal:
@@ -16074,9 +16074,9 @@ func (s_ *Node1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_ := node1WithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case Node1Sync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := node1WithCtxSync2Response{}
+	case Node1SyncOrdinal:
+		result, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := node1WithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
 	case Node1IoToIo2PlaceholderOrdinal:
@@ -16093,9 +16093,9 @@ func (s_ *Node1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
 		return nil, false, err_
-	case Node1CloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := node1WithCtxCloseResponse{}
+	case Node1CloseDeprecatedOrdinal:
+		s, err_ := s_.Impl.CloseDeprecated(args_.Ctx)
+		out_ := node1WithCtxCloseDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case Node1DescribeOrdinal:
@@ -16103,9 +16103,9 @@ func (s_ *Node1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		out_ := node1WithCtxDescribeResponse{}
 		out_.Info = info
 		return &out_, true, err_
-	case Node1SyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := node1WithCtxSyncResponse{}
+	case Node1SyncDeprecatedOrdinal:
+		s, err_ := s_.Impl.SyncDeprecated(args_.Ctx)
+		out_ := node1WithCtxSyncDeprecatedResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case Node1GetAttrOrdinal:
