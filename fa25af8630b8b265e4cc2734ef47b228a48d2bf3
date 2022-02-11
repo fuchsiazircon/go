@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c054c6b2_6c77b3b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-02-11T19:27:47Z",
+      "side": 1,
+      "message": "This needs to land after https://fxrev.dev/645385.",
+      "revId": "fa25af8630b8b265e4cc2734ef47b228a48d2bf3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
