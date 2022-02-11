@@ -83,6 +83,12 @@ type Event struct {
 	Idle Empty `fidl_ordinal:"5"`
 }
 
+var _mEvent = _bindings.CreateLazyMarshaler(Event{})
+
+func (msg *Event) Marshaler() _bindings.Marshaler {
+	return _mEvent
+}
+
 func (_m *Event) reset() {
 	switch _m.I_eventTag {
 	case 1:
@@ -186,6 +192,12 @@ type DeviceClass struct {
 	Device fuchsiahardwarenetwork.DeviceClass `fidl_ordinal:"2"`
 }
 
+var _mDeviceClass = _bindings.CreateLazyMarshaler(DeviceClass{})
+
+func (msg *DeviceClass) Marshaler() _bindings.Marshaler {
+	return _mDeviceClass
+}
+
 func (_m *DeviceClass) reset() {
 	switch _m.I_deviceClassTag {
 	case 1:
@@ -234,6 +246,12 @@ type WatcherOptions struct {
 	I_unknownData interface{}
 }
 
+var _mWatcherOptions = _bindings.CreateLazyMarshaler(WatcherOptions{})
+
+func (msg *WatcherOptions) Marshaler() _bindings.Marshaler {
+	return _mWatcherOptions
+}
+
 func (u *WatcherOptions) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
@@ -263,6 +281,12 @@ type Address struct {
 	// The interface address.
 	Value        fuchsianet.InterfaceAddress `fidl_ordinal:"3"`
 	ValuePresent bool
+}
+
+var _mAddress = _bindings.CreateLazyMarshaler(Address{})
+
+func (msg *Address) Marshaler() _bindings.Marshaler {
+	return _mAddress
 }
 
 func (u *Address) SetAddr(addr fuchsianet.Subnet) {
@@ -371,6 +395,12 @@ type Properties struct {
 	// The name of the interface. Immutable.
 	Name        string `fidl_bounds:"15" fidl_ordinal:"7"`
 	NamePresent bool
+}
+
+var _mProperties = _bindings.CreateLazyMarshaler(Properties{})
+
+func (msg *Properties) Marshaler() _bindings.Marshaler {
+	return _mProperties
 }
 
 func (u *Properties) SetId(id uint64) {
@@ -565,10 +595,7 @@ type StateWithCtxInterface _bindings.ChannelProxy
 //     cannot be allocated or if the queue is full when the server attempts
 //     to enqueue an event.
 func (p *StateWithCtxInterface) GetWatcher(ctx_ _bindings.Context, options WatcherOptions, watcher WatcherWithCtxInterfaceRequest) error {
-	req_ := &stateWithCtxGetWatcherRequest{
-		Options: options,
-		Watcher: watcher,
-	}
+	req_ := &stateWithCtxGetWatcherRequest{Options: options, Watcher: watcher}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(StateGetWatcherOrdinal, req_)
 	return err_
 }
@@ -613,15 +640,15 @@ type StateWithCtxStub struct {
 func (s_ *StateWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case StateGetWatcherOrdinal:
-		in_ := stateWithCtxGetWatcherRequest{}
+		in_ := &stateWithCtxGetWatcherRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.GetWatcher(args_.Ctx, in_.Options, in_.Watcher)
+		err_ := s_.Impl.GetWatcher(args_.Ctx, (*in_).Options, (*in_).Watcher)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -662,7 +689,7 @@ func (p *WatcherWithCtxInterface) Watch(ctx_ _bindings.Context) (Event, error) {
 	var req_ _bindings.Message
 	resp_ := &watcherWithCtxWatchResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(WatcherWatchOrdinal, req_, resp_)
-	return resp_.Event, err_
+	return (*resp_).Event, err_
 }
 
 // Observer protocol for changes to network interfaces (addition, deletion, and
@@ -711,9 +738,8 @@ func (s_ *WatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 	switch args_.Ordinal {
 	case WatcherWatchOrdinal:
 		event, err_ := s_.Impl.Watch(args_.Ctx)
-		out_ := watcherWithCtxWatchResponse{}
-		out_.Event = event
-		return &out_, true, err_
+		out_ := &watcherWithCtxWatchResponse{Event: event}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }

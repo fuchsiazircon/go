@@ -207,6 +207,12 @@ type IpAddress struct {
 	Ipv6           Ipv6Address `fidl_ordinal:"2"`
 }
 
+var _mIpAddress = _bindings.CreateLazyMarshaler(IpAddress{})
+
+func (msg *IpAddress) Marshaler() _bindings.Marshaler {
+	return _mIpAddress
+}
+
 func (_m *IpAddress) reset() {
 	switch _m.I_ipAddressTag {
 	case 1:
@@ -273,6 +279,12 @@ type InterfaceAddress struct {
 	Ipv6 Ipv6Address `fidl_ordinal:"2"`
 }
 
+var _mInterfaceAddress = _bindings.CreateLazyMarshaler(InterfaceAddress{})
+
+func (msg *InterfaceAddress) Marshaler() _bindings.Marshaler {
+	return _mInterfaceAddress
+}
+
 func (_m *InterfaceAddress) reset() {
 	switch _m.I_interfaceAddressTag {
 	case 1:
@@ -328,6 +340,12 @@ type SocketAddress struct {
 	I_socketAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Ipv4               Ipv4SocketAddress `fidl_ordinal:"1"`
 	Ipv6               Ipv6SocketAddress `fidl_ordinal:"2"`
+}
+
+var _mSocketAddress = _bindings.CreateLazyMarshaler(SocketAddress{})
+
+func (msg *SocketAddress) Marshaler() _bindings.Marshaler {
+	return _mSocketAddress
 }
 
 func (_m *SocketAddress) reset() {

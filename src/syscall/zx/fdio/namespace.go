@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fdio
@@ -190,8 +191,8 @@ func (d *dir) Seek(offset int64, whence int) (int64, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }
 
-// Truncate implements FDIO for dir.
-func (d *dir) Truncate(length uint64) error {
+// Resize implements FDIO for dir.
+func (d *dir) Resize(length uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 

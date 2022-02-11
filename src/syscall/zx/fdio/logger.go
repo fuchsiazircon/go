@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fdio
@@ -117,8 +118,8 @@ func (f *Logger) Seek(offset int64, whence int) (int64, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-// Truncate implements FDIO for Logger.
-func (f *Logger) Truncate(length uint64) error {
+// Resize implements FDIO for Logger.
+func (f *Logger) Resize(length uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 

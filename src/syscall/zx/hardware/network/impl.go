@@ -1418,6 +1418,12 @@ type DeviceOpenSessionResult struct {
 	Err                          int32                     `fidl_ordinal:"2"`
 }
 
+var _mDeviceOpenSessionResult = _bindings.CreateLazyMarshaler(DeviceOpenSessionResult{})
+
+func (msg *DeviceOpenSessionResult) Marshaler() _bindings.Marshaler {
+	return _mDeviceOpenSessionResult
+}
+
 func (_m *DeviceOpenSessionResult) reset() {
 	switch _m.I_deviceOpenSessionResultTag {
 	case 1:
@@ -1481,6 +1487,12 @@ type DevicePortEvent struct {
 	Removed PortId `fidl_ordinal:"3"`
 	// Exhausted list of existing ports.
 	Idle Empty `fidl_ordinal:"4"`
+}
+
+var _mDevicePortEvent = _bindings.CreateLazyMarshaler(DevicePortEvent{})
+
+func (msg *DevicePortEvent) Marshaler() _bindings.Marshaler {
+	return _mDevicePortEvent
 }
 
 func (_m *DevicePortEvent) reset() {
@@ -1569,6 +1581,12 @@ type SessionAttachResult struct {
 	Err                      int32                 `fidl_ordinal:"2"`
 }
 
+var _mSessionAttachResult = _bindings.CreateLazyMarshaler(SessionAttachResult{})
+
+func (msg *SessionAttachResult) Marshaler() _bindings.Marshaler {
+	return _mSessionAttachResult
+}
+
 func (_m *SessionAttachResult) reset() {
 	switch _m.I_sessionAttachResultTag {
 	case 1:
@@ -1623,6 +1641,12 @@ type SessionDetachResult struct {
 	I_sessionDetachResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                 SessionDetachResponse `fidl_ordinal:"1"`
 	Err                      int32                 `fidl_ordinal:"2"`
+}
+
+var _mSessionDetachResult = _bindings.CreateLazyMarshaler(SessionDetachResult{})
+
+func (msg *SessionDetachResult) Marshaler() _bindings.Marshaler {
+	return _mSessionDetachResult
 }
 
 func (_m *SessionDetachResult) reset() {
@@ -1748,6 +1772,12 @@ type DeviceInfo struct {
 	// Interpreted as empty if not provided.
 	TxAccel        []TxAcceleration `fidl_bounds:"16" fidl_ordinal:"13"`
 	TxAccelPresent bool
+}
+
+var _mDeviceInfo = _bindings.CreateLazyMarshaler(DeviceInfo{})
+
+func (msg *DeviceInfo) Marshaler() _bindings.Marshaler {
+	return _mDeviceInfo
 }
 
 func (u *DeviceInfo) SetMinDescriptorLength(minDescriptorLength uint8) {
@@ -2085,6 +2115,12 @@ type PortStatus struct {
 	MtuPresent bool
 }
 
+var _mPortStatus = _bindings.CreateLazyMarshaler(PortStatus{})
+
+func (msg *PortStatus) Marshaler() _bindings.Marshaler {
+	return _mPortStatus
+}
+
 func (u *PortStatus) SetFlags(flags StatusFlags) {
 	u.Flags = flags
 	u.FlagsPresent = true
@@ -2170,6 +2206,12 @@ type PortInfo struct {
 	// not any "raw" Ethernet frame.
 	TxTypes        []FrameTypeSupport `fidl_bounds:"4" fidl_ordinal:"4"`
 	TxTypesPresent bool
+}
+
+var _mPortInfo = _bindings.CreateLazyMarshaler(PortInfo{})
+
+func (msg *PortInfo) Marshaler() _bindings.Marshaler {
+	return _mPortInfo
 }
 
 func (u *PortInfo) SetId(id PortId) {
@@ -2314,6 +2356,12 @@ type SessionInfo struct {
 	// Extra options. Interpreted as empty bitmask if absent.
 	Options        SessionFlags `fidl_ordinal:"6"`
 	OptionsPresent bool
+}
+
+var _mSessionInfo = _bindings.CreateLazyMarshaler(SessionInfo{})
+
+func (msg *SessionInfo) Marshaler() _bindings.Marshaler {
+	return _mSessionInfo
 }
 
 func (u *SessionInfo) SetDescriptors(descriptors _zx.VMO) {
@@ -2485,7 +2533,7 @@ func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (DeviceInfo, er
 	var req_ _bindings.Message
 	resp_ := &deviceWithCtxGetInfoResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceGetInfoOrdinal, req_, resp_)
-	return resp_.Info, err_
+	return (*resp_).Info, err_
 }
 
 // Opens a new session with the network device.
@@ -2503,13 +2551,10 @@ func (p *DeviceWithCtxInterface) GetInfo(ctx_ _bindings.Context) (DeviceInfo, er
 // * error `ZX_ERR_INTERNAL` if the data VMO is rejected by the underlying
 // device.
 func (p *DeviceWithCtxInterface) OpenSession(ctx_ _bindings.Context, sessionName string, sessionInfo SessionInfo) (DeviceOpenSessionResult, error) {
-	req_ := &deviceWithCtxOpenSessionRequest{
-		SessionName: sessionName,
-		SessionInfo: sessionInfo,
-	}
+	req_ := &deviceWithCtxOpenSessionRequest{SessionName: sessionName, SessionInfo: sessionInfo}
 	resp_ := &deviceWithCtxOpenSessionResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DeviceOpenSessionOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return (*resp_).Result, err_
 }
 
 // Connects to a port the given `id`.
@@ -2520,10 +2565,7 @@ func (p *DeviceWithCtxInterface) OpenSession(ctx_ _bindings.Context, sessionName
 // `port` is closed with a `ZX_ERR_NOT_FOUND` epitaph if no port with `id`
 // exists.
 func (p *DeviceWithCtxInterface) GetPort(ctx_ _bindings.Context, id PortId, port PortWithCtxInterfaceRequest) error {
-	req_ := &deviceWithCtxGetPortRequest{
-		Id:   id,
-		Port: port,
-	}
+	req_ := &deviceWithCtxGetPortRequest{Id: id, Port: port}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DeviceGetPortOrdinal, req_)
 	return err_
 }
@@ -2532,9 +2574,7 @@ func (p *DeviceWithCtxInterface) GetPort(ctx_ _bindings.Context, id PortId, port
 //
 // + request `watcher` server end of watcher channel.
 func (p *DeviceWithCtxInterface) GetPortWatcher(ctx_ _bindings.Context, watcher PortWatcherWithCtxInterfaceRequest) error {
-	req_ := &deviceWithCtxGetPortWatcherRequest{
-		Watcher: watcher,
-	}
+	req_ := &deviceWithCtxGetPortWatcherRequest{Watcher: watcher}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DeviceGetPortWatcherOrdinal, req_)
 	return err_
 }
@@ -2543,9 +2583,7 @@ func (p *DeviceWithCtxInterface) GetPortWatcher(ctx_ _bindings.Context, watcher 
 //
 // + request `device` the server end for the new connection.
 func (p *DeviceWithCtxInterface) Clone(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error {
-	req_ := &deviceWithCtxCloneRequest{
-		Device: device,
-	}
+	req_ := &deviceWithCtxCloneRequest{Device: device}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DeviceCloneOrdinal, req_)
 	return err_
 }
@@ -2606,54 +2644,52 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 	switch args_.Ordinal {
 	case DeviceGetInfoOrdinal:
 		info, err_ := s_.Impl.GetInfo(args_.Ctx)
-		out_ := deviceWithCtxGetInfoResponse{}
-		out_.Info = info
-		return &out_, true, err_
+		out_ := &deviceWithCtxGetInfoResponse{Info: info}
+		return out_, true, err_
 	case DeviceOpenSessionOrdinal:
-		in_ := deviceWithCtxOpenSessionRequest{}
+		in_ := &deviceWithCtxOpenSessionRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.OpenSession(args_.Ctx, in_.SessionName, in_.SessionInfo)
-		out_ := deviceWithCtxOpenSessionResponse{}
-		out_.Result = result
-		return &out_, true, err_
+		result, err_ := s_.Impl.OpenSession(args_.Ctx, (*in_).SessionName, (*in_).SessionInfo)
+		out_ := &deviceWithCtxOpenSessionResponse{Result: result}
+		return out_, true, err_
 	case DeviceGetPortOrdinal:
-		in_ := deviceWithCtxGetPortRequest{}
+		in_ := &deviceWithCtxGetPortRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.GetPort(args_.Ctx, in_.Id, in_.Port)
+		err_ := s_.Impl.GetPort(args_.Ctx, (*in_).Id, (*in_).Port)
 		return nil, false, err_
 	case DeviceGetPortWatcherOrdinal:
-		in_ := deviceWithCtxGetPortWatcherRequest{}
+		in_ := &deviceWithCtxGetPortWatcherRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.GetPortWatcher(args_.Ctx, in_.Watcher)
+		err_ := s_.Impl.GetPortWatcher(args_.Ctx, (*in_).Watcher)
 		return nil, false, err_
 	case DeviceCloneOrdinal:
-		in_ := deviceWithCtxCloneRequest{}
+		in_ := &deviceWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Device)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Device)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -2685,7 +2721,7 @@ func (p *PortWatcherWithCtxInterface) Watch(ctx_ _bindings.Context) (DevicePortE
 	var req_ _bindings.Message
 	resp_ := &portWatcherWithCtxWatchResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(PortWatcherWatchOrdinal, req_, resp_)
-	return resp_.Event, err_
+	return (*resp_).Event, err_
 }
 
 // Provides iteration over and updates for ports attached to a device.
@@ -2724,9 +2760,8 @@ func (s_ *PortWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindi
 	switch args_.Ordinal {
 	case PortWatcherWatchOrdinal:
 		event, err_ := s_.Impl.Watch(args_.Ctx)
-		out_ := portWatcherWithCtxWatchResponse{}
-		out_.Event = event
-		return &out_, true, err_
+		out_ := &portWatcherWithCtxWatchResponse{Event: event}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -2743,9 +2778,7 @@ type DeviceInstanceWithCtxInterface _bindings.ChannelProxy
 //
 // + request `device` device handle.
 func (p *DeviceInstanceWithCtxInterface) GetDevice(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error {
-	req_ := &deviceInstanceWithCtxGetDeviceRequest{
-		Device: device,
-	}
+	req_ := &deviceInstanceWithCtxGetDeviceRequest{Device: device}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DeviceInstanceGetDeviceOrdinal, req_)
 	return err_
 }
@@ -2774,15 +2807,15 @@ type DeviceInstanceWithCtxStub struct {
 func (s_ *DeviceInstanceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case DeviceInstanceGetDeviceOrdinal:
-		in_ := deviceInstanceWithCtxGetDeviceRequest{}
+		in_ := &deviceInstanceWithCtxGetDeviceRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.GetDevice(args_.Ctx, in_.Device)
+		err_ := s_.Impl.GetDevice(args_.Ctx, (*in_).Device)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -2813,7 +2846,7 @@ func (p *MacAddressingWithCtxInterface) GetUnicastAddress(ctx_ _bindings.Context
 	var req_ _bindings.Message
 	resp_ := &macAddressingWithCtxGetUnicastAddressResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(MacAddressingGetUnicastAddressOrdinal, req_, resp_)
-	return resp_.Address, err_
+	return (*resp_).Address, err_
 }
 
 // Sets requested operating mode of this device to `mode`.
@@ -2836,12 +2869,10 @@ func (p *MacAddressingWithCtxInterface) GetUnicastAddress(ctx_ _bindings.Context
 // - response `status` `ZX_ERR_NOT_SUPPORTED` it the device only supports
 // mode more restrictive than the one requested.
 func (p *MacAddressingWithCtxInterface) SetMode(ctx_ _bindings.Context, mode MacFilterMode) (int32, error) {
-	req_ := &macAddressingWithCtxSetModeRequest{
-		Mode: mode,
-	}
+	req_ := &macAddressingWithCtxSetModeRequest{Mode: mode}
 	resp_ := &macAddressingWithCtxSetModeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(MacAddressingSetModeOrdinal, req_, resp_)
-	return resp_.Status, err_
+	return (*resp_).Status, err_
 }
 
 // Adds multicast address to the list of multicast groups.
@@ -2854,12 +2885,10 @@ func (p *MacAddressingWithCtxInterface) SetMode(ctx_ _bindings.Context, mode Mac
 // - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a
 // multicast address.
 func (p *MacAddressingWithCtxInterface) AddMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error) {
-	req_ := &macAddressingWithCtxAddMulticastAddressRequest{
-		Address: address,
-	}
+	req_ := &macAddressingWithCtxAddMulticastAddressRequest{Address: address}
 	resp_ := &macAddressingWithCtxAddMulticastAddressResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(MacAddressingAddMulticastAddressOrdinal, req_, resp_)
-	return resp_.Status, err_
+	return (*resp_).Status, err_
 }
 
 // Removes multicast address from the list of multicast groups.
@@ -2868,12 +2897,10 @@ func (p *MacAddressingWithCtxInterface) AddMulticastAddress(ctx_ _bindings.Conte
 // - response `status` `ZX_ERR_INVALID_ARGS` if `address` is not a
 // multicast address.
 func (p *MacAddressingWithCtxInterface) RemoveMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error) {
-	req_ := &macAddressingWithCtxRemoveMulticastAddressRequest{
-		Address: address,
-	}
+	req_ := &macAddressingWithCtxRemoveMulticastAddressRequest{Address: address}
 	resp_ := &macAddressingWithCtxRemoveMulticastAddressResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(MacAddressingRemoveMulticastAddressOrdinal, req_, resp_)
-	return resp_.Status, err_
+	return (*resp_).Status, err_
 }
 
 type MacAddressingWithCtx interface {
@@ -2943,48 +2970,44 @@ func (s_ *MacAddressingWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 	switch args_.Ordinal {
 	case MacAddressingGetUnicastAddressOrdinal:
 		address, err_ := s_.Impl.GetUnicastAddress(args_.Ctx)
-		out_ := macAddressingWithCtxGetUnicastAddressResponse{}
-		out_.Address = address
-		return &out_, true, err_
+		out_ := &macAddressingWithCtxGetUnicastAddressResponse{Address: address}
+		return out_, true, err_
 	case MacAddressingSetModeOrdinal:
-		in_ := macAddressingWithCtxSetModeRequest{}
+		in_ := &macAddressingWithCtxSetModeRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		status, err_ := s_.Impl.SetMode(args_.Ctx, in_.Mode)
-		out_ := macAddressingWithCtxSetModeResponse{}
-		out_.Status = status
-		return &out_, true, err_
+		status, err_ := s_.Impl.SetMode(args_.Ctx, (*in_).Mode)
+		out_ := &macAddressingWithCtxSetModeResponse{Status: status}
+		return out_, true, err_
 	case MacAddressingAddMulticastAddressOrdinal:
-		in_ := macAddressingWithCtxAddMulticastAddressRequest{}
+		in_ := &macAddressingWithCtxAddMulticastAddressRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		status, err_ := s_.Impl.AddMulticastAddress(args_.Ctx, in_.Address)
-		out_ := macAddressingWithCtxAddMulticastAddressResponse{}
-		out_.Status = status
-		return &out_, true, err_
+		status, err_ := s_.Impl.AddMulticastAddress(args_.Ctx, (*in_).Address)
+		out_ := &macAddressingWithCtxAddMulticastAddressResponse{Status: status}
+		return out_, true, err_
 	case MacAddressingRemoveMulticastAddressOrdinal:
-		in_ := macAddressingWithCtxRemoveMulticastAddressRequest{}
+		in_ := &macAddressingWithCtxRemoveMulticastAddressRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		status, err_ := s_.Impl.RemoveMulticastAddress(args_.Ctx, in_.Address)
-		out_ := macAddressingWithCtxRemoveMulticastAddressResponse{}
-		out_.Status = status
-		return &out_, true, err_
+		status, err_ := s_.Impl.RemoveMulticastAddress(args_.Ctx, (*in_).Address)
+		out_ := &macAddressingWithCtxRemoveMulticastAddressResponse{Status: status}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -3012,7 +3035,7 @@ func (p *StatusWatcherWithCtxInterface) WatchStatus(ctx_ _bindings.Context) (Por
 	var req_ _bindings.Message
 	resp_ := &statusWatcherWithCtxWatchStatusResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StatusWatcherWatchStatusOrdinal, req_, resp_)
-	return resp_.PortStatus, err_
+	return (*resp_).PortStatus, err_
 }
 
 // Provides a way to receive updates on port status changes.
@@ -3048,9 +3071,8 @@ func (s_ *StatusWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 	switch args_.Ordinal {
 	case StatusWatcherWatchStatusOrdinal:
 		portStatus, err_ := s_.Impl.WatchStatus(args_.Ctx)
-		out_ := statusWatcherWithCtxWatchStatusResponse{}
-		out_.PortStatus = portStatus
-		return &out_, true, err_
+		out_ := &statusWatcherWithCtxWatchStatusResponse{PortStatus: portStatus}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -3075,7 +3097,7 @@ func (p *PortWithCtxInterface) GetInfo(ctx_ _bindings.Context) (PortInfo, error)
 	var req_ _bindings.Message
 	resp_ := &portWithCtxGetInfoResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(PortGetInfoOrdinal, req_, resp_)
-	return resp_.Info, err_
+	return (*resp_).Info, err_
 }
 
 // Obtain the operating port status.
@@ -3085,7 +3107,7 @@ func (p *PortWithCtxInterface) GetStatus(ctx_ _bindings.Context) (PortStatus, er
 	var req_ _bindings.Message
 	resp_ := &portWithCtxGetStatusResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(PortGetStatusOrdinal, req_, resp_)
-	return resp_.Status, err_
+	return (*resp_).Status, err_
 }
 
 // Connects to a [`StatusWatcher`] to observe port status changes.
@@ -3100,10 +3122,7 @@ func (p *PortWithCtxInterface) GetStatus(ctx_ _bindings.Context) (PortStatus, er
 // If `StatusWatcher`'s internal queue is filled and new status changes
 // occur, the oldest samples will be dropped to make room for new ones.
 func (p *PortWithCtxInterface) GetStatusWatcher(ctx_ _bindings.Context, watcher StatusWatcherWithCtxInterfaceRequest, buffer uint32) error {
-	req_ := &portWithCtxGetStatusWatcherRequest{
-		Watcher: watcher,
-		Buffer:  buffer,
-	}
+	req_ := &portWithCtxGetStatusWatcherRequest{Watcher: watcher, Buffer: buffer}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(PortGetStatusWatcherOrdinal, req_)
 	return err_
 }
@@ -3113,9 +3132,7 @@ func (p *PortWithCtxInterface) GetStatusWatcher(ctx_ _bindings.Context, watcher 
 // + request `mac` mac handle. Closed with `ZX_ERR_NOT_SUPPORTED` if this
 // port does not support mac addressing.
 func (p *PortWithCtxInterface) GetMac(ctx_ _bindings.Context, mac MacAddressingWithCtxInterfaceRequest) error {
-	req_ := &portWithCtxGetMacRequest{
-		Mac: mac,
-	}
+	req_ := &portWithCtxGetMacRequest{Mac: mac}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(PortGetMacOrdinal, req_)
 	return err_
 }
@@ -3124,9 +3141,7 @@ func (p *PortWithCtxInterface) GetMac(ctx_ _bindings.Context, mac MacAddressingW
 //
 // + request `device` grants access to the parent device.
 func (p *PortWithCtxInterface) GetDevice(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error {
-	req_ := &portWithCtxGetDeviceRequest{
-		Device: device,
-	}
+	req_ := &portWithCtxGetDeviceRequest{Device: device}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(PortGetDeviceOrdinal, req_)
 	return err_
 }
@@ -3135,9 +3150,7 @@ func (p *PortWithCtxInterface) GetDevice(ctx_ _bindings.Context, device DeviceWi
 //
 // + request `port` the server end for the new connection.
 func (p *PortWithCtxInterface) Clone(ctx_ _bindings.Context, port PortWithCtxInterfaceRequest) error {
-	req_ := &portWithCtxCloneRequest{
-		Port: port,
-	}
+	req_ := &portWithCtxCloneRequest{Port: port}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(PortCloneOrdinal, req_)
 	return err_
 }
@@ -3196,57 +3209,55 @@ func (s_ *PortWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 	switch args_.Ordinal {
 	case PortGetInfoOrdinal:
 		info, err_ := s_.Impl.GetInfo(args_.Ctx)
-		out_ := portWithCtxGetInfoResponse{}
-		out_.Info = info
-		return &out_, true, err_
+		out_ := &portWithCtxGetInfoResponse{Info: info}
+		return out_, true, err_
 	case PortGetStatusOrdinal:
 		status, err_ := s_.Impl.GetStatus(args_.Ctx)
-		out_ := portWithCtxGetStatusResponse{}
-		out_.Status = status
-		return &out_, true, err_
+		out_ := &portWithCtxGetStatusResponse{Status: status}
+		return out_, true, err_
 	case PortGetStatusWatcherOrdinal:
-		in_ := portWithCtxGetStatusWatcherRequest{}
+		in_ := &portWithCtxGetStatusWatcherRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.GetStatusWatcher(args_.Ctx, in_.Watcher, in_.Buffer)
+		err_ := s_.Impl.GetStatusWatcher(args_.Ctx, (*in_).Watcher, (*in_).Buffer)
 		return nil, false, err_
 	case PortGetMacOrdinal:
-		in_ := portWithCtxGetMacRequest{}
+		in_ := &portWithCtxGetMacRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.GetMac(args_.Ctx, in_.Mac)
+		err_ := s_.Impl.GetMac(args_.Ctx, (*in_).Mac)
 		return nil, false, err_
 	case PortGetDeviceOrdinal:
-		in_ := portWithCtxGetDeviceRequest{}
+		in_ := &portWithCtxGetDeviceRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.GetDevice(args_.Ctx, in_.Device)
+		err_ := s_.Impl.GetDevice(args_.Ctx, (*in_).Device)
 		return nil, false, err_
 	case PortCloneOrdinal:
-		in_ := portWithCtxCloneRequest{}
+		in_ := &portWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Port)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Port)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -3274,13 +3285,10 @@ type SessionWithCtxInterface _bindings.ChannelProxy
 // port's supported frames.
 // * error `ZX_ERR_ALREADY_BOUND` if `port` is already attached.
 func (p *SessionWithCtxInterface) Attach(ctx_ _bindings.Context, port PortId, rxFrames []FrameType) (SessionAttachResult, error) {
-	req_ := &sessionWithCtxAttachRequest{
-		Port:     port,
-		RxFrames: rxFrames,
-	}
+	req_ := &sessionWithCtxAttachRequest{Port: port, RxFrames: rxFrames}
 	resp_ := &sessionWithCtxAttachResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(SessionAttachOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return (*resp_).Result, err_
 }
 
 // Detaches the session from `port`.
@@ -3294,12 +3302,10 @@ func (p *SessionWithCtxInterface) Attach(ctx_ _bindings.Context, port PortId, rx
 // * error `ZX_ERR_NOT_FOUND` if the session is not currently attached to
 // the port.
 func (p *SessionWithCtxInterface) Detach(ctx_ _bindings.Context, port PortId) (SessionDetachResult, error) {
-	req_ := &sessionWithCtxDetachRequest{
-		Port: port,
-	}
+	req_ := &sessionWithCtxDetachRequest{Port: port}
 	resp_ := &sessionWithCtxDetachResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(SessionDetachOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return (*resp_).Result, err_
 }
 
 // Cleanly closes a session.
@@ -3391,31 +3397,29 @@ type SessionWithCtxStub struct {
 func (s_ *SessionWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case SessionAttachOrdinal:
-		in_ := sessionWithCtxAttachRequest{}
+		in_ := &sessionWithCtxAttachRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.Attach(args_.Ctx, in_.Port, in_.RxFrames)
-		out_ := sessionWithCtxAttachResponse{}
-		out_.Result = result
-		return &out_, true, err_
+		result, err_ := s_.Impl.Attach(args_.Ctx, (*in_).Port, (*in_).RxFrames)
+		out_ := &sessionWithCtxAttachResponse{Result: result}
+		return out_, true, err_
 	case SessionDetachOrdinal:
-		in_ := sessionWithCtxDetachRequest{}
+		in_ := &sessionWithCtxDetachRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.Detach(args_.Ctx, in_.Port)
-		out_ := sessionWithCtxDetachResponse{}
-		out_.Result = result
-		return &out_, true, err_
+		result, err_ := s_.Impl.Detach(args_.Ctx, (*in_).Port)
+		out_ := &sessionWithCtxDetachResponse{Result: result}
+		return out_, true, err_
 	case SessionCloseOrdinal:
 		err_ := s_.Impl.Close(args_.Ctx)
 		return nil, false, err_

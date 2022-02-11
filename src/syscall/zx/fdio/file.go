@@ -198,8 +198,18 @@ func (f *File) Seek(offset int64, whence int) (int64, error) {
 	}
 }
 
-// Truncate truncates a File.
-func (f *File) Truncate(length uint64) error {
-	status, err := f.fileInterface().Truncate(context.Background(), length)
-	return zxStatusToError(status, err, "io.file.Truncate")
+// Resize resizes a File.
+func (f *File) Resize(length uint64) error {
+	result, err := f.fileInterface().Resize(context.Background(), length)
+	if err != nil {
+		return err
+	}
+	switch result.Which() {
+	case io.File2ResizeResultErr:
+		return &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Seek"}
+	case io.File2ResizeResultResponse:
+		return nil
+	default:
+		panic("unknown variant")
+	}
 }

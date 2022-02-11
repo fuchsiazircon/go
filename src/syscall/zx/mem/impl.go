@@ -87,6 +87,12 @@ type Data struct {
 	Buffer Buffer `fidl_ordinal:"2"`
 }
 
+var _mData = _bindings.CreateLazyMarshaler(Data{})
+
+func (msg *Data) Marshaler() _bindings.Marshaler {
+	return _mData
+}
+
 func (_m *Data) reset() {
 	switch _m.I_dataTag {
 	case 1:
