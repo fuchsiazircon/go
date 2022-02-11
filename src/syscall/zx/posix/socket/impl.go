@@ -1862,18 +1862,6 @@ func (msg *Empty) Marshaler() _bindings.Marshaler {
 	return _mEmpty
 }
 
-type baseSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
-}
-
-var _mbaseSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloneRequest{})
-
-func (msg *baseSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxCloneRequest
-}
-
 type baseSocketWithCtxReopenRequest struct {
 	_             struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	Options       fuchsiaio.ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -1886,37 +1874,15 @@ func (msg *baseSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxReopenRequest
 }
 
-type baseSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloseResponse{})
-
-func (msg *baseSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxCloseResponse
-}
-
 type baseSocketWithCtxClose2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeClose2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mbaseSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxClose2Response{})
 
 func (msg *baseSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxClose2Response
-}
-
-type baseSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxDescribeResponse{})
-
-func (msg *baseSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxDescribeResponse
 }
 
 type baseSocketWithCtxDescribe2Request struct {
@@ -1941,6 +1907,120 @@ func (msg *baseSocketWithCtxDescribe2Response) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxDescribe2Response
 }
 
+type baseSocketWithCtxOnConnectionInfoResponse struct {
+	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxOnConnectionInfoResponse{})
+
+func (msg *baseSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxOnConnectionInfoResponse
+}
+
+type baseSocketWithCtxGetToken2Response struct {
+	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetToken2Response{})
+
+func (msg *baseSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxGetToken2Response
+}
+
+type baseSocketWithCtxGetAttributesRequest struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	// Set the corresponding bit to one to query that particular attribute.
+	//
+	// The elements here correspond one-to-one with [`NodeAttributes`].
+	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetAttributesRequest{})
+
+func (msg *baseSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxGetAttributesRequest
+}
+
+type baseSocketWithCtxGetAttributesResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetAttributesResponse{})
+
+func (msg *baseSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxGetAttributesResponse
+}
+
+type baseSocketWithCtxUpdateAttributesRequest struct {
+	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxUpdateAttributesRequest{})
+
+func (msg *baseSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxUpdateAttributesRequest
+}
+
+type baseSocketWithCtxUpdateAttributesResponse struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2UpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxUpdateAttributesResponse{})
+
+func (msg *baseSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxUpdateAttributesResponse
+}
+
+type baseSocketWithCtxSync2Response struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxSync2Response{})
+
+func (msg *baseSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxSync2Response
+}
+
+type baseSocketWithCtxCloneRequest struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mbaseSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloneRequest{})
+
+func (msg *baseSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxCloneRequest
+}
+
+type baseSocketWithCtxCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxCloseResponse{})
+
+func (msg *baseSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxCloseResponse
+}
+
+type baseSocketWithCtxDescribeResponse struct {
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxDescribeResponse{})
+
+func (msg *baseSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxDescribeResponse
+}
+
 type baseSocketWithCtxOnOpenResponse struct {
 	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32               `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -1951,17 +2031,6 @@ var _mbaseSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(baseSocket
 
 func (msg *baseSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxOnOpenResponse
-}
-
-type baseSocketWithCtxOnConnectionInfoResponse struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxOnConnectionInfoResponse{})
-
-func (msg *baseSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxOnConnectionInfoResponse
 }
 
 type baseSocketWithCtxSyncResponse struct {
@@ -1975,17 +2044,6 @@ func (msg *baseSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxSyncResponse
 }
 
-type baseSocketWithCtxSync2Response struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeSync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxSync2Response{})
-
-func (msg *baseSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxSync2Response
-}
-
 type baseSocketWithCtxGetAttrResponse struct {
 	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	S          int32                    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -1996,28 +2054,6 @@ var _mbaseSocketWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(baseSocke
 
 func (msg *baseSocketWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxGetAttrResponse
-}
-
-type baseSocketWithCtxGetAttributesRequest struct {
-	_     struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetAttributesRequest{})
-
-func (msg *baseSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxGetAttributesRequest
-}
-
-type baseSocketWithCtxGetAttributesResponse struct {
-	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetAttributesResponse{})
-
-func (msg *baseSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxGetAttributesResponse
 }
 
 type baseSocketWithCtxSetAttrRequest struct {
@@ -2043,60 +2079,38 @@ func (msg *baseSocketWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxSetAttrResponse
 }
 
-type baseSocketWithCtxUpdateAttributesRequest struct {
-	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxUpdateAttributesRequest{})
-
-func (msg *baseSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxUpdateAttributesRequest
-}
-
-type baseSocketWithCtxUpdateAttributesResponse struct {
-	_      struct{}                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxUpdateAttributesResponse{})
-
-func (msg *baseSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxUpdateAttributesResponse
-}
-
-type baseSocketWithCtxNodeGetFlagsResponse struct {
+type baseSocketWithCtxGetFlagsResponse struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
-var _mbaseSocketWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxNodeGetFlagsResponse{})
+var _mbaseSocketWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetFlagsResponse{})
 
-func (msg *baseSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxNodeGetFlagsResponse
+func (msg *baseSocketWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxGetFlagsResponse
 }
 
-type baseSocketWithCtxNodeSetFlagsRequest struct {
+type baseSocketWithCtxSetFlagsRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseSocketWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxNodeSetFlagsRequest{})
+var _mbaseSocketWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetFlagsRequest{})
 
-func (msg *baseSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxNodeSetFlagsRequest
+func (msg *baseSocketWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxSetFlagsRequest
 }
 
-type baseSocketWithCtxNodeSetFlagsResponse struct {
+type baseSocketWithCtxSetFlagsResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxNodeSetFlagsResponse{})
+var _mbaseSocketWithCtxSetFlagsResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxSetFlagsResponse{})
 
-func (msg *baseSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxNodeSetFlagsResponse
+func (msg *baseSocketWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxSetFlagsResponse
 }
 
 type baseSocketWithCtxQueryFilesystemResponse struct {
@@ -2530,18 +2544,6 @@ func (msg *baseSocketWithCtxGetTimestamp2Response) Marshaler() _bindings.Marshal
 	return _mbaseSocketWithCtxGetTimestamp2Response
 }
 
-type baseNetworkSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxCloneRequest{})
-
-func (msg *baseNetworkSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxCloneRequest
-}
-
 type baseNetworkSocketWithCtxReopenRequest struct {
 	_             struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	Options       fuchsiaio.ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -2554,37 +2556,15 @@ func (msg *baseNetworkSocketWithCtxReopenRequest) Marshaler() _bindings.Marshale
 	return _mbaseNetworkSocketWithCtxReopenRequest
 }
 
-type baseNetworkSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxCloseResponse{})
-
-func (msg *baseNetworkSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxCloseResponse
-}
-
 type baseNetworkSocketWithCtxClose2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeClose2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mbaseNetworkSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxClose2Response{})
 
 func (msg *baseNetworkSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxClose2Response
-}
-
-type baseNetworkSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxDescribeResponse{})
-
-func (msg *baseNetworkSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxDescribeResponse
 }
 
 type baseNetworkSocketWithCtxDescribe2Request struct {
@@ -2609,6 +2589,120 @@ func (msg *baseNetworkSocketWithCtxDescribe2Response) Marshaler() _bindings.Mars
 	return _mbaseNetworkSocketWithCtxDescribe2Response
 }
 
+type baseNetworkSocketWithCtxOnConnectionInfoResponse struct {
+	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxOnConnectionInfoResponse{})
+
+func (msg *baseNetworkSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxOnConnectionInfoResponse
+}
+
+type baseNetworkSocketWithCtxGetToken2Response struct {
+	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetToken2Response{})
+
+func (msg *baseNetworkSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxGetToken2Response
+}
+
+type baseNetworkSocketWithCtxGetAttributesRequest struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	// Set the corresponding bit to one to query that particular attribute.
+	//
+	// The elements here correspond one-to-one with [`NodeAttributes`].
+	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetAttributesRequest{})
+
+func (msg *baseNetworkSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxGetAttributesRequest
+}
+
+type baseNetworkSocketWithCtxGetAttributesResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetAttributesResponse{})
+
+func (msg *baseNetworkSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxGetAttributesResponse
+}
+
+type baseNetworkSocketWithCtxUpdateAttributesRequest struct {
+	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxUpdateAttributesRequest{})
+
+func (msg *baseNetworkSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxUpdateAttributesRequest
+}
+
+type baseNetworkSocketWithCtxUpdateAttributesResponse struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2UpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxUpdateAttributesResponse{})
+
+func (msg *baseNetworkSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxUpdateAttributesResponse
+}
+
+type baseNetworkSocketWithCtxSync2Response struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSync2Response{})
+
+func (msg *baseNetworkSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSync2Response
+}
+
+type baseNetworkSocketWithCtxCloneRequest struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxCloneRequest{})
+
+func (msg *baseNetworkSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxCloneRequest
+}
+
+type baseNetworkSocketWithCtxCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxCloseResponse{})
+
+func (msg *baseNetworkSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxCloseResponse
+}
+
+type baseNetworkSocketWithCtxDescribeResponse struct {
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mbaseNetworkSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxDescribeResponse{})
+
+func (msg *baseNetworkSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxDescribeResponse
+}
+
 type baseNetworkSocketWithCtxOnOpenResponse struct {
 	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32               `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -2619,17 +2713,6 @@ var _mbaseNetworkSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(bas
 
 func (msg *baseNetworkSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxOnOpenResponse
-}
-
-type baseNetworkSocketWithCtxOnConnectionInfoResponse struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxOnConnectionInfoResponse{})
-
-func (msg *baseNetworkSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxOnConnectionInfoResponse
 }
 
 type baseNetworkSocketWithCtxSyncResponse struct {
@@ -2643,17 +2726,6 @@ func (msg *baseNetworkSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler
 	return _mbaseNetworkSocketWithCtxSyncResponse
 }
 
-type baseNetworkSocketWithCtxSync2Response struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeSync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSync2Response{})
-
-func (msg *baseNetworkSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxSync2Response
-}
-
 type baseNetworkSocketWithCtxGetAttrResponse struct {
 	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	S          int32                    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -2664,28 +2736,6 @@ var _mbaseNetworkSocketWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(ba
 
 func (msg *baseNetworkSocketWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxGetAttrResponse
-}
-
-type baseNetworkSocketWithCtxGetAttributesRequest struct {
-	_     struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetAttributesRequest{})
-
-func (msg *baseNetworkSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxGetAttributesRequest
-}
-
-type baseNetworkSocketWithCtxGetAttributesResponse struct {
-	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetAttributesResponse{})
-
-func (msg *baseNetworkSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxGetAttributesResponse
 }
 
 type baseNetworkSocketWithCtxSetAttrRequest struct {
@@ -2711,60 +2761,38 @@ func (msg *baseNetworkSocketWithCtxSetAttrResponse) Marshaler() _bindings.Marsha
 	return _mbaseNetworkSocketWithCtxSetAttrResponse
 }
 
-type baseNetworkSocketWithCtxUpdateAttributesRequest struct {
-	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxUpdateAttributesRequest{})
-
-func (msg *baseNetworkSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxUpdateAttributesRequest
-}
-
-type baseNetworkSocketWithCtxUpdateAttributesResponse struct {
-	_      struct{}                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxUpdateAttributesResponse{})
-
-func (msg *baseNetworkSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxUpdateAttributesResponse
-}
-
-type baseNetworkSocketWithCtxNodeGetFlagsResponse struct {
+type baseNetworkSocketWithCtxGetFlagsResponse struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
-var _mbaseNetworkSocketWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxNodeGetFlagsResponse{})
+var _mbaseNetworkSocketWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetFlagsResponse{})
 
-func (msg *baseNetworkSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxNodeGetFlagsResponse
+func (msg *baseNetworkSocketWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxGetFlagsResponse
 }
 
-type baseNetworkSocketWithCtxNodeSetFlagsRequest struct {
+type baseNetworkSocketWithCtxSetFlagsRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseNetworkSocketWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxNodeSetFlagsRequest{})
+var _mbaseNetworkSocketWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSetFlagsRequest{})
 
-func (msg *baseNetworkSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxNodeSetFlagsRequest
+func (msg *baseNetworkSocketWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSetFlagsRequest
 }
 
-type baseNetworkSocketWithCtxNodeSetFlagsResponse struct {
+type baseNetworkSocketWithCtxSetFlagsResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mbaseNetworkSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxNodeSetFlagsResponse{})
+var _mbaseNetworkSocketWithCtxSetFlagsResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxSetFlagsResponse{})
 
-func (msg *baseNetworkSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxNodeSetFlagsResponse
+func (msg *baseNetworkSocketWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxSetFlagsResponse
 }
 
 type baseNetworkSocketWithCtxQueryFilesystemResponse struct {
@@ -3848,18 +3876,6 @@ func (msg *baseNetworkSocketWithCtxGetIpv6TrafficClassResponse) Marshaler() _bin
 	return _mbaseNetworkSocketWithCtxGetIpv6TrafficClassResponse
 }
 
-type datagramSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
-}
-
-var _mdatagramSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloneRequest{})
-
-func (msg *datagramSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxCloneRequest
-}
-
 type datagramSocketWithCtxReopenRequest struct {
 	_             struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	Options       fuchsiaio.ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -3872,37 +3888,15 @@ func (msg *datagramSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxReopenRequest
 }
 
-type datagramSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloseResponse{})
-
-func (msg *datagramSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxCloseResponse
-}
-
 type datagramSocketWithCtxClose2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeClose2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdatagramSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxClose2Response{})
 
 func (msg *datagramSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxClose2Response
-}
-
-type datagramSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxDescribeResponse{})
-
-func (msg *datagramSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxDescribeResponse
 }
 
 type datagramSocketWithCtxDescribe2Request struct {
@@ -3927,6 +3921,120 @@ func (msg *datagramSocketWithCtxDescribe2Response) Marshaler() _bindings.Marshal
 	return _mdatagramSocketWithCtxDescribe2Response
 }
 
+type datagramSocketWithCtxOnConnectionInfoResponse struct {
+	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxOnConnectionInfoResponse{})
+
+func (msg *datagramSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxOnConnectionInfoResponse
+}
+
+type datagramSocketWithCtxGetToken2Response struct {
+	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetToken2Response{})
+
+func (msg *datagramSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxGetToken2Response
+}
+
+type datagramSocketWithCtxGetAttributesRequest struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	// Set the corresponding bit to one to query that particular attribute.
+	//
+	// The elements here correspond one-to-one with [`NodeAttributes`].
+	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetAttributesRequest{})
+
+func (msg *datagramSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxGetAttributesRequest
+}
+
+type datagramSocketWithCtxGetAttributesResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetAttributesResponse{})
+
+func (msg *datagramSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxGetAttributesResponse
+}
+
+type datagramSocketWithCtxUpdateAttributesRequest struct {
+	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxUpdateAttributesRequest{})
+
+func (msg *datagramSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxUpdateAttributesRequest
+}
+
+type datagramSocketWithCtxUpdateAttributesResponse struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2UpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxUpdateAttributesResponse{})
+
+func (msg *datagramSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxUpdateAttributesResponse
+}
+
+type datagramSocketWithCtxSync2Response struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSync2Response{})
+
+func (msg *datagramSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSync2Response
+}
+
+type datagramSocketWithCtxCloneRequest struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mdatagramSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloneRequest{})
+
+func (msg *datagramSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxCloneRequest
+}
+
+type datagramSocketWithCtxCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxCloseResponse{})
+
+func (msg *datagramSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxCloseResponse
+}
+
+type datagramSocketWithCtxDescribeResponse struct {
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mdatagramSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxDescribeResponse{})
+
+func (msg *datagramSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxDescribeResponse
+}
+
 type datagramSocketWithCtxOnOpenResponse struct {
 	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32               `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -3937,17 +4045,6 @@ var _mdatagramSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(datagr
 
 func (msg *datagramSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxOnOpenResponse
-}
-
-type datagramSocketWithCtxOnConnectionInfoResponse struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxOnConnectionInfoResponse{})
-
-func (msg *datagramSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxOnConnectionInfoResponse
 }
 
 type datagramSocketWithCtxSyncResponse struct {
@@ -3961,17 +4058,6 @@ func (msg *datagramSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxSyncResponse
 }
 
-type datagramSocketWithCtxSync2Response struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeSync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSync2Response{})
-
-func (msg *datagramSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxSync2Response
-}
-
 type datagramSocketWithCtxGetAttrResponse struct {
 	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	S          int32                    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -3982,28 +4068,6 @@ var _mdatagramSocketWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(datag
 
 func (msg *datagramSocketWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxGetAttrResponse
-}
-
-type datagramSocketWithCtxGetAttributesRequest struct {
-	_     struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetAttributesRequest{})
-
-func (msg *datagramSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxGetAttributesRequest
-}
-
-type datagramSocketWithCtxGetAttributesResponse struct {
-	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetAttributesResponse{})
-
-func (msg *datagramSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxGetAttributesResponse
 }
 
 type datagramSocketWithCtxSetAttrRequest struct {
@@ -4029,60 +4093,38 @@ func (msg *datagramSocketWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler
 	return _mdatagramSocketWithCtxSetAttrResponse
 }
 
-type datagramSocketWithCtxUpdateAttributesRequest struct {
-	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxUpdateAttributesRequest{})
-
-func (msg *datagramSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxUpdateAttributesRequest
-}
-
-type datagramSocketWithCtxUpdateAttributesResponse struct {
-	_      struct{}                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxUpdateAttributesResponse{})
-
-func (msg *datagramSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxUpdateAttributesResponse
-}
-
-type datagramSocketWithCtxNodeGetFlagsResponse struct {
+type datagramSocketWithCtxGetFlagsResponse struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
-var _mdatagramSocketWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxNodeGetFlagsResponse{})
+var _mdatagramSocketWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetFlagsResponse{})
 
-func (msg *datagramSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxNodeGetFlagsResponse
+func (msg *datagramSocketWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxGetFlagsResponse
 }
 
-type datagramSocketWithCtxNodeSetFlagsRequest struct {
+type datagramSocketWithCtxSetFlagsRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdatagramSocketWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxNodeSetFlagsRequest{})
+var _mdatagramSocketWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetFlagsRequest{})
 
-func (msg *datagramSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxNodeSetFlagsRequest
+func (msg *datagramSocketWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSetFlagsRequest
 }
 
-type datagramSocketWithCtxNodeSetFlagsResponse struct {
+type datagramSocketWithCtxSetFlagsResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mdatagramSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxNodeSetFlagsResponse{})
+var _mdatagramSocketWithCtxSetFlagsResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxSetFlagsResponse{})
 
-func (msg *datagramSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxNodeSetFlagsResponse
+func (msg *datagramSocketWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxSetFlagsResponse
 }
 
 type datagramSocketWithCtxQueryFilesystemResponse struct {
@@ -5227,18 +5269,6 @@ func (msg *datagramSocketWithCtxGetInfoResponse) Marshaler() _bindings.Marshaler
 	return _mdatagramSocketWithCtxGetInfoResponse
 }
 
-type streamSocketWithCtxCloneRequest struct {
-	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
-}
-
-var _mstreamSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloneRequest{})
-
-func (msg *streamSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxCloneRequest
-}
-
 type streamSocketWithCtxReopenRequest struct {
 	_             struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	Options       fuchsiaio.ConnectionOptions `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -5251,37 +5281,15 @@ func (msg *streamSocketWithCtxReopenRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxReopenRequest
 }
 
-type streamSocketWithCtxCloseResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloseResponse{})
-
-func (msg *streamSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxCloseResponse
-}
-
 type streamSocketWithCtxClose2Response struct {
-	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeClose2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_      struct{}                    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Close2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mstreamSocketWithCtxClose2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxClose2Response{})
 
 func (msg *streamSocketWithCtxClose2Response) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxClose2Response
-}
-
-type streamSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxDescribeResponse{})
-
-func (msg *streamSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxDescribeResponse
 }
 
 type streamSocketWithCtxDescribe2Request struct {
@@ -5306,6 +5314,120 @@ func (msg *streamSocketWithCtxDescribe2Response) Marshaler() _bindings.Marshaler
 	return _mstreamSocketWithCtxDescribe2Response
 }
 
+type streamSocketWithCtxOnConnectionInfoResponse struct {
+	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxOnConnectionInfoResponse{})
+
+func (msg *streamSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxOnConnectionInfoResponse
+}
+
+type streamSocketWithCtxGetToken2Response struct {
+	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetToken2Response{})
+
+func (msg *streamSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxGetToken2Response
+}
+
+type streamSocketWithCtxGetAttributesRequest struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	// Set the corresponding bit to one to query that particular attribute.
+	//
+	// The elements here correspond one-to-one with [`NodeAttributes`].
+	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetAttributesRequest{})
+
+func (msg *streamSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxGetAttributesRequest
+}
+
+type streamSocketWithCtxGetAttributesResponse struct {
+	_      struct{}                           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2GetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetAttributesResponse{})
+
+func (msg *streamSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxGetAttributesResponse
+}
+
+type streamSocketWithCtxUpdateAttributesRequest struct {
+	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxUpdateAttributesRequest{})
+
+func (msg *streamSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxUpdateAttributesRequest
+}
+
+type streamSocketWithCtxUpdateAttributesResponse struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2UpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxUpdateAttributesResponse{})
+
+func (msg *streamSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxUpdateAttributesResponse
+}
+
+type streamSocketWithCtxSync2Response struct {
+	_      struct{}                   `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Result fuchsiaio.Node2Sync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxSync2Response{})
+
+func (msg *streamSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSync2Response
+}
+
+type streamSocketWithCtxCloneRequest struct {
+	_      struct{}                              `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	Flags  uint32                                `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Object fuchsiaio.NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mstreamSocketWithCtxCloneRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloneRequest{})
+
+func (msg *streamSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxCloneRequest
+}
+
+type streamSocketWithCtxCloseResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxCloseResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxCloseResponse{})
+
+func (msg *streamSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxCloseResponse
+}
+
+type streamSocketWithCtxDescribeResponse struct {
+	_    struct{}           `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mstreamSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxDescribeResponse{})
+
+func (msg *streamSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxDescribeResponse
+}
+
 type streamSocketWithCtxOnOpenResponse struct {
 	_    struct{}            `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32               `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -5316,17 +5438,6 @@ var _mstreamSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(streamSo
 
 func (msg *streamSocketWithCtxOnOpenResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxOnOpenResponse
-}
-
-type streamSocketWithCtxOnConnectionInfoResponse struct {
-	_    struct{}                 `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.ConnectionInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxOnConnectionInfoResponse{})
-
-func (msg *streamSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxOnConnectionInfoResponse
 }
 
 type streamSocketWithCtxSyncResponse struct {
@@ -5340,17 +5451,6 @@ func (msg *streamSocketWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxSyncResponse
 }
 
-type streamSocketWithCtxSync2Response struct {
-	_      struct{}                  `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeSync2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxSync2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxSync2Response{})
-
-func (msg *streamSocketWithCtxSync2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxSync2Response
-}
-
 type streamSocketWithCtxGetAttrResponse struct {
 	_          struct{}                 `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	S          int32                    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -5361,28 +5461,6 @@ var _mstreamSocketWithCtxGetAttrResponse = _bindings.CreateLazyMarshaler(streamS
 
 func (msg *streamSocketWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxGetAttrResponse
-}
-
-type streamSocketWithCtxGetAttributesRequest struct {
-	_     struct{}                      `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Query fuchsiaio.NodeAttributesQuery `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxGetAttributesRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetAttributesRequest{})
-
-func (msg *streamSocketWithCtxGetAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxGetAttributesRequest
-}
-
-type streamSocketWithCtxGetAttributesResponse struct {
-	_      struct{}                          `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeGetAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxGetAttributesResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetAttributesResponse{})
-
-func (msg *streamSocketWithCtxGetAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxGetAttributesResponse
 }
 
 type streamSocketWithCtxSetAttrRequest struct {
@@ -5408,60 +5486,38 @@ func (msg *streamSocketWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxSetAttrResponse
 }
 
-type streamSocketWithCtxUpdateAttributesRequest struct {
-	_          struct{}                  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Attributes fuchsiaio.NodeAttributes2 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxUpdateAttributesRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxUpdateAttributesRequest{})
-
-func (msg *streamSocketWithCtxUpdateAttributesRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxUpdateAttributesRequest
-}
-
-type streamSocketWithCtxUpdateAttributesResponse struct {
-	_      struct{}                             `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.NodeUpdateAttributesResult `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxUpdateAttributesResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxUpdateAttributesResponse{})
-
-func (msg *streamSocketWithCtxUpdateAttributesResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxUpdateAttributesResponse
-}
-
-type streamSocketWithCtxNodeGetFlagsResponse struct {
+type streamSocketWithCtxGetFlagsResponse struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
-var _mstreamSocketWithCtxNodeGetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxNodeGetFlagsResponse{})
+var _mstreamSocketWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetFlagsResponse{})
 
-func (msg *streamSocketWithCtxNodeGetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxNodeGetFlagsResponse
+func (msg *streamSocketWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxGetFlagsResponse
 }
 
-type streamSocketWithCtxNodeSetFlagsRequest struct {
+type streamSocketWithCtxSetFlagsRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mstreamSocketWithCtxNodeSetFlagsRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxNodeSetFlagsRequest{})
+var _mstreamSocketWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetFlagsRequest{})
 
-func (msg *streamSocketWithCtxNodeSetFlagsRequest) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxNodeSetFlagsRequest
+func (msg *streamSocketWithCtxSetFlagsRequest) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSetFlagsRequest
 }
 
-type streamSocketWithCtxNodeSetFlagsResponse struct {
+type streamSocketWithCtxSetFlagsResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	S int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mstreamSocketWithCtxNodeSetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxNodeSetFlagsResponse{})
+var _mstreamSocketWithCtxSetFlagsResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxSetFlagsResponse{})
 
-func (msg *streamSocketWithCtxNodeSetFlagsResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxNodeSetFlagsResponse
+func (msg *streamSocketWithCtxSetFlagsResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxSetFlagsResponse
 }
 
 type streamSocketWithCtxQueryFilesystemResponse struct {
@@ -13836,23 +13892,24 @@ func (u *InterfaceAddresses) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 const (
+	BaseSocketReopenOrdinal             uint64 = 0x6a849ef281d2baa1
+	BaseSocketClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
+	BaseSocketDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
+	BaseSocketOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
+	BaseSocketGetToken2Ordinal          uint64 = 0x5054f0ade7076cec
+	BaseSocketGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
+	BaseSocketUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
+	BaseSocketSync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
 	BaseSocketIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
 	BaseSocketCloneOrdinal              uint64 = 0x5a61678f293ce16f
-	BaseSocketReopenOrdinal             uint64 = 0x6a849ef281d2baa1
 	BaseSocketCloseOrdinal              uint64 = 0x5309c5bd1c33dc44
-	BaseSocketClose2Ordinal             uint64 = 0x5ac5d459ad7f657e
 	BaseSocketDescribeOrdinal           uint64 = 0xffcec215078dea0
-	BaseSocketDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
 	BaseSocketOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	BaseSocketOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
 	BaseSocketSyncOrdinal               uint64 = 0x189d88326c18b519
-	BaseSocketSync2Ordinal              uint64 = 0x2c5c27ca0ab5dc49
 	BaseSocketGetAttrOrdinal            uint64 = 0x78985e216314dafd
-	BaseSocketGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
 	BaseSocketSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
-	BaseSocketUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	BaseSocketNodeGetFlagsOrdinal       uint64 = 0x5b88fffb8eda3aa1
-	BaseSocketNodeSetFlagsOrdinal       uint64 = 0x5295b76c71fde733
+	BaseSocketGetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
+	BaseSocketSetFlagsOrdinal           uint64 = 0x5295b76c71fde733
 	BaseSocketQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
 	BaseSocketSetReuseAddressOrdinal    uint64 = 0x1fd74ee8b9a4a876
 	BaseSocketGetReuseAddressOrdinal    uint64 = 0x67b7206b8d1bc0a5
@@ -13883,6 +13940,143 @@ const (
 )
 
 type BaseSocketWithCtxInterface _bindings.ChannelProxy
+
+// Creates another connection to the same node.
+//
+// + `options` options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// For files, the cloned connection and the original connection have
+// independent seek offsets.
+func (p *BaseSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &baseSocketWithCtxReopenRequest{
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseSocketReopenOrdinal, req_)
+	return err_
+}
+
+// Terminates the connection to the node.
+//
+// After calling `Close`, the client must not send any other requests.
+// The result of `Close` arrives as an epitaph, where the channel is closed
+// by the server upon processing this operation.
+//
+// Closing the client end of the channel should be semantically equivalent
+// to calling `Close` without monitoring the status epitaph.
+//
+// This method does not require any rights.
+func (p *BaseSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseSocketWithCtxClose2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketClose2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Returns extra connection information and auxiliary handles.
+//
+// + `query` specifies the fields in `ConnectionInfo` that the caller is
+//   interested in.
+// - `info` see [`ConnectionInfo`] for details on the fields.
+//
+// When all known bits in `query` are set, the return value matches
+// the one from [`OnConnectionInfo`], as if the caller requested that event
+// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+//
+// If the `Describe` operation fails, the connection is closed with the
+// associated error.
+//
+// This method does not require any rights.
+func (p *BaseSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
+	req_ := &baseSocketWithCtxDescribe2Request{
+		Query: query,
+	}
+	resp_ := &baseSocketWithCtxDescribe2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketDescribe2Ordinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// An event produced eagerly by the server if requested by
+// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+// first message from the server, and is sent exactly once.
+//
+// - `info` See [`ConnectionInfo`] for details on the fields.
+//   All members should be present.
+//
+// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+// always manifested as an epitaph.
+func (p *BaseSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
+	resp_ := &baseSocketWithCtxOnConnectionInfoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(BaseSocketOnConnectionInfoOrdinal, resp_)
+	return resp_.Info, err_
+}
+
+// Acquires a token which can be used to identify this connection at
+// a later point in time.
+//
+// This method does not require any rights. Note that the token identifies
+// the connection, hence carries the rights information on this connection.
+func (p *BaseSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseSocketWithCtxGetToken2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetToken2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires information about the node.
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// + `query` a bit-mask specifying which attributes to fetch. The server
+//   should not return more than necessary.
+// - `attributes` the returned attributes.
+//
+// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+func (p *BaseSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
+	req_ := &baseSocketWithCtxGetAttributesRequest{
+		Query: query,
+	}
+	resp_ := &baseSocketWithCtxGetAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Updates information about the node.
+//
+// + `attributes` the presence of a table field in `attributes` indicates
+// the intent to update the corresponding attribute.
+//
+// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+func (p *BaseSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
+	req_ := &baseSocketWithCtxUpdateAttributesRequest{
+		Attributes: attributes,
+	}
+	resp_ := &baseSocketWithCtxUpdateAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketUpdateAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method will return when the filesystem server has flushed the
+// relevant updates to the underlying media, but does not guarantee the
+// underlying media has persisted the information, nor that any information
+// is committed to hardware. Clients may use `Sync` to ensure ordering
+// between operations.
+//
+// This method does not require any rights.
+func (p *BaseSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseSocketWithCtxSync2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSync2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
 
 // This message should never be sent or received.
 //
@@ -13924,26 +14118,6 @@ func (p *BaseSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32,
 	return err_
 }
 
-// Creates another connection to the same node.
-//
-// + `options` options applicable to both `Open` and `Reopen`,
-//   including negotiating protocol and restricting rights.
-//   See [`fuchsia.io2/ConnectionOptions`].
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
-//
-// For files, the cloned connection and the original connection have
-// independent seek offsets.
-func (p *BaseSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
-	req_ := &baseSocketWithCtxReopenRequest{
-		Options:       options,
-		ObjectRequest: objectRequest,
-	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseSocketReopenOrdinal, req_)
-	return err_
-}
-
 // Terminates connection with object.
 //
 // This method does not require any rights.
@@ -13954,16 +14128,6 @@ func (p *BaseSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32, error
 	return resp_.S, err_
 }
 
-// Terminates connection with object.
-//
-// This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketClose2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Returns extra information about the type of the object.
 // If the `Describe` operation fails, the connection is closed.
 //
@@ -13972,29 +14136,6 @@ func (p *BaseSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio
 	var req_ _bindings.Message
 	resp_ := &baseSocketWithCtxDescribeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketDescribeOrdinal, req_, resp_)
-	return resp_.Info, err_
-}
-
-// Returns extra connection information and auxiliary handles.
-//
-// + `query` specifies the fields in `ConnectionInfo` that the caller is
-//   interested in.
-// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//
-// When all known bits in `query` are set, the return value matches
-// the one from [`OnConnectionInfo`], as if the caller requested that event
-// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-//
-// If the `Describe` operation fails, the connection is closed with the
-// associated error.
-//
-// This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	req_ := &baseSocketWithCtxDescribe2Request{
-		Query: query,
-	}
-	resp_ := &baseSocketWithCtxDescribe2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketDescribe2Ordinal, req_, resp_)
 	return resp_.Info, err_
 }
 
@@ -14009,21 +14150,6 @@ func (p *BaseSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32
 	return resp_.S, resp_.Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-// first message from the server, and is sent exactly once.
-//
-// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//   All members should be present.
-//
-// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-// always manifested as an epitaph.
-func (p *BaseSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
-	resp_ := &baseSocketWithCtxOnConnectionInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(BaseSocketOnConnectionInfoOrdinal, resp_)
-	return resp_.Info, err_
-}
-
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
@@ -14034,22 +14160,6 @@ func (p *BaseSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, error)
 	return resp_.S, err_
 }
 
-// Synchronizes updates to the node to the underlying media, if it exists.
-//
-// This method will return when the filesystem server has flushed the
-// relevant updates to the underlying media, but does not guarantee the
-// underlying media has persisted the information, nor that any information
-// is committed to hardware. Clients may use `Sync` to ensure ordering
-// between operations.
-//
-// This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSync2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // This method does not require any rights.
@@ -14058,25 +14168,6 @@ func (p *BaseSocketWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, fuc
 	resp_ := &baseSocketWithCtxGetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err_
-}
-
-// Acquires information about the node.
-//
-// The attributes of a node should be stable, independent of the
-// specific protocol used to access it.
-//
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
-//
-// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-func (p *BaseSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
-	req_ := &baseSocketWithCtxGetAttributesRequest{
-		Query: query,
-	}
-	resp_ := &baseSocketWithCtxGetAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
 }
 
 // Updates information about the node.
@@ -14094,30 +14185,15 @@ func (p *BaseSocketWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint3
 	return resp_.S, err_
 }
 
-// Updates information about the node.
-//
-// + `attributes` the presence of a table field in `attributes` indicates
-// the intent to update the corresponding attribute.
-//
-// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-func (p *BaseSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
-	req_ := &baseSocketWithCtxUpdateAttributesRequest{
-		Attributes: attributes,
-	}
-	resp_ := &baseSocketWithCtxUpdateAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketUpdateAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires the `Directory.Open` rights and flags used to access this file.
 //
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *BaseSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *BaseSocketWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxNodeGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketNodeGetFlagsOrdinal, req_, resp_)
+	resp_ := &baseSocketWithCtxGetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetFlagsOrdinal, req_, resp_)
 	return resp_.S, resp_.Flags, err_
 }
 
@@ -14128,12 +14204,12 @@ func (p *BaseSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *BaseSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &baseSocketWithCtxNodeSetFlagsRequest{
+func (p *BaseSocketWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	req_ := &baseSocketWithCtxSetFlagsRequest{
 		Flags: flags,
 	}
-	resp_ := &baseSocketWithCtxNodeSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketNodeSetFlagsOrdinal, req_, resp_)
+	resp_ := &baseSocketWithCtxSetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -14381,6 +14457,87 @@ func (p *BaseSocketWithCtxInterface) GetTimestamp2(ctx_ _bindings.Context) (Base
 
 // A socket.
 type BaseSocketWithCtx interface {
+	// Creates another connection to the same node.
+	//
+	// + `options` options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// For files, the cloned connection and the original connection have
+	// independent seek offsets.
+	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
+	// Terminates the connection to the node.
+	//
+	// After calling `Close`, the client must not send any other requests.
+	// The result of `Close` arrives as an epitaph, where the channel is closed
+	// by the server upon processing this operation.
+	//
+	// Closing the client end of the channel should be semantically equivalent
+	// to calling `Close` without monitoring the status epitaph.
+	//
+	// This method does not require any rights.
+	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	// Returns extra connection information and auxiliary handles.
+	//
+	// + `query` specifies the fields in `ConnectionInfo` that the caller is
+	//   interested in.
+	// - `info` see [`ConnectionInfo`] for details on the fields.
+	//
+	// When all known bits in `query` are set, the return value matches
+	// the one from [`OnConnectionInfo`], as if the caller requested that event
+	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+	//
+	// If the `Describe` operation fails, the connection is closed with the
+	// associated error.
+	//
+	// This method does not require any rights.
+	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
+	// An event produced eagerly by the server if requested by
+	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+	// first message from the server, and is sent exactly once.
+	//
+	// - `info` See [`ConnectionInfo`] for details on the fields.
+	//   All members should be present.
+	//
+	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+	// always manifested as an epitaph.
+	// Acquires a token which can be used to identify this connection at
+	// a later point in time.
+	//
+	// This method does not require any rights. Note that the token identifies
+	// the connection, hence carries the rights information on this connection.
+	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
+	// Acquires information about the node.
+	//
+	// The attributes of a node should be stable, independent of the
+	// specific protocol used to access it.
+	//
+	// + `query` a bit-mask specifying which attributes to fetch. The server
+	//   should not return more than necessary.
+	// - `attributes` the returned attributes.
+	//
+	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error)
+	// Updates information about the node.
+	//
+	// + `attributes` the presence of a table field in `attributes` indicates
+	// the intent to update the corresponding attribute.
+	//
+	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error)
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method will return when the filesystem server has flushed the
+	// relevant updates to the underlying media, but does not guarantee the
+	// underlying media has persisted the information, nor that any information
+	// is committed to hardware. Clients may use `Sync` to ensure ordering
+	// between operations.
+	//
+	// This method does not require any rights.
+	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -14408,108 +14565,40 @@ type BaseSocketWithCtx interface {
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeWithCtxInterfaceRequest) error
-	// Creates another connection to the same node.
-	//
-	// + `options` options applicable to both `Open` and `Reopen`,
-	//   including negotiating protocol and restricting rights.
-	//   See [`fuchsia.io2/ConnectionOptions`].
-	// + `object_request` is the server end of a channel created for the new
-	//   connection. The caller may proceed to send messages on the
-	//   corresponding client end right away.
-	//
-	// For files, the cloned connection and the original connection have
-	// independent seek offsets.
-	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (int32, error)
-	// Terminates connection with object.
-	//
-	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
-	// Returns extra connection information and auxiliary handles.
-	//
-	// + `query` specifies the fields in `ConnectionInfo` that the caller is
-	//   interested in.
-	// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//
-	// When all known bits in `query` are set, the return value matches
-	// the one from [`OnConnectionInfo`], as if the caller requested that event
-	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-	//
-	// If the `Describe` operation fails, the connection is closed with the
-	// associated error.
-	//
-	// This method does not require any rights.
-	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
 	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// An event produced eagerly by the server if requested by
-	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-	// first message from the server, and is sent exactly once.
-	//
-	// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//   All members should be present.
-	//
-	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-	// always manifested as an epitaph.
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (int32, error)
-	// Synchronizes updates to the node to the underlying media, if it exists.
-	//
-	// This method will return when the filesystem server has flushed the
-	// relevant updates to the underlying media, but does not guarantee the
-	// underlying media has persisted the information, nor that any information
-	// is committed to hardware. Clients may use `Sync` to ensure ordering
-	// between operations.
-	//
-	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
-	// Acquires information about the node.
-	//
-	// The attributes of a node should be stable, independent of the
-	// specific protocol used to access it.
-	//
-	// + `query` a bit-mask specifying which attributes to fetch. The server
-	//   should not return more than necessary.
-	// - `attributes` the returned attributes.
-	//
-	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error)
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
-	// Updates information about the node.
-	//
-	// + `attributes` the presence of a table field in `attributes` indicates
-	// the intent to update the corresponding attribute.
-	//
-	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
 	// - `OPEN_FLAG_APPEND`
@@ -14517,7 +14606,7 @@ type BaseSocketWithCtx interface {
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -14577,28 +14666,25 @@ type BaseSocketWithCtx interface {
 
 type BaseSocketWithCtxTransitionalBase struct{}
 
-func (_ *BaseSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	panic("Not Implemented")
-}
 func (_ *BaseSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
 func (_ *BaseSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
+func (_ *BaseSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
+func (_ *BaseSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
+func (_ *BaseSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseSocketWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (_ *BaseSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseSocketWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (_ *BaseSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -14615,20 +14701,6 @@ type BaseSocketWithCtxStub struct {
 
 func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case BaseSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
-	case BaseSocketCloneOrdinal:
-		in_ := baseSocketWithCtxCloneRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
-		return nil, false, err_
 	case BaseSocketReopenOrdinal:
 		in_ := baseSocketWithCtxReopenRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -14640,20 +14712,10 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case BaseSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := baseSocketWithCtxCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case BaseSocketClose2Ordinal:
 		result, err_ := s_.Impl.Close2(args_.Ctx)
 		out_ := baseSocketWithCtxClose2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := baseSocketWithCtxDescribeResponse{}
-		out_.Info = info
 		return &out_, true, err_
 	case BaseSocketDescribe2Ordinal:
 		in_ := baseSocketWithCtxDescribe2Request{}
@@ -14668,21 +14730,10 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case BaseSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := baseSocketWithCtxSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case BaseSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := baseSocketWithCtxSync2Response{}
+	case BaseSocketGetToken2Ordinal:
+		result, err_ := s_.Impl.GetToken2(args_.Ctx)
+		out_ := baseSocketWithCtxGetToken2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case BaseSocketGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := baseSocketWithCtxGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
 		return &out_, true, err_
 	case BaseSocketGetAttributesOrdinal:
 		in_ := baseSocketWithCtxGetAttributesRequest{}
@@ -14697,19 +14748,6 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxGetAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseSocketSetAttrOrdinal:
-		in_ := baseSocketWithCtxSetAttrRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
-		out_ := baseSocketWithCtxSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case BaseSocketUpdateAttributesOrdinal:
 		in_ := baseSocketWithCtxUpdateAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -14723,14 +14761,16 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseSocketNodeGetFlagsOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
-		out_ := baseSocketWithCtxNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
+	case BaseSocketSync2Ordinal:
+		result, err_ := s_.Impl.Sync2(args_.Ctx)
+		out_ := baseSocketWithCtxSync2Response{}
+		out_.Result = result
 		return &out_, true, err_
-	case BaseSocketNodeSetFlagsOrdinal:
-		in_ := baseSocketWithCtxNodeSetFlagsRequest{}
+	case BaseSocketIoToIo2PlaceholderOrdinal:
+		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
+		return nil, false, err_
+	case BaseSocketCloneOrdinal:
+		in_ := baseSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -14738,8 +14778,59 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
-		out_ := baseSocketWithCtxNodeSetFlagsResponse{}
+		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
+		return nil, false, err_
+	case BaseSocketCloseOrdinal:
+		s, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := baseSocketWithCtxCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketDescribeOrdinal:
+		info, err_ := s_.Impl.Describe(args_.Ctx)
+		out_ := baseSocketWithCtxDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case BaseSocketSyncOrdinal:
+		s, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := baseSocketWithCtxSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
+		out_ := baseSocketWithCtxGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case BaseSocketSetAttrOrdinal:
+		in_ := baseSocketWithCtxSetAttrRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
+		out_ := baseSocketWithCtxSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseSocketGetFlagsOrdinal:
+		s, flags, err_ := s_.Impl.GetFlags(args_.Ctx)
+		out_ := baseSocketWithCtxGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case BaseSocketSetFlagsOrdinal:
+		in_ := baseSocketWithCtxSetFlagsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetFlags(args_.Ctx, in_.Flags)
+		out_ := baseSocketWithCtxSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case BaseSocketQueryFilesystemOrdinal:
@@ -14980,6 +15071,12 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 
 type BaseSocketEventProxy _bindings.ChannelProxy
 
+func (p *BaseSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
+	event_ := &baseSocketWithCtxOnConnectionInfoResponse{
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(BaseSocketOnConnectionInfoOrdinal, event_)
+}
 func (p *BaseSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 	event_ := &baseSocketWithCtxOnOpenResponse{
 		S:    s,
@@ -14987,31 +15084,26 @@ func (p *BaseSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(BaseSocketOnOpenOrdinal, event_)
 }
-func (p *BaseSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
-	event_ := &baseSocketWithCtxOnConnectionInfoResponse{
-		Info: info,
-	}
-	return ((*_bindings.ChannelProxy)(p)).Send(BaseSocketOnConnectionInfoOrdinal, event_)
-}
 
 const (
+	BaseNetworkSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
+	BaseNetworkSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	BaseNetworkSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
+	BaseNetworkSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
+	BaseNetworkSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
+	BaseNetworkSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
+	BaseNetworkSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
+	BaseNetworkSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
 	BaseNetworkSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	BaseNetworkSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	BaseNetworkSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
 	BaseNetworkSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
-	BaseNetworkSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
 	BaseNetworkSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
-	BaseNetworkSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	BaseNetworkSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
-	BaseNetworkSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
 	BaseNetworkSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
-	BaseNetworkSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
 	BaseNetworkSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
-	BaseNetworkSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	BaseNetworkSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
-	BaseNetworkSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
-	BaseNetworkSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
-	BaseNetworkSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	BaseNetworkSocketGetFlagsOrdinal                   uint64 = 0x5b88fffb8eda3aa1
+	BaseNetworkSocketSetFlagsOrdinal                   uint64 = 0x5295b76c71fde733
 	BaseNetworkSocketQueryFilesystemOrdinal            uint64 = 0x6f344a1c6b0a0610
 	BaseNetworkSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	BaseNetworkSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
@@ -15081,6 +15173,143 @@ const (
 
 type BaseNetworkSocketWithCtxInterface _bindings.ChannelProxy
 
+// Creates another connection to the same node.
+//
+// + `options` options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// For files, the cloned connection and the original connection have
+// independent seek offsets.
+func (p *BaseNetworkSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &baseNetworkSocketWithCtxReopenRequest{
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketReopenOrdinal, req_)
+	return err_
+}
+
+// Terminates the connection to the node.
+//
+// After calling `Close`, the client must not send any other requests.
+// The result of `Close` arrives as an epitaph, where the channel is closed
+// by the server upon processing this operation.
+//
+// Closing the client end of the channel should be semantically equivalent
+// to calling `Close` without monitoring the status epitaph.
+//
+// This method does not require any rights.
+func (p *BaseNetworkSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseNetworkSocketWithCtxClose2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketClose2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Returns extra connection information and auxiliary handles.
+//
+// + `query` specifies the fields in `ConnectionInfo` that the caller is
+//   interested in.
+// - `info` see [`ConnectionInfo`] for details on the fields.
+//
+// When all known bits in `query` are set, the return value matches
+// the one from [`OnConnectionInfo`], as if the caller requested that event
+// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+//
+// If the `Describe` operation fails, the connection is closed with the
+// associated error.
+//
+// This method does not require any rights.
+func (p *BaseNetworkSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
+	req_ := &baseNetworkSocketWithCtxDescribe2Request{
+		Query: query,
+	}
+	resp_ := &baseNetworkSocketWithCtxDescribe2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketDescribe2Ordinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// An event produced eagerly by the server if requested by
+// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+// first message from the server, and is sent exactly once.
+//
+// - `info` See [`ConnectionInfo`] for details on the fields.
+//   All members should be present.
+//
+// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+// always manifested as an epitaph.
+func (p *BaseNetworkSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
+	resp_ := &baseNetworkSocketWithCtxOnConnectionInfoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(BaseNetworkSocketOnConnectionInfoOrdinal, resp_)
+	return resp_.Info, err_
+}
+
+// Acquires a token which can be used to identify this connection at
+// a later point in time.
+//
+// This method does not require any rights. Note that the token identifies
+// the connection, hence carries the rights information on this connection.
+func (p *BaseNetworkSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseNetworkSocketWithCtxGetToken2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetToken2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires information about the node.
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// + `query` a bit-mask specifying which attributes to fetch. The server
+//   should not return more than necessary.
+// - `attributes` the returned attributes.
+//
+// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+func (p *BaseNetworkSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
+	req_ := &baseNetworkSocketWithCtxGetAttributesRequest{
+		Query: query,
+	}
+	resp_ := &baseNetworkSocketWithCtxGetAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Updates information about the node.
+//
+// + `attributes` the presence of a table field in `attributes` indicates
+// the intent to update the corresponding attribute.
+//
+// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+func (p *BaseNetworkSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
+	req_ := &baseNetworkSocketWithCtxUpdateAttributesRequest{
+		Attributes: attributes,
+	}
+	resp_ := &baseNetworkSocketWithCtxUpdateAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketUpdateAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method will return when the filesystem server has flushed the
+// relevant updates to the underlying media, but does not guarantee the
+// underlying media has persisted the information, nor that any information
+// is committed to hardware. Clients may use `Sync` to ensure ordering
+// between operations.
+//
+// This method does not require any rights.
+func (p *BaseNetworkSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &baseNetworkSocketWithCtxSync2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSync2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // This message should never be sent or received.
 //
 // This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -15121,26 +15350,6 @@ func (p *BaseNetworkSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags 
 	return err_
 }
 
-// Creates another connection to the same node.
-//
-// + `options` options applicable to both `Open` and `Reopen`,
-//   including negotiating protocol and restricting rights.
-//   See [`fuchsia.io2/ConnectionOptions`].
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
-//
-// For files, the cloned connection and the original connection have
-// independent seek offsets.
-func (p *BaseNetworkSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
-	req_ := &baseNetworkSocketWithCtxReopenRequest{
-		Options:       options,
-		ObjectRequest: objectRequest,
-	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketReopenOrdinal, req_)
-	return err_
-}
-
 // Terminates connection with object.
 //
 // This method does not require any rights.
@@ -15151,16 +15360,6 @@ func (p *BaseNetworkSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32
 	return resp_.S, err_
 }
 
-// Terminates connection with object.
-//
-// This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketClose2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Returns extra information about the type of the object.
 // If the `Describe` operation fails, the connection is closed.
 //
@@ -15169,29 +15368,6 @@ func (p *BaseNetworkSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fu
 	var req_ _bindings.Message
 	resp_ := &baseNetworkSocketWithCtxDescribeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketDescribeOrdinal, req_, resp_)
-	return resp_.Info, err_
-}
-
-// Returns extra connection information and auxiliary handles.
-//
-// + `query` specifies the fields in `ConnectionInfo` that the caller is
-//   interested in.
-// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//
-// When all known bits in `query` are set, the return value matches
-// the one from [`OnConnectionInfo`], as if the caller requested that event
-// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-//
-// If the `Describe` operation fails, the connection is closed with the
-// associated error.
-//
-// This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	req_ := &baseNetworkSocketWithCtxDescribe2Request{
-		Query: query,
-	}
-	resp_ := &baseNetworkSocketWithCtxDescribe2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketDescribe2Ordinal, req_, resp_)
 	return resp_.Info, err_
 }
 
@@ -15206,21 +15382,6 @@ func (p *BaseNetworkSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context)
 	return resp_.S, resp_.Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-// first message from the server, and is sent exactly once.
-//
-// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//   All members should be present.
-//
-// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-// always manifested as an epitaph.
-func (p *BaseNetworkSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
-	resp_ := &baseNetworkSocketWithCtxOnConnectionInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(BaseNetworkSocketOnConnectionInfoOrdinal, resp_)
-	return resp_.Info, err_
-}
-
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
@@ -15231,22 +15392,6 @@ func (p *BaseNetworkSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32,
 	return resp_.S, err_
 }
 
-// Synchronizes updates to the node to the underlying media, if it exists.
-//
-// This method will return when the filesystem server has flushed the
-// relevant updates to the underlying media, but does not guarantee the
-// underlying media has persisted the information, nor that any information
-// is committed to hardware. Clients may use `Sync` to ensure ordering
-// between operations.
-//
-// This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSync2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // This method does not require any rights.
@@ -15255,25 +15400,6 @@ func (p *BaseNetworkSocketWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int
 	resp_ := &baseNetworkSocketWithCtxGetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err_
-}
-
-// Acquires information about the node.
-//
-// The attributes of a node should be stable, independent of the
-// specific protocol used to access it.
-//
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
-//
-// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-func (p *BaseNetworkSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
-	req_ := &baseNetworkSocketWithCtxGetAttributesRequest{
-		Query: query,
-	}
-	resp_ := &baseNetworkSocketWithCtxGetAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
 }
 
 // Updates information about the node.
@@ -15291,30 +15417,15 @@ func (p *BaseNetworkSocketWithCtxInterface) SetAttr(ctx_ _bindings.Context, flag
 	return resp_.S, err_
 }
 
-// Updates information about the node.
-//
-// + `attributes` the presence of a table field in `attributes` indicates
-// the intent to update the corresponding attribute.
-//
-// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-func (p *BaseNetworkSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
-	req_ := &baseNetworkSocketWithCtxUpdateAttributesRequest{
-		Attributes: attributes,
-	}
-	resp_ := &baseNetworkSocketWithCtxUpdateAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketUpdateAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires the `Directory.Open` rights and flags used to access this file.
 //
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *BaseNetworkSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *BaseNetworkSocketWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxNodeGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketNodeGetFlagsOrdinal, req_, resp_)
+	resp_ := &baseNetworkSocketWithCtxGetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetFlagsOrdinal, req_, resp_)
 	return resp_.S, resp_.Flags, err_
 }
 
@@ -15325,12 +15436,12 @@ func (p *BaseNetworkSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context)
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *BaseNetworkSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &baseNetworkSocketWithCtxNodeSetFlagsRequest{
+func (p *BaseNetworkSocketWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	req_ := &baseNetworkSocketWithCtxSetFlagsRequest{
 		Flags: flags,
 	}
-	resp_ := &baseNetworkSocketWithCtxNodeSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketNodeSetFlagsOrdinal, req_, resp_)
+	resp_ := &baseNetworkSocketWithCtxSetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -15925,6 +16036,87 @@ func (p *BaseNetworkSocketWithCtxInterface) GetIpv6TrafficClass(ctx_ _bindings.C
 
 // A network socket.
 type BaseNetworkSocketWithCtx interface {
+	// Creates another connection to the same node.
+	//
+	// + `options` options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// For files, the cloned connection and the original connection have
+	// independent seek offsets.
+	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
+	// Terminates the connection to the node.
+	//
+	// After calling `Close`, the client must not send any other requests.
+	// The result of `Close` arrives as an epitaph, where the channel is closed
+	// by the server upon processing this operation.
+	//
+	// Closing the client end of the channel should be semantically equivalent
+	// to calling `Close` without monitoring the status epitaph.
+	//
+	// This method does not require any rights.
+	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	// Returns extra connection information and auxiliary handles.
+	//
+	// + `query` specifies the fields in `ConnectionInfo` that the caller is
+	//   interested in.
+	// - `info` see [`ConnectionInfo`] for details on the fields.
+	//
+	// When all known bits in `query` are set, the return value matches
+	// the one from [`OnConnectionInfo`], as if the caller requested that event
+	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+	//
+	// If the `Describe` operation fails, the connection is closed with the
+	// associated error.
+	//
+	// This method does not require any rights.
+	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
+	// An event produced eagerly by the server if requested by
+	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+	// first message from the server, and is sent exactly once.
+	//
+	// - `info` See [`ConnectionInfo`] for details on the fields.
+	//   All members should be present.
+	//
+	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+	// always manifested as an epitaph.
+	// Acquires a token which can be used to identify this connection at
+	// a later point in time.
+	//
+	// This method does not require any rights. Note that the token identifies
+	// the connection, hence carries the rights information on this connection.
+	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
+	// Acquires information about the node.
+	//
+	// The attributes of a node should be stable, independent of the
+	// specific protocol used to access it.
+	//
+	// + `query` a bit-mask specifying which attributes to fetch. The server
+	//   should not return more than necessary.
+	// - `attributes` the returned attributes.
+	//
+	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error)
+	// Updates information about the node.
+	//
+	// + `attributes` the presence of a table field in `attributes` indicates
+	// the intent to update the corresponding attribute.
+	//
+	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error)
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method will return when the filesystem server has flushed the
+	// relevant updates to the underlying media, but does not guarantee the
+	// underlying media has persisted the information, nor that any information
+	// is committed to hardware. Clients may use `Sync` to ensure ordering
+	// between operations.
+	//
+	// This method does not require any rights.
+	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -15952,108 +16144,40 @@ type BaseNetworkSocketWithCtx interface {
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeWithCtxInterfaceRequest) error
-	// Creates another connection to the same node.
-	//
-	// + `options` options applicable to both `Open` and `Reopen`,
-	//   including negotiating protocol and restricting rights.
-	//   See [`fuchsia.io2/ConnectionOptions`].
-	// + `object_request` is the server end of a channel created for the new
-	//   connection. The caller may proceed to send messages on the
-	//   corresponding client end right away.
-	//
-	// For files, the cloned connection and the original connection have
-	// independent seek offsets.
-	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (int32, error)
-	// Terminates connection with object.
-	//
-	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
-	// Returns extra connection information and auxiliary handles.
-	//
-	// + `query` specifies the fields in `ConnectionInfo` that the caller is
-	//   interested in.
-	// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//
-	// When all known bits in `query` are set, the return value matches
-	// the one from [`OnConnectionInfo`], as if the caller requested that event
-	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-	//
-	// If the `Describe` operation fails, the connection is closed with the
-	// associated error.
-	//
-	// This method does not require any rights.
-	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
 	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// An event produced eagerly by the server if requested by
-	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-	// first message from the server, and is sent exactly once.
-	//
-	// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//   All members should be present.
-	//
-	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-	// always manifested as an epitaph.
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (int32, error)
-	// Synchronizes updates to the node to the underlying media, if it exists.
-	//
-	// This method will return when the filesystem server has flushed the
-	// relevant updates to the underlying media, but does not guarantee the
-	// underlying media has persisted the information, nor that any information
-	// is committed to hardware. Clients may use `Sync` to ensure ordering
-	// between operations.
-	//
-	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
-	// Acquires information about the node.
-	//
-	// The attributes of a node should be stable, independent of the
-	// specific protocol used to access it.
-	//
-	// + `query` a bit-mask specifying which attributes to fetch. The server
-	//   should not return more than necessary.
-	// - `attributes` the returned attributes.
-	//
-	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error)
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
-	// Updates information about the node.
-	//
-	// + `attributes` the presence of a table field in `attributes` indicates
-	// the intent to update the corresponding attribute.
-	//
-	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
 	// - `OPEN_FLAG_APPEND`
@@ -16061,7 +16185,7 @@ type BaseNetworkSocketWithCtx interface {
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -16197,28 +16321,25 @@ type BaseNetworkSocketWithCtx interface {
 
 type BaseNetworkSocketWithCtxTransitionalBase struct{}
 
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	panic("Not Implemented")
-}
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
+func (_ *BaseNetworkSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
+func (_ *BaseNetworkSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
+func (_ *BaseNetworkSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (_ *BaseNetworkSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (_ *BaseNetworkSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -16235,20 +16356,6 @@ type BaseNetworkSocketWithCtxStub struct {
 
 func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case BaseNetworkSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
-	case BaseNetworkSocketCloneOrdinal:
-		in_ := baseNetworkSocketWithCtxCloneRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
-		return nil, false, err_
 	case BaseNetworkSocketReopenOrdinal:
 		in_ := baseNetworkSocketWithCtxReopenRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -16260,20 +16367,10 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case BaseNetworkSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case BaseNetworkSocketClose2Ordinal:
 		result, err_ := s_.Impl.Close2(args_.Ctx)
 		out_ := baseNetworkSocketWithCtxClose2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxDescribeResponse{}
-		out_.Info = info
 		return &out_, true, err_
 	case BaseNetworkSocketDescribe2Ordinal:
 		in_ := baseNetworkSocketWithCtxDescribe2Request{}
@@ -16288,21 +16385,10 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case BaseNetworkSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case BaseNetworkSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxSync2Response{}
+	case BaseNetworkSocketGetToken2Ordinal:
+		result, err_ := s_.Impl.GetToken2(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxGetToken2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case BaseNetworkSocketGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
 		return &out_, true, err_
 	case BaseNetworkSocketGetAttributesOrdinal:
 		in_ := baseNetworkSocketWithCtxGetAttributesRequest{}
@@ -16317,19 +16403,6 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxGetAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseNetworkSocketSetAttrOrdinal:
-		in_ := baseNetworkSocketWithCtxSetAttrRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
-		out_ := baseNetworkSocketWithCtxSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case BaseNetworkSocketUpdateAttributesOrdinal:
 		in_ := baseNetworkSocketWithCtxUpdateAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -16343,14 +16416,16 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseNetworkSocketNodeGetFlagsOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
+	case BaseNetworkSocketSync2Ordinal:
+		result, err_ := s_.Impl.Sync2(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxSync2Response{}
+		out_.Result = result
 		return &out_, true, err_
-	case BaseNetworkSocketNodeSetFlagsOrdinal:
-		in_ := baseNetworkSocketWithCtxNodeSetFlagsRequest{}
+	case BaseNetworkSocketIoToIo2PlaceholderOrdinal:
+		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
+		return nil, false, err_
+	case BaseNetworkSocketCloneOrdinal:
+		in_ := baseNetworkSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -16358,8 +16433,59 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
-		out_ := baseNetworkSocketWithCtxNodeSetFlagsResponse{}
+		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
+		return nil, false, err_
+	case BaseNetworkSocketCloseOrdinal:
+		s, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseNetworkSocketDescribeOrdinal:
+		info, err_ := s_.Impl.Describe(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case BaseNetworkSocketSyncOrdinal:
+		s, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseNetworkSocketGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case BaseNetworkSocketSetAttrOrdinal:
+		in_ := baseNetworkSocketWithCtxSetAttrRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
+		out_ := baseNetworkSocketWithCtxSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case BaseNetworkSocketGetFlagsOrdinal:
+		s, flags, err_ := s_.Impl.GetFlags(args_.Ctx)
+		out_ := baseNetworkSocketWithCtxGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case BaseNetworkSocketSetFlagsOrdinal:
+		in_ := baseNetworkSocketWithCtxSetFlagsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetFlags(args_.Ctx, in_.Flags)
+		out_ := baseNetworkSocketWithCtxSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case BaseNetworkSocketQueryFilesystemOrdinal:
@@ -16958,6 +17084,12 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 
 type BaseNetworkSocketEventProxy _bindings.ChannelProxy
 
+func (p *BaseNetworkSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
+	event_ := &baseNetworkSocketWithCtxOnConnectionInfoResponse{
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketOnConnectionInfoOrdinal, event_)
+}
 func (p *BaseNetworkSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 	event_ := &baseNetworkSocketWithCtxOnOpenResponse{
 		S:    s,
@@ -16965,31 +17097,26 @@ func (p *BaseNetworkSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) 
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketOnOpenOrdinal, event_)
 }
-func (p *BaseNetworkSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
-	event_ := &baseNetworkSocketWithCtxOnConnectionInfoResponse{
-		Info: info,
-	}
-	return ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketOnConnectionInfoOrdinal, event_)
-}
 
 const (
+	DatagramSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
+	DatagramSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	DatagramSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
+	DatagramSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
+	DatagramSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
+	DatagramSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
+	DatagramSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
+	DatagramSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
 	DatagramSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	DatagramSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	DatagramSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
 	DatagramSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
-	DatagramSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
 	DatagramSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
-	DatagramSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	DatagramSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
-	DatagramSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
 	DatagramSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
-	DatagramSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
 	DatagramSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
-	DatagramSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	DatagramSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
-	DatagramSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
-	DatagramSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
-	DatagramSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	DatagramSocketGetFlagsOrdinal                   uint64 = 0x5b88fffb8eda3aa1
+	DatagramSocketSetFlagsOrdinal                   uint64 = 0x5295b76c71fde733
 	DatagramSocketQueryFilesystemOrdinal            uint64 = 0x6f344a1c6b0a0610
 	DatagramSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	DatagramSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
@@ -17062,6 +17189,143 @@ const (
 
 type DatagramSocketWithCtxInterface _bindings.ChannelProxy
 
+// Creates another connection to the same node.
+//
+// + `options` options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// For files, the cloned connection and the original connection have
+// independent seek offsets.
+func (p *DatagramSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &datagramSocketWithCtxReopenRequest{
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketReopenOrdinal, req_)
+	return err_
+}
+
+// Terminates the connection to the node.
+//
+// After calling `Close`, the client must not send any other requests.
+// The result of `Close` arrives as an epitaph, where the channel is closed
+// by the server upon processing this operation.
+//
+// Closing the client end of the channel should be semantically equivalent
+// to calling `Close` without monitoring the status epitaph.
+//
+// This method does not require any rights.
+func (p *DatagramSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &datagramSocketWithCtxClose2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketClose2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Returns extra connection information and auxiliary handles.
+//
+// + `query` specifies the fields in `ConnectionInfo` that the caller is
+//   interested in.
+// - `info` see [`ConnectionInfo`] for details on the fields.
+//
+// When all known bits in `query` are set, the return value matches
+// the one from [`OnConnectionInfo`], as if the caller requested that event
+// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+//
+// If the `Describe` operation fails, the connection is closed with the
+// associated error.
+//
+// This method does not require any rights.
+func (p *DatagramSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
+	req_ := &datagramSocketWithCtxDescribe2Request{
+		Query: query,
+	}
+	resp_ := &datagramSocketWithCtxDescribe2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketDescribe2Ordinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// An event produced eagerly by the server if requested by
+// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+// first message from the server, and is sent exactly once.
+//
+// - `info` See [`ConnectionInfo`] for details on the fields.
+//   All members should be present.
+//
+// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+// always manifested as an epitaph.
+func (p *DatagramSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
+	resp_ := &datagramSocketWithCtxOnConnectionInfoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DatagramSocketOnConnectionInfoOrdinal, resp_)
+	return resp_.Info, err_
+}
+
+// Acquires a token which can be used to identify this connection at
+// a later point in time.
+//
+// This method does not require any rights. Note that the token identifies
+// the connection, hence carries the rights information on this connection.
+func (p *DatagramSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &datagramSocketWithCtxGetToken2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetToken2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires information about the node.
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// + `query` a bit-mask specifying which attributes to fetch. The server
+//   should not return more than necessary.
+// - `attributes` the returned attributes.
+//
+// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+func (p *DatagramSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
+	req_ := &datagramSocketWithCtxGetAttributesRequest{
+		Query: query,
+	}
+	resp_ := &datagramSocketWithCtxGetAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Updates information about the node.
+//
+// + `attributes` the presence of a table field in `attributes` indicates
+// the intent to update the corresponding attribute.
+//
+// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+func (p *DatagramSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
+	req_ := &datagramSocketWithCtxUpdateAttributesRequest{
+		Attributes: attributes,
+	}
+	resp_ := &datagramSocketWithCtxUpdateAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketUpdateAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method will return when the filesystem server has flushed the
+// relevant updates to the underlying media, but does not guarantee the
+// underlying media has persisted the information, nor that any information
+// is committed to hardware. Clients may use `Sync` to ensure ordering
+// between operations.
+//
+// This method does not require any rights.
+func (p *DatagramSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &datagramSocketWithCtxSync2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSync2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // This message should never be sent or received.
 //
 // This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -17102,26 +17366,6 @@ func (p *DatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags uin
 	return err_
 }
 
-// Creates another connection to the same node.
-//
-// + `options` options applicable to both `Open` and `Reopen`,
-//   including negotiating protocol and restricting rights.
-//   See [`fuchsia.io2/ConnectionOptions`].
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
-//
-// For files, the cloned connection and the original connection have
-// independent seek offsets.
-func (p *DatagramSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
-	req_ := &datagramSocketWithCtxReopenRequest{
-		Options:       options,
-		ObjectRequest: objectRequest,
-	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketReopenOrdinal, req_)
-	return err_
-}
-
 // Terminates connection with object.
 //
 // This method does not require any rights.
@@ -17132,16 +17376,6 @@ func (p *DatagramSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32, e
 	return resp_.S, err_
 }
 
-// Terminates connection with object.
-//
-// This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketClose2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Returns extra information about the type of the object.
 // If the `Describe` operation fails, the connection is closed.
 //
@@ -17150,29 +17384,6 @@ func (p *DatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchs
 	var req_ _bindings.Message
 	resp_ := &datagramSocketWithCtxDescribeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketDescribeOrdinal, req_, resp_)
-	return resp_.Info, err_
-}
-
-// Returns extra connection information and auxiliary handles.
-//
-// + `query` specifies the fields in `ConnectionInfo` that the caller is
-//   interested in.
-// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//
-// When all known bits in `query` are set, the return value matches
-// the one from [`OnConnectionInfo`], as if the caller requested that event
-// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-//
-// If the `Describe` operation fails, the connection is closed with the
-// associated error.
-//
-// This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	req_ := &datagramSocketWithCtxDescribe2Request{
-		Query: query,
-	}
-	resp_ := &datagramSocketWithCtxDescribe2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketDescribe2Ordinal, req_, resp_)
 	return resp_.Info, err_
 }
 
@@ -17187,21 +17398,6 @@ func (p *DatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (i
 	return resp_.S, resp_.Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-// first message from the server, and is sent exactly once.
-//
-// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//   All members should be present.
-//
-// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-// always manifested as an epitaph.
-func (p *DatagramSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
-	resp_ := &datagramSocketWithCtxOnConnectionInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DatagramSocketOnConnectionInfoOrdinal, resp_)
-	return resp_.Info, err_
-}
-
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
@@ -17212,22 +17408,6 @@ func (p *DatagramSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, er
 	return resp_.S, err_
 }
 
-// Synchronizes updates to the node to the underlying media, if it exists.
-//
-// This method will return when the filesystem server has flushed the
-// relevant updates to the underlying media, but does not guarantee the
-// underlying media has persisted the information, nor that any information
-// is committed to hardware. Clients may use `Sync` to ensure ordering
-// between operations.
-//
-// This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSync2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // This method does not require any rights.
@@ -17236,25 +17416,6 @@ func (p *DatagramSocketWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32,
 	resp_ := &datagramSocketWithCtxGetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err_
-}
-
-// Acquires information about the node.
-//
-// The attributes of a node should be stable, independent of the
-// specific protocol used to access it.
-//
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
-//
-// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-func (p *DatagramSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
-	req_ := &datagramSocketWithCtxGetAttributesRequest{
-		Query: query,
-	}
-	resp_ := &datagramSocketWithCtxGetAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
 }
 
 // Updates information about the node.
@@ -17272,30 +17433,15 @@ func (p *DatagramSocketWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags u
 	return resp_.S, err_
 }
 
-// Updates information about the node.
-//
-// + `attributes` the presence of a table field in `attributes` indicates
-// the intent to update the corresponding attribute.
-//
-// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-func (p *DatagramSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
-	req_ := &datagramSocketWithCtxUpdateAttributesRequest{
-		Attributes: attributes,
-	}
-	resp_ := &datagramSocketWithCtxUpdateAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketUpdateAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires the `Directory.Open` rights and flags used to access this file.
 //
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *DatagramSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *DatagramSocketWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxNodeGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketNodeGetFlagsOrdinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxGetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetFlagsOrdinal, req_, resp_)
 	return resp_.S, resp_.Flags, err_
 }
 
@@ -17306,12 +17452,12 @@ func (p *DatagramSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (i
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *DatagramSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &datagramSocketWithCtxNodeSetFlagsRequest{
+func (p *DatagramSocketWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	req_ := &datagramSocketWithCtxSetFlagsRequest{
 		Flags: flags,
 	}
-	resp_ := &datagramSocketWithCtxNodeSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketNodeSetFlagsOrdinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxSetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -17975,6 +18121,87 @@ func (p *DatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Datagr
 // We plan to change this protocol substantially and clients that couple
 // directly to this protocol will make those changes more difficult.
 type DatagramSocketWithCtx interface {
+	// Creates another connection to the same node.
+	//
+	// + `options` options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// For files, the cloned connection and the original connection have
+	// independent seek offsets.
+	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
+	// Terminates the connection to the node.
+	//
+	// After calling `Close`, the client must not send any other requests.
+	// The result of `Close` arrives as an epitaph, where the channel is closed
+	// by the server upon processing this operation.
+	//
+	// Closing the client end of the channel should be semantically equivalent
+	// to calling `Close` without monitoring the status epitaph.
+	//
+	// This method does not require any rights.
+	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	// Returns extra connection information and auxiliary handles.
+	//
+	// + `query` specifies the fields in `ConnectionInfo` that the caller is
+	//   interested in.
+	// - `info` see [`ConnectionInfo`] for details on the fields.
+	//
+	// When all known bits in `query` are set, the return value matches
+	// the one from [`OnConnectionInfo`], as if the caller requested that event
+	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+	//
+	// If the `Describe` operation fails, the connection is closed with the
+	// associated error.
+	//
+	// This method does not require any rights.
+	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
+	// An event produced eagerly by the server if requested by
+	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+	// first message from the server, and is sent exactly once.
+	//
+	// - `info` See [`ConnectionInfo`] for details on the fields.
+	//   All members should be present.
+	//
+	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+	// always manifested as an epitaph.
+	// Acquires a token which can be used to identify this connection at
+	// a later point in time.
+	//
+	// This method does not require any rights. Note that the token identifies
+	// the connection, hence carries the rights information on this connection.
+	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
+	// Acquires information about the node.
+	//
+	// The attributes of a node should be stable, independent of the
+	// specific protocol used to access it.
+	//
+	// + `query` a bit-mask specifying which attributes to fetch. The server
+	//   should not return more than necessary.
+	// - `attributes` the returned attributes.
+	//
+	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error)
+	// Updates information about the node.
+	//
+	// + `attributes` the presence of a table field in `attributes` indicates
+	// the intent to update the corresponding attribute.
+	//
+	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error)
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method will return when the filesystem server has flushed the
+	// relevant updates to the underlying media, but does not guarantee the
+	// underlying media has persisted the information, nor that any information
+	// is committed to hardware. Clients may use `Sync` to ensure ordering
+	// between operations.
+	//
+	// This method does not require any rights.
+	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -18002,108 +18229,40 @@ type DatagramSocketWithCtx interface {
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeWithCtxInterfaceRequest) error
-	// Creates another connection to the same node.
-	//
-	// + `options` options applicable to both `Open` and `Reopen`,
-	//   including negotiating protocol and restricting rights.
-	//   See [`fuchsia.io2/ConnectionOptions`].
-	// + `object_request` is the server end of a channel created for the new
-	//   connection. The caller may proceed to send messages on the
-	//   corresponding client end right away.
-	//
-	// For files, the cloned connection and the original connection have
-	// independent seek offsets.
-	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (int32, error)
-	// Terminates connection with object.
-	//
-	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
-	// Returns extra connection information and auxiliary handles.
-	//
-	// + `query` specifies the fields in `ConnectionInfo` that the caller is
-	//   interested in.
-	// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//
-	// When all known bits in `query` are set, the return value matches
-	// the one from [`OnConnectionInfo`], as if the caller requested that event
-	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-	//
-	// If the `Describe` operation fails, the connection is closed with the
-	// associated error.
-	//
-	// This method does not require any rights.
-	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
 	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// An event produced eagerly by the server if requested by
-	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-	// first message from the server, and is sent exactly once.
-	//
-	// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//   All members should be present.
-	//
-	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-	// always manifested as an epitaph.
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (int32, error)
-	// Synchronizes updates to the node to the underlying media, if it exists.
-	//
-	// This method will return when the filesystem server has flushed the
-	// relevant updates to the underlying media, but does not guarantee the
-	// underlying media has persisted the information, nor that any information
-	// is committed to hardware. Clients may use `Sync` to ensure ordering
-	// between operations.
-	//
-	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
-	// Acquires information about the node.
-	//
-	// The attributes of a node should be stable, independent of the
-	// specific protocol used to access it.
-	//
-	// + `query` a bit-mask specifying which attributes to fetch. The server
-	//   should not return more than necessary.
-	// - `attributes` the returned attributes.
-	//
-	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error)
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
-	// Updates information about the node.
-	//
-	// + `attributes` the presence of a table field in `attributes` indicates
-	// the intent to update the corresponding attribute.
-	//
-	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
 	// - `OPEN_FLAG_APPEND`
@@ -18111,7 +18270,7 @@ type DatagramSocketWithCtx interface {
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -18276,28 +18435,25 @@ type DatagramSocketWithCtx interface {
 
 type DatagramSocketWithCtxTransitionalBase struct{}
 
-func (_ *DatagramSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	panic("Not Implemented")
-}
 func (_ *DatagramSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
 func (_ *DatagramSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
 	panic("Not Implemented")
 }
-func (_ *DatagramSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
+func (_ *DatagramSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *DatagramSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
+func (_ *DatagramSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *DatagramSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
+func (_ *DatagramSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *DatagramSocketWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (_ *DatagramSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *DatagramSocketWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (_ *DatagramSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -18314,20 +18470,6 @@ type DatagramSocketWithCtxStub struct {
 
 func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case DatagramSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
-	case DatagramSocketCloneOrdinal:
-		in_ := datagramSocketWithCtxCloneRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
-		return nil, false, err_
 	case DatagramSocketReopenOrdinal:
 		in_ := datagramSocketWithCtxReopenRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -18339,20 +18481,10 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case DatagramSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := datagramSocketWithCtxCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case DatagramSocketClose2Ordinal:
 		result, err_ := s_.Impl.Close2(args_.Ctx)
 		out_ := datagramSocketWithCtxClose2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := datagramSocketWithCtxDescribeResponse{}
-		out_.Info = info
 		return &out_, true, err_
 	case DatagramSocketDescribe2Ordinal:
 		in_ := datagramSocketWithCtxDescribe2Request{}
@@ -18367,21 +18499,10 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case DatagramSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := datagramSocketWithCtxSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case DatagramSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := datagramSocketWithCtxSync2Response{}
+	case DatagramSocketGetToken2Ordinal:
+		result, err_ := s_.Impl.GetToken2(args_.Ctx)
+		out_ := datagramSocketWithCtxGetToken2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case DatagramSocketGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := datagramSocketWithCtxGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
 		return &out_, true, err_
 	case DatagramSocketGetAttributesOrdinal:
 		in_ := datagramSocketWithCtxGetAttributesRequest{}
@@ -18396,19 +18517,6 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxGetAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketSetAttrOrdinal:
-		in_ := datagramSocketWithCtxSetAttrRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
-		out_ := datagramSocketWithCtxSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case DatagramSocketUpdateAttributesOrdinal:
 		in_ := datagramSocketWithCtxUpdateAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -18422,14 +18530,16 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketNodeGetFlagsOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
-		out_ := datagramSocketWithCtxNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
+	case DatagramSocketSync2Ordinal:
+		result, err_ := s_.Impl.Sync2(args_.Ctx)
+		out_ := datagramSocketWithCtxSync2Response{}
+		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketNodeSetFlagsOrdinal:
-		in_ := datagramSocketWithCtxNodeSetFlagsRequest{}
+	case DatagramSocketIoToIo2PlaceholderOrdinal:
+		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
+		return nil, false, err_
+	case DatagramSocketCloneOrdinal:
+		in_ := datagramSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -18437,8 +18547,59 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
-		out_ := datagramSocketWithCtxNodeSetFlagsResponse{}
+		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
+		return nil, false, err_
+	case DatagramSocketCloseOrdinal:
+		s, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := datagramSocketWithCtxCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketDescribeOrdinal:
+		info, err_ := s_.Impl.Describe(args_.Ctx)
+		out_ := datagramSocketWithCtxDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case DatagramSocketSyncOrdinal:
+		s, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := datagramSocketWithCtxSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
+		out_ := datagramSocketWithCtxGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case DatagramSocketSetAttrOrdinal:
+		in_ := datagramSocketWithCtxSetAttrRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
+		out_ := datagramSocketWithCtxSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case DatagramSocketGetFlagsOrdinal:
+		s, flags, err_ := s_.Impl.GetFlags(args_.Ctx)
+		out_ := datagramSocketWithCtxGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case DatagramSocketSetFlagsOrdinal:
+		in_ := datagramSocketWithCtxSetFlagsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetFlags(args_.Ctx, in_.Flags)
+		out_ := datagramSocketWithCtxSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case DatagramSocketQueryFilesystemOrdinal:
@@ -19068,6 +19229,12 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 
 type DatagramSocketEventProxy _bindings.ChannelProxy
 
+func (p *DatagramSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
+	event_ := &datagramSocketWithCtxOnConnectionInfoResponse{
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketOnConnectionInfoOrdinal, event_)
+}
 func (p *DatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 	event_ := &datagramSocketWithCtxOnOpenResponse{
 		S:    s,
@@ -19075,31 +19242,26 @@ func (p *DatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) err
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketOnOpenOrdinal, event_)
 }
-func (p *DatagramSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
-	event_ := &datagramSocketWithCtxOnConnectionInfoResponse{
-		Info: info,
-	}
-	return ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketOnConnectionInfoOrdinal, event_)
-}
 
 const (
+	StreamSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
+	StreamSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
+	StreamSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
+	StreamSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
+	StreamSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
+	StreamSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
+	StreamSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
+	StreamSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
 	StreamSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	StreamSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	StreamSocketReopenOrdinal                     uint64 = 0x6a849ef281d2baa1
 	StreamSocketCloseOrdinal                      uint64 = 0x5309c5bd1c33dc44
-	StreamSocketClose2Ordinal                     uint64 = 0x5ac5d459ad7f657e
 	StreamSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
-	StreamSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	StreamSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
-	StreamSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
 	StreamSocketSyncOrdinal                       uint64 = 0x189d88326c18b519
-	StreamSocketSync2Ordinal                      uint64 = 0x2c5c27ca0ab5dc49
 	StreamSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
-	StreamSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	StreamSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
-	StreamSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
-	StreamSocketNodeGetFlagsOrdinal               uint64 = 0x5b88fffb8eda3aa1
-	StreamSocketNodeSetFlagsOrdinal               uint64 = 0x5295b76c71fde733
+	StreamSocketGetFlagsOrdinal                   uint64 = 0x5b88fffb8eda3aa1
+	StreamSocketSetFlagsOrdinal                   uint64 = 0x5295b76c71fde733
 	StreamSocketQueryFilesystemOrdinal            uint64 = 0x6f344a1c6b0a0610
 	StreamSocketSetReuseAddressOrdinal            uint64 = 0x1fd74ee8b9a4a876
 	StreamSocketGetReuseAddressOrdinal            uint64 = 0x67b7206b8d1bc0a5
@@ -19199,6 +19361,143 @@ const (
 
 type StreamSocketWithCtxInterface _bindings.ChannelProxy
 
+// Creates another connection to the same node.
+//
+// + `options` options applicable to both `Open` and `Reopen`,
+//   including negotiating protocol and restricting rights.
+//   See [`ConnectionOptions`].
+// + `object_request` is the server end of a channel created for the new
+//   connection. The caller may proceed to send messages on the
+//   corresponding client end right away.
+//
+// For files, the cloned connection and the original connection have
+// independent seek offsets.
+func (p *StreamSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
+	req_ := &streamSocketWithCtxReopenRequest{
+		Options:       options,
+		ObjectRequest: objectRequest,
+	}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(StreamSocketReopenOrdinal, req_)
+	return err_
+}
+
+// Terminates the connection to the node.
+//
+// After calling `Close`, the client must not send any other requests.
+// The result of `Close` arrives as an epitaph, where the channel is closed
+// by the server upon processing this operation.
+//
+// Closing the client end of the channel should be semantically equivalent
+// to calling `Close` without monitoring the status epitaph.
+//
+// This method does not require any rights.
+func (p *StreamSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &streamSocketWithCtxClose2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketClose2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Returns extra connection information and auxiliary handles.
+//
+// + `query` specifies the fields in `ConnectionInfo` that the caller is
+//   interested in.
+// - `info` see [`ConnectionInfo`] for details on the fields.
+//
+// When all known bits in `query` are set, the return value matches
+// the one from [`OnConnectionInfo`], as if the caller requested that event
+// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+//
+// If the `Describe` operation fails, the connection is closed with the
+// associated error.
+//
+// This method does not require any rights.
+func (p *StreamSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
+	req_ := &streamSocketWithCtxDescribe2Request{
+		Query: query,
+	}
+	resp_ := &streamSocketWithCtxDescribe2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketDescribe2Ordinal, req_, resp_)
+	return resp_.Info, err_
+}
+
+// An event produced eagerly by the server if requested by
+// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+// first message from the server, and is sent exactly once.
+//
+// - `info` See [`ConnectionInfo`] for details on the fields.
+//   All members should be present.
+//
+// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+// always manifested as an epitaph.
+func (p *StreamSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
+	resp_ := &streamSocketWithCtxOnConnectionInfoResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(StreamSocketOnConnectionInfoOrdinal, resp_)
+	return resp_.Info, err_
+}
+
+// Acquires a token which can be used to identify this connection at
+// a later point in time.
+//
+// This method does not require any rights. Note that the token identifies
+// the connection, hence carries the rights information on this connection.
+func (p *StreamSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &streamSocketWithCtxGetToken2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetToken2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Acquires information about the node.
+//
+// The attributes of a node should be stable, independent of the
+// specific protocol used to access it.
+//
+// + `query` a bit-mask specifying which attributes to fetch. The server
+//   should not return more than necessary.
+// - `attributes` the returned attributes.
+//
+// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+func (p *StreamSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
+	req_ := &streamSocketWithCtxGetAttributesRequest{
+		Query: query,
+	}
+	resp_ := &streamSocketWithCtxGetAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Updates information about the node.
+//
+// + `attributes` the presence of a table field in `attributes` indicates
+// the intent to update the corresponding attribute.
+//
+// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+func (p *StreamSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
+	req_ := &streamSocketWithCtxUpdateAttributesRequest{
+		Attributes: attributes,
+	}
+	resp_ := &streamSocketWithCtxUpdateAttributesResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketUpdateAttributesOrdinal, req_, resp_)
+	return resp_.Result, err_
+}
+
+// Synchronizes updates to the node to the underlying media, if it exists.
+//
+// This method will return when the filesystem server has flushed the
+// relevant updates to the underlying media, but does not guarantee the
+// underlying media has persisted the information, nor that any information
+// is committed to hardware. Clients may use `Sync` to ensure ordering
+// between operations.
+//
+// This method does not require any rights.
+func (p *StreamSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
+	var req_ _bindings.Message
+	resp_ := &streamSocketWithCtxSync2Response{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSync2Ordinal, req_, resp_)
+	return resp_.Result, err_
+}
+
 // This message should never be sent or received.
 //
 // This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -19239,26 +19538,6 @@ func (p *StreamSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint3
 	return err_
 }
 
-// Creates another connection to the same node.
-//
-// + `options` options applicable to both `Open` and `Reopen`,
-//   including negotiating protocol and restricting rights.
-//   See [`fuchsia.io2/ConnectionOptions`].
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
-//
-// For files, the cloned connection and the original connection have
-// independent seek offsets.
-func (p *StreamSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
-	req_ := &streamSocketWithCtxReopenRequest{
-		Options:       options,
-		ObjectRequest: objectRequest,
-	}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(StreamSocketReopenOrdinal, req_)
-	return err_
-}
-
 // Terminates connection with object.
 //
 // This method does not require any rights.
@@ -19269,16 +19548,6 @@ func (p *StreamSocketWithCtxInterface) Close(ctx_ _bindings.Context) (int32, err
 	return resp_.S, err_
 }
 
-// Terminates connection with object.
-//
-// This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxClose2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketClose2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Returns extra information about the type of the object.
 // If the `Describe` operation fails, the connection is closed.
 //
@@ -19287,29 +19556,6 @@ func (p *StreamSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsia
 	var req_ _bindings.Message
 	resp_ := &streamSocketWithCtxDescribeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketDescribeOrdinal, req_, resp_)
-	return resp_.Info, err_
-}
-
-// Returns extra connection information and auxiliary handles.
-//
-// + `query` specifies the fields in `ConnectionInfo` that the caller is
-//   interested in.
-// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//
-// When all known bits in `query` are set, the return value matches
-// the one from [`OnConnectionInfo`], as if the caller requested that event
-// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-//
-// If the `Describe` operation fails, the connection is closed with the
-// associated error.
-//
-// This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	req_ := &streamSocketWithCtxDescribe2Request{
-		Query: query,
-	}
-	resp_ := &streamSocketWithCtxDescribe2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketDescribe2Ordinal, req_, resp_)
 	return resp_.Info, err_
 }
 
@@ -19324,21 +19570,6 @@ func (p *StreamSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int
 	return resp_.S, resp_.Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-// first message from the server, and is sent exactly once.
-//
-// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-//   All members should be present.
-//
-// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-// always manifested as an epitaph.
-func (p *StreamSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Context) (fuchsiaio.ConnectionInfo, error) {
-	resp_ := &streamSocketWithCtxOnConnectionInfoResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(StreamSocketOnConnectionInfoOrdinal, resp_)
-	return resp_.Info, err_
-}
-
 // Synchronizes updates to the node to the underlying media, if it exists.
 //
 // This method does not require any rights.
@@ -19349,22 +19580,6 @@ func (p *StreamSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (int32, erro
 	return resp_.S, err_
 }
 
-// Synchronizes updates to the node to the underlying media, if it exists.
-//
-// This method will return when the filesystem server has flushed the
-// relevant updates to the underlying media, but does not guarantee the
-// underlying media has persisted the information, nor that any information
-// is committed to hardware. Clients may use `Sync` to ensure ordering
-// between operations.
-//
-// This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxSync2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSync2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // This method does not require any rights.
@@ -19373,25 +19588,6 @@ func (p *StreamSocketWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, f
 	resp_ := &streamSocketWithCtxGetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetAttrOrdinal, req_, resp_)
 	return resp_.S, resp_.Attributes, err_
-}
-
-// Acquires information about the node.
-//
-// The attributes of a node should be stable, independent of the
-// specific protocol used to access it.
-//
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
-//
-// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-func (p *StreamSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
-	req_ := &streamSocketWithCtxGetAttributesRequest{
-		Query: query,
-	}
-	resp_ := &streamSocketWithCtxGetAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
 }
 
 // Updates information about the node.
@@ -19409,30 +19605,15 @@ func (p *StreamSocketWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uin
 	return resp_.S, err_
 }
 
-// Updates information about the node.
-//
-// + `attributes` the presence of a table field in `attributes` indicates
-// the intent to update the corresponding attribute.
-//
-// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-func (p *StreamSocketWithCtxInterface) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
-	req_ := &streamSocketWithCtxUpdateAttributesRequest{
-		Attributes: attributes,
-	}
-	resp_ := &streamSocketWithCtxUpdateAttributesResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketUpdateAttributesOrdinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires the `Directory.Open` rights and flags used to access this file.
 //
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *StreamSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *StreamSocketWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
 	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxNodeGetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketNodeGetFlagsOrdinal, req_, resp_)
+	resp_ := &streamSocketWithCtxGetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetFlagsOrdinal, req_, resp_)
 	return resp_.S, resp_.Flags, err_
 }
 
@@ -19443,12 +19624,12 @@ func (p *StreamSocketWithCtxInterface) NodeGetFlags(ctx_ _bindings.Context) (int
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *StreamSocketWithCtxInterface) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
-	req_ := &streamSocketWithCtxNodeSetFlagsRequest{
+func (p *StreamSocketWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+	req_ := &streamSocketWithCtxSetFlagsRequest{
 		Flags: flags,
 	}
-	resp_ := &streamSocketWithCtxNodeSetFlagsResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketNodeSetFlagsOrdinal, req_, resp_)
+	resp_ := &streamSocketWithCtxSetFlagsResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSetFlagsOrdinal, req_, resp_)
 	return resp_.S, err_
 }
 
@@ -20328,6 +20509,87 @@ func (p *StreamSocketWithCtxInterface) GetTcpUserTimeout(ctx_ _bindings.Context)
 // We plan to change this protocol substantially and clients that couple
 // directly to this protocol will make those changes more difficult.
 type StreamSocketWithCtx interface {
+	// Creates another connection to the same node.
+	//
+	// + `options` options applicable to both `Open` and `Reopen`,
+	//   including negotiating protocol and restricting rights.
+	//   See [`ConnectionOptions`].
+	// + `object_request` is the server end of a channel created for the new
+	//   connection. The caller may proceed to send messages on the
+	//   corresponding client end right away.
+	//
+	// For files, the cloned connection and the original connection have
+	// independent seek offsets.
+	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
+	// Terminates the connection to the node.
+	//
+	// After calling `Close`, the client must not send any other requests.
+	// The result of `Close` arrives as an epitaph, where the channel is closed
+	// by the server upon processing this operation.
+	//
+	// Closing the client end of the channel should be semantically equivalent
+	// to calling `Close` without monitoring the status epitaph.
+	//
+	// This method does not require any rights.
+	Close2(ctx_ _bindings.Context) (fuchsiaio.Node2Close2Result, error)
+	// Returns extra connection information and auxiliary handles.
+	//
+	// + `query` specifies the fields in `ConnectionInfo` that the caller is
+	//   interested in.
+	// - `info` see [`ConnectionInfo`] for details on the fields.
+	//
+	// When all known bits in `query` are set, the return value matches
+	// the one from [`OnConnectionInfo`], as if the caller requested that event
+	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
+	//
+	// If the `Describe` operation fails, the connection is closed with the
+	// associated error.
+	//
+	// This method does not require any rights.
+	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
+	// An event produced eagerly by the server if requested by
+	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
+	// first message from the server, and is sent exactly once.
+	//
+	// - `info` See [`ConnectionInfo`] for details on the fields.
+	//   All members should be present.
+	//
+	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
+	// always manifested as an epitaph.
+	// Acquires a token which can be used to identify this connection at
+	// a later point in time.
+	//
+	// This method does not require any rights. Note that the token identifies
+	// the connection, hence carries the rights information on this connection.
+	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
+	// Acquires information about the node.
+	//
+	// The attributes of a node should be stable, independent of the
+	// specific protocol used to access it.
+	//
+	// + `query` a bit-mask specifying which attributes to fetch. The server
+	//   should not return more than necessary.
+	// - `attributes` the returned attributes.
+	//
+	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
+	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error)
+	// Updates information about the node.
+	//
+	// + `attributes` the presence of a table field in `attributes` indicates
+	// the intent to update the corresponding attribute.
+	//
+	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
+	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error)
+	// Synchronizes updates to the node to the underlying media, if it exists.
+	//
+	// This method will return when the filesystem server has flushed the
+	// relevant updates to the underlying media, but does not guarantee the
+	// underlying media has persisted the information, nor that any information
+	// is committed to hardware. Clients may use `Sync` to ensure ordering
+	// between operations.
+	//
+	// This method does not require any rights.
+	Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error)
 	// This message should never be sent or received.
 	//
 	// This declaration exists to let keep the Rust bindings compiling as we add and remove
@@ -20355,108 +20617,40 @@ type StreamSocketWithCtx interface {
 	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
 	// `CLONE_FLAG_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags uint32, object fuchsiaio.NodeWithCtxInterfaceRequest) error
-	// Creates another connection to the same node.
-	//
-	// + `options` options applicable to both `Open` and `Reopen`,
-	//   including negotiating protocol and restricting rights.
-	//   See [`fuchsia.io2/ConnectionOptions`].
-	// + `object_request` is the server end of a channel created for the new
-	//   connection. The caller may proceed to send messages on the
-	//   corresponding client end right away.
-	//
-	// For files, the cloned connection and the original connection have
-	// independent seek offsets.
-	Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (int32, error)
-	// Terminates connection with object.
-	//
-	// This method does not require any rights.
-	Close2(ctx_ _bindings.Context) (fuchsiaio.NodeClose2Result, error)
 	// Returns extra information about the type of the object.
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
-	// Returns extra connection information and auxiliary handles.
-	//
-	// + `query` specifies the fields in `ConnectionInfo` that the caller is
-	//   interested in.
-	// - `info` see [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//
-	// When all known bits in `query` are set, the return value matches
-	// the one from [`OnConnectionInfo`], as if the caller requested that event
-	// using [`ConnectionFlags.GET_CONNECTION_INFO`].
-	//
-	// If the `Describe` operation fails, the connection is closed with the
-	// associated error.
-	//
-	// This method does not require any rights.
-	Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error)
 	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// An event produced eagerly by the server if requested by
-	// [`ConnectionFlags.GET_CONNECTION_INFO`]. This event will be the
-	// first message from the server, and is sent exactly once.
-	//
-	// - `info` See [`fuchsia.io2/ConnectionInfo`] for details on the fields.
-	//   All members should be present.
-	//
-	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
-	// always manifested as an epitaph.
 	// Synchronizes updates to the node to the underlying media, if it exists.
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (int32, error)
-	// Synchronizes updates to the node to the underlying media, if it exists.
-	//
-	// This method will return when the filesystem server has flushed the
-	// relevant updates to the underlying media, but does not guarantee the
-	// underlying media has persisted the information, nor that any information
-	// is committed to hardware. Clients may use `Sync` to ensure ordering
-	// between operations.
-	//
-	// This method does not require any rights.
-	Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error)
 	// Acquires information about the node.
 	//
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, fuchsiaio.NodeAttributes, error)
-	// Acquires information about the node.
-	//
-	// The attributes of a node should be stable, independent of the
-	// specific protocol used to access it.
-	//
-	// + `query` a bit-mask specifying which attributes to fetch. The server
-	//   should not return more than necessary.
-	// - `attributes` the returned attributes.
-	//
-	// This method requires the [`Rights.GET_ATTRIBUTES`] right.
-	GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error)
 	// Updates information about the node.
 	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
 	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	SetAttr(ctx_ _bindings.Context, flags uint32, attributes fuchsiaio.NodeAttributes) (int32, error)
-	// Updates information about the node.
-	//
-	// + `attributes` the presence of a table field in `attributes` indicates
-	// the intent to update the corresponding attribute.
-	//
-	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
-	UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
 	// - `OPEN_FLAG_APPEND`
@@ -20464,7 +20658,7 @@ type StreamSocketWithCtx interface {
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *fuchsiaio.FilesystemInfo, error)
 	// Set `SOL_SOCKET` -> `SO_REUSEADDR`.
@@ -20661,28 +20855,25 @@ type StreamSocketWithCtx interface {
 
 type StreamSocketWithCtxTransitionalBase struct{}
 
-func (_ *StreamSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	panic("Not Implemented")
-}
 func (_ *StreamSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
 func (_ *StreamSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
 	panic("Not Implemented")
 }
-func (_ *StreamSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.NodeSync2Result, error) {
+func (_ *StreamSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *StreamSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.NodeGetAttributesResult, error) {
+func (_ *StreamSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *StreamSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.NodeUpdateAttributesResult, error) {
+func (_ *StreamSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
 	panic("Not Implemented")
 }
-func (_ *StreamSocketWithCtxTransitionalBase) NodeGetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (_ *StreamSocketWithCtxTransitionalBase) Sync2(ctx_ _bindings.Context) (fuchsiaio.Node2Sync2Result, error) {
 	panic("Not Implemented")
 }
-func (_ *StreamSocketWithCtxTransitionalBase) NodeSetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (_ *StreamSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -20699,20 +20890,6 @@ type StreamSocketWithCtxStub struct {
 
 func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case StreamSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
-	case StreamSocketCloneOrdinal:
-		in_ := streamSocketWithCtxCloneRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
-		return nil, false, err_
 	case StreamSocketReopenOrdinal:
 		in_ := streamSocketWithCtxReopenRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -20724,20 +20901,10 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		}
 		err_ := s_.Impl.Reopen(args_.Ctx, in_.Options, in_.ObjectRequest)
 		return nil, false, err_
-	case StreamSocketCloseOrdinal:
-		s, err_ := s_.Impl.Close(args_.Ctx)
-		out_ := streamSocketWithCtxCloseResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case StreamSocketClose2Ordinal:
 		result, err_ := s_.Impl.Close2(args_.Ctx)
 		out_ := streamSocketWithCtxClose2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := streamSocketWithCtxDescribeResponse{}
-		out_.Info = info
 		return &out_, true, err_
 	case StreamSocketDescribe2Ordinal:
 		in_ := streamSocketWithCtxDescribe2Request{}
@@ -20752,21 +20919,10 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case StreamSocketSyncOrdinal:
-		s, err_ := s_.Impl.Sync(args_.Ctx)
-		out_ := streamSocketWithCtxSyncResponse{}
-		out_.S = s
-		return &out_, true, err_
-	case StreamSocketSync2Ordinal:
-		result, err_ := s_.Impl.Sync2(args_.Ctx)
-		out_ := streamSocketWithCtxSync2Response{}
+	case StreamSocketGetToken2Ordinal:
+		result, err_ := s_.Impl.GetToken2(args_.Ctx)
+		out_ := streamSocketWithCtxGetToken2Response{}
 		out_.Result = result
-		return &out_, true, err_
-	case StreamSocketGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := streamSocketWithCtxGetAttrResponse{}
-		out_.S = s
-		out_.Attributes = attributes
 		return &out_, true, err_
 	case StreamSocketGetAttributesOrdinal:
 		in_ := streamSocketWithCtxGetAttributesRequest{}
@@ -20781,19 +20937,6 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxGetAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case StreamSocketSetAttrOrdinal:
-		in_ := streamSocketWithCtxSetAttrRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
-			return nil, false, err_
-		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
-		out_ := streamSocketWithCtxSetAttrResponse{}
-		out_.S = s
-		return &out_, true, err_
 	case StreamSocketUpdateAttributesOrdinal:
 		in_ := streamSocketWithCtxUpdateAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -20807,14 +20950,16 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxUpdateAttributesResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case StreamSocketNodeGetFlagsOrdinal:
-		s, flags, err_ := s_.Impl.NodeGetFlags(args_.Ctx)
-		out_ := streamSocketWithCtxNodeGetFlagsResponse{}
-		out_.S = s
-		out_.Flags = flags
+	case StreamSocketSync2Ordinal:
+		result, err_ := s_.Impl.Sync2(args_.Ctx)
+		out_ := streamSocketWithCtxSync2Response{}
+		out_.Result = result
 		return &out_, true, err_
-	case StreamSocketNodeSetFlagsOrdinal:
-		in_ := streamSocketWithCtxNodeSetFlagsRequest{}
+	case StreamSocketIoToIo2PlaceholderOrdinal:
+		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
+		return nil, false, err_
+	case StreamSocketCloneOrdinal:
+		in_ := streamSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -20822,8 +20967,59 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.NodeSetFlags(args_.Ctx, in_.Flags)
-		out_ := streamSocketWithCtxNodeSetFlagsResponse{}
+		err_ := s_.Impl.Clone(args_.Ctx, in_.Flags, in_.Object)
+		return nil, false, err_
+	case StreamSocketCloseOrdinal:
+		s, err_ := s_.Impl.Close(args_.Ctx)
+		out_ := streamSocketWithCtxCloseResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketDescribeOrdinal:
+		info, err_ := s_.Impl.Describe(args_.Ctx)
+		out_ := streamSocketWithCtxDescribeResponse{}
+		out_.Info = info
+		return &out_, true, err_
+	case StreamSocketSyncOrdinal:
+		s, err_ := s_.Impl.Sync(args_.Ctx)
+		out_ := streamSocketWithCtxSyncResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
+		out_ := streamSocketWithCtxGetAttrResponse{}
+		out_.S = s
+		out_.Attributes = attributes
+		return &out_, true, err_
+	case StreamSocketSetAttrOrdinal:
+		in_ := streamSocketWithCtxSetAttrRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetAttr(args_.Ctx, in_.Flags, in_.Attributes)
+		out_ := streamSocketWithCtxSetAttrResponse{}
+		out_.S = s
+		return &out_, true, err_
+	case StreamSocketGetFlagsOrdinal:
+		s, flags, err_ := s_.Impl.GetFlags(args_.Ctx)
+		out_ := streamSocketWithCtxGetFlagsResponse{}
+		out_.S = s
+		out_.Flags = flags
+		return &out_, true, err_
+	case StreamSocketSetFlagsOrdinal:
+		in_ := streamSocketWithCtxSetFlagsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+			return nil, false, err_
+		}
+		s, err_ := s_.Impl.SetFlags(args_.Ctx, in_.Flags)
+		out_ := streamSocketWithCtxSetFlagsResponse{}
 		out_.S = s
 		return &out_, true, err_
 	case StreamSocketQueryFilesystemOrdinal:
@@ -21692,18 +21888,18 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 
 type StreamSocketEventProxy _bindings.ChannelProxy
 
+func (p *StreamSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
+	event_ := &streamSocketWithCtxOnConnectionInfoResponse{
+		Info: info,
+	}
+	return ((*_bindings.ChannelProxy)(p)).Send(StreamSocketOnConnectionInfoOrdinal, event_)
+}
 func (p *StreamSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
 	event_ := &streamSocketWithCtxOnOpenResponse{
 		S:    s,
 		Info: info,
 	}
 	return ((*_bindings.ChannelProxy)(p)).Send(StreamSocketOnOpenOrdinal, event_)
-}
-func (p *StreamSocketEventProxy) OnConnectionInfo(info fuchsiaio.ConnectionInfo) error {
-	event_ := &streamSocketWithCtxOnConnectionInfoResponse{
-		Info: info,
-	}
-	return ((*_bindings.ChannelProxy)(p)).Send(StreamSocketOnConnectionInfoOrdinal, event_)
 }
 
 const (
