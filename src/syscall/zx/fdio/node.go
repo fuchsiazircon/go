@@ -149,15 +149,38 @@ func (n *Node) Clone() (FDIO, error) {
 
 // Close closes the node.
 func (n *Node) Close() error {
-	status, err := n.NodeWithCtxInterface.Close(context.Background())
+	fidlErr := func() error {
+		result, err := n.NodeWithCtxInterface.Close(context.Background())
+		if err != nil {
+			return err
+		}
+		switch result.Which() {
+		case io.Node2CloseResultResponse:
+			return nil
+		case io.Node2CloseResultErr:
+			return &zx.Error{Status: zx.Status(result.Err), Text: "io.node.Close"}
+		default:
+			panic("unknown variant", result)
+		}
+	}()
 	channelErr := ((*fidl.ChannelProxy)(n.NodeWithCtxInterface)).Close()
-	return newMultiError(zxStatusToError(status, err, "io.node.Close"), "fidlErr", channelErr, "channelErr")
+	return newMultiError(fidlErr, "fidlErr", channelErr, "channelErr")
 }
 
 // Sync performs a sync operation on a Node.
 func (n *Node) Sync() error {
-	status, err := n.NodeWithCtxInterface.Sync(context.Background())
-	return zxStatusToError(status, err, "io.node.Sync")
+	result, err := n.NodeWithCtxInterface.Sync(context.Background())
+	if err != nil {
+		return err
+	}
+	switch result.Which() {
+	case io.Node2SyncResultResponse:
+		return nil
+	case io.Node2SyncResultErr:
+		return &zx.Error{Status: zx.Status(result.Err), Text: "io.node.Sync"}
+	default:
+		panic("unknown variant", result)
+	}
 }
 
 // GetAttr returns the attributes for the Node.
