@@ -10,14 +10,14 @@
 package zxsocket
 
 import (
-	"io"
+	stdio "io"
 	"strconv"
 	"strings"
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/fdio"
 	"syscall/zx/internal/context"
-	fidlIo "syscall/zx/io"
+	"syscall/zx/io"
 	"syscall/zx/net"
 	"syscall/zx/posix/socket"
 	"syscall/zx/zxwait"
@@ -56,14 +56,14 @@ func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
 		return nil, err
 	}
 	switch w := info.Which(); w {
-	case fidlIo.NodeInfoService, fidlIo.NodeInfoFile, fidlIo.NodeInfoDirectory, fidlIo.NodeInfoPipe, fidlIo.NodeInfoVmofile, fidlIo.NodeInfoDevice, fidlIo.NodeInfoTty:
+	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoPipe, io.NodeInfoVmofile, io.NodeInfoDevice, io.NodeInfoTty:
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
-	case fidlIo.NodeInfoDatagramSocket:
+	case io.NodeInfoDatagramSocket:
 		return &DatagramSocket{
 			client: socket.DatagramSocketWithCtxInterface{Channel: base.Channel},
 			event:  info.DatagramSocket.Event,
 		}, nil
-	case fidlIo.NodeInfoStreamSocket:
+	case io.NodeInfoStreamSocket:
 		return &StreamSocket{
 			client: socket.StreamSocketWithCtxInterface{Channel: base.Channel},
 			socket: info.StreamSocket.Socket,
@@ -79,11 +79,11 @@ func (*stub) Sync() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Sync"}
 }
 
-func (*stub) GetAttr() (fidlIo.NodeAttributes, error) {
-	return fidlIo.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetAttr"}
+func (*stub) GetAttr() (io.NodeAttributes, error) {
+	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetAttr"}
 }
 
-func (*stub) SetAttr(uint32, fidlIo.NodeAttributes) error {
+func (*stub) SetAttr(uint32, io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.SetAttr"}
 }
 
@@ -128,7 +128,7 @@ func (*stub) Rewind() error {
 }
 
 func clone(client socket.BaseSocketWithCtx) (Socket, error) {
-	req, obj, err := fidlIo.NewNodeWithCtxInterfaceRequest()
+	req, obj, err := io.NewNodeWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
@@ -258,14 +258,18 @@ func (err *closeError) Error() string {
 func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *zx.Handle) error {
 	var err closeError
 	err.fidl = func() error {
-		status, err := client.Close(context.Background())
+		result, err := client.Close(context.Background())
 		if err != nil {
 			return err
 		}
-		if status := zx.Status(status); status != zx.ErrOk {
-			return &zx.Error{Status: status, Text: "zxsocket.Socket.Close"}
+		switch result.Which() {
+		case io.Node2CloseResultErr:
+			return &zx.Error{Status: zx.Status(result.Err), Text: "zxsocket.Socket.Close"}
+		case io.Node2CloseResultResponse:
+			return nil
+		default:
+			panic("unknown variant")
 		}
-		return nil
 	}()
 	_, err.channel.wait = zxwait.WaitContext(context.Background(), *channel.Handle(), zx.SignalChannelPeerClosed)
 	err.channel.close = channel.Close()
@@ -548,14 +552,14 @@ func (s *StreamSocket) Read(data []byte) (int, error) {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
 				case zx.ErrPeerClosed:
-					return 0, io.EOF
+					return 0, stdio.EOF
 				case zx.ErrShouldWait:
 					obs, err := s.Wait(context.Background(), zx.SignalSocketReadable|zx.SignalSocketPeerClosed)
 					if err != nil {
 						if err, ok := err.(*zx.Error); ok {
 							switch err.Status {
 							case zx.ErrBadHandle, zx.ErrCanceled:
-								return 0, io.EOF
+								return 0, stdio.EOF
 							}
 						}
 						return 0, err
@@ -564,7 +568,7 @@ func (s *StreamSocket) Read(data []byte) (int, error) {
 					case obs&zx.SignalSocketReadable != 0:
 						continue
 					case obs&zx.SignalSocketPeerClosed != 0:
-						return 0, io.EOF
+						return 0, stdio.EOF
 					}
 				}
 			}
