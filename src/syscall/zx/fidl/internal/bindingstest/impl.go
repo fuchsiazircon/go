@@ -111,6 +111,12 @@ type SimpleTable struct {
 	YPresent      bool
 }
 
+var _mSimpleTable = _bindings.CreateLazyMarshaler(SimpleTable{})
+
+func (msg *SimpleTable) Marshaler() _bindings.Marshaler {
+	return _mSimpleTable
+}
+
 func (u *SimpleTable) SetX(x int64) {
 	u.X = x
 	u.XPresent = true
@@ -178,12 +184,10 @@ const (
 type Test1WithCtxInterface _bindings.ChannelProxy
 
 func (p *Test1WithCtxInterface) Echo(ctx_ _bindings.Context, in *string) (*string, error) {
-	req_ := &test1WithCtxEchoRequest{
-		In: in,
-	}
+	req_ := &test1WithCtxEchoRequest{In: in}
 	resp_ := &test1WithCtxEchoResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
-	return resp_.Out, err_
+	return (*resp_).Out, err_
 }
 
 func (p *Test1WithCtxInterface) NoResponse(ctx_ _bindings.Context) error {
@@ -202,16 +206,14 @@ func (p *Test1WithCtxInterface) EmptyResponse(ctx_ _bindings.Context) error {
 func (p *Test1WithCtxInterface) ExpectSurprise(ctx_ _bindings.Context) (string, error) {
 	resp_ := &test1WithCtxSurpriseResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_)
-	return resp_.Foo, err_
+	return (*resp_).Foo, err_
 }
 
 func (p *Test1WithCtxInterface) EchoHandleRights(ctx_ _bindings.Context, h _zx.Port) (uint32, error) {
-	req_ := &test1WithCtxEchoHandleRightsRequest{
-		H: h,
-	}
+	req_ := &test1WithCtxEchoHandleRightsRequest{H: h}
 	resp_ := &test1WithCtxEchoHandleRightsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoHandleRightsOrdinal, req_, resp_)
-	return resp_.Rights, err_
+	return (*resp_).Rights, err_
 }
 
 type Test1WithCtx interface {
@@ -237,18 +239,17 @@ type Test1WithCtxStub struct {
 func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case Test1EchoOrdinal:
-		in_ := test1WithCtxEchoRequest{}
+		in_ := &test1WithCtxEchoRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		out, err_ := s_.Impl.Echo(args_.Ctx, in_.In)
-		out_ := test1WithCtxEchoResponse{}
-		out_.Out = out
-		return &out_, true, err_
+		out, err_ := s_.Impl.Echo(args_.Ctx, (*in_).In)
+		out_ := &test1WithCtxEchoResponse{Out: out}
+		return out_, true, err_
 	case Test1NoResponseOrdinal:
 		err_ := s_.Impl.NoResponse(args_.Ctx)
 		return nil, false, err_
@@ -256,18 +257,17 @@ func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		err_ := s_.Impl.EmptyResponse(args_.Ctx)
 		return nil, true, err_
 	case Test1EchoHandleRightsOrdinal:
-		in_ := test1WithCtxEchoHandleRightsRequest{}
+		in_ := &test1WithCtxEchoHandleRightsRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		rights, err_ := s_.Impl.EchoHandleRights(args_.Ctx, in_.H)
-		out_ := test1WithCtxEchoHandleRightsResponse{}
-		out_.Rights = rights
-		return &out_, true, err_
+		rights, err_ := s_.Impl.EchoHandleRights(args_.Ctx, (*in_).H)
+		out_ := &test1WithCtxEchoHandleRightsResponse{Rights: rights}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -275,9 +275,7 @@ func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 type Test1EventProxy _bindings.ChannelProxy
 
 func (p *Test1EventProxy) Surprise(foo string) error {
-	event_ := &test1WithCtxSurpriseResponse{
-		Foo: foo,
-	}
+	event_ := &test1WithCtxSurpriseResponse{Foo: foo}
 	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
 }
 

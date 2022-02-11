@@ -99,8 +99,8 @@ func (*stub) Seek(int64, int) (int64, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Seek"}
 }
 
-func (*stub) Truncate(uint64) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Truncate"}
+func (*stub) Resize(uint64) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Resize"}
 }
 
 func (*stub) Open(string, uint32, uint32) (fdio.FDIO, error) {

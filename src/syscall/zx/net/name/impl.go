@@ -218,6 +218,12 @@ type DnsServerSource struct {
 	Dhcpv6 Dhcpv6DnsServerSource `fidl_ordinal:"4"`
 }
 
+var _mDnsServerSource = _bindings.CreateLazyMarshaler(DnsServerSource{})
+
+func (msg *DnsServerSource) Marshaler() _bindings.Marshaler {
+	return _mDnsServerSource
+}
+
 func (_m *DnsServerSource) reset() {
 	switch _m.I_dnsServerSourceTag {
 	case 1:
@@ -304,6 +310,12 @@ type LookupAdminSetDnsServersResult struct {
 	Err                                 int32                            `fidl_ordinal:"2"`
 }
 
+var _mLookupAdminSetDnsServersResult = _bindings.CreateLazyMarshaler(LookupAdminSetDnsServersResult{})
+
+func (msg *LookupAdminSetDnsServersResult) Marshaler() _bindings.Marshaler {
+	return _mLookupAdminSetDnsServersResult
+}
+
 func (_m *LookupAdminSetDnsServersResult) reset() {
 	switch _m.I_lookupAdminSetDnsServersResultTag {
 	case 1:
@@ -358,6 +370,12 @@ type LookupLookupIpResult struct {
 	I_lookupLookupIpResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	Response                  LookupLookupIpResponse `fidl_ordinal:"1"`
 	Err                       LookupError            `fidl_ordinal:"2"`
+}
+
+var _mLookupLookupIpResult = _bindings.CreateLazyMarshaler(LookupLookupIpResult{})
+
+func (msg *LookupLookupIpResult) Marshaler() _bindings.Marshaler {
+	return _mLookupLookupIpResult
 }
 
 func (_m *LookupLookupIpResult) reset() {
@@ -416,6 +434,12 @@ type LookupLookupHostnameResult struct {
 	Err                             LookupError                  `fidl_ordinal:"2"`
 }
 
+var _mLookupLookupHostnameResult = _bindings.CreateLazyMarshaler(LookupLookupHostnameResult{})
+
+func (msg *LookupLookupHostnameResult) Marshaler() _bindings.Marshaler {
+	return _mLookupLookupHostnameResult
+}
+
 func (_m *LookupLookupHostnameResult) reset() {
 	switch _m.I_lookupLookupHostnameResultTag {
 	case 1:
@@ -464,6 +488,12 @@ type StaticDnsServerSource struct {
 	I_unknownData interface{}
 }
 
+var _mStaticDnsServerSource = _bindings.CreateLazyMarshaler(StaticDnsServerSource{})
+
+func (msg *StaticDnsServerSource) Marshaler() _bindings.Marshaler {
+	return _mStaticDnsServerSource
+}
+
 func (u *StaticDnsServerSource) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
@@ -478,6 +508,12 @@ type DhcpDnsServerSource struct {
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+}
+
+var _mDhcpDnsServerSource = _bindings.CreateLazyMarshaler(DhcpDnsServerSource{})
+
+func (msg *DhcpDnsServerSource) Marshaler() _bindings.Marshaler {
+	return _mDhcpDnsServerSource
 }
 
 func (u *DhcpDnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -520,6 +556,12 @@ type NdpDnsServerSource struct {
 	SourceInterfacePresent bool
 }
 
+var _mNdpDnsServerSource = _bindings.CreateLazyMarshaler(NdpDnsServerSource{})
+
+func (msg *NdpDnsServerSource) Marshaler() _bindings.Marshaler {
+	return _mNdpDnsServerSource
+}
+
 func (u *NdpDnsServerSource) SetSourceInterface(sourceInterface uint64) {
 	u.SourceInterface = sourceInterface
 	u.SourceInterfacePresent = true
@@ -558,6 +600,12 @@ type Dhcpv6DnsServerSource struct {
 	// The interface index over which this server was discovered.
 	SourceInterface        uint64 `fidl_ordinal:"1"`
 	SourceInterfacePresent bool
+}
+
+var _mDhcpv6DnsServerSource = _bindings.CreateLazyMarshaler(Dhcpv6DnsServerSource{})
+
+func (msg *Dhcpv6DnsServerSource) Marshaler() _bindings.Marshaler {
+	return _mDhcpv6DnsServerSource
 }
 
 func (u *Dhcpv6DnsServerSource) SetSourceInterface(sourceInterface uint64) {
@@ -603,6 +651,12 @@ type DnsServer struct {
 	// [`fuchsia.net.name/DnsServerSource.static_source`].
 	Source        DnsServerSource `fidl_ordinal:"2"`
 	SourcePresent bool
+}
+
+var _mDnsServer = _bindings.CreateLazyMarshaler(DnsServer{})
+
+func (msg *DnsServer) Marshaler() _bindings.Marshaler {
+	return _mDnsServer
 }
 
 func (u *DnsServer) SetAddress(address fuchsianet.SocketAddress) {
@@ -683,6 +737,12 @@ type LookupIpOptions struct {
 	// If not set, interpreted as false.
 	SortAddresses        bool `fidl_ordinal:"3"`
 	SortAddressesPresent bool
+}
+
+var _mLookupIpOptions = _bindings.CreateLazyMarshaler(LookupIpOptions{})
+
+func (msg *LookupIpOptions) Marshaler() _bindings.Marshaler {
+	return _mLookupIpOptions
 }
 
 func (u *LookupIpOptions) SetIpv4Lookup(ipv4Lookup bool) {
@@ -776,6 +836,12 @@ type LookupResult struct {
 	AddressesPresent bool
 }
 
+var _mLookupResult = _bindings.CreateLazyMarshaler(LookupResult{})
+
+func (msg *LookupResult) Marshaler() _bindings.Marshaler {
+	return _mLookupResult
+}
+
 func (u *LookupResult) SetAddresses(addresses []fuchsianet.IpAddress) {
 	u.Addresses = addresses
 	u.AddressesPresent = true
@@ -824,12 +890,10 @@ type LookupAdminWithCtxInterface _bindings.ChannelProxy
 // * error Returns `ZX_ERR_INVALID_ARGS` if any of the provided addresses does not meet the
 // conditions above.
 func (p *LookupAdminWithCtxInterface) SetDnsServers(ctx_ _bindings.Context, servers []fuchsianet.SocketAddress) (LookupAdminSetDnsServersResult, error) {
-	req_ := &lookupAdminWithCtxSetDnsServersRequest{
-		Servers: servers,
-	}
+	req_ := &lookupAdminWithCtxSetDnsServersRequest{Servers: servers}
 	resp_ := &lookupAdminWithCtxSetDnsServersResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(LookupAdminSetDnsServersOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return (*resp_).Result, err_
 }
 
 // Gets the DNS servers currently in use to resolve name lookups.
@@ -838,7 +902,7 @@ func (p *LookupAdminWithCtxInterface) GetDnsServers(ctx_ _bindings.Context) ([]f
 	var req_ _bindings.Message
 	resp_ := &lookupAdminWithCtxGetDnsServersResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(LookupAdminGetDnsServersOrdinal, req_, resp_)
-	return resp_.Servers, err_
+	return (*resp_).Servers, err_
 }
 
 // Provides administration controls over name resolution settings.
@@ -883,23 +947,21 @@ type LookupAdminWithCtxStub struct {
 func (s_ *LookupAdminWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case LookupAdminSetDnsServersOrdinal:
-		in_ := lookupAdminWithCtxSetDnsServersRequest{}
+		in_ := &lookupAdminWithCtxSetDnsServersRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.SetDnsServers(args_.Ctx, in_.Servers)
-		out_ := lookupAdminWithCtxSetDnsServersResponse{}
-		out_.Result = result
-		return &out_, true, err_
+		result, err_ := s_.Impl.SetDnsServers(args_.Ctx, (*in_).Servers)
+		out_ := &lookupAdminWithCtxSetDnsServersResponse{Result: result}
+		return out_, true, err_
 	case LookupAdminGetDnsServersOrdinal:
 		servers, err_ := s_.Impl.GetDnsServers(args_.Ctx)
-		out_ := lookupAdminWithCtxGetDnsServersResponse{}
-		out_.Servers = servers
-		return &out_, true, err_
+		out_ := &lookupAdminWithCtxGetDnsServersResponse{Servers: servers}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -918,23 +980,18 @@ type LookupWithCtxInterface _bindings.ChannelProxy
 // If `hostname` is an Internationalized Domain Name, it must be encoded as
 // per RFC 3490.
 func (p *LookupWithCtxInterface) LookupIp(ctx_ _bindings.Context, hostname string, options LookupIpOptions) (LookupLookupIpResult, error) {
-	req_ := &lookupWithCtxLookupIpRequest{
-		Hostname: hostname,
-		Options:  options,
-	}
+	req_ := &lookupWithCtxLookupIpRequest{Hostname: hostname, Options: options}
 	resp_ := &lookupWithCtxLookupIpResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(LookupLookupIpOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return (*resp_).Result, err_
 }
 
 // Look up a hostname by IP address.
 func (p *LookupWithCtxInterface) LookupHostname(ctx_ _bindings.Context, addr fuchsianet.IpAddress) (LookupLookupHostnameResult, error) {
-	req_ := &lookupWithCtxLookupHostnameRequest{
-		Addr: addr,
-	}
+	req_ := &lookupWithCtxLookupHostnameRequest{Addr: addr}
 	resp_ := &lookupWithCtxLookupHostnameResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(LookupLookupHostnameOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return (*resp_).Result, err_
 }
 
 // Provides name and address resolution.
@@ -974,31 +1031,29 @@ type LookupWithCtxStub struct {
 func (s_ *LookupWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case LookupLookupIpOrdinal:
-		in_ := lookupWithCtxLookupIpRequest{}
+		in_ := &lookupWithCtxLookupIpRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.LookupIp(args_.Ctx, in_.Hostname, in_.Options)
-		out_ := lookupWithCtxLookupIpResponse{}
-		out_.Result = result
-		return &out_, true, err_
+		result, err_ := s_.Impl.LookupIp(args_.Ctx, (*in_).Hostname, (*in_).Options)
+		out_ := &lookupWithCtxLookupIpResponse{Result: result}
+		return out_, true, err_
 	case LookupLookupHostnameOrdinal:
-		in_ := lookupWithCtxLookupHostnameRequest{}
+		in_ := &lookupWithCtxLookupHostnameRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		result, err_ := s_.Impl.LookupHostname(args_.Ctx, in_.Addr)
-		out_ := lookupWithCtxLookupHostnameResponse{}
-		out_.Result = result
-		return &out_, true, err_
+		result, err_ := s_.Impl.LookupHostname(args_.Ctx, (*in_).Addr)
+		out_ := &lookupWithCtxLookupHostnameResponse{Result: result}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -1028,7 +1083,7 @@ func (p *DnsServerWatcherWithCtxInterface) WatchServers(ctx_ _bindings.Context) 
 	var req_ _bindings.Message
 	resp_ := &dnsServerWatcherWithCtxWatchServersResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DnsServerWatcherWatchServersOrdinal, req_, resp_)
-	return resp_.Servers, err_
+	return (*resp_).Servers, err_
 }
 
 // Provides a hanging get interface to watch for DNS servers configuration.
@@ -1066,9 +1121,8 @@ func (s_ *DnsServerWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_
 	switch args_.Ordinal {
 	case DnsServerWatcherWatchServersOrdinal:
 		servers, err_ := s_.Impl.WatchServers(args_.Ctx)
-		out_ := dnsServerWatcherWithCtxWatchServersResponse{}
-		out_.Servers = servers
-		return &out_, true, err_
+		out_ := &dnsServerWatcherWithCtxWatchServersResponse{Servers: servers}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }

@@ -676,7 +676,7 @@ func Ftruncate(fd int, length int64) (err error) {
 	fdsMu.Lock()
 	f := fds[fd-fdsOff]
 	fdsMu.Unlock()
-	return f.Truncate(uint64(length))
+	return f.Resize(uint64(length))
 }
 
 func Truncate(path string, length int64) (err error) {

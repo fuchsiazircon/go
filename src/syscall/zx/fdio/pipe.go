@@ -138,7 +138,7 @@ func (f *Pipe) Seek(offset int64, whence int) (int64, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) Truncate(length uint64) error {
+func (f *Pipe) Resize(length uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 

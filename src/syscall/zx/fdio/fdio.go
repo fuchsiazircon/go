@@ -26,7 +26,7 @@ type FDIO interface {
 	Write(data []byte) (int, error)
 	WriteAt(data []byte, off int64) (int, error)
 	Seek(offset int64, whence int) (int64, error)
-	Truncate(length uint64) error
+	Resize(length uint64) error
 
 	Open(path string, flags uint32, mode uint32) (FDIO, error)
 	Link(oldpath, newpath string) error

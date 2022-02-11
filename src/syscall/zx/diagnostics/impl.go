@@ -424,6 +424,12 @@ type BatchIteratorGetNextResult struct {
 	Err                             ReaderError                  `fidl_ordinal:"2"`
 }
 
+var _mBatchIteratorGetNextResult = _bindings.CreateLazyMarshaler(BatchIteratorGetNextResult{})
+
+func (msg *BatchIteratorGetNextResult) Marshaler() _bindings.Marshaler {
+	return _mBatchIteratorGetNextResult
+}
+
 func (_m *BatchIteratorGetNextResult) reset() {
 	switch _m.I_batchIteratorGetNextResultTag {
 	case 1:
@@ -490,6 +496,12 @@ type SelectorArgument struct {
 	//       string_pattern mode, giving significance to special characters.
 	// See https://fuchsia.dev/fuchsia-src/reference/diagnostics/selectors for more information
 	RawSelector string `fidl_bounds:"1024" fidl_ordinal:"2"`
+}
+
+var _mSelectorArgument = _bindings.CreateLazyMarshaler(SelectorArgument{})
+
+func (msg *SelectorArgument) Marshaler() _bindings.Marshaler {
+	return _mSelectorArgument
 }
 
 func (_m *SelectorArgument) reset() {
@@ -569,6 +581,12 @@ type FormattedContent struct {
 	Text fuchsiamem.Buffer `fidl_ordinal:"2"`
 }
 
+var _mFormattedContent = _bindings.CreateLazyMarshaler(FormattedContent{})
+
+func (msg *FormattedContent) Marshaler() _bindings.Marshaler {
+	return _mFormattedContent
+}
+
 func (_m *FormattedContent) reset() {
 	switch _m.I_formattedContentTag {
 	case 1:
@@ -643,6 +661,12 @@ type ClientSelectorConfiguration struct {
 	// select_all must be true if set, and specifies that the client wants to retrieve
 	// all data that their connection is able to expose.
 	SelectAll bool `fidl_ordinal:"2"`
+}
+
+var _mClientSelectorConfiguration = _bindings.CreateLazyMarshaler(ClientSelectorConfiguration{})
+
+func (msg *ClientSelectorConfiguration) Marshaler() _bindings.Marshaler {
+	return _mClientSelectorConfiguration
 }
 
 func (_m *ClientSelectorConfiguration) reset() {
@@ -739,6 +763,12 @@ type StringSelector struct {
 	ExactMatch string `fidl_bounds:"100" fidl_ordinal:"2"`
 }
 
+var _mStringSelector = _bindings.CreateLazyMarshaler(StringSelector{})
+
+func (msg *StringSelector) Marshaler() _bindings.Marshaler {
+	return _mStringSelector
+}
+
 func (_m *StringSelector) reset() {
 	switch _m.I_stringSelectorTag {
 	case 1:
@@ -816,6 +846,12 @@ type TreeSelector struct {
 	PropertySelector PropertySelector `fidl_ordinal:"2"`
 }
 
+var _mTreeSelector = _bindings.CreateLazyMarshaler(TreeSelector{})
+
+func (msg *TreeSelector) Marshaler() _bindings.Marshaler {
+	return _mTreeSelector
+}
+
 func (_m *TreeSelector) reset() {
 	switch _m.I_treeSelectorTag {
 	case 1:
@@ -885,6 +921,12 @@ type Interest struct {
 	MinSeverityPresent bool
 }
 
+var _mInterest = _bindings.CreateLazyMarshaler(Interest{})
+
+func (msg *Interest) Marshaler() _bindings.Marshaler {
+	return _mInterest
+}
+
 func (u *Interest) SetMinSeverity(minSeverity Severity) {
 	u.MinSeverity = minSeverity
 	u.MinSeverityPresent = true
@@ -938,6 +980,12 @@ type PerformanceConfiguration struct {
 	// NOTE: OPTIONAL
 	BatchRetrievalTimeoutSeconds        int64 `fidl_ordinal:"2"`
 	BatchRetrievalTimeoutSecondsPresent bool
+}
+
+var _mPerformanceConfiguration = _bindings.CreateLazyMarshaler(PerformanceConfiguration{})
+
+func (msg *PerformanceConfiguration) Marshaler() _bindings.Marshaler {
+	return _mPerformanceConfiguration
 }
 
 func (u *PerformanceConfiguration) SetMaxAggregateContentSizeBytes(maxAggregateContentSizeBytes uint64) {
@@ -1035,6 +1083,12 @@ type StreamParameters struct {
 	// NOTE: OPTIONAL
 	PerformanceConfiguration        PerformanceConfiguration `fidl_ordinal:"6"`
 	PerformanceConfigurationPresent bool
+}
+
+var _mStreamParameters = _bindings.CreateLazyMarshaler(StreamParameters{})
+
+func (msg *StreamParameters) Marshaler() _bindings.Marshaler {
+	return _mStreamParameters
 }
 
 func (u *StreamParameters) SetDataType(dataType DataType) {
@@ -1221,6 +1275,12 @@ type ComponentSelector struct {
 	MonikerSegmentsPresent bool
 }
 
+var _mComponentSelector = _bindings.CreateLazyMarshaler(ComponentSelector{})
+
+func (msg *ComponentSelector) Marshaler() _bindings.Marshaler {
+	return _mComponentSelector
+}
+
 func (u *ComponentSelector) SetMonikerSegments(monikerSegments []StringSelector) {
 	u.MonikerSegments = monikerSegments
 	u.MonikerSegmentsPresent = true
@@ -1278,6 +1338,12 @@ type Selector struct {
 	// `component_selector`.
 	TreeSelector        TreeSelector `fidl_ordinal:"2"`
 	TreeSelectorPresent bool
+}
+
+var _mSelector = _bindings.CreateLazyMarshaler(Selector{})
+
+func (msg *Selector) Marshaler() _bindings.Marshaler {
+	return _mSelector
 }
 
 func (u *Selector) SetComponentSelector(componentSelector ComponentSelector) {
@@ -1358,9 +1424,7 @@ type LogSettingsWithCtxInterface _bindings.ChannelProxy
 // undone. Each matched component minimum interest is updated with the
 // new minimum interest in the set.
 func (p *LogSettingsWithCtxInterface) RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error {
-	req_ := &logSettingsWithCtxRegisterInterestRequest{
-		Selectors: selectors,
-	}
+	req_ := &logSettingsWithCtxRegisterInterestRequest{Selectors: selectors}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSettingsRegisterInterestOrdinal, req_)
 	return err_
 }
@@ -1412,15 +1476,15 @@ type LogSettingsWithCtxStub struct {
 func (s_ *LogSettingsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case LogSettingsRegisterInterestOrdinal:
-		in_ := logSettingsWithCtxRegisterInterestRequest{}
+		in_ := &logSettingsWithCtxRegisterInterestRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.RegisterInterest(args_.Ctx, in_.Selectors)
+		err_ := s_.Impl.RegisterInterest(args_.Ctx, (*in_).Selectors)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -1452,10 +1516,7 @@ type ArchiveAccessorWithCtxInterface _bindings.ChannelProxy
 // + request `stream_parameters` is a [fuchsia.diagnostics/StreamParameter] which
 //   specifies how to configure the stream.
 func (p *ArchiveAccessorWithCtxInterface) StreamDiagnostics(ctx_ _bindings.Context, streamParameters StreamParameters, resultStream BatchIteratorWithCtxInterfaceRequest) error {
-	req_ := &archiveAccessorWithCtxStreamDiagnosticsRequest{
-		StreamParameters: streamParameters,
-		ResultStream:     resultStream,
-	}
+	req_ := &archiveAccessorWithCtxStreamDiagnosticsRequest{StreamParameters: streamParameters, ResultStream: resultStream}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(ArchiveAccessorStreamDiagnosticsOrdinal, req_)
 	return err_
 }
@@ -1508,15 +1569,15 @@ type ArchiveAccessorWithCtxStub struct {
 func (s_ *ArchiveAccessorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
 	case ArchiveAccessorStreamDiagnosticsOrdinal:
-		in_ := archiveAccessorWithCtxStreamDiagnosticsRequest{}
+		in_ := &archiveAccessorWithCtxStreamDiagnosticsRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
 		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, &in_); err_ != nil {
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.StreamDiagnostics(args_.Ctx, in_.StreamParameters, in_.ResultStream)
+		err_ := s_.Impl.StreamDiagnostics(args_.Ctx, (*in_).StreamParameters, (*in_).ResultStream)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -1557,7 +1618,7 @@ func (p *BatchIteratorWithCtxInterface) GetNext(ctx_ _bindings.Context) (BatchIt
 	var req_ _bindings.Message
 	resp_ := &batchIteratorWithCtxGetNextResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BatchIteratorGetNextOrdinal, req_, resp_)
-	return resp_.Result, err_
+	return (*resp_).Result, err_
 }
 
 // Conceptually, a directory iterator, where each element in the iterator is a single
@@ -1606,9 +1667,8 @@ func (s_ *BatchIteratorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 	switch args_.Ordinal {
 	case BatchIteratorGetNextOrdinal:
 		result, err_ := s_.Impl.GetNext(args_.Ctx)
-		out_ := batchIteratorWithCtxGetNextResponse{}
-		out_.Result = result
-		return &out_, true, err_
+		out_ := &batchIteratorWithCtxGetNextResponse{Result: result}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
