@@ -14,7 +14,6 @@ import (
 	"syscall/zx/fidl"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
-	"syscall/zx/io2"
 )
 
 var _ FDIO = (*Directory)(nil)
@@ -141,7 +140,7 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 				context.Background(), oldname, zx.Event(token), newname)
 			if err != nil {
 				return err
-			} else if status.Which() == io.DirectoryRenameResultErr {
+			} else if status.Which() == io.Directory2RenameResultErr {
 				return zxStatusToError(status.Err, nil, "io.directory.Rename")
 			}
 			return nil
@@ -162,7 +161,7 @@ func (d *Directory) Unlink(pathname string) error {
 		if !ok {
 			return &zx.Error{Status: zx.ErrNotSupported, Text: "io.directory.Unlink"}
 		}
-		status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io2.UnlinkOptions{})
+		status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io.UnlinkOptions{})
 		return zxStatusToError(status.Err, err, "io.directory.Unlink")
 	}()
 	return newMultiError(parent.Close(), "closeErr", err, "innerErr")
