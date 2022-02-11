@@ -13,7 +13,6 @@ import (
 	"syscall/zx"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
-	"syscall/zx/io2"
 )
 
 type NS struct {
@@ -352,7 +351,7 @@ func (d *dir) Rename(oldpath, newpath string) error {
 		context.Background(), oldname, zx.Event(token), newname)
 	if err != nil {
 		return err
-	} else if status.Which() == io.DirectoryRenameResultErr {
+	} else if status.Which() == io.Directory2RenameResultErr {
 		return &zx.Error{Status: zx.Status(status.Err), Text: "fdio.ns.dir"}
 	}
 	return nil
@@ -369,7 +368,7 @@ func (d *dir) Unlink(pathname string) error {
 	if !ok {
 		return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 	}
-	status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io2.UnlinkOptions{})
+	status, err := parentdir.directoryInterface().Unlink(context.Background(), name, io.UnlinkOptions{})
 	return zxStatusToError(status.Err, err, "fdio.ns.dir")
 }
 
