@@ -258,14 +258,18 @@ func (err *closeError) Error() string {
 func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *zx.Handle) error {
 	var err closeError
 	err.fidl = func() error {
-		status, err := client.Close(context.Background())
+		result, err := client.Close(context.Background())
 		if err != nil {
 			return err
 		}
-		if status := zx.Status(status); status != zx.ErrOk {
-			return &zx.Error{Status: status, Text: "zxsocket.Socket.Close"}
+		switch result.Which() {
+		case io.Node2CloseResultResponse:
+			return nil
+		case io.Node2CloseResultErr:
+			return &zx.Error{Status: zx.Status(result.Err), Text: "zxsocket.Socket.Close"}
+		default:
+			panic("unknown variant")
 		}
-		return nil
 	}()
 	_, err.channel.wait = zxwait.WaitContext(context.Background(), *channel.Handle(), zx.SignalChannelPeerClosed)
 	err.channel.close = channel.Close()
