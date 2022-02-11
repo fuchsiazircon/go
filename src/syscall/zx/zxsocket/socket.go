@@ -58,10 +58,10 @@ func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
 	switch w := info.Which(); w {
 	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoPipe, io.NodeInfoVmofile, io.NodeInfoDevice, io.NodeInfoTty:
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
-	case io.NodeInfoDatagramSocket:
+	case io.NodeInfoSynchronousDatagramSocket:
 		return &DatagramSocket{
-			client: socket.DatagramSocketWithCtxInterface{Channel: base.Channel},
-			event:  info.DatagramSocket.Event,
+			client: socket.SynchronousDatagramSocketWithCtxInterface{Channel: base.Channel},
+			event:  info.SynchronousDatagramSocket.Event,
 		}, nil
 	case io.NodeInfoStreamSocket:
 		return &StreamSocket{
@@ -284,7 +284,7 @@ func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *z
 type DatagramSocket struct {
 	stub
 
-	client socket.DatagramSocketWithCtxInterface
+	client socket.SynchronousDatagramSocketWithCtxInterface
 	event  zx.Handle
 }
 
@@ -325,7 +325,7 @@ func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, err
 			return net.SocketAddress{}, nil, err
 		}
 		switch result.Which() {
-		case socket.DatagramSocketRecvMsgResultErr:
+		case socket.SynchronousDatagramSocketRecvMsgResultErr:
 			if err := syscall.Errno(result.Err); err != syscall.EAGAIN {
 				return net.SocketAddress{}, nil, err
 			}
@@ -338,11 +338,11 @@ func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, err
 				continue
 			}
 			if obs&(SignalDatagramShutdownRead|zx.SignalEpairPeerClosed) != 0 {
-				return net.SocketAddress{}, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.DatagramSocket.RecvMsg"}
+				return net.SocketAddress{}, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.SynchronousDatagramSocket.RecvMsg"}
 			}
 			panic("unreachable")
 
-		case socket.DatagramSocketRecvMsgResultResponse:
+		case socket.SynchronousDatagramSocketRecvMsgResultResponse:
 			return *result.Response.Addr, result.Response.Data, nil
 		default:
 			panic("unreachable")
@@ -366,9 +366,9 @@ func (s *DatagramSocket) sendMsg(addr *net.SocketAddress, data []byte) (int, err
 		return 0, err
 	}
 	switch result.Which() {
-	case socket.DatagramSocketSendMsgResultErr:
+	case socket.SynchronousDatagramSocketSendMsgResultErr:
 		return 0, syscall.Errno(result.Err)
-	case socket.DatagramSocketSendMsgResultResponse:
+	case socket.SynchronousDatagramSocketSendMsgResultResponse:
 		return int(result.Response.Len), nil
 	default:
 		panic("unreachable")

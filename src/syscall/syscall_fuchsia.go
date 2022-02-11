@@ -4,6 +4,7 @@
 
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and fdio doesn't build on not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package syscall
@@ -705,7 +706,7 @@ func UtimesNano(path string, ts []Timespec) (err error) {
 		return err
 	}
 	defer f.Close()
-	return f.SetAttr(fidlIo.NodeAttributeFlagModificationTime, fidlIo.NodeAttributes{
+	return f.SetAttr(uint32(fidlIo.NodeAttributeFlagsModificationTime), fidlIo.NodeAttributes{
 		ModificationTime: uint64(TimespecToNsec(ts[1])),
 	})
 }
