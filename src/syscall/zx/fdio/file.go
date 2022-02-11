@@ -13,7 +13,6 @@ import (
 	"syscall/zx"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
-	"syscall/zx/mem"
 )
 
 var _ FDIO = (*File)(nil)
@@ -31,10 +30,6 @@ func NewFileWithCtx(proxy *io.FileWithCtxInterface, event zx.Event) *File {
 // fileInterface returns the underlying File FIDL client proxy.
 func (f *File) fileInterface() *io.FileWithCtxInterface {
 	return (*io.FileWithCtxInterface)(f.Node.NodeWithCtxInterface)
-}
-
-func (f *File) GetBuffer(flags uint32) (int32, *mem.Buffer, error) {
-	return f.fileInterface().GetBuffer(context.Background(), flags)
 }
 
 func (f *File) GetBackingMemory(flags io.VmoFlags) (io.File2GetBackingMemoryResult, error) {
@@ -62,19 +57,40 @@ func (f *File) read(data []byte, off int64) (int, error) {
 		if len(data)-n < int(io.MaxBuf) {
 			bytesToRead = len(data) - n
 		}
-		var status int32
-		var out []byte
-		var err error
-		if off == -1 {
-			status, out, err = f.fileInterface().Read(context.Background(), uint64(bytesToRead))
-		} else {
-			status, out, err = f.fileInterface().ReadAt(
-				context.Background(),
-				uint64(bytesToRead),
-				uint64(int64(n)+off),
-			)
-		}
-		if err := zxStatusToError(status, err, ""); err != nil {
+		out, err := func() ([]byte, error) {
+			if off == -1 {
+				result, err := f.fileInterface().Read(context.Background(), uint64(bytesToRead))
+				if err != nil {
+					return nil, err
+				}
+				switch result.Which() {
+				case io.File2ReadResultErr:
+					return nil, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Read"}
+				case io.File2ReadResultResponse:
+					return result.Response.Data, nil
+				default:
+					panic("unknown variant")
+				}
+			} else {
+				result, err := f.fileInterface().ReadAt(
+					context.Background(),
+					uint64(bytesToRead),
+					uint64(int64(n)+off),
+				)
+				if err != nil {
+					return nil, err
+				}
+				switch result.Which() {
+				case io.File2ReadAtResultErr:
+					return nil, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.ReadAt"}
+				case io.File2ReadAtResultResponse:
+					return result.Response.Data, nil
+				default:
+					panic("unknown variant")
+				}
+			}
+		}()
+		if err != nil {
 			return n, err
 		}
 		if len(out) == 0 {
@@ -108,22 +124,43 @@ func (f *File) write(data []byte, off int64) (int, error) {
 		if len(data)-n < int(io.MaxBuf) {
 			bytesToWrite = len(data) - n
 		}
-		var status int32
-		var written uint64
-		var err error
-		if off == -1 {
-			status, written, err = f.fileInterface().Write(
-				context.Background(),
-				data[n:][:bytesToWrite],
-			)
-		} else {
-			status, written, err = f.fileInterface().WriteAt(
-				context.Background(),
-				data[n:][:bytesToWrite],
-				uint64(int64(n)+off),
-			)
-		}
-		if err := zxStatusToError(status, err, ""); err != nil {
+		written, err := func() (uint64, error) {
+			if off == -1 {
+				result, err := f.fileInterface().Write(
+					context.Background(),
+					data[n:][:bytesToWrite],
+				)
+				if err != nil {
+					return 0, err
+				}
+				switch result.Which() {
+				case io.File2WriteResultErr:
+					return 0, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Write"}
+				case io.File2WriteResultResponse:
+					return result.Response.ActualCount, nil
+				default:
+					panic("unknown variant")
+				}
+			} else {
+				result, err := f.fileInterface().WriteAt(
+					context.Background(),
+					data[n:][:bytesToWrite],
+					uint64(int64(n)+off),
+				)
+				if err != nil {
+					return 0, err
+				}
+				switch result.Which() {
+				case io.File2WriteAtResultErr:
+					return 0, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.WriteAt"}
+				case io.File2WriteAtResultResponse:
+					return result.Response.ActualCount, nil
+				default:
+					panic("unknown variant")
+				}
+			}
+		}()
+		if err != nil {
 			return n, err
 		}
 		n += int(written)
@@ -147,11 +184,18 @@ func (f *File) WriteAt(data []byte, off int64) (int, error) {
 
 // Seek moves the read/write head offset of the File.
 func (f *File) Seek(offset int64, whence int) (int64, error) {
-	status, off, err := f.fileInterface().Seek(context.Background(), offset, io.SeekOrigin(whence))
-	if err := zxStatusToError(status, err, "io.file.Seek"); err != nil {
+	result, err := f.fileInterface().Seek(context.Background(), io.SeekOrigin(whence), offset)
+	if err != nil {
 		return -1, err
 	}
-	return int64(off), nil
+	switch result.Which() {
+	case io.File2SeekResultErr:
+		return -1, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Seek"}
+	case io.File2SeekResultResponse:
+		return int64(result.Response.OffsetFromStart), nil
+	default:
+		panic("unknown variant")
+	}
 }
 
 // Truncate truncates a File.

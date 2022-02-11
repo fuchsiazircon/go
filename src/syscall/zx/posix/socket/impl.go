@@ -1918,17 +1918,6 @@ func (msg *baseSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Mars
 	return _mbaseSocketWithCtxOnConnectionInfoResponse
 }
 
-type baseSocketWithCtxGetToken2Response struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(baseSocketWithCtxGetToken2Response{})
-
-func (msg *baseSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxGetToken2Response
-}
-
 type baseSocketWithCtxGetAttributesRequest struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"8" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	// Set the corresponding bit to one to query that particular attribute.
@@ -2598,17 +2587,6 @@ var _mbaseNetworkSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMar
 
 func (msg *baseNetworkSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
 	return _mbaseNetworkSocketWithCtxOnConnectionInfoResponse
-}
-
-type baseNetworkSocketWithCtxGetToken2Response struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mbaseNetworkSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxGetToken2Response{})
-
-func (msg *baseNetworkSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxGetToken2Response
 }
 
 type baseNetworkSocketWithCtxGetAttributesRequest struct {
@@ -3930,17 +3908,6 @@ var _mdatagramSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarsha
 
 func (msg *datagramSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxOnConnectionInfoResponse
-}
-
-type datagramSocketWithCtxGetToken2Response struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetToken2Response{})
-
-func (msg *datagramSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxGetToken2Response
 }
 
 type datagramSocketWithCtxGetAttributesRequest struct {
@@ -5323,17 +5290,6 @@ var _mstreamSocketWithCtxOnConnectionInfoResponse = _bindings.CreateLazyMarshale
 
 func (msg *streamSocketWithCtxOnConnectionInfoResponse) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxOnConnectionInfoResponse
-}
-
-type streamSocketWithCtxGetToken2Response struct {
-	_      struct{}                       `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result fuchsiaio.Node2GetToken2Result `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstreamSocketWithCtxGetToken2Response = _bindings.CreateLazyMarshaler(streamSocketWithCtxGetToken2Response{})
-
-func (msg *streamSocketWithCtxGetToken2Response) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxGetToken2Response
 }
 
 type streamSocketWithCtxGetAttributesRequest struct {
@@ -13896,11 +13852,9 @@ const (
 	BaseSocketCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
 	BaseSocketDescribe2Ordinal          uint64 = 0x5177a24c3bd1230
 	BaseSocketOnConnectionInfoOrdinal   uint64 = 0x268e886f28aeb83a
-	BaseSocketGetToken2Ordinal          uint64 = 0x5054f0ade7076cec
 	BaseSocketGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
 	BaseSocketUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
 	BaseSocketSyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
-	BaseSocketIoToIo2PlaceholderOrdinal uint64 = 0x1acc69abd0a1feca
 	BaseSocketCloneOrdinal              uint64 = 0x5a61678f293ce16f
 	BaseSocketCloseDeprecatedOrdinal    uint64 = 0x5309c5bd1c33dc44
 	BaseSocketDescribeOrdinal           uint64 = 0xffcec215078dea0
@@ -14016,18 +13970,6 @@ func (p *BaseSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Conte
 	return resp_.Info, err_
 }
 
-// Acquires a token which can be used to identify this connection at
-// a later point in time.
-//
-// This method does not require any rights. Note that the token identifies
-// the connection, hence carries the rights information on this connection.
-func (p *BaseSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxGetToken2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetToken2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // The attributes of a node should be stable, independent of the
@@ -14076,18 +14018,6 @@ func (p *BaseSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsiaio.Nod
 	resp_ := &baseSocketWithCtxSyncResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
-}
-
-// This message should never be sent or received.
-//
-// This declaration exists to let keep the Rust bindings compiling as we add and remove
-// transitional elements from the fuchsia.io protocols. Without this declaration, the
-// users of the Rust bindings fail to compile when there aren't any transitional protocol
-// elements.
-func (p *BaseSocketWithCtxInterface) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	var req_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseSocketIoToIo2PlaceholderOrdinal, req_)
-	return err_
 }
 
 // Create another connection to the same remote object.
@@ -14504,12 +14434,6 @@ type BaseSocketWithCtx interface {
 	//
 	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
 	// always manifested as an epitaph.
-	// Acquires a token which can be used to identify this connection at
-	// a later point in time.
-	//
-	// This method does not require any rights. Note that the token identifies
-	// the connection, hence carries the rights information on this connection.
-	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -14538,13 +14462,6 @@ type BaseSocketWithCtx interface {
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
-	// This message should never be sent or received.
-	//
-	// This declaration exists to let keep the Rust bindings compiling as we add and remove
-	// transitional elements from the fuchsia.io protocols. Without this declaration, the
-	// users of the Rust bindings fail to compile when there aren't any transitional protocol
-	// elements.
-	IoToIo2Placeholder(ctx_ _bindings.Context) error
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -14669,22 +14586,10 @@ type BaseSocketWithCtxTransitionalBase struct{}
 func (_ *BaseSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
-func (_ *BaseSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	panic("Not Implemented")
-}
-func (_ *BaseSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	panic("Not Implemented")
-}
 func (_ *BaseSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
 func (_ *BaseSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *BaseSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
-	panic("Not Implemented")
-}
-func (_ *BaseSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -14730,11 +14635,6 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case BaseSocketGetToken2Ordinal:
-		result, err_ := s_.Impl.GetToken2(args_.Ctx)
-		out_ := baseSocketWithCtxGetToken2Response{}
-		out_.Result = result
-		return &out_, true, err_
 	case BaseSocketGetAttributesOrdinal:
 		in_ := baseSocketWithCtxGetAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -14766,9 +14666,6 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		out_ := baseSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
 	case BaseSocketCloneOrdinal:
 		in_ := baseSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -15090,11 +14987,9 @@ const (
 	BaseNetworkSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	BaseNetworkSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	BaseNetworkSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
-	BaseNetworkSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
 	BaseNetworkSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	BaseNetworkSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
 	BaseNetworkSocketSyncOrdinal                       uint64 = 0x2c5c27ca0ab5dc49
-	BaseNetworkSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	BaseNetworkSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
 	BaseNetworkSocketCloseDeprecatedOrdinal            uint64 = 0x5309c5bd1c33dc44
 	BaseNetworkSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
@@ -15248,18 +15143,6 @@ func (p *BaseNetworkSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _binding
 	return resp_.Info, err_
 }
 
-// Acquires a token which can be used to identify this connection at
-// a later point in time.
-//
-// This method does not require any rights. Note that the token identifies
-// the connection, hence carries the rights information on this connection.
-func (p *BaseNetworkSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxGetToken2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetToken2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // The attributes of a node should be stable, independent of the
@@ -15308,18 +15191,6 @@ func (p *BaseNetworkSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsi
 	resp_ := &baseNetworkSocketWithCtxSyncResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
-}
-
-// This message should never be sent or received.
-//
-// This declaration exists to let keep the Rust bindings compiling as we add and remove
-// transitional elements from the fuchsia.io protocols. Without this declaration, the
-// users of the Rust bindings fail to compile when there aren't any transitional protocol
-// elements.
-func (p *BaseNetworkSocketWithCtxInterface) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	var req_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketIoToIo2PlaceholderOrdinal, req_)
-	return err_
 }
 
 // Create another connection to the same remote object.
@@ -16083,12 +15954,6 @@ type BaseNetworkSocketWithCtx interface {
 	//
 	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
 	// always manifested as an epitaph.
-	// Acquires a token which can be used to identify this connection at
-	// a later point in time.
-	//
-	// This method does not require any rights. Note that the token identifies
-	// the connection, hence carries the rights information on this connection.
-	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -16117,13 +15982,6 @@ type BaseNetworkSocketWithCtx interface {
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
-	// This message should never be sent or received.
-	//
-	// This declaration exists to let keep the Rust bindings compiling as we add and remove
-	// transitional elements from the fuchsia.io protocols. Without this declaration, the
-	// users of the Rust bindings fail to compile when there aren't any transitional protocol
-	// elements.
-	IoToIo2Placeholder(ctx_ _bindings.Context) error
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -16324,22 +16182,10 @@ type BaseNetworkSocketWithCtxTransitionalBase struct{}
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	panic("Not Implemented")
-}
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	panic("Not Implemented")
-}
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
-	panic("Not Implemented")
-}
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -16385,11 +16231,6 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case BaseNetworkSocketGetToken2Ordinal:
-		result, err_ := s_.Impl.GetToken2(args_.Ctx)
-		out_ := baseNetworkSocketWithCtxGetToken2Response{}
-		out_.Result = result
-		return &out_, true, err_
 	case BaseNetworkSocketGetAttributesOrdinal:
 		in_ := baseNetworkSocketWithCtxGetAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -16421,9 +16262,6 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		out_ := baseNetworkSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case BaseNetworkSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
 	case BaseNetworkSocketCloneOrdinal:
 		in_ := baseNetworkSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -17103,11 +16941,9 @@ const (
 	DatagramSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	DatagramSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	DatagramSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
-	DatagramSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
 	DatagramSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	DatagramSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
 	DatagramSocketSyncOrdinal                       uint64 = 0x2c5c27ca0ab5dc49
-	DatagramSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	DatagramSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
 	DatagramSocketCloseDeprecatedOrdinal            uint64 = 0x5309c5bd1c33dc44
 	DatagramSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
@@ -17264,18 +17100,6 @@ func (p *DatagramSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.C
 	return resp_.Info, err_
 }
 
-// Acquires a token which can be used to identify this connection at
-// a later point in time.
-//
-// This method does not require any rights. Note that the token identifies
-// the connection, hence carries the rights information on this connection.
-func (p *DatagramSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxGetToken2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetToken2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // The attributes of a node should be stable, independent of the
@@ -17324,18 +17148,6 @@ func (p *DatagramSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsiaio
 	resp_ := &datagramSocketWithCtxSyncResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
-}
-
-// This message should never be sent or received.
-//
-// This declaration exists to let keep the Rust bindings compiling as we add and remove
-// transitional elements from the fuchsia.io protocols. Without this declaration, the
-// users of the Rust bindings fail to compile when there aren't any transitional protocol
-// elements.
-func (p *DatagramSocketWithCtxInterface) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	var req_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketIoToIo2PlaceholderOrdinal, req_)
-	return err_
 }
 
 // Create another connection to the same remote object.
@@ -18168,12 +17980,6 @@ type DatagramSocketWithCtx interface {
 	//
 	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
 	// always manifested as an epitaph.
-	// Acquires a token which can be used to identify this connection at
-	// a later point in time.
-	//
-	// This method does not require any rights. Note that the token identifies
-	// the connection, hence carries the rights information on this connection.
-	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -18202,13 +18008,6 @@ type DatagramSocketWithCtx interface {
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
-	// This message should never be sent or received.
-	//
-	// This declaration exists to let keep the Rust bindings compiling as we add and remove
-	// transitional elements from the fuchsia.io protocols. Without this declaration, the
-	// users of the Rust bindings fail to compile when there aren't any transitional protocol
-	// elements.
-	IoToIo2Placeholder(ctx_ _bindings.Context) error
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -18438,22 +18237,10 @@ type DatagramSocketWithCtxTransitionalBase struct{}
 func (_ *DatagramSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
-func (_ *DatagramSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	panic("Not Implemented")
-}
-func (_ *DatagramSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	panic("Not Implemented")
-}
 func (_ *DatagramSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
 func (_ *DatagramSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *DatagramSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
-	panic("Not Implemented")
-}
-func (_ *DatagramSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -18499,11 +18286,6 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case DatagramSocketGetToken2Ordinal:
-		result, err_ := s_.Impl.GetToken2(args_.Ctx)
-		out_ := datagramSocketWithCtxGetToken2Response{}
-		out_.Result = result
-		return &out_, true, err_
 	case DatagramSocketGetAttributesOrdinal:
 		in_ := datagramSocketWithCtxGetAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -18535,9 +18317,6 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		out_ := datagramSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case DatagramSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
 	case DatagramSocketCloneOrdinal:
 		in_ := datagramSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -19248,11 +19027,9 @@ const (
 	StreamSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	StreamSocketDescribe2Ordinal                  uint64 = 0x5177a24c3bd1230
 	StreamSocketOnConnectionInfoOrdinal           uint64 = 0x268e886f28aeb83a
-	StreamSocketGetToken2Ordinal                  uint64 = 0x5054f0ade7076cec
 	StreamSocketGetAttributesOrdinal              uint64 = 0x3d4396a638ea053b
 	StreamSocketUpdateAttributesOrdinal           uint64 = 0x3308c1da5a89bf08
 	StreamSocketSyncOrdinal                       uint64 = 0x2c5c27ca0ab5dc49
-	StreamSocketIoToIo2PlaceholderOrdinal         uint64 = 0x1acc69abd0a1feca
 	StreamSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
 	StreamSocketCloseDeprecatedOrdinal            uint64 = 0x5309c5bd1c33dc44
 	StreamSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
@@ -19436,18 +19213,6 @@ func (p *StreamSocketWithCtxInterface) ExpectOnConnectionInfo(ctx_ _bindings.Con
 	return resp_.Info, err_
 }
 
-// Acquires a token which can be used to identify this connection at
-// a later point in time.
-//
-// This method does not require any rights. Note that the token identifies
-// the connection, hence carries the rights information on this connection.
-func (p *StreamSocketWithCtxInterface) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxGetToken2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetToken2Ordinal, req_, resp_)
-	return resp_.Result, err_
-}
-
 // Acquires information about the node.
 //
 // The attributes of a node should be stable, independent of the
@@ -19496,18 +19261,6 @@ func (p *StreamSocketWithCtxInterface) Sync(ctx_ _bindings.Context) (fuchsiaio.N
 	resp_ := &streamSocketWithCtxSyncResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSyncOrdinal, req_, resp_)
 	return resp_.Result, err_
-}
-
-// This message should never be sent or received.
-//
-// This declaration exists to let keep the Rust bindings compiling as we add and remove
-// transitional elements from the fuchsia.io protocols. Without this declaration, the
-// users of the Rust bindings fail to compile when there aren't any transitional protocol
-// elements.
-func (p *StreamSocketWithCtxInterface) IoToIo2Placeholder(ctx_ _bindings.Context) error {
-	var req_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(StreamSocketIoToIo2PlaceholderOrdinal, req_)
-	return err_
 }
 
 // Create another connection to the same remote object.
@@ -20556,12 +20309,6 @@ type StreamSocketWithCtx interface {
 	//
 	// Different from [`fuchsia.io/OnOpen`], an error during open/reopen is
 	// always manifested as an epitaph.
-	// Acquires a token which can be used to identify this connection at
-	// a later point in time.
-	//
-	// This method does not require any rights. Note that the token identifies
-	// the connection, hence carries the rights information on this connection.
-	GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error)
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -20590,13 +20337,6 @@ type StreamSocketWithCtx interface {
 	//
 	// This method does not require any rights.
 	Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error)
-	// This message should never be sent or received.
-	//
-	// This declaration exists to let keep the Rust bindings compiling as we add and remove
-	// transitional elements from the fuchsia.io protocols. Without this declaration, the
-	// users of the Rust bindings fail to compile when there aren't any transitional protocol
-	// elements.
-	IoToIo2Placeholder(ctx_ _bindings.Context) error
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -20858,22 +20598,10 @@ type StreamSocketWithCtxTransitionalBase struct{}
 func (_ *StreamSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, options fuchsiaio.ConnectionOptions, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
-func (_ *StreamSocketWithCtxTransitionalBase) Describe2(ctx_ _bindings.Context, query fuchsiaio.ConnectionInfoQuery) (fuchsiaio.ConnectionInfo, error) {
-	panic("Not Implemented")
-}
-func (_ *StreamSocketWithCtxTransitionalBase) GetToken2(ctx_ _bindings.Context) (fuchsiaio.Node2GetToken2Result, error) {
-	panic("Not Implemented")
-}
 func (_ *StreamSocketWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
 	panic("Not Implemented")
 }
 func (_ *StreamSocketWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, attributes fuchsiaio.NodeAttributes2) (fuchsiaio.Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *StreamSocketWithCtxTransitionalBase) Sync(ctx_ _bindings.Context) (fuchsiaio.Node2SyncResult, error) {
-	panic("Not Implemented")
-}
-func (_ *StreamSocketWithCtxTransitionalBase) IoToIo2Placeholder(ctx_ _bindings.Context) error {
 	panic("Not Implemented")
 }
 
@@ -20919,11 +20647,6 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxDescribe2Response{}
 		out_.Info = info
 		return &out_, true, err_
-	case StreamSocketGetToken2Ordinal:
-		result, err_ := s_.Impl.GetToken2(args_.Ctx)
-		out_ := streamSocketWithCtxGetToken2Response{}
-		out_.Result = result
-		return &out_, true, err_
 	case StreamSocketGetAttributesOrdinal:
 		in_ := streamSocketWithCtxGetAttributesRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -20955,9 +20678,6 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		out_ := streamSocketWithCtxSyncResponse{}
 		out_.Result = result
 		return &out_, true, err_
-	case StreamSocketIoToIo2PlaceholderOrdinal:
-		err_ := s_.Impl.IoToIo2Placeholder(args_.Ctx)
-		return nil, false, err_
 	case StreamSocketCloneOrdinal:
 		in_ := streamSocketWithCtxCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
