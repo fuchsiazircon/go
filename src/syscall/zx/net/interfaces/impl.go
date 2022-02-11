@@ -260,6 +260,9 @@ type Address struct {
 	// was generated and no meaning across host restarts.
 	ValidUntil        int64 `fidl_ordinal:"2"`
 	ValidUntilPresent bool
+	// The interface address.
+	Value        fuchsianet.InterfaceAddress `fidl_ordinal:"3"`
+	ValuePresent bool
 }
 
 func (u *Address) SetAddr(addr fuchsianet.Subnet) {
@@ -308,6 +311,30 @@ func (u *Address) HasValidUntil() bool {
 
 func (u *Address) ClearValidUntil() {
 	u.ValidUntilPresent = false
+}
+
+func (u *Address) SetValue(value fuchsianet.InterfaceAddress) {
+	u.Value = value
+	u.ValuePresent = true
+}
+
+func (u *Address) GetValue() fuchsianet.InterfaceAddress {
+	return u.Value
+}
+
+func (u *Address) GetValueWithDefault(_default fuchsianet.InterfaceAddress) fuchsianet.InterfaceAddress {
+	if !u.HasValue() {
+		return _default
+	}
+	return u.Value
+}
+
+func (u *Address) HasValue() bool {
+	return u.ValuePresent
+}
+
+func (u *Address) ClearValue() {
+	u.ValuePresent = false
 }
 
 func (u *Address) HasUnknownData() bool {
