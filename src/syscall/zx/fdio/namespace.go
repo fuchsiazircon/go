@@ -283,8 +283,9 @@ func (d *dir) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := pathSplit(pathname)
 	parent, err := d.Open(
 		pathDir(dirpath),
-		io.OpenRightReadable|io.OpenFlagDirectory|io.OpenFlagPosixWritable|io.OpenFlagPosixExecutable,
-		S_IFDIR)
+		uint32(io.OpenFlagsRightReadable|io.OpenFlagsDirectory|io.OpenFlagsPosixWritable|io.OpenFlagsPosixExecutable),
+		S_IFDIR,
+	)
 	if err != nil {
 		return nil, "", err
 	}

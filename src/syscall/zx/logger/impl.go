@@ -25,10 +25,6 @@ const (
 	MaxTags uint8 = 16
 	// Max tag length that can be passed to filter by listener.
 	MaxTagLenBytes uint8 = 63
-	// A placeholder tag which indicates to a `LogSink` that the tag should be replaced with
-	// the actual name of the logging component. If that name is unavailable, `LogSink`
-	// implementations should replace this value with `UNKNOWN`.
-	ComponentNamePlaceholderTag string = "COMPONENT_NAME"
 	// Max tags that will be attached to a LogMessage.
 	MaxTagsPerLogMessage uint8 = 5
 	// Max byte size for message payload.
@@ -312,17 +308,6 @@ func (msg *logSinkWithCtxConnectStructuredRequest) Marshaler() _bindings.Marshal
 	return _mlogSinkWithCtxConnectStructuredRequest
 }
 
-type logSinkWithCtxOnRegisterInterestResponse struct {
-	_        struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Interest fuchsiadiagnostics.Interest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mlogSinkWithCtxOnRegisterInterestResponse = _bindings.CreateLazyMarshaler(logSinkWithCtxOnRegisterInterestResponse{})
-
-func (msg *logSinkWithCtxOnRegisterInterestResponse) Marshaler() _bindings.Marshaler {
-	return _mlogSinkWithCtxOnRegisterInterestResponse
-}
-
 type logListenerWithCtxLogRequest struct {
 	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	Log LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -554,7 +539,6 @@ const (
 	LogSinkConnectOrdinal               uint64 = 0x64cc4b58ae95c61b
 	LogSinkWaitForInterestChangeOrdinal uint64 = 0x1dad20560c197242
 	LogSinkConnectStructuredOrdinal     uint64 = 0x635424b504b2a74c
-	LogSinkOnRegisterInterestOrdinal    uint64 = 0x1d63381c1eedaab7
 )
 
 type LogSinkWithCtxInterface _bindings.ChannelProxy
@@ -593,17 +577,6 @@ func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, sock
 	return err_
 }
 
-// LogSink implementers emit this event whenever the scope of their
-// interest changes. Clients are expected to emit messages based on
-// the registered Interest. In the event that an empty interest is
-// conveyed, clients should emit messages based on their default
-// (compile time) configuration.
-func (p *LogSinkWithCtxInterface) ExpectOnRegisterInterest(ctx_ _bindings.Context) (fuchsiadiagnostics.Interest, error) {
-	resp_ := &logSinkWithCtxOnRegisterInterestResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Recv(LogSinkOnRegisterInterestOrdinal, resp_)
-	return (*resp_).Interest, err_
-}
-
 // Drains a program's logs.
 type LogSinkWithCtx interface {
 	// Send this socket to be drained.
@@ -624,18 +597,10 @@ type LogSinkWithCtx interface {
 	// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be received over
 	// the socket.
 	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
-	// LogSink implementers emit this event whenever the scope of their
-	// interest changes. Clients are expected to emit messages based on
-	// the registered Interest. In the event that an empty interest is
-	// conveyed, clients should emit messages based on their default
-	// (compile time) configuration.
 }
 
 type LogSinkWithCtxTransitionalBase struct{}
 
-func (_ *LogSinkWithCtxTransitionalBase) WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error) {
-	panic("Not Implemented")
-}
 func (_ *LogSinkWithCtxTransitionalBase) ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error {
 	panic("Not Implemented")
 }
@@ -694,11 +659,6 @@ func (s_ *LogSinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 }
 
 type LogSinkEventProxy _bindings.ChannelProxy
-
-func (p *LogSinkEventProxy) OnRegisterInterest(interest fuchsiadiagnostics.Interest) error {
-	event_ := &logSinkWithCtxOnRegisterInterestResponse{Interest: interest}
-	return ((*_bindings.ChannelProxy)(p)).Send(LogSinkOnRegisterInterestOrdinal, event_)
-}
 
 const (
 	LogListenerLogOrdinal     uint64 = 0x427f2fe40ec94ab8

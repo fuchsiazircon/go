@@ -130,7 +130,7 @@ func (n *Node) Clone() (FDIO, error) {
 	if err != nil {
 		return nil, err
 	}
-	cloneFlag := io.CloneFlagSameRights | io.OpenFlagDescribe
+	cloneFlag := io.OpenFlagsCloneSameRights | io.OpenFlagsDescribe
 	fdio, err := func() (FDIO, error) {
 		if err := n.NodeWithCtxInterface.Clone(context.Background(), cloneFlag, req); err != nil {
 			return nil, err
@@ -194,8 +194,11 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 
 // SetAttr sets the attributes for Node as defined by flags.
 func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
-	status, err := n.NodeWithCtxInterface.SetAttr(context.Background(), flags, attr)
-	return zxStatusToError(status, err, "io.node.SetAttr")
+	{
+		flags := io.NodeAttributeFlags(flags)
+		status, err := n.NodeWithCtxInterface.SetAttr(context.Background(), flags, attr)
+		return zxStatusToError(status, err, "io.node.SetAttr")
+	}
 }
 
 // Read implements FDIO for Node.

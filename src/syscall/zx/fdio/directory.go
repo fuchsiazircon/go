@@ -53,7 +53,8 @@ func (d *Directory) Open(pathname string, flags uint32, mode uint32) (FDIO, erro
 		return nil, err
 	}
 	fdio, err := func() (FDIO, error) {
-		if err := d.directoryInterface().Open(context.Background(), flags|io.OpenFlagDescribe, mode, pathname, req); err != nil {
+		flags := io.OpenFlags(flags)
+		if err := d.directoryInterface().Open(context.Background(), flags|io.OpenFlagsDescribe, mode, pathname, req); err != nil {
 			return nil, err
 		}
 		status, info, err := obj.ExpectOnOpen(context.Background())
@@ -72,8 +73,9 @@ func (d *Directory) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := pathSplit(pathname)
 	parent, err := d.Open(
 		pathDir(dirpath),
-		io.OpenRightReadable|io.OpenFlagDirectory|io.OpenFlagPosixWritable|io.OpenFlagPosixExecutable,
-		S_IFDIR)
+		uint32(io.OpenFlagsRightReadable|io.OpenFlagsDirectory|io.OpenFlagsPosixWritable|io.OpenFlagsPosixExecutable),
+		S_IFDIR,
+	)
 	if err != nil {
 		return nil, "", err
 	}

@@ -14,84 +14,10 @@ import (
 )
 
 const (
-	// Can read from target object.
-	OpenRightReadable uint32 = 1
-	// Can write to target object.
-	OpenRightWritable uint32 = 2
-	// Connection can map target object executable.
-	OpenRightExecutable uint32 = 8
-	// Create the object if it doesn't exist.
-	OpenFlagCreate uint32 = 65536
-	// (with Create) Fail if the object already exists.
-	OpenFlagCreateIfAbsent uint32 = 131072
-	// Truncate the object before usage.
-	OpenFlagTruncate uint32 = 262144
-	// Assert that the object to be opened is a directory.
-	// Return an error if the target object is not a directory.
-	OpenFlagDirectory uint32 = 524288
-	// Seek to the end of the object before all writes.
-	OpenFlagAppend uint32 = 1048576
-	// If the object is a mount point, open the local directory.
-	OpenFlagNoRemote uint32 = 2097152
-	// Open a reference to the object, not the object itself.
-	// It is ONLY valid to pass the following flags together with `OPEN_FLAG_NODE_REFERENCE`:
-	// - `OPEN_FLAG_DIRECTORY`
-	// - `OPEN_FLAG_NOT_DIRECTORY`
-	// - `OPEN_FLAG_DESCRIBE`
-	// otherwise an error is returned.
-	// If an object is opened or cloned using this method, the resulting connection does not carry
-	// any permission flags.
-	// The resulting node allows a limited set of operations: `GetAttr`, `Clone`, `Close`, `Describe`,
-	// and, if the node is a file, these extra operations: `GetFlags`, `SetFlags`.
-	OpenFlagNodeReference uint32 = 4194304
-	// Binary OR of `OPEN_FLAG_DIRECTORY`, OPEN_FLAG_NOT_DIRECTORY, OPEN_FLAG_DESCRIBE, and
-	// `OPEN_FLAG_NODE_REFERENCE`. Flags used when opening a node reference must fall within this mask.
-	OpenFlagsAllowedWithNodeReference uint32 = 46661632
-	// Requests that an "OnOpen" event is sent to the interface request.
-	// The event will contain a non-null NodeInfo if the open/clone is successful.
-	OpenFlagDescribe uint32 = 8388608
-	// DO NOT USE. In process of being removed.
-	// TODO(fxbug.dev/81185): Remove when all clients have updated to the latest SDK.
-	OpenFlagPosixDeprecated uint32 = 16777216
-	// Specify this flag to request POSIX-compatibility with respect to write permission handling.
-	// Currently, it affects permission handling specifically during Open:
-	// - If the target path is a directory, the rights on the new connection expand to include
-	//   `OPEN_RIGHT_WRITABLE` if and only if the current connection and all intermediate mount points
-	//   are writable.
-	// - Otherwise, this flag is ignored. It is an access denied error to request more rights
-	//   than those on the current connection, or any intermediate mount points.
-	//
-	// If this flag is omitted, opening always uses the requested rights, failing the operation with
-	// access denied error if requested rights exceeds the rights attached to the current connection.
-	//
-	// If the requesting connection is read-only and the requested rights are read-only, the flag
-	// may be ignored by the server, and is not forwarded downstream. This is an implementation detail,
-	// necessary to enforce hierarchical permissions across mount points, and should have no effect
-	// on the expected behavior for clients.
-	OpenFlagPosixWritable uint32 = 134217728
-	// Specify this flag to request POSIX-compatibility with respect to execute permission handling.
-	// Currently, it affects permission handling specifically during Open:
-	// - If the target path is a directory, the rights on the new connection expand to include
-	//   `OPEN_RIGHT_EXECUTABLE` if and only if the current connection and all intermediate mount
-	//   points are executable.
-	// - Otherwise, this flag is ignored. It is an access denied error to request more rights
-	//   than those on the current connection, or any intermediate mount points.
-	//
-	// If this flag is omitted, opening always uses the requested rights, failing the operation with
-	// access denied error if requested rights exceeds the rights attached to the current connection.
-	//
-	// If the requesting connection is read-only and the requested rights are read-only, the flag
-	// may be ignored by the server, and is not forwarded downstream. This is an implementation detail,
-	// necessary to enforce hierarchical permissions across mount points, and should have no effect
-	// on the expected behavior for clients.
-	OpenFlagPosixExecutable uint32 = 268435456
-	// Assert that the object to be opened is not a directory.
-	// Return an error if the target object is a directory.
-	OpenFlagNotDirectory uint32 = 33554432
-	// When used during clone, the new connection inherits the rights on the source connection,
-	// regardless if it is a file or directory. Otherwise, clone attempts to use the requested rights.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with `CLONE_FLAG_SAME_RIGHTS`.
-	CloneFlagSameRights uint32 = 67108864
+	// All known rights.
+	OpenRights OpenFlags = 11
+	// Flags used when opening a node reference must fall within this mask.
+	OpenFlagsAllowedWithNodeReference OpenFlags = 46661632
 	// Bits reserved for posix protections. Native fuchsia filesystems
 	// are not required to set bits contained within `MODE_PROTECTION_MASK`,
 	// but filesystems that wish to do so may refer to sys/stat.h for their
@@ -110,18 +36,6 @@ const (
 	MaxPath uint64 = 4096
 	// The maximum length, in bytes, of a single filesystem component.
 	MaxFilename uint64 = 255
-	// A dirent with an unknown type.
-	DirentTypeUnknown uint8 = 0
-	// A dirent representing a directory object.
-	DirentTypeDirectory uint8 = 4
-	// A dirent representing a block device object.
-	DirentTypeBlockDevice uint8 = 6
-	// A dirent representing a file object.
-	DirentTypeFile uint8 = 8
-	// A dirent representing a socket object.
-	DirentTypeSocket uint8 = 12
-	// A dirent representing a service object.
-	DirentTypeService uint8 = 16
 	// Nodes which do not have ino values should return this value
 	// from Readdir and GetAttr.
 	InoUnknown uint64 = 18446744073709551615
@@ -136,12 +50,8 @@ const (
 	// The maximum length, in bytes, of a single filesystem component.
 	MaxNameLength uint64 = 255
 	// The maximum length, in bytes, of a filesystem path.
-	MaxPathLength uint64 = 4095
-	// The fields of 'attributes' which are used to update the Node are indicated
-	// by the 'flags' argument.
-	NodeAttributeFlagCreationTime     uint32 = 1
-	NodeAttributeFlagModificationTime uint32 = 2
-	MaxFsNameBuffer                   uint64 = 32
+	MaxPathLength   uint64 = 4095
+	MaxFsNameBuffer uint64 = 32
 	// Alias for directory permission alias r*
 	RStarDir Operations = 211
 	// Alias for directory permission alias rw*
@@ -276,6 +186,82 @@ func (x OpenMode) String() string {
 		return "AlwaysCreate"
 	case 268435456:
 		return "OpenMountPoint"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Enum = DirentType(0)
+
+type DirentType uint8
+
+const (
+
+	// A dirent with an unknown type.
+	DirentTypeUnknown DirentType = 0
+
+	// A dirent representing a directory object.
+	DirentTypeDirectory DirentType = 4
+
+	// A dirent representing a block device object.
+	DirentTypeBlockDevice DirentType = 6
+
+	// A dirent representing a file object.
+	DirentTypeFile DirentType = 8
+
+	// A dirent representing a socket object.
+	DirentTypeSocket DirentType = 12
+
+	// A dirent representing a service object.
+	DirentTypeService DirentType = 16
+)
+
+func (_ DirentType) I_EnumValues() []DirentType {
+	return []DirentType{
+		DirentTypeUnknown,
+		DirentTypeDirectory,
+		DirentTypeBlockDevice,
+		DirentTypeFile,
+		DirentTypeSocket,
+		DirentTypeService,
+	}
+}
+
+func (_ DirentType) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x DirentType) IsUnknown() bool {
+	switch x {
+	case 0:
+		return false
+	case 4:
+		return false
+	case 6:
+		return false
+	case 8:
+		return false
+	case 12:
+		return false
+	case 16:
+		return false
+	}
+	return true
+}
+
+func (x DirentType) String() string {
+	switch x {
+	case 0:
+		return "Unknown"
+	case 4:
+		return "Directory"
+	case 6:
+		return "BlockDevice"
+	case 8:
+		return "File"
+	case 12:
+		return "Socket"
+	case 16:
+		return "Service"
 	}
 	return "Unknown"
 }
@@ -589,6 +575,164 @@ func (x UnlinkFlags) String() string {
 	return buf.String()
 }
 
+var _ _bindings.Bits = OpenFlags(0)
+
+type OpenFlags uint32
+
+const (
+	OpenFlagsRightReadable   OpenFlags = 1
+	OpenFlagsRightWritable   OpenFlags = 2
+	OpenFlagsRightExecutable OpenFlags = 8
+	OpenFlagsCreate          OpenFlags = 65536
+	OpenFlagsCreateIfAbsent  OpenFlags = 131072
+	OpenFlagsTruncate        OpenFlags = 262144
+	OpenFlagsDirectory       OpenFlags = 524288
+	OpenFlagsAppend          OpenFlags = 1048576
+	OpenFlagsNoRemote        OpenFlags = 2097152
+	OpenFlagsNodeReference   OpenFlags = 4194304
+	OpenFlagsDescribe        OpenFlags = 8388608
+	OpenFlagsPosixDeprecated OpenFlags = 16777216
+	OpenFlagsPosixWritable   OpenFlags = 134217728
+	OpenFlagsPosixExecutable OpenFlags = 268435456
+	OpenFlagsNotDirectory    OpenFlags = 33554432
+	OpenFlagsCloneSameRights OpenFlags = 67108864
+	OpenFlags_Mask           OpenFlags = 536805387
+)
+
+func (_ OpenFlags) I_BitsMask() OpenFlags {
+	return OpenFlags_Mask
+}
+
+func (_ OpenFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x OpenFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x OpenFlags) GetUnknownBits() uint64 {
+	return uint64(^OpenFlags_Mask & x)
+}
+
+func (x OpenFlags) InvertBits() OpenFlags {
+	return OpenFlags_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x OpenFlags) HasBits(mask OpenFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x OpenFlags) ClearBits(mask OpenFlags) OpenFlags {
+	return ^mask & x
+}
+
+func (x OpenFlags) String() string {
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RightReadable")
+	}
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RightWritable")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("RightExecutable")
+	}
+	if 65536&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Create")
+	}
+	if 131072&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("CreateIfAbsent")
+	}
+	if 262144&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Truncate")
+	}
+	if 524288&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Directory")
+	}
+	if 1048576&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Append")
+	}
+	if 2097152&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("NoRemote")
+	}
+	if 4194304&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("NodeReference")
+	}
+	if 8388608&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Describe")
+	}
+	if 16777216&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("PosixDeprecated")
+	}
+	if 134217728&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("PosixWritable")
+	}
+	if 268435456&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("PosixExecutable")
+	}
+	if 33554432&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("NotDirectory")
+	}
+	if 67108864&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("CloneSameRights")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
+}
+
 var _ _bindings.Bits = WatchMask(0)
 
 type WatchMask uint32
@@ -688,7 +832,7 @@ func (_ VmoFlags) I_BitsMask() VmoFlags {
 }
 
 func (_ VmoFlags) I_BitsIsStrict() bool {
-	return true
+	return false
 }
 
 func (x VmoFlags) HasUnknownBits() bool {
@@ -1183,6 +1327,68 @@ func (x NodeAttributesQuery) String() string {
 	return buf.String()
 }
 
+var _ _bindings.Bits = NodeAttributeFlags(0)
+
+// The fields of 'attributes' which are used to update the Node are indicated
+// by the 'flags' argument.
+type NodeAttributeFlags uint32
+
+const (
+	NodeAttributeFlagsCreationTime     NodeAttributeFlags = 1
+	NodeAttributeFlagsModificationTime NodeAttributeFlags = 2
+	NodeAttributeFlags_Mask            NodeAttributeFlags = 3
+)
+
+func (_ NodeAttributeFlags) I_BitsMask() NodeAttributeFlags {
+	return NodeAttributeFlags_Mask
+}
+
+func (_ NodeAttributeFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x NodeAttributeFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x NodeAttributeFlags) GetUnknownBits() uint64 {
+	return uint64(^NodeAttributeFlags_Mask & x)
+}
+
+func (x NodeAttributeFlags) InvertBits() NodeAttributeFlags {
+	return NodeAttributeFlags_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x NodeAttributeFlags) HasBits(mask NodeAttributeFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x NodeAttributeFlags) ClearBits(mask NodeAttributeFlags) NodeAttributeFlags {
+	return ^mask & x
+}
+
+func (x NodeAttributeFlags) String() string {
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("CreationTime")
+	}
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ModificationTime")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
+}
+
 var _ _bindings.Bits = NodeProtocols(0)
 
 // A node may have multiple supported representations when opening, even though
@@ -1204,18 +1410,18 @@ var _ _bindings.Bits = NodeProtocols(0)
 type NodeProtocols uint64
 
 const (
-	NodeProtocolsConnector      NodeProtocols = 1
-	NodeProtocolsDirectory      NodeProtocols = 2
-	NodeProtocolsFile           NodeProtocols = 4
-	NodeProtocolsMemory         NodeProtocols = 8
-	NodeProtocolsPipe           NodeProtocols = 16
-	NodeProtocolsDatagramSocket NodeProtocols = 32
-	NodeProtocolsStreamSocket   NodeProtocols = 64
-	NodeProtocolsRawSocket      NodeProtocols = 128
-	NodeProtocolsPacketSocket   NodeProtocols = 256
-	NodeProtocolsDevice         NodeProtocols = 268435456
-	NodeProtocolsTty            NodeProtocols = 536870912
-	NodeProtocols_Mask          NodeProtocols = 805306879
+	NodeProtocolsConnector                 NodeProtocols = 1
+	NodeProtocolsDirectory                 NodeProtocols = 2
+	NodeProtocolsFile                      NodeProtocols = 4
+	NodeProtocolsMemory                    NodeProtocols = 8
+	NodeProtocolsPipe                      NodeProtocols = 16
+	NodeProtocolsSynchronousDatagramSocket NodeProtocols = 32
+	NodeProtocolsStreamSocket              NodeProtocols = 64
+	NodeProtocolsRawSocket                 NodeProtocols = 128
+	NodeProtocolsPacketSocket              NodeProtocols = 256
+	NodeProtocolsDevice                    NodeProtocols = 268435456
+	NodeProtocolsTty                       NodeProtocols = 536870912
+	NodeProtocols_Mask                     NodeProtocols = 805306879
 )
 
 func (_ NodeProtocols) I_BitsMask() NodeProtocols {
@@ -1284,7 +1490,7 @@ func (x NodeProtocols) String() string {
 		if buf.Len() != 0 {
 			buf.WriteRune('|')
 		}
-		buf.WriteString("DatagramSocket")
+		buf.WriteString("SynchronousDatagramSocket")
 	}
 	if 64&x != 0 {
 		if buf.Len() != 0 {
@@ -1712,8 +1918,7 @@ type FilesystemInfo struct {
 	BlockSize uint32 `fidl_offset_v1:"48" fidl_offset_v2:"48"`
 	// The maximum length of a filesystem name.
 	MaxFilenameSize uint32 `fidl_offset_v1:"52" fidl_offset_v2:"52"`
-	// A unique identifier for the type of the underlying filesystem. These constants are
-	// the VFS_TYPE_* constants defined in zircon/device/vfs.h.
+	// A unique identifier for the type of the underlying filesystem.
 	FsType  uint32   `fidl_offset_v1:"56" fidl_offset_v2:"56"`
 	Padding uint32   `fidl_offset_v1:"60" fidl_offset_v2:"60"`
 	Name    [32]int8 `fidl_offset_v1:"64" fidl_offset_v2:"64"`
@@ -1818,16 +2023,16 @@ func (msg *Tty) Marshaler() _bindings.Marshaler {
 	return _mTty
 }
 
-type DatagramSocket struct {
+type SynchronousDatagramSocket struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	// See [`fuchsia.posix.socket.DatagramSocket`] for details.
+	// See [`fuchsia.posix.socket.SynchronousDatagramSocket`] for details.
 	Event _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"16386" fidl_bounds:"0"`
 }
 
-var _mDatagramSocket = _bindings.CreateLazyMarshaler(DatagramSocket{})
+var _mSynchronousDatagramSocket = _bindings.CreateLazyMarshaler(SynchronousDatagramSocket{})
 
-func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
-	return _mDatagramSocket
+func (msg *SynchronousDatagramSocket) Marshaler() _bindings.Marshaler {
+	return _mSynchronousDatagramSocket
 }
 
 type StreamSocket struct {
@@ -2240,7 +2445,7 @@ func (msg *directoryWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 
 type directoryWithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -2308,9 +2513,9 @@ func (msg *directoryWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	_          struct{}           `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      NodeAttributeFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes     `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mdirectoryWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(directoryWithCtxSetAttrRequest{})
@@ -2331,9 +2536,9 @@ func (msg *directoryWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mdirectoryWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(directoryWithCtxGetFlagsResponse{})
@@ -2343,8 +2548,8 @@ func (msg *directoryWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directoryWithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectoryWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(directoryWithCtxSetFlagsRequest{})
@@ -2378,7 +2583,7 @@ func (msg *directoryWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marsha
 
 type directoryWithCtxOpenRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Mode   uint32                      `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 	Path   string                      `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"4096"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
@@ -2709,7 +2914,7 @@ func (msg *directory1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 
 type directory1WithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -2777,9 +2982,9 @@ func (msg *directory1WithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directory1WithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	_          struct{}           `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      NodeAttributeFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes     `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mdirectory1WithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(directory1WithCtxSetAttrRequest{})
@@ -2800,9 +3005,9 @@ func (msg *directory1WithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directory1WithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mdirectory1WithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(directory1WithCtxGetFlagsResponse{})
@@ -2812,8 +3017,8 @@ func (msg *directory1WithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type directory1WithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mdirectory1WithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(directory1WithCtxSetFlagsRequest{})
@@ -2847,7 +3052,7 @@ func (msg *directory1WithCtxQueryFilesystemResponse) Marshaler() _bindings.Marsh
 
 type directory1WithCtxOpenRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Mode   uint32                      `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 	Path   string                      `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_bounds:"4096"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"24" fidl_offset_v2:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
@@ -3362,7 +3567,7 @@ func (msg *fileWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 
 type fileWithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -3430,9 +3635,9 @@ func (msg *fileWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	_          struct{}           `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      NodeAttributeFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes     `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mfileWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetAttrRequest{})
@@ -3453,9 +3658,9 @@ func (msg *fileWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mfileWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetFlagsResponse{})
@@ -3465,8 +3670,8 @@ func (msg *fileWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type fileWithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsRequest{})
@@ -3639,9 +3844,9 @@ func (msg *fileWithCtxTruncateDeprecatedUseResizeResponse) Marshaler() _bindings
 }
 
 type fileWithCtxGetFlagsDeprecatedUseNodeResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mfileWithCtxGetFlagsDeprecatedUseNodeResponse = _bindings.CreateLazyMarshaler(fileWithCtxGetFlagsDeprecatedUseNodeResponse{})
@@ -3651,8 +3856,8 @@ func (msg *fileWithCtxGetFlagsDeprecatedUseNodeResponse) Marshaler() _bindings.M
 }
 
 type fileWithCtxSetFlagsDeprecatedUseNodeRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxSetFlagsDeprecatedUseNodeRequest = _bindings.CreateLazyMarshaler(fileWithCtxSetFlagsDeprecatedUseNodeRequest{})
@@ -3674,7 +3879,7 @@ func (msg *fileWithCtxSetFlagsDeprecatedUseNodeResponse) Marshaler() _bindings.M
 
 type fileWithCtxGetBufferDeprecatedUseGetBackingMemoryRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags VmoFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfileWithCtxGetBufferDeprecatedUseGetBackingMemoryRequest = _bindings.CreateLazyMarshaler(fileWithCtxGetBufferDeprecatedUseGetBackingMemoryRequest{})
@@ -3990,7 +4195,7 @@ func (msg *file1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 
 type file1WithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -4058,9 +4263,9 @@ func (msg *file1WithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type file1WithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	_          struct{}           `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      NodeAttributeFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes     `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mfile1WithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(file1WithCtxSetAttrRequest{})
@@ -4081,9 +4286,9 @@ func (msg *file1WithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type file1WithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mfile1WithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(file1WithCtxGetFlagsResponse{})
@@ -4093,8 +4298,8 @@ func (msg *file1WithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type file1WithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfile1WithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(file1WithCtxSetFlagsRequest{})
@@ -4267,9 +4472,9 @@ func (msg *file1WithCtxTruncateDeprecatedUseResizeResponse) Marshaler() _binding
 }
 
 type file1WithCtxGetFlagsDeprecatedUseNodeResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mfile1WithCtxGetFlagsDeprecatedUseNodeResponse = _bindings.CreateLazyMarshaler(file1WithCtxGetFlagsDeprecatedUseNodeResponse{})
@@ -4279,8 +4484,8 @@ func (msg *file1WithCtxGetFlagsDeprecatedUseNodeResponse) Marshaler() _bindings.
 }
 
 type file1WithCtxSetFlagsDeprecatedUseNodeRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfile1WithCtxSetFlagsDeprecatedUseNodeRequest = _bindings.CreateLazyMarshaler(file1WithCtxSetFlagsDeprecatedUseNodeRequest{})
@@ -4302,7 +4507,7 @@ func (msg *file1WithCtxSetFlagsDeprecatedUseNodeResponse) Marshaler() _bindings.
 
 type file1WithCtxGetBufferDeprecatedUseGetBackingMemoryRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags VmoFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mfile1WithCtxGetBufferDeprecatedUseGetBackingMemoryRequest = _bindings.CreateLazyMarshaler(file1WithCtxGetBufferDeprecatedUseGetBackingMemoryRequest{})
@@ -4575,7 +4780,7 @@ func (msg *nodeWithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 
 type nodeWithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -4643,9 +4848,9 @@ func (msg *nodeWithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	_          struct{}           `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      NodeAttributeFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes     `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mnodeWithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(nodeWithCtxSetAttrRequest{})
@@ -4666,9 +4871,9 @@ func (msg *nodeWithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mnodeWithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(nodeWithCtxGetFlagsResponse{})
@@ -4678,8 +4883,8 @@ func (msg *nodeWithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type nodeWithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnodeWithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(nodeWithCtxSetFlagsRequest{})
@@ -4827,7 +5032,7 @@ func (msg *node1WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 
 type node1WithCtxCloneRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Flags  uint32                      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags  OpenFlags                   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
@@ -4895,9 +5100,9 @@ func (msg *node1WithCtxGetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type node1WithCtxSetAttrRequest struct {
-	_          struct{}       `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      uint32         `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v1:"8" fidl_offset_v2:"8"`
+	_          struct{}           `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      NodeAttributeFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Attributes NodeAttributes     `fidl_offset_v1:"8" fidl_offset_v2:"8"`
 }
 
 var _mnode1WithCtxSetAttrRequest = _bindings.CreateLazyMarshaler(node1WithCtxSetAttrRequest{})
@@ -4918,9 +5123,9 @@ func (msg *node1WithCtxSetAttrResponse) Marshaler() _bindings.Marshaler {
 }
 
 type node1WithCtxGetFlagsResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	S     int32    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Flags uint32   `fidl_offset_v1:"4" fidl_offset_v2:"4"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	S     int32     `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	Flags OpenFlags `fidl_offset_v1:"4" fidl_offset_v2:"4"`
 }
 
 var _mnode1WithCtxGetFlagsResponse = _bindings.CreateLazyMarshaler(node1WithCtxGetFlagsResponse{})
@@ -4930,8 +5135,8 @@ func (msg *node1WithCtxGetFlagsResponse) Marshaler() _bindings.Marshaler {
 }
 
 type node1WithCtxSetFlagsRequest struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Flags uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{}  `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Flags OpenFlags `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
 var _mnode1WithCtxSetFlagsRequest = _bindings.CreateLazyMarshaler(node1WithCtxSetFlagsRequest{})
@@ -4966,18 +5171,18 @@ func (msg *node1WithCtxQueryFilesystemResponse) Marshaler() _bindings.Marshaler 
 type I_representationTag uint64
 
 const (
-	Representation_unknownData   = 0  // 0x00000000
-	RepresentationConnector      = 1  // 0x00000001
-	RepresentationDirectory      = 2  // 0x00000002
-	RepresentationFile           = 3  // 0x00000003
-	RepresentationMemory         = 4  // 0x00000004
-	RepresentationPipe           = 5  // 0x00000005
-	RepresentationDevice         = 6  // 0x00000006
-	RepresentationTty            = 7  // 0x00000007
-	RepresentationDatagramSocket = 8  // 0x00000008
-	RepresentationStreamSocket   = 9  // 0x00000009
-	RepresentationRawSocket      = 10 // 0x0000000a
-	RepresentationPacketSocket   = 11 // 0x0000000b
+	Representation_unknownData              = 0  // 0x00000000
+	RepresentationConnector                 = 1  // 0x00000001
+	RepresentationDirectory                 = 2  // 0x00000002
+	RepresentationFile                      = 3  // 0x00000003
+	RepresentationMemory                    = 4  // 0x00000004
+	RepresentationPipe                      = 5  // 0x00000005
+	RepresentationDevice                    = 6  // 0x00000006
+	RepresentationTty                       = 7  // 0x00000007
+	RepresentationSynchronousDatagramSocket = 8  // 0x00000008
+	RepresentationStreamSocket              = 9  // 0x00000009
+	RepresentationRawSocket                 = 10 // 0x0000000a
+	RepresentationPacketSocket              = 11 // 0x0000000b
 )
 
 type Representation struct {
@@ -5022,10 +5227,10 @@ type Representation struct {
 	Device DeviceInfo `fidl_ordinal:"6"`
 	// The object may be cast to a Tty interface.
 	Tty TtyInfo `fidl_ordinal:"7"`
-	// The connection composes [`fuchsia.posix.socket/DatagramSocket`].
+	// The connection composes [`fuchsia.posix.socket/SynchronousDatagramSocket`].
 	//
-	// See [`NodeProtocols.DATAGRAM_SOCKET`].
-	DatagramSocket DatagramSocketInfo `fidl_ordinal:"8"`
+	// See [`NodeProtocols.SYNCHRONOUS_DATAGRAM_SOCKET`].
+	SynchronousDatagramSocket SynchronousDatagramSocketInfo `fidl_ordinal:"8"`
 	// The connection composes [`fuchsia.posix.socket/StreamSocket`].
 	//
 	// See [`NodeProtocols.STREAM_SOCKET`].
@@ -5070,8 +5275,8 @@ func (_m *Representation) reset() {
 		var _zeroed TtyInfo
 		_m.Tty = _zeroed
 	case 8:
-		var _zeroed DatagramSocketInfo
-		_m.DatagramSocket = _zeroed
+		var _zeroed SynchronousDatagramSocketInfo
+		_m.SynchronousDatagramSocket = _zeroed
 	case 9:
 		var _zeroed StreamSocketInfo
 		_m.StreamSocket = _zeroed
@@ -5104,7 +5309,7 @@ func (_m *Representation) Which() I_representationTag {
 	case 7:
 		return RepresentationTty
 	case 8:
-		return RepresentationDatagramSocket
+		return RepresentationSynchronousDatagramSocket
 	case 9:
 		return RepresentationStreamSocket
 	case 10:
@@ -5204,15 +5409,15 @@ func RepresentationWithTty(tty TtyInfo) Representation {
 	return _u
 }
 
-func (_m *Representation) SetDatagramSocket(datagramSocket DatagramSocketInfo) {
+func (_m *Representation) SetSynchronousDatagramSocket(synchronousDatagramSocket SynchronousDatagramSocketInfo) {
 	_m.reset()
-	_m.I_representationTag = RepresentationDatagramSocket
-	_m.DatagramSocket = datagramSocket
+	_m.I_representationTag = RepresentationSynchronousDatagramSocket
+	_m.SynchronousDatagramSocket = synchronousDatagramSocket
 }
 
-func RepresentationWithDatagramSocket(datagramSocket DatagramSocketInfo) Representation {
+func RepresentationWithSynchronousDatagramSocket(synchronousDatagramSocket SynchronousDatagramSocketInfo) Representation {
 	var _u Representation
-	_u.SetDatagramSocket(datagramSocket)
+	_u.SetSynchronousDatagramSocket(synchronousDatagramSocket)
 	return _u
 }
 
@@ -6188,17 +6393,17 @@ func Node2SyncResultWithErr(err int32) Node2SyncResult {
 type I_nodeInfoTag uint64
 
 const (
-	NodeInfoService        = 1  // 0x00000001
-	NodeInfoFile           = 2  // 0x00000002
-	NodeInfoDirectory      = 3  // 0x00000003
-	NodeInfoPipe           = 4  // 0x00000004
-	NodeInfoVmofile        = 5  // 0x00000005
-	NodeInfoDevice         = 6  // 0x00000006
-	NodeInfoTty            = 7  // 0x00000007
-	NodeInfoDatagramSocket = 9  // 0x00000009
-	NodeInfoStreamSocket   = 10 // 0x0000000a
-	NodeInfoRawSocket      = 11 // 0x0000000b
-	NodeInfoPacketSocket   = 12 // 0x0000000c
+	NodeInfoService                   = 1  // 0x00000001
+	NodeInfoFile                      = 2  // 0x00000002
+	NodeInfoDirectory                 = 3  // 0x00000003
+	NodeInfoPipe                      = 4  // 0x00000004
+	NodeInfoVmofile                   = 5  // 0x00000005
+	NodeInfoDevice                    = 6  // 0x00000006
+	NodeInfoTty                       = 7  // 0x00000007
+	NodeInfoSynchronousDatagramSocket = 9  // 0x00000009
+	NodeInfoStreamSocket              = 10 // 0x0000000a
+	NodeInfoRawSocket                 = 11 // 0x0000000b
+	NodeInfoPacketSocket              = 12 // 0x0000000c
 )
 
 // Connection information.
@@ -6218,8 +6423,8 @@ type NodeInfo struct {
 	Vmofile Vmofile `fidl_ordinal:"5"`
 	Device  Device  `fidl_ordinal:"6"`
 	Tty     Tty     `fidl_ordinal:"7"`
-	// The connection composes [`fuchsia.posix.socket/DatagramSocket`].
-	DatagramSocket DatagramSocket `fidl_ordinal:"9"`
+	// The connection composes [`fuchsia.posix.socket/SynchronousDatagramSocket`].
+	SynchronousDatagramSocket SynchronousDatagramSocket `fidl_ordinal:"9"`
 	// The connection composes [`fuchsia.posix.socket/StreamSocket`].
 	StreamSocket StreamSocket `fidl_ordinal:"10"`
 	// The connection composes [`fuchsia.posix.socket.raw/Socket`].
@@ -6258,8 +6463,8 @@ func (_m *NodeInfo) reset() {
 		var _zeroed Tty
 		_m.Tty = _zeroed
 	case 9:
-		var _zeroed DatagramSocket
-		_m.DatagramSocket = _zeroed
+		var _zeroed SynchronousDatagramSocket
+		_m.SynchronousDatagramSocket = _zeroed
 	case 10:
 		var _zeroed StreamSocket
 		_m.StreamSocket = _zeroed
@@ -6364,15 +6569,15 @@ func NodeInfoWithTty(tty Tty) NodeInfo {
 	return _u
 }
 
-func (_m *NodeInfo) SetDatagramSocket(datagramSocket DatagramSocket) {
+func (_m *NodeInfo) SetSynchronousDatagramSocket(synchronousDatagramSocket SynchronousDatagramSocket) {
 	_m.reset()
-	_m.I_nodeInfoTag = NodeInfoDatagramSocket
-	_m.DatagramSocket = datagramSocket
+	_m.I_nodeInfoTag = NodeInfoSynchronousDatagramSocket
+	_m.SynchronousDatagramSocket = synchronousDatagramSocket
 }
 
-func NodeInfoWithDatagramSocket(datagramSocket DatagramSocket) NodeInfo {
+func NodeInfoWithSynchronousDatagramSocket(synchronousDatagramSocket SynchronousDatagramSocket) NodeInfo {
 	var _u NodeInfo
-	_u.SetDatagramSocket(datagramSocket)
+	_u.SetSynchronousDatagramSocket(synchronousDatagramSocket)
 	return _u
 }
 
@@ -6768,48 +6973,48 @@ func (u *TtyInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-type DatagramSocketInfo struct {
+type SynchronousDatagramSocketInfo struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	Event         _zx.Handle `fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
 	EventPresent  bool
 }
 
-var _mDatagramSocketInfo = _bindings.CreateLazyMarshaler(DatagramSocketInfo{})
+var _mSynchronousDatagramSocketInfo = _bindings.CreateLazyMarshaler(SynchronousDatagramSocketInfo{})
 
-func (msg *DatagramSocketInfo) Marshaler() _bindings.Marshaler {
-	return _mDatagramSocketInfo
+func (msg *SynchronousDatagramSocketInfo) Marshaler() _bindings.Marshaler {
+	return _mSynchronousDatagramSocketInfo
 }
 
-func (u *DatagramSocketInfo) SetEvent(event _zx.Handle) {
+func (u *SynchronousDatagramSocketInfo) SetEvent(event _zx.Handle) {
 	u.Event = event
 	u.EventPresent = true
 }
 
-func (u *DatagramSocketInfo) GetEvent() _zx.Handle {
+func (u *SynchronousDatagramSocketInfo) GetEvent() _zx.Handle {
 	return u.Event
 }
 
-func (u *DatagramSocketInfo) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
+func (u *SynchronousDatagramSocketInfo) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
 	if !u.HasEvent() {
 		return _default
 	}
 	return u.Event
 }
 
-func (u *DatagramSocketInfo) HasEvent() bool {
+func (u *SynchronousDatagramSocketInfo) HasEvent() bool {
 	return u.EventPresent
 }
 
-func (u *DatagramSocketInfo) ClearEvent() {
+func (u *SynchronousDatagramSocketInfo) ClearEvent() {
 	u.EventPresent = false
 }
 
-func (u *DatagramSocketInfo) HasUnknownData() bool {
+func (u *SynchronousDatagramSocketInfo) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *DatagramSocketInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *SynchronousDatagramSocketInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -7957,11 +8162,12 @@ func (p *Directory2WithCtxInterface) Reopen(ctx_ _bindings.Context, options Conn
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *Directory2WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -8220,11 +8426,12 @@ type Directory2WithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -8658,11 +8865,12 @@ func (p *DirectoryWithCtxInterface) Reopen(ctx_ _bindings.Context, options Conne
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *DirectoryWithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -8758,22 +8966,22 @@ func (p *DirectoryWithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResul
 //
 // `flags` may be any of:
 //
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
+// - `OpenFlags.RIGHT_*`
+// - `OpenFlags.APPEND`
+// - `OpenFlags.NO_REMOTE`
+// - `OpenFlags.DESCRIBE`
+// - `OpenFlags.CLONE_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object, otherwise
 // returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *DirectoryWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+// `OpenFlags.CLONE_SAME_RIGHTS`.
+func (p *DirectoryWithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directoryWithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryCloneOrdinal, req_)
 	return err_
@@ -8800,7 +9008,7 @@ func (p *DirectoryWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, 
 	return (*resp_).Info, err_
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -8832,11 +9040,10 @@ func (p *DirectoryWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, Node
 }
 
 // Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+func (p *DirectoryWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
 	req_ := &directoryWithCtxSetAttrRequest{Flags: flags, Attributes: attributes}
 	resp_ := &directoryWithCtxSetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrOrdinal, req_, resp_)
@@ -8848,7 +9055,7 @@ func (p *DirectoryWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *DirectoryWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *DirectoryWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &directoryWithCtxGetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetFlagsOrdinal, req_, resp_)
@@ -8857,12 +9064,12 @@ func (p *DirectoryWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uin
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *DirectoryWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *DirectoryWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &directoryWithCtxSetFlagsRequest{Flags: flags}
 	resp_ := &directoryWithCtxSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetFlagsOrdinal, req_, resp_)
@@ -8880,18 +9087,14 @@ func (p *DirectoryWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int
 // Opens a new object relative to this directory object.
 //
 // `path` may contain multiple segments, separated by "/" characters, and should never be
-// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+// empty; i.e. "" is an invalid path. A trailing slash implies OpenFlags.DIRECTORY. Components
 // must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
 // is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
 // is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 //
-// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
-// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
-// on the `object` handle, indicating the type of object opened.
-//
 // If an unknown value is sent for flags the connection should be closed.
 //
-// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
+// `OpenFlags.RIGHT_*` flags provided in `flags` will restrict access rights on
 // the `object` channel which will be connected to the opened entity.
 //
 // Rights are never increased. When you open a nested entity within a directory, you may only
@@ -8901,12 +9104,12 @@ func (p *DirectoryWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int
 //
 // `mode` is only used if an object is created and indicates the type of object to be
 // created. An unsupported mode will cause the connection to be closed.
-// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
-// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
+// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
 // being created, `mode` is otherwise ignored. If an object is being created and the mode
-// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
 // implicitly), or otherwise a server chosen object type.
-func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
+func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directoryWithCtxOpenRequest{Flags: flags, Mode: mode, Path: path, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryOpenOrdinal, req_)
 	return err_
@@ -8927,7 +9130,7 @@ func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, m
 //   // Describes the length of the dirent name in bytes.
 //   uint8 size;
 //   // Describes the type of the entry. Aligned with the
-//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
+//   // POSIX d_type values. Use `DirentType` constants.
 //   uint8 type;
 //   // Unterminated name of entry.
 //   char name[0];
@@ -8956,7 +9159,7 @@ func (p *DirectoryWithCtxInterface) Rewind(ctx_ _bindings.Context) (int32, error
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
@@ -8974,7 +9177,7 @@ func (p *DirectoryWithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx
 // `dst` must be a resolved object name. Including "/" in the string will
 // return `ZX_ERR_INVALID_ARGS`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *DirectoryWithCtxInterface) Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directoryWithCtxLinkRequest{Src: src, DstParentToken: dstParentToken, Dst: dst}
@@ -9162,11 +9365,12 @@ type DirectoryWithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -9226,22 +9430,22 @@ type DirectoryWithCtx interface {
 	//
 	// `flags` may be any of:
 	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
+	// - `OpenFlags.RIGHT_*`
+	// - `OpenFlags.APPEND`
+	// - `OpenFlags.NO_REMOTE`
+	// - `OpenFlags.DESCRIBE`
+	// - `OpenFlags.CLONE_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object, otherwise
 	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+	// `OpenFlags.CLONE_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
@@ -9251,7 +9455,7 @@ type DirectoryWithCtx interface {
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -9265,42 +9469,37 @@ type DirectoryWithCtx interface {
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters, and should never be
-	// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+	// empty; i.e. "" is an invalid path. A trailing slash implies OpenFlags.DIRECTORY. Components
 	// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
 	// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
 	// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 	//
-	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
-	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
-	// on the `object` handle, indicating the type of object opened.
-	//
 	// If an unknown value is sent for flags the connection should be closed.
 	//
-	// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
+	// `OpenFlags.RIGHT_*` flags provided in `flags` will restrict access rights on
 	// the `object` channel which will be connected to the opened entity.
 	//
 	// Rights are never increased. When you open a nested entity within a directory, you may only
@@ -9310,12 +9509,12 @@ type DirectoryWithCtx interface {
 	//
 	// `mode` is only used if an object is created and indicates the type of object to be
 	// created. An unsupported mode will cause the connection to be closed.
-	// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
-	// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+	// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
+	// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
 	// being created, `mode` is otherwise ignored. If an object is being created and the mode
-	// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+	// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
 	// implicitly), or otherwise a server chosen object type.
-	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
 	// calling read multiple times on a file, directories have a seek
@@ -9331,7 +9530,7 @@ type DirectoryWithCtx interface {
 	//   // Describes the length of the dirent name in bytes.
 	//   uint8 size;
 	//   // Describes the type of the entry. Aligned with the
-	//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
+	//   // POSIX d_type values. Use `DirentType` constants.
 	//   uint8 type;
 	//   // Unterminated name of entry.
 	//   char name[0];
@@ -9348,7 +9547,7 @@ type DirectoryWithCtx interface {
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
@@ -9360,7 +9559,7 @@ type DirectoryWithCtx interface {
 	// `dst` must be a resolved object name. Including "/" in the string will
 	// return `ZX_ERR_INVALID_ARGS`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
@@ -9820,11 +10019,12 @@ func (p *Directory1WithCtxInterface) Reopen(ctx_ _bindings.Context, options Conn
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *Directory1WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -9920,22 +10120,22 @@ func (p *Directory1WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResu
 //
 // `flags` may be any of:
 //
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
+// - `OpenFlags.RIGHT_*`
+// - `OpenFlags.APPEND`
+// - `OpenFlags.NO_REMOTE`
+// - `OpenFlags.DESCRIBE`
+// - `OpenFlags.CLONE_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object, otherwise
 // returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *Directory1WithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+// `OpenFlags.CLONE_SAME_RIGHTS`.
+func (p *Directory1WithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directory1WithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(Directory1CloneOrdinal, req_)
 	return err_
@@ -9962,7 +10162,7 @@ func (p *Directory1WithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo,
 	return (*resp_).Info, err_
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -9994,11 +10194,10 @@ func (p *Directory1WithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, Nod
 }
 
 // Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
-func (p *Directory1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+func (p *Directory1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
 	req_ := &directory1WithCtxSetAttrRequest{Flags: flags, Attributes: attributes}
 	resp_ := &directory1WithCtxSetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1SetAttrOrdinal, req_, resp_)
@@ -10010,7 +10209,7 @@ func (p *Directory1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint3
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *Directory1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *Directory1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &directory1WithCtxGetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1GetFlagsOrdinal, req_, resp_)
@@ -10019,12 +10218,12 @@ func (p *Directory1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, ui
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *Directory1WithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *Directory1WithCtxInterface) SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &directory1WithCtxSetFlagsRequest{Flags: flags}
 	resp_ := &directory1WithCtxSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1SetFlagsOrdinal, req_, resp_)
@@ -10042,18 +10241,14 @@ func (p *Directory1WithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (in
 // Opens a new object relative to this directory object.
 //
 // `path` may contain multiple segments, separated by "/" characters, and should never be
-// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+// empty; i.e. "" is an invalid path. A trailing slash implies OpenFlags.DIRECTORY. Components
 // must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
 // is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
 // is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 //
-// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
-// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
-// on the `object` handle, indicating the type of object opened.
-//
 // If an unknown value is sent for flags the connection should be closed.
 //
-// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
+// `OpenFlags.RIGHT_*` flags provided in `flags` will restrict access rights on
 // the `object` channel which will be connected to the opened entity.
 //
 // Rights are never increased. When you open a nested entity within a directory, you may only
@@ -10063,12 +10258,12 @@ func (p *Directory1WithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (in
 //
 // `mode` is only used if an object is created and indicates the type of object to be
 // created. An unsupported mode will cause the connection to be closed.
-// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
-// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
+// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
 // being created, `mode` is otherwise ignored. If an object is being created and the mode
-// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
 // implicitly), or otherwise a server chosen object type.
-func (p *Directory1WithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
+func (p *Directory1WithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directory1WithCtxOpenRequest{Flags: flags, Mode: mode, Path: path, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(Directory1OpenOrdinal, req_)
 	return err_
@@ -10089,7 +10284,7 @@ func (p *Directory1WithCtxInterface) Open(ctx_ _bindings.Context, flags uint32, 
 //   // Describes the length of the dirent name in bytes.
 //   uint8 size;
 //   // Describes the type of the entry. Aligned with the
-//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
+//   // POSIX d_type values. Use `DirentType` constants.
 //   uint8 type;
 //   // Unterminated name of entry.
 //   char name[0];
@@ -10118,7 +10313,7 @@ func (p *Directory1WithCtxInterface) Rewind(ctx_ _bindings.Context) (int32, erro
 // Acquires a token to a Directory which can be used to identify
 // access to it at a later point in time.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *Directory1WithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error) {
 	var req_ _bindings.Message
@@ -10136,7 +10331,7 @@ func (p *Directory1WithCtxInterface) GetToken(ctx_ _bindings.Context) (int32, _z
 // `dst` must be a resolved object name. Including "/" in the string will
 // return `ZX_ERR_INVALID_ARGS`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *Directory1WithCtxInterface) Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error) {
 	req_ := &directory1WithCtxLinkRequest{Src: src, DstParentToken: dstParentToken, Dst: dst}
@@ -10175,11 +10370,12 @@ type Directory1WithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -10239,22 +10435,22 @@ type Directory1WithCtx interface {
 	//
 	// `flags` may be any of:
 	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
+	// - `OpenFlags.RIGHT_*`
+	// - `OpenFlags.APPEND`
+	// - `OpenFlags.NO_REMOTE`
+	// - `OpenFlags.DESCRIBE`
+	// - `OpenFlags.CLONE_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object, otherwise
 	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+	// `OpenFlags.CLONE_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
@@ -10264,7 +10460,7 @@ type Directory1WithCtx interface {
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -10278,42 +10474,37 @@ type Directory1WithCtx interface {
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Opens a new object relative to this directory object.
 	//
 	// `path` may contain multiple segments, separated by "/" characters, and should never be
-	// empty; i.e. "" is an invalid path. A trailing slash implies OPEN_FLAG_DIRECTORY. Components
+	// empty; i.e. "" is an invalid path. A trailing slash implies OpenFlags.DIRECTORY. Components
 	// must not be empty (i.e. "foo//bar" is invalid). ".." is disallowed anywhere in the path. "."
 	// is only allowed if the path is exactly ".", but not otherwise. A leading '/' is allowed (and
 	// is treated the same way as if not present, i.e. "/foo/bar' and "foo/bar" are the same).
 	//
-	// `flags` may be any of the `OPEN_FLAG_*` and `OPEN_RIGHT_*` values, bitwise ORed together.
-	// The `OPEN_FLAG_DESCRIBE` flag may cause an `OnOpen` event to be transmitted
-	// on the `object` handle, indicating the type of object opened.
-	//
 	// If an unknown value is sent for flags the connection should be closed.
 	//
-	// `OPEN_RIGHT_*` flags provided in `flags` will restrict access rights on
+	// `OpenFlags.RIGHT_*` flags provided in `flags` will restrict access rights on
 	// the `object` channel which will be connected to the opened entity.
 	//
 	// Rights are never increased. When you open a nested entity within a directory, you may only
@@ -10323,12 +10514,12 @@ type Directory1WithCtx interface {
 	//
 	// `mode` is only used if an object is created and indicates the type of object to be
 	// created. An unsupported mode will cause the connection to be closed.
-	// The mode type, if set, must always be consistent with the OPEN_FLAG_DIRECTORY and
-	// OPEN_FLAG_NOT_DIRECTORY flags, even if an object is not being created. If an object is not
+	// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
+	// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
 	// being created, `mode` is otherwise ignored. If an object is being created and the mode
-	// type is not set, a directory will be created if OPEN_FLAG_DIRECTORY is set (explicitly or
+	// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
 	// implicitly), or otherwise a server chosen object type.
-	Open(ctx_ _bindings.Context, flags uint32, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
 	// calling read multiple times on a file, directories have a seek
@@ -10344,7 +10535,7 @@ type Directory1WithCtx interface {
 	//   // Describes the length of the dirent name in bytes.
 	//   uint8 size;
 	//   // Describes the type of the entry. Aligned with the
-	//   // POSIX d_type values. Use `DIRENT_TYPE_*` constants.
+	//   // POSIX d_type values. Use `DirentType` constants.
 	//   uint8 type;
 	//   // Unterminated name of entry.
 	//   char name[0];
@@ -10361,7 +10552,7 @@ type Directory1WithCtx interface {
 	// Acquires a token to a Directory which can be used to identify
 	// access to it at a later point in time.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	GetToken(ctx_ _bindings.Context) (int32, _zx.Handle, error)
 	// Creates a link to an object named src by the name dst, within a directory represented by
@@ -10373,7 +10564,7 @@ type Directory1WithCtx interface {
 	// `dst` must be a resolved object name. Including "/" in the string will
 	// return `ZX_ERR_INVALID_ARGS`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	Link(ctx_ _bindings.Context, src string, dstParentToken _zx.Handle, dst string) (int32, error)
 	// Watches a directory, receiving events of added messages on the
@@ -10634,11 +10825,12 @@ func (p *File2WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *File2WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -10931,11 +11123,12 @@ type File2WithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -11374,11 +11567,12 @@ func (p *FileWithCtxInterface) Reopen(ctx_ _bindings.Context, options Connection
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *FileWithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -11474,22 +11668,22 @@ func (p *FileWithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, er
 //
 // `flags` may be any of:
 //
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
+// - `OpenFlags.RIGHT_*`
+// - `OpenFlags.APPEND`
+// - `OpenFlags.NO_REMOTE`
+// - `OpenFlags.DESCRIBE`
+// - `OpenFlags.CLONE_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object, otherwise
 // returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *FileWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+// `OpenFlags.CLONE_SAME_RIGHTS`.
+func (p *FileWithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error {
 	req_ := &fileWithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(FileCloneOrdinal, req_)
 	return err_
@@ -11516,7 +11710,7 @@ func (p *FileWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, error
 	return (*resp_).Info, err_
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -11548,11 +11742,10 @@ func (p *FileWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttri
 }
 
 // Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
-func (p *FileWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+func (p *FileWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
 	req_ := &fileWithCtxSetAttrRequest{Flags: flags, Attributes: attributes}
 	resp_ := &fileWithCtxSetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_)
@@ -11564,7 +11757,7 @@ func (p *FileWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, att
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *FileWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *FileWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &fileWithCtxGetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsOrdinal, req_, resp_)
@@ -11573,12 +11766,12 @@ func (p *FileWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, 
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *FileWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *FileWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &fileWithCtxSetFlagsRequest{Flags: flags}
 	resp_ := &fileWithCtxSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsOrdinal, req_, resp_)
@@ -11596,7 +11789,7 @@ func (p *FileWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *
 // Reads up to `count` bytes at the seek offset.
 // The seek offset is moved forward by the number of bytes read.
 //
-// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 //
 // Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -11610,7 +11803,7 @@ func (p *FileWithCtxInterface) ReadDeprecated(ctx_ _bindings.Context, count uint
 // Reads up to `count` bytes at the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 //
 // Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -11624,7 +11817,7 @@ func (p *FileWithCtxInterface) ReadAtDeprecated(ctx_ _bindings.Context, count ui
 // Writes data at the seek offset.
 // The seek offset is moved forward by the number of bytes written.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) WriteDeprecated(ctx_ _bindings.Context, data []uint8) (int32, uint64, error) {
 	req_ := &fileWithCtxWriteDeprecatedRequest{Data: data}
@@ -11636,7 +11829,7 @@ func (p *FileWithCtxInterface) WriteDeprecated(ctx_ _bindings.Context, data []ui
 // Writes data to the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) WriteAtDeprecated(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error) {
 	req_ := &fileWithCtxWriteAtDeprecatedRequest{Data: data, Offset: offset}
@@ -11658,7 +11851,7 @@ func (p *FileWithCtxInterface) SeekDeprecated(ctx_ _bindings.Context, offset int
 
 // Shrinks the file size to 'length' bytes.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *FileWithCtxInterface) TruncateDeprecatedUseResize(ctx_ _bindings.Context, length uint64) (int32, error) {
 	req_ := &fileWithCtxTruncateDeprecatedUseResizeRequest{Length: length}
@@ -11670,7 +11863,7 @@ func (p *FileWithCtxInterface) TruncateDeprecatedUseResize(ctx_ _bindings.Contex
 // Acquires the `Directory.Open` rights and flags used to access this file.
 //
 // This method does not require any rights.
-func (p *FileWithCtxInterface) GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *FileWithCtxInterface) GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &fileWithCtxGetFlagsDeprecatedUseNodeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetFlagsDeprecatedUseNodeOrdinal, req_, resp_)
@@ -11679,10 +11872,10 @@ func (p *FileWithCtxInterface) GetFlagsDeprecatedUseNode(ctx_ _bindings.Context)
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
-func (p *FileWithCtxInterface) SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *FileWithCtxInterface) SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &fileWithCtxSetFlagsDeprecatedUseNodeRequest{Flags: flags}
 	resp_ := &fileWithCtxSetFlagsDeprecatedUseNodeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetFlagsDeprecatedUseNodeOrdinal, req_, resp_)
@@ -11692,14 +11885,12 @@ func (p *FileWithCtxInterface) SetFlagsDeprecatedUseNode(ctx_ _bindings.Context,
 // Acquires a buffer representing this file, if there is one, with the
 // requested access rights.
 //
-// `flags` must be a valid [`VmoFlags`].
-//
 // This method requires following rights:
 //
-// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VmoFlags::WRITE`.
-// - `OPEN_RIGHT_READABLE` if `flags` includes `VmoFlags::READ` or `VmoFlags::EXECUTE`.
-// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VmoFlags::EXECUTE`.
-func (p *FileWithCtxInterface) GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error) {
+// - `OpenFlags.RIGHT_WRITABLE` if `flags` includes `VmoFlags.WRITE`.
+// - `OpenFlags.RIGHT_READABLE` if `flags` includes `VmoFlags.READ` or `VmoFlags.EXECUTE`.
+// - `OpenFlags.RIGHT_EXECUTABLE` if `flags` includes `VmoFlags.EXECUTE`.
+func (p *FileWithCtxInterface) GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags VmoFlags) (int32, *fuchsiamem.Buffer, error) {
 	req_ := &fileWithCtxGetBufferDeprecatedUseGetBackingMemoryRequest{Flags: flags}
 	resp_ := &fileWithCtxGetBufferDeprecatedUseGetBackingMemoryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetBufferDeprecatedUseGetBackingMemoryOrdinal, req_, resp_)
@@ -11905,11 +12096,12 @@ type FileWithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -11969,22 +12161,22 @@ type FileWithCtx interface {
 	//
 	// `flags` may be any of:
 	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
+	// - `OpenFlags.RIGHT_*`
+	// - `OpenFlags.APPEND`
+	// - `OpenFlags.NO_REMOTE`
+	// - `OpenFlags.DESCRIBE`
+	// - `OpenFlags.CLONE_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object, otherwise
 	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+	// `OpenFlags.CLONE_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
@@ -11994,7 +12186,7 @@ type FileWithCtx interface {
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -12008,31 +12200,30 @@ type FileWithCtx interface {
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Reads up to `count` bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
-	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	//
 	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -12040,7 +12231,7 @@ type FileWithCtx interface {
 	// Reads up to `count` bytes at the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	//
 	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -12048,13 +12239,13 @@ type FileWithCtx interface {
 	// Writes data at the seek offset.
 	// The seek offset is moved forward by the number of bytes written.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	WriteDeprecated(ctx_ _bindings.Context, data []uint8) (int32, uint64, error)
 	// Writes data to the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	WriteAtDeprecated(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error)
 	// Moves the offset at which the next invocation of `Read()` or `Write()` will
@@ -12064,30 +12255,28 @@ type FileWithCtx interface {
 	SeekDeprecated(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error)
 	// Shrinks the file size to 'length' bytes.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	TruncateDeprecatedUseResize(ctx_ _bindings.Context, length uint64) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
-	GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
-	SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Acquires a buffer representing this file, if there is one, with the
 	// requested access rights.
 	//
-	// `flags` must be a valid [`VmoFlags`].
-	//
 	// This method requires following rights:
 	//
-	// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VmoFlags::WRITE`.
-	// - `OPEN_RIGHT_READABLE` if `flags` includes `VmoFlags::READ` or `VmoFlags::EXECUTE`.
-	// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VmoFlags::EXECUTE`.
-	GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error)
+	// - `OpenFlags.RIGHT_WRITABLE` if `flags` includes `VmoFlags.WRITE`.
+	// - `OpenFlags.RIGHT_READABLE` if `flags` includes `VmoFlags.READ` or `VmoFlags.EXECUTE`.
+	// - `OpenFlags.RIGHT_EXECUTABLE` if `flags` includes `VmoFlags.EXECUTE`.
+	GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags VmoFlags) (int32, *fuchsiamem.Buffer, error)
 	// Acquires an advisory lock on the underlying file.
 	//
 	// The lock lasts until either this connection is closed or
@@ -12626,11 +12815,12 @@ func (p *File1WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *File1WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -12726,22 +12916,22 @@ func (p *File1WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, e
 //
 // `flags` may be any of:
 //
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
+// - `OpenFlags.RIGHT_*`
+// - `OpenFlags.APPEND`
+// - `OpenFlags.NO_REMOTE`
+// - `OpenFlags.DESCRIBE`
+// - `OpenFlags.CLONE_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object, otherwise
 // returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *File1WithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+// `OpenFlags.CLONE_SAME_RIGHTS`.
+func (p *File1WithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error {
 	req_ := &file1WithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(File1CloneOrdinal, req_)
 	return err_
@@ -12768,7 +12958,7 @@ func (p *File1WithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, erro
 	return (*resp_).Info, err_
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -12800,11 +12990,10 @@ func (p *File1WithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttr
 }
 
 // Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
-func (p *File1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+func (p *File1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
 	req_ := &file1WithCtxSetAttrRequest{Flags: flags, Attributes: attributes}
 	resp_ := &file1WithCtxSetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1SetAttrOrdinal, req_, resp_)
@@ -12816,7 +13005,7 @@ func (p *File1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, at
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *File1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *File1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &file1WithCtxGetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1GetFlagsOrdinal, req_, resp_)
@@ -12825,12 +13014,12 @@ func (p *File1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32,
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *File1WithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *File1WithCtxInterface) SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &file1WithCtxSetFlagsRequest{Flags: flags}
 	resp_ := &file1WithCtxSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1SetFlagsOrdinal, req_, resp_)
@@ -12848,7 +13037,7 @@ func (p *File1WithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, 
 // Reads up to `count` bytes at the seek offset.
 // The seek offset is moved forward by the number of bytes read.
 //
-// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 //
 // Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -12862,7 +13051,7 @@ func (p *File1WithCtxInterface) ReadDeprecated(ctx_ _bindings.Context, count uin
 // Reads up to `count` bytes at the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 //
 // Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -12876,7 +13065,7 @@ func (p *File1WithCtxInterface) ReadAtDeprecated(ctx_ _bindings.Context, count u
 // Writes data at the seek offset.
 // The seek offset is moved forward by the number of bytes written.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *File1WithCtxInterface) WriteDeprecated(ctx_ _bindings.Context, data []uint8) (int32, uint64, error) {
 	req_ := &file1WithCtxWriteDeprecatedRequest{Data: data}
@@ -12888,7 +13077,7 @@ func (p *File1WithCtxInterface) WriteDeprecated(ctx_ _bindings.Context, data []u
 // Writes data to the provided offset.
 // Does not affect the seek offset.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *File1WithCtxInterface) WriteAtDeprecated(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error) {
 	req_ := &file1WithCtxWriteAtDeprecatedRequest{Data: data, Offset: offset}
@@ -12910,7 +13099,7 @@ func (p *File1WithCtxInterface) SeekDeprecated(ctx_ _bindings.Context, offset in
 
 // Shrinks the file size to 'length' bytes.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
 func (p *File1WithCtxInterface) TruncateDeprecatedUseResize(ctx_ _bindings.Context, length uint64) (int32, error) {
 	req_ := &file1WithCtxTruncateDeprecatedUseResizeRequest{Length: length}
@@ -12922,7 +13111,7 @@ func (p *File1WithCtxInterface) TruncateDeprecatedUseResize(ctx_ _bindings.Conte
 // Acquires the `Directory.Open` rights and flags used to access this file.
 //
 // This method does not require any rights.
-func (p *File1WithCtxInterface) GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *File1WithCtxInterface) GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &file1WithCtxGetFlagsDeprecatedUseNodeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1GetFlagsDeprecatedUseNodeOrdinal, req_, resp_)
@@ -12931,10 +13120,10 @@ func (p *File1WithCtxInterface) GetFlagsDeprecatedUseNode(ctx_ _bindings.Context
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
-func (p *File1WithCtxInterface) SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *File1WithCtxInterface) SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &file1WithCtxSetFlagsDeprecatedUseNodeRequest{Flags: flags}
 	resp_ := &file1WithCtxSetFlagsDeprecatedUseNodeResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1SetFlagsDeprecatedUseNodeOrdinal, req_, resp_)
@@ -12944,14 +13133,12 @@ func (p *File1WithCtxInterface) SetFlagsDeprecatedUseNode(ctx_ _bindings.Context
 // Acquires a buffer representing this file, if there is one, with the
 // requested access rights.
 //
-// `flags` must be a valid [`VmoFlags`].
-//
 // This method requires following rights:
 //
-// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VmoFlags::WRITE`.
-// - `OPEN_RIGHT_READABLE` if `flags` includes `VmoFlags::READ` or `VmoFlags::EXECUTE`.
-// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VmoFlags::EXECUTE`.
-func (p *File1WithCtxInterface) GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error) {
+// - `OpenFlags.RIGHT_WRITABLE` if `flags` includes `VmoFlags.WRITE`.
+// - `OpenFlags.RIGHT_READABLE` if `flags` includes `VmoFlags.READ` or `VmoFlags.EXECUTE`.
+// - `OpenFlags.RIGHT_EXECUTABLE` if `flags` includes `VmoFlags.EXECUTE`.
+func (p *File1WithCtxInterface) GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags VmoFlags) (int32, *fuchsiamem.Buffer, error) {
 	req_ := &file1WithCtxGetBufferDeprecatedUseGetBackingMemoryRequest{Flags: flags}
 	resp_ := &file1WithCtxGetBufferDeprecatedUseGetBackingMemoryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(File1GetBufferDeprecatedUseGetBackingMemoryOrdinal, req_, resp_)
@@ -12975,11 +13162,12 @@ type File1WithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -13039,22 +13227,22 @@ type File1WithCtx interface {
 	//
 	// `flags` may be any of:
 	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
+	// - `OpenFlags.RIGHT_*`
+	// - `OpenFlags.APPEND`
+	// - `OpenFlags.NO_REMOTE`
+	// - `OpenFlags.DESCRIBE`
+	// - `OpenFlags.CLONE_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object, otherwise
 	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+	// `OpenFlags.CLONE_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
@@ -13064,7 +13252,7 @@ type File1WithCtx interface {
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -13078,31 +13266,30 @@ type File1WithCtx interface {
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 	// Reads up to `count` bytes at the seek offset.
 	// The seek offset is moved forward by the number of bytes read.
 	//
-	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	//
 	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -13110,7 +13297,7 @@ type File1WithCtx interface {
 	// Reads up to `count` bytes at the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires the following rights: `OPEN_RIGHT_READABLE`, otherwise returns
+	// This method requires the following rights: `OpenFlags.RIGHT_READABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	//
 	// Returns `ZX_ERR_OUT_OF_RANGE` if `count` is greater than `MAX_BUF`.
@@ -13118,13 +13305,13 @@ type File1WithCtx interface {
 	// Writes data at the seek offset.
 	// The seek offset is moved forward by the number of bytes written.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	WriteDeprecated(ctx_ _bindings.Context, data []uint8) (int32, uint64, error)
 	// Writes data to the provided offset.
 	// Does not affect the seek offset.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	WriteAtDeprecated(ctx_ _bindings.Context, data []uint8, offset uint64) (int32, uint64, error)
 	// Moves the offset at which the next invocation of `Read()` or `Write()` will
@@ -13134,30 +13321,28 @@ type File1WithCtx interface {
 	SeekDeprecated(ctx_ _bindings.Context, offset int64, start SeekOrigin) (int32, uint64, error)
 	// Shrinks the file size to 'length' bytes.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
 	TruncateDeprecatedUseResize(ctx_ _bindings.Context, length uint64) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
-	GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlagsDeprecatedUseNode(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
-	SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlagsDeprecatedUseNode(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Acquires a buffer representing this file, if there is one, with the
 	// requested access rights.
 	//
-	// `flags` must be a valid [`VmoFlags`].
-	//
 	// This method requires following rights:
 	//
-	// - `OPEN_RIGHT_WRITABLE` if `flags` includes `VmoFlags::WRITE`.
-	// - `OPEN_RIGHT_READABLE` if `flags` includes `VmoFlags::READ` or `VmoFlags::EXECUTE`.
-	// - `OPEN_RIGHT_EXECUTABLE` if `flags` includes `VmoFlags::EXECUTE`.
-	GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags uint32) (int32, *fuchsiamem.Buffer, error)
+	// - `OpenFlags.RIGHT_WRITABLE` if `flags` includes `VmoFlags.WRITE`.
+	// - `OpenFlags.RIGHT_READABLE` if `flags` includes `VmoFlags.READ` or `VmoFlags.EXECUTE`.
+	// - `OpenFlags.RIGHT_EXECUTABLE` if `flags` includes `VmoFlags.EXECUTE`.
+	GetBufferDeprecatedUseGetBackingMemory(ctx_ _bindings.Context, flags VmoFlags) (int32, *fuchsiamem.Buffer, error)
 }
 
 type File1WithCtxTransitionalBase struct{}
@@ -13586,11 +13771,12 @@ func (p *Node2WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *Node2WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -13700,11 +13886,12 @@ type Node2WithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -13895,11 +14082,12 @@ func (p *NodeWithCtxInterface) Reopen(ctx_ _bindings.Context, options Connection
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *NodeWithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -13995,22 +14183,22 @@ func (p *NodeWithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, er
 //
 // `flags` may be any of:
 //
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
+// - `OpenFlags.RIGHT_*`
+// - `OpenFlags.APPEND`
+// - `OpenFlags.NO_REMOTE`
+// - `OpenFlags.DESCRIBE`
+// - `OpenFlags.CLONE_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object, otherwise
 // returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *NodeWithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+// `OpenFlags.CLONE_SAME_RIGHTS`.
+func (p *NodeWithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error {
 	req_ := &nodeWithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(NodeCloneOrdinal, req_)
 	return err_
@@ -14037,7 +14225,7 @@ func (p *NodeWithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, error
 	return (*resp_).Info, err_
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -14069,11 +14257,10 @@ func (p *NodeWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttri
 }
 
 // Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
-func (p *NodeWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+func (p *NodeWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
 	req_ := &nodeWithCtxSetAttrRequest{Flags: flags, Attributes: attributes}
 	resp_ := &nodeWithCtxSetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrOrdinal, req_, resp_)
@@ -14085,7 +14272,7 @@ func (p *NodeWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, att
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *NodeWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *NodeWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &nodeWithCtxGetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeGetFlagsOrdinal, req_, resp_)
@@ -14094,12 +14281,12 @@ func (p *NodeWithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, 
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *NodeWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *NodeWithCtxInterface) SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &nodeWithCtxSetFlagsRequest{Flags: flags}
 	resp_ := &nodeWithCtxSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSetFlagsOrdinal, req_, resp_)
@@ -14130,11 +14317,12 @@ type NodeWithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -14194,22 +14382,22 @@ type NodeWithCtx interface {
 	//
 	// `flags` may be any of:
 	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
+	// - `OpenFlags.RIGHT_*`
+	// - `OpenFlags.APPEND`
+	// - `OpenFlags.NO_REMOTE`
+	// - `OpenFlags.DESCRIBE`
+	// - `OpenFlags.CLONE_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object, otherwise
 	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+	// `OpenFlags.CLONE_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
@@ -14219,7 +14407,7 @@ type NodeWithCtx interface {
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -14233,25 +14421,24 @@ type NodeWithCtx interface {
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 }
@@ -14452,11 +14639,12 @@ func (p *Node1WithCtxInterface) Reopen(ctx_ _bindings.Context, options Connectio
 // Terminates the connection to the node.
 //
 // After calling `Close`, the client must not send any other requests.
-// The result of `Close` arrives as an epitaph, where the channel is closed
-// by the server upon processing this operation.
+// Servers, after sending the status response, should close the connection
+// regardless of status and without sending an epitaph.
 //
 // Closing the client end of the channel should be semantically equivalent
-// to calling `Close` without monitoring the status epitaph.
+// to calling `Close` without knowing when the close has completed or its
+// status.
 //
 // This method does not require any rights.
 func (p *Node1WithCtxInterface) Close(ctx_ _bindings.Context) (Node2CloseResult, error) {
@@ -14552,22 +14740,22 @@ func (p *Node1WithCtxInterface) Sync(ctx_ _bindings.Context) (Node2SyncResult, e
 //
 // `flags` may be any of:
 //
-// - `OPEN_RIGHT_*`
-// - `OPEN_FLAG_APPEND`
-// - `OPEN_FLAG_NO_REMOTE`
-// - `OPEN_FLAG_DESCRIBE`
-// - `CLONE_FLAG_SAME_RIGHTS`
+// - `OpenFlags.RIGHT_*`
+// - `OpenFlags.APPEND`
+// - `OpenFlags.NO_REMOTE`
+// - `OpenFlags.DESCRIBE`
+// - `OpenFlags.CLONE_SAME_RIGHTS`
 //
 // All other flags are ignored.
 //
-// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 // cloned object.
 // The cloned object must have rights less than or equal to the original object, otherwise
 // returns `ZX_ERR_ACCESS_DENIED`.
-// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-// `CLONE_FLAG_SAME_RIGHTS`.
-func (p *Node1WithCtxInterface) Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error {
+// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+// `OpenFlags.CLONE_SAME_RIGHTS`.
+func (p *Node1WithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error {
 	req_ := &node1WithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(Node1CloneOrdinal, req_)
 	return err_
@@ -14594,7 +14782,7 @@ func (p *Node1WithCtxInterface) Describe(ctx_ _bindings.Context) (NodeInfo, erro
 	return (*resp_).Info, err_
 }
 
-// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 //
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -14626,11 +14814,10 @@ func (p *Node1WithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttr
 }
 
 // Updates information about the node.
-// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 //
-// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 // `ZX_ERR_BAD_HANDLE`.
-func (p *Node1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error) {
+func (p *Node1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
 	req_ := &node1WithCtxSetAttrRequest{Flags: flags, Attributes: attributes}
 	resp_ := &node1WithCtxSetAttrResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1SetAttrOrdinal, req_, resp_)
@@ -14642,7 +14829,7 @@ func (p *Node1WithCtxInterface) SetAttr(ctx_ _bindings.Context, flags uint32, at
 // This method does not require any rights.
 // This method has the same functionality as GetFlags for File and is
 // meant as an in-progress replacement.
-func (p *Node1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32, error) {
+func (p *Node1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error) {
 	var req_ _bindings.Message
 	resp_ := &node1WithCtxGetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1GetFlagsOrdinal, req_, resp_)
@@ -14651,12 +14838,12 @@ func (p *Node1WithCtxInterface) GetFlags(ctx_ _bindings.Context) (int32, uint32,
 
 // Changes the `Directory.Open` flags used to access the file.
 // Supported flags which can be turned on / off:
-// - `OPEN_FLAG_APPEND`
+// - `OpenFlags.APPEND`
 //
 // This method does not require any rights.
 // This method has the same functionality as SetFlags for File and is
 // meant as an in-progress replacement.
-func (p *Node1WithCtxInterface) SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error) {
+func (p *Node1WithCtxInterface) SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error) {
 	req_ := &node1WithCtxSetFlagsRequest{Flags: flags}
 	resp_ := &node1WithCtxSetFlagsResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1SetFlagsOrdinal, req_, resp_)
@@ -14688,11 +14875,12 @@ type Node1WithCtx interface {
 	// Terminates the connection to the node.
 	//
 	// After calling `Close`, the client must not send any other requests.
-	// The result of `Close` arrives as an epitaph, where the channel is closed
-	// by the server upon processing this operation.
+	// Servers, after sending the status response, should close the connection
+	// regardless of status and without sending an epitaph.
 	//
 	// Closing the client end of the channel should be semantically equivalent
-	// to calling `Close` without monitoring the status epitaph.
+	// to calling `Close` without knowing when the close has completed or its
+	// status.
 	//
 	// This method does not require any rights.
 	Close(ctx_ _bindings.Context) (Node2CloseResult, error)
@@ -14752,22 +14940,22 @@ type Node1WithCtx interface {
 	//
 	// `flags` may be any of:
 	//
-	// - `OPEN_RIGHT_*`
-	// - `OPEN_FLAG_APPEND`
-	// - `OPEN_FLAG_NO_REMOTE`
-	// - `OPEN_FLAG_DESCRIBE`
-	// - `CLONE_FLAG_SAME_RIGHTS`
+	// - `OpenFlags.RIGHT_*`
+	// - `OpenFlags.APPEND`
+	// - `OpenFlags.NO_REMOTE`
+	// - `OpenFlags.DESCRIBE`
+	// - `OpenFlags.CLONE_SAME_RIGHTS`
 	//
 	// All other flags are ignored.
 	//
-	// The `OPEN_RIGHT_*` bits in `flags` request corresponding rights over the resulting
+	// The `OpenFlags.RIGHT_*` bits in `flags` request corresponding rights over the resulting
 	// cloned object.
 	// The cloned object must have rights less than or equal to the original object, otherwise
 	// returns `ZX_ERR_ACCESS_DENIED`.
-	// Alternatively, pass `CLONE_FLAG_SAME_RIGHTS` to inherit the rights on the source connection.
-	// It is invalid to pass any of the `OPEN_RIGHT_*` flags together with
-	// `CLONE_FLAG_SAME_RIGHTS`.
-	Clone(ctx_ _bindings.Context, flags uint32, object NodeWithCtxInterfaceRequest) error
+	// Alternatively, pass `OpenFlags.CLONE_SAME_RIGHTS` to inherit the rights on the source connection.
+	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
+	// `OpenFlags.CLONE_SAME_RIGHTS`.
+	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
 	// Terminates connection with object.
 	//
 	// This method does not require any rights.
@@ -14777,7 +14965,7 @@ type Node1WithCtx interface {
 	//
 	// This method does not require any rights.
 	Describe(ctx_ _bindings.Context) (NodeInfo, error)
-	// An event produced eagerly by a FIDL server if requested by `OPEN_FLAG_DESCRIBE`.
+	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
@@ -14791,25 +14979,24 @@ type Node1WithCtx interface {
 	// This method does not require any rights.
 	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
 	// Updates information about the node.
-	// `flags` may be any of `NODE_ATTRIBUTE_FLAG_*`.
 	//
-	// This method requires following rights: `OPEN_RIGHT_WRITABLE`, otherwise returns
+	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
 	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags uint32, attributes NodeAttributes) (int32, error)
+	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// Acquires the `Directory.Open` rights and flags used to access this file.
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as GetFlags for File and is
 	// meant as an in-progress replacement.
-	GetFlags(ctx_ _bindings.Context) (int32, uint32, error)
+	GetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// Changes the `Directory.Open` flags used to access the file.
 	// Supported flags which can be turned on / off:
-	// - `OPEN_FLAG_APPEND`
+	// - `OpenFlags.APPEND`
 	//
 	// This method does not require any rights.
 	// This method has the same functionality as SetFlags for File and is
 	// meant as an in-progress replacement.
-	SetFlags(ctx_ _bindings.Context, flags uint32) (int32, error)
+	SetFlags(ctx_ _bindings.Context, flags OpenFlags) (int32, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
 }

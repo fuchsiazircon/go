@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fdio
@@ -32,7 +33,7 @@ func ServiceConnectAt(dir zx.Handle, path string, h zx.Handle) error {
 	// Open the path on the remote.
 	iface := (*io.DirectoryWithCtxInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})
 	req := io.NodeWithCtxInterfaceRequest(fidl.InterfaceRequest{Channel: zx.Channel(h)})
-	err := iface.Open(context.Background(), io.OpenRightReadable|io.OpenRightWritable, 0755, path, req)
+	err := iface.Open(context.Background(), io.OpenFlagsRightReadable|io.OpenFlagsRightWritable, 0755, path, req)
 	if err != nil {
 		h.Close()
 		return err
