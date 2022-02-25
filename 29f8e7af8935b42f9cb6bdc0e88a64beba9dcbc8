@@ -16,6 +16,24 @@
       "message": "This arg goes into setting the GOROOT_BOOTSTRAP env var (see third_party/go/makefuchsia/makefuchsia.go). But rather than pass an absolute path here, we could pass a relative path here and absolutify it in code.",
       "revId": "29f8e7af8935b42f9cb6bdc0e88a64beba9dcbc8",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91563ff2_20f01c0a",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2022-02-25T22:11:23Z",
+      "side": 1,
+      "message": "That sounds reasonable, and tools have the right to absolute-ify paths.  Leaving that for follow-up though.  This change becomes a no-op that make it easy to find places that need further attention.",
+      "parentUuid": "27f71439_6524a84e",
+      "revId": "29f8e7af8935b42f9cb6bdc0e88a64beba9dcbc8",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
