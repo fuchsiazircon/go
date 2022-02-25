@@ -33,6 +33,24 @@
       "message": "Admittedly, it feels rather unusual to pass a relative-path sysroot.",
       "revId": "26a2689c24e1d3933c9b5095069bb716fd3634d9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fa68f5_83958c14",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2022-02-25T18:56:58Z",
+      "side": 1,
+      "message": "Ok, clearly the CQ tests don\u0027t like this, so I\u0027ll mark this as leaks-output-dir.",
+      "parentUuid": "13736d0a_e2ffb07b",
+      "revId": "26a2689c24e1d3933c9b5095069bb716fd3634d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
