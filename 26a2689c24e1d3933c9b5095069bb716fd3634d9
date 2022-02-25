@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13736d0a_e2ffb07b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2022-02-25T18:43:43Z",
+      "side": 1,
+      "message": "Admittedly, it feels rather unusual to pass a relative-path sysroot.",
+      "revId": "26a2689c24e1d3933c9b5095069bb716fd3634d9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
