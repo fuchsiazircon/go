@@ -49,15 +49,18 @@ if (is_host && current_toolchain == toolchain_variant.base) {
       "--goroot",
       rebase_path(_go_root, root_build_dir),
       "--goroot-bootstrap",
+      # Wants absolute path:
       rebase_path("//prebuilt/third_party/go/${host_platform}"),
       "--sysroot",
-      rebase_path(sysroot),
+      rebase_path(sysroot),  # Needs to be absolute path.
 
       "--depfile",
       rebase_path(depfile, root_build_dir),
       "--stamp-file",
       rebase_path(outputs[0], root_build_dir),
     ]
+    # --sysroot uses absolute path
+    no_output_dir_leaks = false
   }
 }
 
