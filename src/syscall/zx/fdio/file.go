@@ -4,6 +4,7 @@
 
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
+//go:build fuchsia
 // +build fuchsia
 
 package fdio
@@ -34,6 +35,10 @@ func (f *File) fileInterface() *io.FileWithCtxInterface {
 
 func (f *File) GetBuffer(flags uint32) (int32, *mem.Buffer, error) {
 	return f.fileInterface().GetBuffer(context.Background(), flags)
+}
+
+func (f *File) GetBackingMemory(flags io.VmoFlags) (io.GetBackingMemoryResult, error) {
+	return f.fileInterface().GetBackingMemory(context.Background(), flags)
 }
 
 // Handles returns all the underlying handles for this file,
