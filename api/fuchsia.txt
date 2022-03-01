@@ -208,18 +208,32 @@ pkg syscall/zx, const ProcessInfoFlagExited = 2
 pkg syscall/zx, const ProcessInfoFlagExited ideal-int
 pkg syscall/zx, const ProcessInfoFlagStarted = 1
 pkg syscall/zx, const ProcessInfoFlagStarted uint32
-pkg syscall/zx, const PropJobMaxHeight = 7
+pkg syscall/zx, const PropExceptionState = 16
+pkg syscall/zx, const PropExceptionState ideal-int
+pkg syscall/zx, const PropJobKillOnOom = 15
+pkg syscall/zx, const PropJobKillOnOom ideal-int
+pkg syscall/zx, const PropJobMaxHeight = 18
 pkg syscall/zx, const PropJobMaxHeight ideal-int
 pkg syscall/zx, const PropName = 3
 pkg syscall/zx, const PropName ideal-int
-pkg syscall/zx, const PropNumStateKinds = 2
-pkg syscall/zx, const PropNumStateKinds ideal-int
+pkg syscall/zx, const PropProcessBreakOnLoad = 7
+pkg syscall/zx, const PropProcessBreakOnLoad ideal-int
 pkg syscall/zx, const PropProcessDebugAddr = 5
 pkg syscall/zx, const PropProcessDebugAddr ideal-int
+pkg syscall/zx, const PropProcessHwTraceContextId = 8
+pkg syscall/zx, const PropProcessHwTraceContextId ideal-int
 pkg syscall/zx, const PropProcessVDSOBaseAddress = 6
 pkg syscall/zx, const PropProcessVDSOBaseAddress ideal-int
 pkg syscall/zx, const PropRegisterFS = 4
 pkg syscall/zx, const PropRegisterFS ideal-int
+pkg syscall/zx, const PropRegisterGS = 2
+pkg syscall/zx, const PropRegisterGS ideal-int
+pkg syscall/zx, const PropSocketRXThreshold = 12
+pkg syscall/zx, const PropSocketRXThreshold ideal-int
+pkg syscall/zx, const PropSocketTXThreshold = 13
+pkg syscall/zx, const PropSocketTXThreshold ideal-int
+pkg syscall/zx, const PropVmoContentSize = 17
+pkg syscall/zx, const PropVmoContentSize ideal-int
 pkg syscall/zx, const RightApplyPolicy = 524288
 pkg syscall/zx, const RightApplyPolicy Rights
 pkg syscall/zx, const RightDestroy = 512

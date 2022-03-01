@@ -562,14 +562,25 @@ const (
 )
 
 const (
-	_                          = iota // 0
-	_                                 // 1
-	PropNumStateKinds                 // ZX_PROP_NUM_STATE_KINDS
-	PropName                          // ZX_PROP_NAME
-	PropRegisterFS                    // ZX_PROP_REGISTER_FS
-	PropProcessDebugAddr              // ZX_PROP_PROCESS_DEBUG_ADDR
-	PropProcessVDSOBaseAddress        // ZX_PROP_PROCESS_VDSO_BASE_ADDRESS
-	PropJobMaxHeight                  // ZX_PROP_JOB_MAX_HEIGHT
+	_                           = iota // 0
+	_                                  // 1
+	PropRegisterGS                     // ZX_PROP_REGISTER_GS
+	PropName                           // ZX_PROP_NAME
+	PropRegisterFS                     // ZX_PROP_REGISTER_FS
+	PropProcessDebugAddr               // ZX_PROP_PROCESS_DEBUG_ADDR
+	PropProcessVDSOBaseAddress         // ZX_PROP_PROCESS_VDSO_BASE_ADDRESS
+	PropProcessBreakOnLoad             // ZX_PROP_PROCESS_BREAK_ON_LOAD
+	PropProcessHwTraceContextId        // ZX_PROP_PROCESS_HW_TRACE_CONTEXT_ID
+	_                                  // 9
+	_                                  // 10
+	_                                  // 11
+	PropSocketRXThreshold              // ZX_PROP_SOCKET_RX_THRESHOLD
+	PropSocketTXThreshold              // ZX_PROP_SOCKET_TX_THRESHOLD
+	_                                  // 14
+	PropJobKillOnOom                   // ZX_PROP_JOB_KILL_ON_OOM
+	PropExceptionState                 // ZX_PROP_EXCEPTION_STATE
+	PropVmoContentSize                 // ZX_PROP_VMO_CONTENT_SIZE
+	PropJobMaxHeight                   // ZX_PROP_JOB_MAX_HEIGHT
 )
 
 const (
