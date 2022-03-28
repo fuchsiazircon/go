@@ -31,6 +31,14 @@ var (
 	stampPath   = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
+func absOrPanic(path string) string {
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		log.Fatalf("Failed to make %s absolute: %s", path, err)
+	}
+	return abs
+}
+
 func main() {
 	log.SetFlags(log.Lshortfile)
 	flag.Parse()
@@ -52,17 +60,24 @@ func main() {
 		path = append(path, filepath.Dir(binPath))
 	}
 
+	// Make all paths in ENV absolute since we will switch CWD.
+	cc := absOrPanic(*cc)
+	cxx := absOrPanic(*cxx)
+	gocache := absOrPanic(*gocache)
+	gorootBootstrap := absOrPanic(*gorootBootstrap)
+	sysroot := absOrPanic(*sysroot)
+
 	cmd := exec.Cmd{
 		Path: "make.bash",
 		Env: []string{
-			fmt.Sprintf("CC=%s", *cc),
-			fmt.Sprintf("CXX=%s", *cxx),
-			fmt.Sprintf("CGO_CFLAGS=--sysroot=%s", *sysroot),
-			fmt.Sprintf("CGO_CPPFLAGS=--sysroot=%s", *sysroot),
-			fmt.Sprintf("CGO_CXXFLAGS=--sysroot=%s", *sysroot),
-			fmt.Sprintf("CGO_LDFLAGS=--sysroot=%s", *sysroot),
-			fmt.Sprintf("GOCACHE=%s", *gocache),
-			fmt.Sprintf("GOROOT_BOOTSTRAP=%s", *gorootBootstrap),
+			fmt.Sprintf("CC=%s", cc),
+			fmt.Sprintf("CXX=%s", cxx),
+			fmt.Sprintf("CGO_CFLAGS=--sysroot=%s", sysroot),
+			fmt.Sprintf("CGO_CPPFLAGS=--sysroot=%s", sysroot),
+			fmt.Sprintf("CGO_CXXFLAGS=--sysroot=%s", sysroot),
+			fmt.Sprintf("CGO_LDFLAGS=--sysroot=%s", sysroot),
+			fmt.Sprintf("GOCACHE=%s", gocache),
+			fmt.Sprintf("GOROOT_BOOTSTRAP=%s", gorootBootstrap),
 			fmt.Sprintf("PATH=%s", strings.Join(path, ":")),
 		},
 		Dir: filepath.Join(*goroot, "src"),

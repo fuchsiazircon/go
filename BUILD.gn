@@ -41,26 +41,23 @@ if (is_host && current_toolchain == toolchain_variant.base) {
     tool = "makefuchsia"
     args = [
       "--cc",
-      rebase_path("${clang_prefix}/clang"),
+      rebase_path("${clang_prefix}/clang", root_build_dir),
       "--cxx",
-      rebase_path("${clang_prefix}/clang++"),
+      rebase_path("${clang_prefix}/clang++", root_build_dir),
       "--gocache",
-      gocache_dir,
+      rebase_path(gocache_dir, root_build_dir),
       "--goroot",
       rebase_path(_go_root, root_build_dir),
       "--goroot-bootstrap",
-      # Wants absolute path:
-      rebase_path("//prebuilt/third_party/go/${host_platform}"),
+      rebase_path("//prebuilt/third_party/go/${host_platform}", root_build_dir),
       "--sysroot",
-      rebase_path(sysroot),  # Needs to be absolute path.
+      rebase_path(sysroot, root_build_dir),
 
       "--depfile",
       rebase_path(depfile, root_build_dir),
       "--stamp-file",
       rebase_path(outputs[0], root_build_dir),
     ]
-    # --sysroot uses absolute path
-    no_output_dir_leaks = false
   }
 }
 
