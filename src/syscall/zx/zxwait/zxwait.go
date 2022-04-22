@@ -24,8 +24,15 @@ import (
 
 // WaitContext waits for signals on handle.
 func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
-	sysWaiterOnce.Do(sysWaiterInit)
+	DoSysWaiterInit()
 	return sysWaiter.Wait(ctx, handle, signals)
+}
+
+// DoSysWaiterInit runs one-time initialization for sysWaiter. This is public so that tests can
+// manually trigger the sysWaiter goroutine to start before capturing the set of goroutines
+// to ignore during leak checking.
+func DoSysWaiterInit() {
+	sysWaiterOnce.Do(sysWaiterInit)
 }
 
 func WithRetryContext(ctx context.Context, fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
