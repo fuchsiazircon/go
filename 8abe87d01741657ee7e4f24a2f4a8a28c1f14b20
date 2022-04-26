@@ -34,6 +34,24 @@
       "parentUuid": "ade360de_e20189ae",
       "revId": "8abe87d01741657ee7e4f24a2f4a8a28c1f14b20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feea22d7_80a1ce1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-04-26T17:50:00Z",
+      "side": 1,
+      "message": "Is `(*Port).Wait` ever referenced elsewhere?",
+      "parentUuid": "f05e76cd_9017f358",
+      "revId": "8abe87d01741657ee7e4f24a2f4a8a28c1f14b20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
