@@ -12,8 +12,8 @@ import (
 )
 
 type HasClientEnd struct {
-	_         struct{}                        `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	ClientEnd ExampleProtocolWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	_         struct{}                        `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	ClientEnd ExampleProtocolWithCtxInterface `fidl_offset_v2:"0" fidl_handle_subtype:"4"`
 }
 
 var _mHasClientEnd = _bindings.CreateLazyMarshaler(HasClientEnd{})
@@ -23,8 +23,8 @@ func (msg *HasClientEnd) Marshaler() _bindings.Marshaler {
 }
 
 type HasServerEnd struct {
-	_         struct{}                               `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	ServerEnd ExampleProtocolWithCtxInterfaceRequest `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	_         struct{}                               `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	ServerEnd ExampleProtocolWithCtxInterfaceRequest `fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mHasServerEnd = _bindings.CreateLazyMarshaler(HasServerEnd{})
@@ -34,11 +34,11 @@ func (msg *HasServerEnd) Marshaler() _bindings.Marshaler {
 }
 
 type TestInterface1 struct {
-	_ struct{}                     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"4" fidl_size_v2:"16" fidl_alignment_v2:"4"`
-	A Test1WithCtxInterface        `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	B Test1WithCtxInterface        `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"4"`
-	C Test1WithCtxInterfaceRequest `fidl_offset_v1:"8" fidl_offset_v2:"8" fidl_handle_subtype:"4" fidl_bounds:"0"`
-	D Test1WithCtxInterfaceRequest `fidl_offset_v1:"12" fidl_offset_v2:"12" fidl_handle_subtype:"4" fidl_bounds:"1"`
+	_ struct{}                     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"4"`
+	A Test1WithCtxInterface        `fidl_offset_v2:"0" fidl_handle_subtype:"4"`
+	B Test1WithCtxInterface        `fidl_offset_v2:"4" fidl_handle_subtype:"4"`
+	C Test1WithCtxInterfaceRequest `fidl_offset_v2:"8" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	D Test1WithCtxInterfaceRequest `fidl_offset_v2:"12" fidl_handle_subtype:"4" fidl_bounds:"1"`
 }
 
 var _mTestInterface1 = _bindings.CreateLazyMarshaler(TestInterface1{})
@@ -48,8 +48,8 @@ func (msg *TestInterface1) Marshaler() _bindings.Marshaler {
 }
 
 type test1WithCtxEchoRequest struct {
-	_  struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	In *string  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
+	_  struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	In *string  `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mtest1WithCtxEchoRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoRequest{})
@@ -59,8 +59,8 @@ func (msg *test1WithCtxEchoRequest) Marshaler() _bindings.Marshaler {
 }
 
 type test1WithCtxEchoResponse struct {
-	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Out *string  `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
+	_   struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Out *string  `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mtest1WithCtxEchoResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoResponse{})
@@ -70,8 +70,8 @@ func (msg *test1WithCtxEchoResponse) Marshaler() _bindings.Marshaler {
 }
 
 type test1WithCtxSurpriseResponse struct {
-	_   struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Foo string   `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
+	_   struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Foo string   `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mtest1WithCtxSurpriseResponse = _bindings.CreateLazyMarshaler(test1WithCtxSurpriseResponse{})
@@ -81,8 +81,8 @@ func (msg *test1WithCtxSurpriseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type test1WithCtxEchoHandleRightsRequest struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	H _zx.Port `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7" fidl_bounds:"0"`
+	_ struct{} `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	H _zx.Port `fidl_offset_v2:"0" fidl_handle_subtype:"6" fidl_handle_rights:"7" fidl_bounds:"0"`
 }
 
 var _mtest1WithCtxEchoHandleRightsRequest = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsRequest{})
@@ -92,8 +92,8 @@ func (msg *test1WithCtxEchoHandleRightsRequest) Marshaler() _bindings.Marshaler 
 }
 
 type test1WithCtxEchoHandleRightsResponse struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Rights uint32   `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_      struct{} `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Rights uint32   `fidl_offset_v2:"0"`
 }
 
 var _mtest1WithCtxEchoHandleRightsResponse = _bindings.CreateLazyMarshaler(test1WithCtxEchoHandleRightsResponse{})
@@ -103,7 +103,7 @@ func (msg *test1WithCtxEchoHandleRightsResponse) Marshaler() _bindings.Marshaler
 }
 
 type SimpleTable struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	X             int64 `fidl_ordinal:"1"`
 	XPresent      bool

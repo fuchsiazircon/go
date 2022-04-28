@@ -22,7 +22,7 @@ import (
 var _ fidl.Message = (*message)(nil)
 
 type message struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"0"`
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"0"`
 }
 
 var _mMessage = fidl.MustCreateMarshaler(message{})
