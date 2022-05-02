@@ -13,18 +13,70 @@ import (
 )
 
 const (
-	// Max number of LogInterestSelectors that can be specified via a listener.
-	MaxLogSelectors uint8 = 64
+	// The size 64 was chosen because entries in batches are handles to
+	// VMOs and there is a limit of 64 handles per fidl message.
+	MaximumEntriesPerBatch uint16 = 64
 	//  The size bound of 1024 is a reasonably low size restriction that meets most
 	//  canonical selectors we've ecountered.
 	MaximumRawSelectorLength uint16 = 1024
-	// The size 64 was chosen because entries in batches are handles to
-	// VMOs and there is a limit of 64 handles per fidl message.
-	MaximumEntriesPerBatch  uint16 = 64
-	MaxStringSelectorLength uint16 = 100
+	MaxDataHierarchyDepth    uint16 = 100
+	// Max number of LogInterestSelectors that can be specified via a listener.
+	MaxLogSelectors         uint8  = 64
 	MaxMonikerSegments      uint16 = 25
-	MaxDataHierarchyDepth   uint16 = 100
+	MaxStringSelectorLength uint16 = 100
 )
+
+var _ _bindings.Enum = DataType(0)
+
+type DataType uint8
+
+const (
+
+	// Complete inspect hierarchies on the system.
+	DataTypeInspect DataType = 1
+
+	// Start|Stop|Running|DiagnosticsReady events on the system.
+	DataTypeLifecycle DataType = 2
+
+	// Log streams on the system.
+	DataTypeLogs DataType = 3
+)
+
+func (_ DataType) I_EnumValues() []DataType {
+	return []DataType{
+		DataTypeInspect,
+		DataTypeLifecycle,
+		DataTypeLogs,
+	}
+}
+
+func (_ DataType) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x DataType) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	}
+	return true
+}
+
+func (x DataType) String() string {
+	switch x {
+	case 1:
+		return "Inspect"
+	case 2:
+		return "Lifecycle"
+	case 3:
+		return "Logs"
+	}
+	return "Unknown"
+}
 
 var _ _bindings.Enum = Format(0)
 
@@ -109,115 +161,6 @@ func (x ReaderError) String() string {
 	return "Unknown"
 }
 
-var _ _bindings.Enum = StreamMode(0)
-
-// Enum specifying the modes by which a user can connect to and stream diagnostics metrics.
-type StreamMode uint8
-
-const (
-
-	// The stream will serve a snapshot of the diagnostics data at the time of
-	// connection, then end.
-	StreamModeSnapshot StreamMode = 1
-
-	// The stream will serve a snapshot of the diagnostics data at the time of
-	// connection, then subsequent calls to the stream will hang until
-	// new diagnostics data is available.
-	StreamModeSnapshotThenSubscribe StreamMode = 2
-
-	// Calls to the stream will hang until new diagnostics data is available. Between calls to
-	// the stream, newly arrived data is buffered.
-	StreamModeSubscribe StreamMode = 3
-)
-
-func (_ StreamMode) I_EnumValues() []StreamMode {
-	return []StreamMode{
-		StreamModeSnapshot,
-		StreamModeSnapshotThenSubscribe,
-		StreamModeSubscribe,
-	}
-}
-
-func (_ StreamMode) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x StreamMode) IsUnknown() bool {
-	switch x {
-	case 1:
-		return false
-	case 2:
-		return false
-	case 3:
-		return false
-	}
-	return true
-}
-
-func (x StreamMode) String() string {
-	switch x {
-	case 1:
-		return "Snapshot"
-	case 2:
-		return "SnapshotThenSubscribe"
-	case 3:
-		return "Subscribe"
-	}
-	return "Unknown"
-}
-
-var _ _bindings.Enum = DataType(0)
-
-type DataType uint8
-
-const (
-
-	// Complete inspect hierarchies on the system.
-	DataTypeInspect DataType = 1
-
-	// Start|Stop|Running|DiagnosticsReady events on the system.
-	DataTypeLifecycle DataType = 2
-
-	// Log streams on the system.
-	DataTypeLogs DataType = 3
-)
-
-func (_ DataType) I_EnumValues() []DataType {
-	return []DataType{
-		DataTypeInspect,
-		DataTypeLifecycle,
-		DataTypeLogs,
-	}
-}
-
-func (_ DataType) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x DataType) IsUnknown() bool {
-	switch x {
-	case 1:
-		return false
-	case 2:
-		return false
-	case 3:
-		return false
-	}
-	return true
-}
-
-func (x DataType) String() string {
-	switch x {
-	case 1:
-		return "Inspect"
-	case 2:
-		return "Lifecycle"
-	case 3:
-		return "Logs"
-	}
-	return "Unknown"
-}
-
 var _ _bindings.Enum = Severity(0)
 
 // The severity of a given record.
@@ -295,19 +238,61 @@ func (x Severity) String() string {
 	return "Unknown"
 }
 
-// A specified Interest coupled with its designated target,
-type LogInterestSelector struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	// Matches the components for which the interest will be requested.
-	Selector ComponentSelector `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	// The interest level that will be sent to components matching the selector.
-	Interest Interest `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+var _ _bindings.Enum = StreamMode(0)
+
+// Enum specifying the modes by which a user can connect to and stream diagnostics metrics.
+type StreamMode uint8
+
+const (
+
+	// The stream will serve a snapshot of the diagnostics data at the time of
+	// connection, then end.
+	StreamModeSnapshot StreamMode = 1
+
+	// The stream will serve a snapshot of the diagnostics data at the time of
+	// connection, then subsequent calls to the stream will hang until
+	// new diagnostics data is available.
+	StreamModeSnapshotThenSubscribe StreamMode = 2
+
+	// Calls to the stream will hang until new diagnostics data is available. Between calls to
+	// the stream, newly arrived data is buffered.
+	StreamModeSubscribe StreamMode = 3
+)
+
+func (_ StreamMode) I_EnumValues() []StreamMode {
+	return []StreamMode{
+		StreamModeSnapshot,
+		StreamModeSnapshotThenSubscribe,
+		StreamModeSubscribe,
+	}
 }
 
-var _mLogInterestSelector = _bindings.CreateLazyMarshaler(LogInterestSelector{})
+func (_ StreamMode) I_EnumIsStrict() bool {
+	return true
+}
 
-func (msg *LogInterestSelector) Marshaler() _bindings.Marshaler {
-	return _mLogInterestSelector
+func (x StreamMode) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	}
+	return true
+}
+
+func (x StreamMode) String() string {
+	switch x {
+	case 1:
+		return "Snapshot"
+	case 2:
+		return "SnapshotThenSubscribe"
+	case 3:
+		return "Subscribe"
+	}
+	return "Unknown"
 }
 
 type BatchIteratorGetNextResponse struct {
@@ -321,29 +306,19 @@ func (msg *BatchIteratorGetNextResponse) Marshaler() _bindings.Marshaler {
 	return _mBatchIteratorGetNextResponse
 }
 
-// A selector defining a set of nodes to match, for which the entire subtree including
-// those nodes are selected.
-type SubtreeSelector struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	// A vector of StringSelectors which serve as a pattern matcher
-	//   for paths through a hierarchy of named nodes. Each entry in the vector
-	//   is a selector for a single named node in a data hierarchy. The vector
-	//   of selectors for named nodes, then, defines a selector on paths through the
-	//   data hierarchy.
-	//
-	// Node paths support wildcarding, which will glob a single level of a
-	// node hierarchy. eg:
-	//    root/a/b/*/d
-	// will match all nodes named d which are below some child of node b.
-	//    root/a/b/c*
-	// will match all nodes below b which start with the character "c".
-	NodePath []StringSelector `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"100"`
+// A specified Interest coupled with its designated target,
+type LogInterestSelector struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	// Matches the components for which the interest will be requested.
+	Selector ComponentSelector `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// The interest level that will be sent to components matching the selector.
+	Interest Interest `fidl_offset_v1:"16" fidl_offset_v2:"16"`
 }
 
-var _mSubtreeSelector = _bindings.CreateLazyMarshaler(SubtreeSelector{})
+var _mLogInterestSelector = _bindings.CreateLazyMarshaler(LogInterestSelector{})
 
-func (msg *SubtreeSelector) Marshaler() _bindings.Marshaler {
-	return _mSubtreeSelector
+func (msg *LogInterestSelector) Marshaler() _bindings.Marshaler {
+	return _mLogInterestSelector
 }
 
 // A selector defining a set of nodes to match, and on those matched nodes a set of named
@@ -377,15 +352,29 @@ func (msg *PropertySelector) Marshaler() _bindings.Marshaler {
 	return _mPropertySelector
 }
 
-type logSettingsWithCtxRegisterInterestRequest struct {
-	_         struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Selectors []LogInterestSelector `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"64"`
+// A selector defining a set of nodes to match, for which the entire subtree including
+// those nodes are selected.
+type SubtreeSelector struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	// A vector of StringSelectors which serve as a pattern matcher
+	//   for paths through a hierarchy of named nodes. Each entry in the vector
+	//   is a selector for a single named node in a data hierarchy. The vector
+	//   of selectors for named nodes, then, defines a selector on paths through the
+	//   data hierarchy.
+	//
+	// Node paths support wildcarding, which will glob a single level of a
+	// node hierarchy. eg:
+	//    root/a/b/*/d
+	// will match all nodes named d which are below some child of node b.
+	//    root/a/b/c*
+	// will match all nodes below b which start with the character "c".
+	NodePath []StringSelector `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"100"`
 }
 
-var _mlogSettingsWithCtxRegisterInterestRequest = _bindings.CreateLazyMarshaler(logSettingsWithCtxRegisterInterestRequest{})
+var _mSubtreeSelector = _bindings.CreateLazyMarshaler(SubtreeSelector{})
 
-func (msg *logSettingsWithCtxRegisterInterestRequest) Marshaler() _bindings.Marshaler {
-	return _mlogSettingsWithCtxRegisterInterestRequest
+func (msg *SubtreeSelector) Marshaler() _bindings.Marshaler {
+	return _mSubtreeSelector
 }
 
 type archiveAccessorWithCtxStreamDiagnosticsRequest struct {
@@ -409,6 +398,17 @@ var _mbatchIteratorWithCtxGetNextResponse = _bindings.CreateLazyMarshaler(batchI
 
 func (msg *batchIteratorWithCtxGetNextResponse) Marshaler() _bindings.Marshaler {
 	return _mbatchIteratorWithCtxGetNextResponse
+}
+
+type logSettingsWithCtxRegisterInterestRequest struct {
+	_         struct{}              `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Selectors []LogInterestSelector `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:"64"`
+}
+
+var _mlogSettingsWithCtxRegisterInterestRequest = _bindings.CreateLazyMarshaler(logSettingsWithCtxRegisterInterestRequest{})
+
+func (msg *logSettingsWithCtxRegisterInterestRequest) Marshaler() _bindings.Marshaler {
+	return _mlogSettingsWithCtxRegisterInterestRequest
 }
 
 type I_batchIteratorGetNextResultTag uint64
@@ -473,90 +473,85 @@ func BatchIteratorGetNextResultWithErr(err ReaderError) BatchIteratorGetNextResu
 	return _u
 }
 
-type I_selectorArgumentTag uint64
+type I_clientSelectorConfigurationTag uint64
 
 const (
-	SelectorArgument_unknownData       = 0 // 0x00000000
-	SelectorArgumentStructuredSelector = 1 // 0x00000001
-	SelectorArgumentRawSelector        = 2 // 0x00000002
+	ClientSelectorConfiguration_unknownData = 0 // 0x00000000
+	ClientSelectorConfigurationSelectors    = 1 // 0x00000001
+	ClientSelectorConfigurationSelectAll    = 2 // 0x00000002
 )
 
-// Argument used for Archive selectors, can be either the pre-parsed
-// fidl struct or string representation.
-type SelectorArgument struct {
-	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData         interface{}
-	// A Selector defining a pattern-matcher which selects for components within a hierarchy
-	// and properties in a data hierarchy namespaced by component.
-	StructuredSelector Selector `fidl_ordinal:"1"`
-	// A raw string representing a [fuchsia.diagnostics/Selector].
-	// The Selector defines a pattern-matcher which selects for components within a hierarchy
-	// and properties in a data hierarchy namespaced by component.
-	// NOTE: All StringSelectors parsed from the raw_selector will be interpreted in
-	//       string_pattern mode, giving significance to special characters.
-	// See https://fuchsia.dev/fuchsia-src/reference/diagnostics/selectors for more information
-	RawSelector string `fidl_bounds:"1024" fidl_ordinal:"2"`
+type ClientSelectorConfiguration struct {
+	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData                    interface{}
+	// A vector of [fuchsia.diagnostics/SelectorArgument] which
+	// provide additional filters to scope data streams with. An empty vector is considered
+	// a misconfiguration and will result in an epitaph signaling incorrect parameters.
+	Selectors []SelectorArgument `fidl_bounds:"" fidl_ordinal:"1"`
+	// select_all must be true if set, and specifies that the client wants to retrieve
+	// all data that their connection is able to expose.
+	SelectAll bool `fidl_ordinal:"2"`
 }
 
-var _mSelectorArgument = _bindings.CreateLazyMarshaler(SelectorArgument{})
+var _mClientSelectorConfiguration = _bindings.CreateLazyMarshaler(ClientSelectorConfiguration{})
 
-func (msg *SelectorArgument) Marshaler() _bindings.Marshaler {
-	return _mSelectorArgument
+func (msg *ClientSelectorConfiguration) Marshaler() _bindings.Marshaler {
+	return _mClientSelectorConfiguration
 }
 
-func (_m *SelectorArgument) reset() {
-	switch _m.I_selectorArgumentTag {
+func (_m *ClientSelectorConfiguration) reset() {
+	switch _m.I_clientSelectorConfigurationTag {
 	case 1:
-		var _zeroed Selector
-		_m.StructuredSelector = _zeroed
+		var _zeroed []SelectorArgument
+		_m.Selectors = _zeroed
 	case 2:
-		var _zeroed string
-		_m.RawSelector = _zeroed
+		var _zeroed bool
+		_m.SelectAll = _zeroed
 	default:
 		var _zeroed interface{}
 		_m.I_unknownData = _zeroed
 	}
 }
 
-func (_m *SelectorArgument) Which() I_selectorArgumentTag {
-	switch _m.I_selectorArgumentTag {
+func (_m *ClientSelectorConfiguration) Which() I_clientSelectorConfigurationTag {
+	switch _m.I_clientSelectorConfigurationTag {
 	case 1:
-		return SelectorArgumentStructuredSelector
+		return ClientSelectorConfigurationSelectors
 	case 2:
-		return SelectorArgumentRawSelector
+		return ClientSelectorConfigurationSelectAll
 	default:
-		return SelectorArgument_unknownData
+		return ClientSelectorConfiguration_unknownData
 	}
 }
 
-func (_m *SelectorArgument) Ordinal() uint64 {
-	return uint64(_m.I_selectorArgumentTag)
+func (_m *ClientSelectorConfiguration) Ordinal() uint64 {
+	return uint64(_m.I_clientSelectorConfigurationTag)
 }
 
-func (_m *SelectorArgument) SetStructuredSelector(structuredSelector Selector) {
+func (_m *ClientSelectorConfiguration) SetSelectors(selectors []SelectorArgument) {
 	_m.reset()
-	_m.I_selectorArgumentTag = SelectorArgumentStructuredSelector
-	_m.StructuredSelector = structuredSelector
+	_m.I_clientSelectorConfigurationTag = ClientSelectorConfigurationSelectors
+	_m.Selectors = selectors
 }
 
-func SelectorArgumentWithStructuredSelector(structuredSelector Selector) SelectorArgument {
-	var _u SelectorArgument
-	_u.SetStructuredSelector(structuredSelector)
+func ClientSelectorConfigurationWithSelectors(selectors []SelectorArgument) ClientSelectorConfiguration {
+	var _u ClientSelectorConfiguration
+	_u.SetSelectors(selectors)
 	return _u
 }
 
-func (_m *SelectorArgument) SetRawSelector(rawSelector string) {
+func (_m *ClientSelectorConfiguration) SetSelectAll(selectAll bool) {
 	_m.reset()
-	_m.I_selectorArgumentTag = SelectorArgumentRawSelector
-	_m.RawSelector = rawSelector
+	_m.I_clientSelectorConfigurationTag = ClientSelectorConfigurationSelectAll
+	_m.SelectAll = selectAll
 }
 
-func SelectorArgumentWithRawSelector(rawSelector string) SelectorArgument {
-	var _u SelectorArgument
-	_u.SetRawSelector(rawSelector)
+func ClientSelectorConfigurationWithSelectAll(selectAll bool) ClientSelectorConfiguration {
+	var _u ClientSelectorConfiguration
+	_u.SetSelectAll(selectAll)
 	return _u
 }
-func (_m *SelectorArgument) GetUnknownData() _bindings.UnknownData {
+func (_m *ClientSelectorConfiguration) GetUnknownData() _bindings.UnknownData {
 	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
@@ -643,85 +638,90 @@ func (_m *FormattedContent) GetUnknownData() _bindings.UnknownData {
 	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
-type I_clientSelectorConfigurationTag uint64
+type I_selectorArgumentTag uint64
 
 const (
-	ClientSelectorConfiguration_unknownData = 0 // 0x00000000
-	ClientSelectorConfigurationSelectors    = 1 // 0x00000001
-	ClientSelectorConfigurationSelectAll    = 2 // 0x00000002
+	SelectorArgument_unknownData       = 0 // 0x00000000
+	SelectorArgumentStructuredSelector = 1 // 0x00000001
+	SelectorArgumentRawSelector        = 2 // 0x00000002
 )
 
-type ClientSelectorConfiguration struct {
-	I_clientSelectorConfigurationTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData                    interface{}
-	// A vector of [fuchsia.diagnostics/SelectorArgument] which
-	// provide additional filters to scope data streams with. An empty vector is considered
-	// a misconfiguration and will result in an epitaph signaling incorrect parameters.
-	Selectors []SelectorArgument `fidl_bounds:"" fidl_ordinal:"1"`
-	// select_all must be true if set, and specifies that the client wants to retrieve
-	// all data that their connection is able to expose.
-	SelectAll bool `fidl_ordinal:"2"`
+// Argument used for Archive selectors, can be either the pre-parsed
+// fidl struct or string representation.
+type SelectorArgument struct {
+	I_selectorArgumentTag `fidl:"x" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData         interface{}
+	// A Selector defining a pattern-matcher which selects for components within a hierarchy
+	// and properties in a data hierarchy namespaced by component.
+	StructuredSelector Selector `fidl_ordinal:"1"`
+	// A raw string representing a [fuchsia.diagnostics/Selector].
+	// The Selector defines a pattern-matcher which selects for components within a hierarchy
+	// and properties in a data hierarchy namespaced by component.
+	// NOTE: All StringSelectors parsed from the raw_selector will be interpreted in
+	//       string_pattern mode, giving significance to special characters.
+	// See https://fuchsia.dev/fuchsia-src/reference/diagnostics/selectors for more information
+	RawSelector string `fidl_bounds:"1024" fidl_ordinal:"2"`
 }
 
-var _mClientSelectorConfiguration = _bindings.CreateLazyMarshaler(ClientSelectorConfiguration{})
+var _mSelectorArgument = _bindings.CreateLazyMarshaler(SelectorArgument{})
 
-func (msg *ClientSelectorConfiguration) Marshaler() _bindings.Marshaler {
-	return _mClientSelectorConfiguration
+func (msg *SelectorArgument) Marshaler() _bindings.Marshaler {
+	return _mSelectorArgument
 }
 
-func (_m *ClientSelectorConfiguration) reset() {
-	switch _m.I_clientSelectorConfigurationTag {
+func (_m *SelectorArgument) reset() {
+	switch _m.I_selectorArgumentTag {
 	case 1:
-		var _zeroed []SelectorArgument
-		_m.Selectors = _zeroed
+		var _zeroed Selector
+		_m.StructuredSelector = _zeroed
 	case 2:
-		var _zeroed bool
-		_m.SelectAll = _zeroed
+		var _zeroed string
+		_m.RawSelector = _zeroed
 	default:
 		var _zeroed interface{}
 		_m.I_unknownData = _zeroed
 	}
 }
 
-func (_m *ClientSelectorConfiguration) Which() I_clientSelectorConfigurationTag {
-	switch _m.I_clientSelectorConfigurationTag {
+func (_m *SelectorArgument) Which() I_selectorArgumentTag {
+	switch _m.I_selectorArgumentTag {
 	case 1:
-		return ClientSelectorConfigurationSelectors
+		return SelectorArgumentStructuredSelector
 	case 2:
-		return ClientSelectorConfigurationSelectAll
+		return SelectorArgumentRawSelector
 	default:
-		return ClientSelectorConfiguration_unknownData
+		return SelectorArgument_unknownData
 	}
 }
 
-func (_m *ClientSelectorConfiguration) Ordinal() uint64 {
-	return uint64(_m.I_clientSelectorConfigurationTag)
+func (_m *SelectorArgument) Ordinal() uint64 {
+	return uint64(_m.I_selectorArgumentTag)
 }
 
-func (_m *ClientSelectorConfiguration) SetSelectors(selectors []SelectorArgument) {
+func (_m *SelectorArgument) SetStructuredSelector(structuredSelector Selector) {
 	_m.reset()
-	_m.I_clientSelectorConfigurationTag = ClientSelectorConfigurationSelectors
-	_m.Selectors = selectors
+	_m.I_selectorArgumentTag = SelectorArgumentStructuredSelector
+	_m.StructuredSelector = structuredSelector
 }
 
-func ClientSelectorConfigurationWithSelectors(selectors []SelectorArgument) ClientSelectorConfiguration {
-	var _u ClientSelectorConfiguration
-	_u.SetSelectors(selectors)
+func SelectorArgumentWithStructuredSelector(structuredSelector Selector) SelectorArgument {
+	var _u SelectorArgument
+	_u.SetStructuredSelector(structuredSelector)
 	return _u
 }
 
-func (_m *ClientSelectorConfiguration) SetSelectAll(selectAll bool) {
+func (_m *SelectorArgument) SetRawSelector(rawSelector string) {
 	_m.reset()
-	_m.I_clientSelectorConfigurationTag = ClientSelectorConfigurationSelectAll
-	_m.SelectAll = selectAll
+	_m.I_selectorArgumentTag = SelectorArgumentRawSelector
+	_m.RawSelector = rawSelector
 }
 
-func ClientSelectorConfigurationWithSelectAll(selectAll bool) ClientSelectorConfiguration {
-	var _u ClientSelectorConfiguration
-	_u.SetSelectAll(selectAll)
+func SelectorArgumentWithRawSelector(rawSelector string) SelectorArgument {
+	var _u SelectorArgument
+	_u.SetRawSelector(rawSelector)
 	return _u
 }
-func (_m *ClientSelectorConfiguration) GetUnknownData() _bindings.UnknownData {
+func (_m *SelectorArgument) GetUnknownData() _bindings.UnknownData {
 	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
@@ -908,6 +908,76 @@ func (_m *TreeSelector) GetUnknownData() _bindings.UnknownData {
 	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
+// Specifies a pattern of component relative monikers which
+// identify components being selected for.
+//
+// Component selectors support wildcarding, which will glob a single "level" of a
+// component moniker. eg:
+//    core/*/echo
+// will match all echo instances running only in realms directly under core, but none
+// nested further.
+//
+// Component selectors also support a recursive wildcard, which will glob multiple
+// "levels" of a component moniker. eg:
+//    core/**
+// will match all component instances running under core/ and all descendants of it.
+// Note that the wildcard does not select core itself. Clients that wish to choose a
+// subtree including the root should pass two selectors, eg:
+//    core
+//    core/**
+// The recursive wildcard is only allowed as the final segment of the selector.
+type ComponentSelector struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Vector encoding the a pattern for monikers of components being selected for.
+	// These monikers are child-monikers relative to a "root" hierarchy that the archivist
+	// is aware of.
+	//
+	// There must be at least one StringSelector provided, which
+	// specifies the component names that are matched by
+	// the current selector.
+	MonikerSegments        []StringSelector `fidl_bounds:"25" fidl_ordinal:"1"`
+	MonikerSegmentsPresent bool
+}
+
+var _mComponentSelector = _bindings.CreateLazyMarshaler(ComponentSelector{})
+
+func (msg *ComponentSelector) Marshaler() _bindings.Marshaler {
+	return _mComponentSelector
+}
+
+func (u *ComponentSelector) SetMonikerSegments(monikerSegments []StringSelector) {
+	u.MonikerSegments = monikerSegments
+	u.MonikerSegmentsPresent = true
+}
+
+func (u *ComponentSelector) GetMonikerSegments() []StringSelector {
+	return u.MonikerSegments
+}
+
+func (u *ComponentSelector) GetMonikerSegmentsWithDefault(_default []StringSelector) []StringSelector {
+	if !u.HasMonikerSegments() {
+		return _default
+	}
+	return u.MonikerSegments
+}
+
+func (u *ComponentSelector) HasMonikerSegments() bool {
+	return u.MonikerSegmentsPresent
+}
+
+func (u *ComponentSelector) ClearMonikerSegments() {
+	u.MonikerSegmentsPresent = false
+}
+
+func (u *ComponentSelector) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *ComponentSelector) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Interest expresses the scope of clients' desired diagnostics data,
 // e.g. for filtering messages or controlling their generation.
 type Interest struct {
@@ -1041,6 +1111,95 @@ func (u *PerformanceConfiguration) HasUnknownData() bool {
 }
 
 func (u *PerformanceConfiguration) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Structured selector containing all required information for pattern-matching onto
+// string-named properties owned by nodes in a data hierarchy, where data hierarchies belong
+// to specific components.
+//
+// These selectors are represented in text form as three segments, colon delimited,
+// specifying:
+//         <component_moniker>:<node_selector>:<property_selector>
+// Examples:
+//    Property selection:
+//         realm1/realm2/echo.cmx:root/active_users:user_count
+//
+//    Subtree selection:
+//         realm1/realm2/echo.cmx:root/active_users
+type Selector struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The selector defining a pattern of component monikers to match
+	// against.
+	ComponentSelector        ComponentSelector `fidl_ordinal:"1"`
+	ComponentSelectorPresent bool
+	// The selector defining data hierarchy properties to match against
+	// within the data hierarchies owned by components matched by
+	// `component_selector`.
+	TreeSelector        TreeSelector `fidl_ordinal:"2"`
+	TreeSelectorPresent bool
+}
+
+var _mSelector = _bindings.CreateLazyMarshaler(Selector{})
+
+func (msg *Selector) Marshaler() _bindings.Marshaler {
+	return _mSelector
+}
+
+func (u *Selector) SetComponentSelector(componentSelector ComponentSelector) {
+	u.ComponentSelector = componentSelector
+	u.ComponentSelectorPresent = true
+}
+
+func (u *Selector) GetComponentSelector() ComponentSelector {
+	return u.ComponentSelector
+}
+
+func (u *Selector) GetComponentSelectorWithDefault(_default ComponentSelector) ComponentSelector {
+	if !u.HasComponentSelector() {
+		return _default
+	}
+	return u.ComponentSelector
+}
+
+func (u *Selector) HasComponentSelector() bool {
+	return u.ComponentSelectorPresent
+}
+
+func (u *Selector) ClearComponentSelector() {
+	u.ComponentSelectorPresent = false
+}
+
+func (u *Selector) SetTreeSelector(treeSelector TreeSelector) {
+	u.TreeSelector = treeSelector
+	u.TreeSelectorPresent = true
+}
+
+func (u *Selector) GetTreeSelector() TreeSelector {
+	return u.TreeSelector
+}
+
+func (u *Selector) GetTreeSelectorWithDefault(_default TreeSelector) TreeSelector {
+	if !u.HasTreeSelector() {
+		return _default
+	}
+	return u.TreeSelector
+}
+
+func (u *Selector) HasTreeSelector() bool {
+	return u.TreeSelectorPresent
+}
+
+func (u *Selector) ClearTreeSelector() {
+	u.TreeSelectorPresent = false
+}
+
+func (u *Selector) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Selector) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -1243,255 +1402,6 @@ func (u *StreamParameters) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Specifies a pattern of component relative monikers which
-// identify components being selected for.
-//
-// Component selectors support wildcarding, which will glob a single "level" of a
-// component moniker. eg:
-//    core/*/echo
-// will match all echo instances running only in realms directly under core, but none
-// nested further.
-//
-// Component selectors also support a recursive wildcard, which will glob multiple
-// "levels" of a component moniker. eg:
-//    core/**
-// will match all component instances running under core/ and all descendants of it.
-// Note that the wildcard does not select core itself. Clients that wish to choose a
-// subtree including the root should pass two selectors, eg:
-//    core
-//    core/**
-// The recursive wildcard is only allowed as the final segment of the selector.
-type ComponentSelector struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData interface{}
-	// Vector encoding the a pattern for monikers of components being selected for.
-	// These monikers are child-monikers relative to a "root" hierarchy that the archivist
-	// is aware of.
-	//
-	// There must be at least one StringSelector provided, which
-	// specifies the component names that are matched by
-	// the current selector.
-	MonikerSegments        []StringSelector `fidl_bounds:"25" fidl_ordinal:"1"`
-	MonikerSegmentsPresent bool
-}
-
-var _mComponentSelector = _bindings.CreateLazyMarshaler(ComponentSelector{})
-
-func (msg *ComponentSelector) Marshaler() _bindings.Marshaler {
-	return _mComponentSelector
-}
-
-func (u *ComponentSelector) SetMonikerSegments(monikerSegments []StringSelector) {
-	u.MonikerSegments = monikerSegments
-	u.MonikerSegmentsPresent = true
-}
-
-func (u *ComponentSelector) GetMonikerSegments() []StringSelector {
-	return u.MonikerSegments
-}
-
-func (u *ComponentSelector) GetMonikerSegmentsWithDefault(_default []StringSelector) []StringSelector {
-	if !u.HasMonikerSegments() {
-		return _default
-	}
-	return u.MonikerSegments
-}
-
-func (u *ComponentSelector) HasMonikerSegments() bool {
-	return u.MonikerSegmentsPresent
-}
-
-func (u *ComponentSelector) ClearMonikerSegments() {
-	u.MonikerSegmentsPresent = false
-}
-
-func (u *ComponentSelector) HasUnknownData() bool {
-	return u.I_unknownData != nil
-}
-
-func (u *ComponentSelector) GetUnknownData() map[uint64]_bindings.UnknownData {
-	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
-}
-
-// Structured selector containing all required information for pattern-matching onto
-// string-named properties owned by nodes in a data hierarchy, where data hierarchies belong
-// to specific components.
-//
-// These selectors are represented in text form as three segments, colon delimited,
-// specifying:
-//         <component_moniker>:<node_selector>:<property_selector>
-// Examples:
-//    Property selection:
-//         realm1/realm2/echo.cmx:root/active_users:user_count
-//
-//    Subtree selection:
-//         realm1/realm2/echo.cmx:root/active_users
-type Selector struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData interface{}
-	// The selector defining a pattern of component monikers to match
-	// against.
-	ComponentSelector        ComponentSelector `fidl_ordinal:"1"`
-	ComponentSelectorPresent bool
-	// The selector defining data hierarchy properties to match against
-	// within the data hierarchies owned by components matched by
-	// `component_selector`.
-	TreeSelector        TreeSelector `fidl_ordinal:"2"`
-	TreeSelectorPresent bool
-}
-
-var _mSelector = _bindings.CreateLazyMarshaler(Selector{})
-
-func (msg *Selector) Marshaler() _bindings.Marshaler {
-	return _mSelector
-}
-
-func (u *Selector) SetComponentSelector(componentSelector ComponentSelector) {
-	u.ComponentSelector = componentSelector
-	u.ComponentSelectorPresent = true
-}
-
-func (u *Selector) GetComponentSelector() ComponentSelector {
-	return u.ComponentSelector
-}
-
-func (u *Selector) GetComponentSelectorWithDefault(_default ComponentSelector) ComponentSelector {
-	if !u.HasComponentSelector() {
-		return _default
-	}
-	return u.ComponentSelector
-}
-
-func (u *Selector) HasComponentSelector() bool {
-	return u.ComponentSelectorPresent
-}
-
-func (u *Selector) ClearComponentSelector() {
-	u.ComponentSelectorPresent = false
-}
-
-func (u *Selector) SetTreeSelector(treeSelector TreeSelector) {
-	u.TreeSelector = treeSelector
-	u.TreeSelectorPresent = true
-}
-
-func (u *Selector) GetTreeSelector() TreeSelector {
-	return u.TreeSelector
-}
-
-func (u *Selector) GetTreeSelectorWithDefault(_default TreeSelector) TreeSelector {
-	if !u.HasTreeSelector() {
-		return _default
-	}
-	return u.TreeSelector
-}
-
-func (u *Selector) HasTreeSelector() bool {
-	return u.TreeSelectorPresent
-}
-
-func (u *Selector) ClearTreeSelector() {
-	u.TreeSelectorPresent = false
-}
-
-func (u *Selector) HasUnknownData() bool {
-	return u.I_unknownData != nil
-}
-
-func (u *Selector) GetUnknownData() map[uint64]_bindings.UnknownData {
-	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
-}
-
-const (
-	LogSettingsRegisterInterestOrdinal uint64 = 0x49d7c14eec975fb
-)
-
-type LogSettingsWithCtxInterface _bindings.ChannelProxy
-
-// Requests a change in interest for the matched components.
-//
-// Each component holds a set of requested interests.
-//
-// When a new request on LogSettings#RegisterInterest is received,
-// the sets for matched components receive the new minimum interest.
-// If the interest is less than the previous minimum interest, then a
-// `RegisterInterest` request is sent with the new minimum interest.
-//
-// If a connection to `LogSettings` sends another `RegisterInterest`
-// request, its previous interest request will be undone.
-//
-// When the connection to `LogSettings` is finished, the interests are
-// undone. Each matched component minimum interest is updated with the
-// new minimum interest in the set.
-func (p *LogSettingsWithCtxInterface) RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error {
-	req_ := &logSettingsWithCtxRegisterInterestRequest{Selectors: selectors}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSettingsRegisterInterestOrdinal, req_)
-	return err_
-}
-
-// This protocol allows clients to modify the logging behavior of components
-// in the system.
-type LogSettingsWithCtx interface {
-	// Requests a change in interest for the matched components.
-	//
-	// Each component holds a set of requested interests.
-	//
-	// When a new request on LogSettings#RegisterInterest is received,
-	// the sets for matched components receive the new minimum interest.
-	// If the interest is less than the previous minimum interest, then a
-	// `RegisterInterest` request is sent with the new minimum interest.
-	//
-	// If a connection to `LogSettings` sends another `RegisterInterest`
-	// request, its previous interest request will be undone.
-	//
-	// When the connection to `LogSettings` is finished, the interests are
-	// undone. Each matched component minimum interest is updated with the
-	// new minimum interest in the set.
-	RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error
-}
-
-type LogSettingsWithCtxTransitionalBase struct{}
-
-type LogSettingsWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewLogSettingsWithCtxInterfaceRequest() (LogSettingsWithCtxInterfaceRequest, *LogSettingsWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return LogSettingsWithCtxInterfaceRequest(req), (*LogSettingsWithCtxInterface)(cli), err
-}
-
-// Implements ServiceRequest.
-func (_ LogSettingsWithCtxInterfaceRequest) Name() string {
-	return "fuchsia.diagnostics.LogSettings"
-}
-func (c LogSettingsWithCtxInterfaceRequest) ToChannel() _zx.Channel {
-	return c.Channel
-}
-
-const LogSettingsName = "fuchsia.diagnostics.LogSettings"
-
-type LogSettingsWithCtxStub struct {
-	Impl LogSettingsWithCtx
-}
-
-func (s_ *LogSettingsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	case LogSettingsRegisterInterestOrdinal:
-		in_ := &logSettingsWithCtxRegisterInterestRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.RegisterInterest(args_.Ctx, (*in_).Selectors)
-		return nil, false, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type LogSettingsEventProxy _bindings.ChannelProxy
-
 const (
 	ArchiveAccessorStreamDiagnosticsOrdinal uint64 = 0x20c73e2ecd653c3e
 )
@@ -1674,3 +1584,93 @@ func (s_ *BatchIteratorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 }
 
 type BatchIteratorEventProxy _bindings.ChannelProxy
+
+const (
+	LogSettingsRegisterInterestOrdinal uint64 = 0x49d7c14eec975fb
+)
+
+type LogSettingsWithCtxInterface _bindings.ChannelProxy
+
+// Requests a change in interest for the matched components.
+//
+// Each component holds a set of requested interests.
+//
+// When a new request on LogSettings#RegisterInterest is received,
+// the sets for matched components receive the new minimum interest.
+// If the interest is less than the previous minimum interest, then a
+// `RegisterInterest` request is sent with the new minimum interest.
+//
+// If a connection to `LogSettings` sends another `RegisterInterest`
+// request, its previous interest request will be undone.
+//
+// When the connection to `LogSettings` is finished, the interests are
+// undone. Each matched component minimum interest is updated with the
+// new minimum interest in the set.
+func (p *LogSettingsWithCtxInterface) RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error {
+	req_ := &logSettingsWithCtxRegisterInterestRequest{Selectors: selectors}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSettingsRegisterInterestOrdinal, req_)
+	return err_
+}
+
+// This protocol allows clients to modify the logging behavior of components
+// in the system.
+type LogSettingsWithCtx interface {
+	// Requests a change in interest for the matched components.
+	//
+	// Each component holds a set of requested interests.
+	//
+	// When a new request on LogSettings#RegisterInterest is received,
+	// the sets for matched components receive the new minimum interest.
+	// If the interest is less than the previous minimum interest, then a
+	// `RegisterInterest` request is sent with the new minimum interest.
+	//
+	// If a connection to `LogSettings` sends another `RegisterInterest`
+	// request, its previous interest request will be undone.
+	//
+	// When the connection to `LogSettings` is finished, the interests are
+	// undone. Each matched component minimum interest is updated with the
+	// new minimum interest in the set.
+	RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error
+}
+
+type LogSettingsWithCtxTransitionalBase struct{}
+
+type LogSettingsWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewLogSettingsWithCtxInterfaceRequest() (LogSettingsWithCtxInterfaceRequest, *LogSettingsWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return LogSettingsWithCtxInterfaceRequest(req), (*LogSettingsWithCtxInterface)(cli), err
+}
+
+// Implements ServiceRequest.
+func (_ LogSettingsWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.diagnostics.LogSettings"
+}
+func (c LogSettingsWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const LogSettingsName = "fuchsia.diagnostics.LogSettings"
+
+type LogSettingsWithCtxStub struct {
+	Impl LogSettingsWithCtx
+}
+
+func (s_ *LogSettingsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case LogSettingsRegisterInterestOrdinal:
+		in_ := &logSettingsWithCtxRegisterInterestRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.RegisterInterest(args_.Ctx, (*in_).Selectors)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type LogSettingsEventProxy _bindings.ChannelProxy

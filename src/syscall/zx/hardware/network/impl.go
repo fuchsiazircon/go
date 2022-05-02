@@ -14,10 +14,11 @@ import (
 )
 
 const (
-	// Maximum numbers of supported frame types for rx or tx.
-	MaxFrameTypes uint32 = 4
-	// Maximum length of session label.
-	MaxSessionName uint32 = 64
+	// Blanket definition for raw frames.
+	//
+	// Devices that do not perform any sort of parsing of outbound traffic should
+	// define `FRAME_FEATURES_RAW` in the [`FrameTypeSupport`] entry.
+	FrameFeaturesRaw uint32 = 1
 	// Maximum number of acceleration flags.
 	//
 	// Each descriptor has 16 bits of space for acceleration flags ([`RxFlags`] and
@@ -27,19 +28,87 @@ const (
 	// accelerations ([`Info.rx_accel`] and ([`Info.tx_accel`]) to bits in the
 	// respective acceleration flags bitfield.
 	MaxAccelFlags uint32 = 16
-	// Blanket definition for raw frames.
-	//
-	// Devices that do not perform any sort of parsing of outbound traffic should
-	// define `FRAME_FEATURES_RAW` in the [`FrameTypeSupport`] entry.
-	FrameFeaturesRaw uint32 = 1
 	// Maximum number of chained descriptors that describe a single frame.
 	MaxDescriptorChain uint8 = 4
+	// Maximum numbers of supported frame types for rx or tx.
+	MaxFrameTypes uint32 = 4
+	// The maximum number of ports attached to a device at a given time.
+	MaxPorts uint8 = 32
+	// Maximum length of session label.
+	MaxSessionName uint32 = 64
 	// The maximum number of status samples that can be buffered by a
 	// [`StatusWatcher`].
 	MaxStatusBuffer uint32 = 50
-	// The maximum number of ports attached to a device at a given time.
-	MaxPorts uint8 = 32
 )
+
+var _ _bindings.Enum = DeviceClass(0)
+
+// Network device class.
+//
+// *Note*: Device implementers are encouraged to propose additions to this
+// enumeration to avoid using ill-fitting variants if there's not a good match
+// available.
+type DeviceClass uint16
+
+const (
+	DeviceClassVirtual  DeviceClass = 0
+	DeviceClassEthernet DeviceClass = 1
+	DeviceClassWlan     DeviceClass = 2
+	DeviceClassPpp      DeviceClass = 3
+	DeviceClassBridge   DeviceClass = 4
+	DeviceClassWlanAp   DeviceClass = 5
+)
+
+func (_ DeviceClass) I_EnumValues() []DeviceClass {
+	return []DeviceClass{
+		DeviceClassVirtual,
+		DeviceClassEthernet,
+		DeviceClassWlan,
+		DeviceClassPpp,
+		DeviceClassBridge,
+		DeviceClassWlanAp,
+	}
+}
+
+func (_ DeviceClass) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x DeviceClass) IsUnknown() bool {
+	switch x {
+	case 0:
+		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	case 5:
+		return false
+	}
+	return true
+}
+
+func (x DeviceClass) String() string {
+	switch x {
+	case 0:
+		return "Virtual"
+	case 1:
+		return "Ethernet"
+	case 2:
+		return "Wlan"
+	case 3:
+		return "Ppp"
+	case 4:
+		return "Bridge"
+	case 5:
+		return "WlanAp"
+	}
+	return "Unknown"
+}
 
 var _ _bindings.Enum = FrameType(0)
 
@@ -121,6 +190,61 @@ func (x InfoType) String() string {
 	switch x {
 	case 0:
 		return "NoInfo"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Enum = MacFilterMode(0)
+
+// The address filtering mode supported by MAC devices.
+type MacFilterMode uint32
+
+const (
+
+	// Device accepts only unicast frames addressed to its own unicast address,
+	// or multicast frames that are part of the multicast address filter list.
+	MacFilterModeMulticastFilter MacFilterMode = 0
+
+	// Device accepts unicast frames addressed to its own unicast address, or
+	// any multicast frames.
+	MacFilterModeMulticastPromiscuous MacFilterMode = 1
+
+	// Device accepts all frames.
+	MacFilterModePromiscuous MacFilterMode = 2
+)
+
+func (_ MacFilterMode) I_EnumValues() []MacFilterMode {
+	return []MacFilterMode{
+		MacFilterModeMulticastFilter,
+		MacFilterModeMulticastPromiscuous,
+		MacFilterModePromiscuous,
+	}
+}
+
+func (_ MacFilterMode) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x MacFilterMode) IsUnknown() bool {
+	switch x {
+	case 0:
+		return false
+	case 1:
+		return false
+	case 2:
+		return false
+	}
+	return true
+}
+
+func (x MacFilterMode) String() string {
+	switch x {
+	case 0:
+		return "MulticastFilter"
+	case 1:
+		return "MulticastPromiscuous"
+	case 2:
+		return "Promiscuous"
 	}
 	return "Unknown"
 }
@@ -253,130 +377,6 @@ func (x TxAcceleration) String() string {
 		return "ComputeTcpChecksum"
 	case 3:
 		return "ComputeUdpChecksum"
-	}
-	return "Unknown"
-}
-
-var _ _bindings.Enum = MacFilterMode(0)
-
-// The address filtering mode supported by MAC devices.
-type MacFilterMode uint32
-
-const (
-
-	// Device accepts only unicast frames addressed to its own unicast address,
-	// or multicast frames that are part of the multicast address filter list.
-	MacFilterModeMulticastFilter MacFilterMode = 0
-
-	// Device accepts unicast frames addressed to its own unicast address, or
-	// any multicast frames.
-	MacFilterModeMulticastPromiscuous MacFilterMode = 1
-
-	// Device accepts all frames.
-	MacFilterModePromiscuous MacFilterMode = 2
-)
-
-func (_ MacFilterMode) I_EnumValues() []MacFilterMode {
-	return []MacFilterMode{
-		MacFilterModeMulticastFilter,
-		MacFilterModeMulticastPromiscuous,
-		MacFilterModePromiscuous,
-	}
-}
-
-func (_ MacFilterMode) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x MacFilterMode) IsUnknown() bool {
-	switch x {
-	case 0:
-		return false
-	case 1:
-		return false
-	case 2:
-		return false
-	}
-	return true
-}
-
-func (x MacFilterMode) String() string {
-	switch x {
-	case 0:
-		return "MulticastFilter"
-	case 1:
-		return "MulticastPromiscuous"
-	case 2:
-		return "Promiscuous"
-	}
-	return "Unknown"
-}
-
-var _ _bindings.Enum = DeviceClass(0)
-
-// Network device class.
-//
-// *Note*: Device implementers are encouraged to propose additions to this
-// enumeration to avoid using ill-fitting variants if there's not a good match
-// available.
-type DeviceClass uint16
-
-const (
-	DeviceClassVirtual  DeviceClass = 0
-	DeviceClassEthernet DeviceClass = 1
-	DeviceClassWlan     DeviceClass = 2
-	DeviceClassPpp      DeviceClass = 3
-	DeviceClassBridge   DeviceClass = 4
-	DeviceClassWlanAp   DeviceClass = 5
-)
-
-func (_ DeviceClass) I_EnumValues() []DeviceClass {
-	return []DeviceClass{
-		DeviceClassVirtual,
-		DeviceClassEthernet,
-		DeviceClassWlan,
-		DeviceClassPpp,
-		DeviceClassBridge,
-		DeviceClassWlanAp,
-	}
-}
-
-func (_ DeviceClass) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x DeviceClass) IsUnknown() bool {
-	switch x {
-	case 0:
-		return false
-	case 1:
-		return false
-	case 2:
-		return false
-	case 3:
-		return false
-	case 4:
-		return false
-	case 5:
-		return false
-	}
-	return true
-}
-
-func (x DeviceClass) String() string {
-	switch x {
-	case 0:
-		return "Virtual"
-	case 1:
-		return "Ethernet"
-	case 2:
-		return "Wlan"
-	case 3:
-		return "Ppp"
-	case 4:
-		return "Bridge"
-	case 5:
-		return "WlanAp"
 	}
 	return "Unknown"
 }
@@ -645,6 +645,128 @@ func (x RxFlags) String() string {
 	return buf.String()
 }
 
+var _ _bindings.Bits = SessionFlags(0)
+
+// Additional session options.
+type SessionFlags uint16
+
+const (
+	SessionFlagsPrimary         SessionFlags = 1
+	SessionFlagsListenTx        SessionFlags = 2
+	SessionFlagsReportInvalidRx SessionFlags = 4
+	SessionFlags_Mask           SessionFlags = 7
+)
+
+func (_ SessionFlags) I_BitsMask() SessionFlags {
+	return SessionFlags_Mask
+}
+
+func (_ SessionFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x SessionFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x SessionFlags) GetUnknownBits() uint64 {
+	return uint64(^SessionFlags_Mask & x)
+}
+
+func (x SessionFlags) InvertBits() SessionFlags {
+	return SessionFlags_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x SessionFlags) HasBits(mask SessionFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x SessionFlags) ClearBits(mask SessionFlags) SessionFlags {
+	return ^mask & x
+}
+
+func (x SessionFlags) String() string {
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Primary")
+	}
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ListenTx")
+	}
+	if 4&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ReportInvalidRx")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
+}
+
+var _ _bindings.Bits = StatusFlags(0)
+
+// Port status bits, reported in [`PortStatus.flags`].
+type StatusFlags uint32
+
+const (
+	StatusFlagsOnline StatusFlags = 1
+	StatusFlags_Mask  StatusFlags = 1
+)
+
+func (_ StatusFlags) I_BitsMask() StatusFlags {
+	return StatusFlags_Mask
+}
+
+func (_ StatusFlags) I_BitsIsStrict() bool {
+	return true
+}
+
+func (x StatusFlags) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x StatusFlags) GetUnknownBits() uint64 {
+	return uint64(^StatusFlags_Mask & x)
+}
+
+func (x StatusFlags) InvertBits() StatusFlags {
+	return StatusFlags_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x StatusFlags) HasBits(mask StatusFlags) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x StatusFlags) ClearBits(mask StatusFlags) StatusFlags {
+	return ^mask & x
+}
+
+func (x StatusFlags) String() string {
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("Online")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
+}
+
 var _ _bindings.Bits = TxFlags(0)
 
 // Flags set by a Client when handing a buffer to a client on the tx path.
@@ -883,128 +1005,6 @@ func (x TxReturnFlags) String() string {
 	return buf.String()
 }
 
-var _ _bindings.Bits = StatusFlags(0)
-
-// Port status bits, reported in [`PortStatus.flags`].
-type StatusFlags uint32
-
-const (
-	StatusFlagsOnline StatusFlags = 1
-	StatusFlags_Mask  StatusFlags = 1
-)
-
-func (_ StatusFlags) I_BitsMask() StatusFlags {
-	return StatusFlags_Mask
-}
-
-func (_ StatusFlags) I_BitsIsStrict() bool {
-	return true
-}
-
-func (x StatusFlags) HasUnknownBits() bool {
-	return x.GetUnknownBits() != 0
-}
-
-func (x StatusFlags) GetUnknownBits() uint64 {
-	return uint64(^StatusFlags_Mask & x)
-}
-
-func (x StatusFlags) InvertBits() StatusFlags {
-	return StatusFlags_Mask & ^x
-}
-
-// HasBits validates that all flipped bits in the mask are set.
-func (x StatusFlags) HasBits(mask StatusFlags) bool {
-	return mask|x == x
-}
-
-// ClearBits ensures all flipped bits in the mask are unset.
-func (x StatusFlags) ClearBits(mask StatusFlags) StatusFlags {
-	return ^mask & x
-}
-
-func (x StatusFlags) String() string {
-	var buf _strings.Builder
-	if 1&x != 0 {
-		if buf.Len() != 0 {
-			buf.WriteRune('|')
-		}
-		buf.WriteString("Online")
-	}
-	if buf.Len() == 0 {
-		buf.WriteString("<empty bits>")
-	}
-	return buf.String()
-}
-
-var _ _bindings.Bits = SessionFlags(0)
-
-// Additional session options.
-type SessionFlags uint16
-
-const (
-	SessionFlagsPrimary         SessionFlags = 1
-	SessionFlagsListenTx        SessionFlags = 2
-	SessionFlagsReportInvalidRx SessionFlags = 4
-	SessionFlags_Mask           SessionFlags = 7
-)
-
-func (_ SessionFlags) I_BitsMask() SessionFlags {
-	return SessionFlags_Mask
-}
-
-func (_ SessionFlags) I_BitsIsStrict() bool {
-	return true
-}
-
-func (x SessionFlags) HasUnknownBits() bool {
-	return x.GetUnknownBits() != 0
-}
-
-func (x SessionFlags) GetUnknownBits() uint64 {
-	return uint64(^SessionFlags_Mask & x)
-}
-
-func (x SessionFlags) InvertBits() SessionFlags {
-	return SessionFlags_Mask & ^x
-}
-
-// HasBits validates that all flipped bits in the mask are set.
-func (x SessionFlags) HasBits(mask SessionFlags) bool {
-	return mask|x == x
-}
-
-// ClearBits ensures all flipped bits in the mask are unset.
-func (x SessionFlags) ClearBits(mask SessionFlags) SessionFlags {
-	return ^mask & x
-}
-
-func (x SessionFlags) String() string {
-	var buf _strings.Builder
-	if 1&x != 0 {
-		if buf.Len() != 0 {
-			buf.WriteRune('|')
-		}
-		buf.WriteString("Primary")
-	}
-	if 2&x != 0 {
-		if buf.Len() != 0 {
-			buf.WriteRune('|')
-		}
-		buf.WriteString("ListenTx")
-	}
-	if 4&x != 0 {
-		if buf.Len() != 0 {
-			buf.WriteRune('|')
-		}
-		buf.WriteString("ReportInvalidRx")
-	}
-	if buf.Len() == 0 {
-		buf.WriteString("<empty bits>")
-	}
-	return buf.String()
-}
-
 type DeviceOpenSessionResponse struct {
 	_       struct{}                `fidl:"s" fidl_size_v1:"12" fidl_alignment_v1:"4" fidl_size_v2:"12" fidl_alignment_v2:"4"`
 	Session SessionWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
@@ -1025,6 +1025,27 @@ var _mEmpty = _bindings.CreateLazyMarshaler(Empty{})
 
 func (msg *Empty) Marshaler() _bindings.Marshaler {
 	return _mEmpty
+}
+
+// Data-plane FIFOs.
+type Fifos struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
+	// Handle for the rx FIFO.
+	//
+	// Clients must write 16-bit descriptor indexes to this FIFO to be able to
+	// receive frames.
+	Rx _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+	// Handle for the tx FIFO.
+	//
+	// Clients write 16-bit descriptor indexes to this FIFO to enqueue outgoing
+	// frames.
+	Tx _zx.Handle `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
+}
+
+var _mFifos = _bindings.CreateLazyMarshaler(Fifos{})
+
+func (msg *Fifos) Marshaler() _bindings.Marshaler {
+	return _mFifos
 }
 
 // Specifies a frame type and features and supported flags associated with that
@@ -1094,27 +1115,6 @@ func (msg *SessionDetachResponse) Marshaler() _bindings.Marshaler {
 	return _mSessionDetachResponse
 }
 
-// Data-plane FIFOs.
-type Fifos struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"8" fidl_alignment_v1:"4" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	// Handle for the rx FIFO.
-	//
-	// Clients must write 16-bit descriptor indexes to this FIFO to be able to
-	// receive frames.
-	Rx _zx.Handle `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-	// Handle for the tx FIFO.
-	//
-	// Clients write 16-bit descriptor indexes to this FIFO to enqueue outgoing
-	// frames.
-	Tx _zx.Handle `fidl_offset_v1:"4" fidl_offset_v2:"4" fidl_handle_subtype:"19" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-}
-
-var _mFifos = _bindings.CreateLazyMarshaler(Fifos{})
-
-func (msg *Fifos) Marshaler() _bindings.Marshaler {
-	return _mFifos
-}
-
 type deviceWithCtxGetInfoResponse struct {
 	_    struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Info DeviceInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -1181,17 +1181,6 @@ var _mdeviceWithCtxCloneRequest = _bindings.CreateLazyMarshaler(deviceWithCtxClo
 
 func (msg *deviceWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdeviceWithCtxCloneRequest
-}
-
-type portWatcherWithCtxWatchResponse struct {
-	_     struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Event DevicePortEvent `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mportWatcherWithCtxWatchResponse = _bindings.CreateLazyMarshaler(portWatcherWithCtxWatchResponse{})
-
-func (msg *portWatcherWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
-	return _mportWatcherWithCtxWatchResponse
 }
 
 type deviceInstanceWithCtxGetDeviceRequest struct {
@@ -1282,17 +1271,6 @@ func (msg *macAddressingWithCtxRemoveMulticastAddressResponse) Marshaler() _bind
 	return _mmacAddressingWithCtxRemoveMulticastAddressResponse
 }
 
-type statusWatcherWithCtxWatchStatusResponse struct {
-	_          struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	PortStatus PortStatus `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mstatusWatcherWithCtxWatchStatusResponse = _bindings.CreateLazyMarshaler(statusWatcherWithCtxWatchStatusResponse{})
-
-func (msg *statusWatcherWithCtxWatchStatusResponse) Marshaler() _bindings.Marshaler {
-	return _mstatusWatcherWithCtxWatchStatusResponse
-}
-
 type portWithCtxGetInfoResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Info PortInfo `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -1360,6 +1338,17 @@ func (msg *portWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mportWithCtxCloneRequest
 }
 
+type portWatcherWithCtxWatchResponse struct {
+	_     struct{}        `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Event DevicePortEvent `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mportWatcherWithCtxWatchResponse = _bindings.CreateLazyMarshaler(portWatcherWithCtxWatchResponse{})
+
+func (msg *portWatcherWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
+	return _mportWatcherWithCtxWatchResponse
+}
+
 type sessionWithCtxAttachRequest struct {
 	_        struct{}    `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	Port     PortId      `fidl_offset_v1:"0" fidl_offset_v2:"0"`
@@ -1405,66 +1394,15 @@ func (msg *sessionWithCtxDetachResponse) Marshaler() _bindings.Marshaler {
 	return _msessionWithCtxDetachResponse
 }
 
-type I_deviceOpenSessionResultTag uint64
-
-const (
-	DeviceOpenSessionResultResponse = 1 // 0x00000001
-	DeviceOpenSessionResultErr      = 2 // 0x00000002
-)
-
-type DeviceOpenSessionResult struct {
-	I_deviceOpenSessionResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
-	Response                     DeviceOpenSessionResponse `fidl_ordinal:"1"`
-	Err                          int32                     `fidl_ordinal:"2"`
+type statusWatcherWithCtxWatchStatusResponse struct {
+	_          struct{}   `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	PortStatus PortStatus `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mDeviceOpenSessionResult = _bindings.CreateLazyMarshaler(DeviceOpenSessionResult{})
+var _mstatusWatcherWithCtxWatchStatusResponse = _bindings.CreateLazyMarshaler(statusWatcherWithCtxWatchStatusResponse{})
 
-func (msg *DeviceOpenSessionResult) Marshaler() _bindings.Marshaler {
-	return _mDeviceOpenSessionResult
-}
-
-func (_m *DeviceOpenSessionResult) reset() {
-	switch _m.I_deviceOpenSessionResultTag {
-	case 1:
-		var _zeroed DeviceOpenSessionResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed int32
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *DeviceOpenSessionResult) Which() I_deviceOpenSessionResultTag {
-	return _m.I_deviceOpenSessionResultTag
-}
-
-func (_m *DeviceOpenSessionResult) Ordinal() uint64 {
-	return uint64(_m.I_deviceOpenSessionResultTag)
-}
-
-func (_m *DeviceOpenSessionResult) SetResponse(response DeviceOpenSessionResponse) {
-	_m.reset()
-	_m.I_deviceOpenSessionResultTag = DeviceOpenSessionResultResponse
-	_m.Response = response
-}
-
-func DeviceOpenSessionResultWithResponse(response DeviceOpenSessionResponse) DeviceOpenSessionResult {
-	var _u DeviceOpenSessionResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *DeviceOpenSessionResult) SetErr(err int32) {
-	_m.reset()
-	_m.I_deviceOpenSessionResultTag = DeviceOpenSessionResultErr
-	_m.Err = err
-}
-
-func DeviceOpenSessionResultWithErr(err int32) DeviceOpenSessionResult {
-	var _u DeviceOpenSessionResult
-	_u.SetErr(err)
-	return _u
+func (msg *statusWatcherWithCtxWatchStatusResponse) Marshaler() _bindings.Marshaler {
+	return _mstatusWatcherWithCtxWatchStatusResponse
 }
 
 type I_devicePortEventTag uint64
@@ -1565,6 +1503,68 @@ func (_m *DevicePortEvent) SetIdle(idle Empty) {
 func DevicePortEventWithIdle(idle Empty) DevicePortEvent {
 	var _u DevicePortEvent
 	_u.SetIdle(idle)
+	return _u
+}
+
+type I_deviceOpenSessionResultTag uint64
+
+const (
+	DeviceOpenSessionResultResponse = 1 // 0x00000001
+	DeviceOpenSessionResultErr      = 2 // 0x00000002
+)
+
+type DeviceOpenSessionResult struct {
+	I_deviceOpenSessionResultTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	Response                     DeviceOpenSessionResponse `fidl_ordinal:"1"`
+	Err                          int32                     `fidl_ordinal:"2"`
+}
+
+var _mDeviceOpenSessionResult = _bindings.CreateLazyMarshaler(DeviceOpenSessionResult{})
+
+func (msg *DeviceOpenSessionResult) Marshaler() _bindings.Marshaler {
+	return _mDeviceOpenSessionResult
+}
+
+func (_m *DeviceOpenSessionResult) reset() {
+	switch _m.I_deviceOpenSessionResultTag {
+	case 1:
+		var _zeroed DeviceOpenSessionResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed int32
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *DeviceOpenSessionResult) Which() I_deviceOpenSessionResultTag {
+	return _m.I_deviceOpenSessionResultTag
+}
+
+func (_m *DeviceOpenSessionResult) Ordinal() uint64 {
+	return uint64(_m.I_deviceOpenSessionResultTag)
+}
+
+func (_m *DeviceOpenSessionResult) SetResponse(response DeviceOpenSessionResponse) {
+	_m.reset()
+	_m.I_deviceOpenSessionResultTag = DeviceOpenSessionResultResponse
+	_m.Response = response
+}
+
+func DeviceOpenSessionResultWithResponse(response DeviceOpenSessionResponse) DeviceOpenSessionResult {
+	var _u DeviceOpenSessionResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *DeviceOpenSessionResult) SetErr(err int32) {
+	_m.reset()
+	_m.I_deviceOpenSessionResultTag = DeviceOpenSessionResultErr
+	_m.Err = err
+}
+
+func DeviceOpenSessionResultWithErr(err int32) DeviceOpenSessionResult {
+	var _u DeviceOpenSessionResult
+	_u.SetErr(err)
 	return _u
 }
 
@@ -2100,83 +2100,6 @@ func (u *DeviceInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Dynamic port information.
-type PortStatus struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData interface{}
-	// Port status flags.
-	Flags        StatusFlags `fidl_ordinal:"1"`
-	FlagsPresent bool
-	// Maximum transmit unit for this port, in bytes.
-	//
-	// The reported MTU is the size of an entire frame, including any header
-	// and trailer bytes for whatever protocols this port supports.
-	Mtu        uint32 `fidl_ordinal:"2"`
-	MtuPresent bool
-}
-
-var _mPortStatus = _bindings.CreateLazyMarshaler(PortStatus{})
-
-func (msg *PortStatus) Marshaler() _bindings.Marshaler {
-	return _mPortStatus
-}
-
-func (u *PortStatus) SetFlags(flags StatusFlags) {
-	u.Flags = flags
-	u.FlagsPresent = true
-}
-
-func (u *PortStatus) GetFlags() StatusFlags {
-	return u.Flags
-}
-
-func (u *PortStatus) GetFlagsWithDefault(_default StatusFlags) StatusFlags {
-	if !u.HasFlags() {
-		return _default
-	}
-	return u.Flags
-}
-
-func (u *PortStatus) HasFlags() bool {
-	return u.FlagsPresent
-}
-
-func (u *PortStatus) ClearFlags() {
-	u.FlagsPresent = false
-}
-
-func (u *PortStatus) SetMtu(mtu uint32) {
-	u.Mtu = mtu
-	u.MtuPresent = true
-}
-
-func (u *PortStatus) GetMtu() uint32 {
-	return u.Mtu
-}
-
-func (u *PortStatus) GetMtuWithDefault(_default uint32) uint32 {
-	if !u.HasMtu() {
-		return _default
-	}
-	return u.Mtu
-}
-
-func (u *PortStatus) HasMtu() bool {
-	return u.MtuPresent
-}
-
-func (u *PortStatus) ClearMtu() {
-	u.MtuPresent = false
-}
-
-func (u *PortStatus) HasUnknownData() bool {
-	return u.I_unknownData != nil
-}
-
-func (u *PortStatus) GetUnknownData() map[uint64]_bindings.UnknownData {
-	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
-}
-
 // Logical port information.
 type PortInfo struct {
 	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
@@ -2315,6 +2238,83 @@ func (u *PortInfo) HasUnknownData() bool {
 }
 
 func (u *PortInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+// Dynamic port information.
+type PortStatus struct {
+	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Port status flags.
+	Flags        StatusFlags `fidl_ordinal:"1"`
+	FlagsPresent bool
+	// Maximum transmit unit for this port, in bytes.
+	//
+	// The reported MTU is the size of an entire frame, including any header
+	// and trailer bytes for whatever protocols this port supports.
+	Mtu        uint32 `fidl_ordinal:"2"`
+	MtuPresent bool
+}
+
+var _mPortStatus = _bindings.CreateLazyMarshaler(PortStatus{})
+
+func (msg *PortStatus) Marshaler() _bindings.Marshaler {
+	return _mPortStatus
+}
+
+func (u *PortStatus) SetFlags(flags StatusFlags) {
+	u.Flags = flags
+	u.FlagsPresent = true
+}
+
+func (u *PortStatus) GetFlags() StatusFlags {
+	return u.Flags
+}
+
+func (u *PortStatus) GetFlagsWithDefault(_default StatusFlags) StatusFlags {
+	if !u.HasFlags() {
+		return _default
+	}
+	return u.Flags
+}
+
+func (u *PortStatus) HasFlags() bool {
+	return u.FlagsPresent
+}
+
+func (u *PortStatus) ClearFlags() {
+	u.FlagsPresent = false
+}
+
+func (u *PortStatus) SetMtu(mtu uint32) {
+	u.Mtu = mtu
+	u.MtuPresent = true
+}
+
+func (u *PortStatus) GetMtu() uint32 {
+	return u.Mtu
+}
+
+func (u *PortStatus) GetMtuWithDefault(_default uint32) uint32 {
+	if !u.HasMtu() {
+		return _default
+	}
+	return u.Mtu
+}
+
+func (u *PortStatus) HasMtu() bool {
+	return u.MtuPresent
+}
+
+func (u *PortStatus) ClearMtu() {
+	u.MtuPresent = false
+}
+
+func (u *PortStatus) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *PortStatus) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -2698,77 +2698,6 @@ func (s_ *DeviceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.M
 type DeviceEventProxy _bindings.ChannelProxy
 
 const (
-	PortWatcherWatchOrdinal uint64 = 0x3e87244b74fff55e
-)
-
-type PortWatcherWithCtxInterface _bindings.ChannelProxy
-
-// Get the next port event.
-//
-// The first N calls return [`DevicePortEvent.existing`] where N is the
-// number of ports present on the device at the time of the watcher's
-// creation. The next call returns [`DevicePortEvent.idle`] to indicate the
-// end of existing ports. Subsequent calls block until a port is added
-// ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
-//
-// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if
-// the number of unread events reaches a server-selected limit that is at
-// least two times [`MAX_PORTS`]. Clients are encouraged to maintain a
-// hanging call to `Watch` at all times to avoid triggering this condition.
-//
-// - response `event` next port event.
-func (p *PortWatcherWithCtxInterface) Watch(ctx_ _bindings.Context) (DevicePortEvent, error) {
-	var req_ _bindings.Message
-	resp_ := &portWatcherWithCtxWatchResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(PortWatcherWatchOrdinal, req_, resp_)
-	return (*resp_).Event, err_
-}
-
-// Provides iteration over and updates for ports attached to a device.
-type PortWatcherWithCtx interface {
-	// Get the next port event.
-	//
-	// The first N calls return [`DevicePortEvent.existing`] where N is the
-	// number of ports present on the device at the time of the watcher's
-	// creation. The next call returns [`DevicePortEvent.idle`] to indicate the
-	// end of existing ports. Subsequent calls block until a port is added
-	// ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
-	//
-	// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if
-	// the number of unread events reaches a server-selected limit that is at
-	// least two times [`MAX_PORTS`]. Clients are encouraged to maintain a
-	// hanging call to `Watch` at all times to avoid triggering this condition.
-	//
-	// - response `event` next port event.
-	Watch(ctx_ _bindings.Context) (DevicePortEvent, error)
-}
-
-type PortWatcherWithCtxTransitionalBase struct{}
-
-type PortWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewPortWatcherWithCtxInterfaceRequest() (PortWatcherWithCtxInterfaceRequest, *PortWatcherWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return PortWatcherWithCtxInterfaceRequest(req), (*PortWatcherWithCtxInterface)(cli), err
-}
-
-type PortWatcherWithCtxStub struct {
-	Impl PortWatcherWithCtx
-}
-
-func (s_ *PortWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	case PortWatcherWatchOrdinal:
-		event, err_ := s_.Impl.Watch(args_.Ctx)
-		out_ := &portWatcherWithCtxWatchResponse{Event: event}
-		return out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type PortWatcherEventProxy _bindings.ChannelProxy
-
-const (
 	DeviceInstanceGetDeviceOrdinal uint64 = 0x775270585575cef7
 )
 
@@ -3015,71 +2944,6 @@ func (s_ *MacAddressingWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 type MacAddressingEventProxy _bindings.ChannelProxy
 
 const (
-	StatusWatcherWatchStatusOrdinal uint64 = 0x1369a8125c0862b9
-)
-
-type StatusWatcherWithCtxInterface _bindings.ChannelProxy
-
-// `WatchStatus` blocks until the port's status has changed.
-//
-// The first call to `WatchStatus` returns immediately with the current
-// port status, subsequent calls complete when the port status differs from
-// the last one that was returned through this `StatusWatcher`.
-//
-// If `StatusWatcher` was created with a buffer value larger than 1,
-// `WatchStatus` may return a queued status change, depending on how many
-// status changed happened since the last call to `WatchStatus`.
-//
-// - response `device_status` the most recent port status.
-func (p *StatusWatcherWithCtxInterface) WatchStatus(ctx_ _bindings.Context) (PortStatus, error) {
-	var req_ _bindings.Message
-	resp_ := &statusWatcherWithCtxWatchStatusResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StatusWatcherWatchStatusOrdinal, req_, resp_)
-	return (*resp_).PortStatus, err_
-}
-
-// Provides a way to receive updates on port status changes.
-type StatusWatcherWithCtx interface {
-	// `WatchStatus` blocks until the port's status has changed.
-	//
-	// The first call to `WatchStatus` returns immediately with the current
-	// port status, subsequent calls complete when the port status differs from
-	// the last one that was returned through this `StatusWatcher`.
-	//
-	// If `StatusWatcher` was created with a buffer value larger than 1,
-	// `WatchStatus` may return a queued status change, depending on how many
-	// status changed happened since the last call to `WatchStatus`.
-	//
-	// - response `device_status` the most recent port status.
-	WatchStatus(ctx_ _bindings.Context) (PortStatus, error)
-}
-
-type StatusWatcherWithCtxTransitionalBase struct{}
-
-type StatusWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewStatusWatcherWithCtxInterfaceRequest() (StatusWatcherWithCtxInterfaceRequest, *StatusWatcherWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return StatusWatcherWithCtxInterfaceRequest(req), (*StatusWatcherWithCtxInterface)(cli), err
-}
-
-type StatusWatcherWithCtxStub struct {
-	Impl StatusWatcherWithCtx
-}
-
-func (s_ *StatusWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	case StatusWatcherWatchStatusOrdinal:
-		portStatus, err_ := s_.Impl.WatchStatus(args_.Ctx)
-		out_ := &statusWatcherWithCtxWatchStatusResponse{PortStatus: portStatus}
-		return out_, true, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type StatusWatcherEventProxy _bindings.ChannelProxy
-
-const (
 	PortGetInfoOrdinal          uint64 = 0x276cf65feb554ebd
 	PortGetStatusOrdinal        uint64 = 0x4235650aacca60b2
 	PortGetStatusWatcherOrdinal uint64 = 0x65511ab81c1bd8d4
@@ -3266,6 +3130,77 @@ func (s_ *PortWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 type PortEventProxy _bindings.ChannelProxy
 
 const (
+	PortWatcherWatchOrdinal uint64 = 0x3e87244b74fff55e
+)
+
+type PortWatcherWithCtxInterface _bindings.ChannelProxy
+
+// Get the next port event.
+//
+// The first N calls return [`DevicePortEvent.existing`] where N is the
+// number of ports present on the device at the time of the watcher's
+// creation. The next call returns [`DevicePortEvent.idle`] to indicate the
+// end of existing ports. Subsequent calls block until a port is added
+// ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
+//
+// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if
+// the number of unread events reaches a server-selected limit that is at
+// least two times [`MAX_PORTS`]. Clients are encouraged to maintain a
+// hanging call to `Watch` at all times to avoid triggering this condition.
+//
+// - response `event` next port event.
+func (p *PortWatcherWithCtxInterface) Watch(ctx_ _bindings.Context) (DevicePortEvent, error) {
+	var req_ _bindings.Message
+	resp_ := &portWatcherWithCtxWatchResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(PortWatcherWatchOrdinal, req_, resp_)
+	return (*resp_).Event, err_
+}
+
+// Provides iteration over and updates for ports attached to a device.
+type PortWatcherWithCtx interface {
+	// Get the next port event.
+	//
+	// The first N calls return [`DevicePortEvent.existing`] where N is the
+	// number of ports present on the device at the time of the watcher's
+	// creation. The next call returns [`DevicePortEvent.idle`] to indicate the
+	// end of existing ports. Subsequent calls block until a port is added
+	// ([`DevicePortEvent.added`]) or removed ([`DevicePortEvent.removed`]).
+	//
+	// The server closes the `PortWatcher` channel with `ZX_ERR_CANCELED` if
+	// the number of unread events reaches a server-selected limit that is at
+	// least two times [`MAX_PORTS`]. Clients are encouraged to maintain a
+	// hanging call to `Watch` at all times to avoid triggering this condition.
+	//
+	// - response `event` next port event.
+	Watch(ctx_ _bindings.Context) (DevicePortEvent, error)
+}
+
+type PortWatcherWithCtxTransitionalBase struct{}
+
+type PortWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewPortWatcherWithCtxInterfaceRequest() (PortWatcherWithCtxInterfaceRequest, *PortWatcherWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return PortWatcherWithCtxInterfaceRequest(req), (*PortWatcherWithCtxInterface)(cli), err
+}
+
+type PortWatcherWithCtxStub struct {
+	Impl PortWatcherWithCtx
+}
+
+func (s_ *PortWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case PortWatcherWatchOrdinal:
+		event, err_ := s_.Impl.Watch(args_.Ctx)
+		out_ := &portWatcherWithCtxWatchResponse{Event: event}
+		return out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type PortWatcherEventProxy _bindings.ChannelProxy
+
+const (
 	SessionAttachOrdinal uint64 = 0x1e89c9013e201379
 	SessionDetachOrdinal uint64 = 0x68c40cf8fb549867
 	SessionCloseOrdinal  uint64 = 0x393d5070394a92f6
@@ -3428,3 +3363,68 @@ func (s_ *SessionWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 }
 
 type SessionEventProxy _bindings.ChannelProxy
+
+const (
+	StatusWatcherWatchStatusOrdinal uint64 = 0x1369a8125c0862b9
+)
+
+type StatusWatcherWithCtxInterface _bindings.ChannelProxy
+
+// `WatchStatus` blocks until the port's status has changed.
+//
+// The first call to `WatchStatus` returns immediately with the current
+// port status, subsequent calls complete when the port status differs from
+// the last one that was returned through this `StatusWatcher`.
+//
+// If `StatusWatcher` was created with a buffer value larger than 1,
+// `WatchStatus` may return a queued status change, depending on how many
+// status changed happened since the last call to `WatchStatus`.
+//
+// - response `device_status` the most recent port status.
+func (p *StatusWatcherWithCtxInterface) WatchStatus(ctx_ _bindings.Context) (PortStatus, error) {
+	var req_ _bindings.Message
+	resp_ := &statusWatcherWithCtxWatchStatusResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StatusWatcherWatchStatusOrdinal, req_, resp_)
+	return (*resp_).PortStatus, err_
+}
+
+// Provides a way to receive updates on port status changes.
+type StatusWatcherWithCtx interface {
+	// `WatchStatus` blocks until the port's status has changed.
+	//
+	// The first call to `WatchStatus` returns immediately with the current
+	// port status, subsequent calls complete when the port status differs from
+	// the last one that was returned through this `StatusWatcher`.
+	//
+	// If `StatusWatcher` was created with a buffer value larger than 1,
+	// `WatchStatus` may return a queued status change, depending on how many
+	// status changed happened since the last call to `WatchStatus`.
+	//
+	// - response `device_status` the most recent port status.
+	WatchStatus(ctx_ _bindings.Context) (PortStatus, error)
+}
+
+type StatusWatcherWithCtxTransitionalBase struct{}
+
+type StatusWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewStatusWatcherWithCtxInterfaceRequest() (StatusWatcherWithCtxInterfaceRequest, *StatusWatcherWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return StatusWatcherWithCtxInterfaceRequest(req), (*StatusWatcherWithCtxInterface)(cli), err
+}
+
+type StatusWatcherWithCtxStub struct {
+	Impl StatusWatcherWithCtx
+}
+
+func (s_ *StatusWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case StatusWatcherWatchStatusOrdinal:
+		portStatus, err_ := s_.Impl.WatchStatus(args_.Ctx)
+		out_ := &statusWatcherWithCtxWatchStatusResponse{PortStatus: portStatus}
+		return out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type StatusWatcherEventProxy _bindings.ChannelProxy

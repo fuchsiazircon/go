@@ -13,136 +13,25 @@ import (
 )
 
 const (
-	// The interval between discrete log severity levels
-	LogSeverityStepSize uint8 = 16
+	// Default log level used to initialize loggers.
+	LogLevelDefault LogLevelFilter = LogLevelFilterInfo
 	// Maximum available log severity.
 	LogSeverityMaxStep uint8 = 6
+	// The interval between discrete log severity levels
+	LogSeverityStepSize uint8 = 16
 	// The interval between discrete log verbosity levels
 	LogVerbosityStepSize uint8 = 1
-	// Default log level used to initialize loggers.
-	LogLevelDefault uint8 = 48
-	// Max number of tags that can be passed to filter by listener.
-	MaxTags uint8 = 16
-	// Max tag length that can be passed to filter by listener.
-	MaxTagLenBytes uint8 = 63
-	// Max tags that will be attached to a LogMessage.
-	MaxTagsPerLogMessage uint8 = 5
 	// Max byte size for message payload.
 	MaxDatagramLenBytes uint32 = 32768
 	// Max log bytes per call to a listener.
 	MaxLogManySizeBytes uint64 = 16384
+	// Max number of tags that can be passed to filter by listener.
+	MaxTags uint8 = 16
+	// Max tags that will be attached to a LogMessage.
+	MaxTagsPerLogMessage uint8 = 5
+	// Max tag length that can be passed to filter by listener.
+	MaxTagLenBytes uint8 = 63
 )
-
-var _ _bindings.Enum = LogLevelFilter(0)
-
-// Log levels used with log related filtering.
-// Filtering uses a heuristic based on a threshold of
-// minimum severity level - with any log equal to or
-// greater than the threshold being included in the
-// printable logs.
-type LogLevelFilter int8
-
-const (
-	LogLevelFilterDeprecatedNone  LogLevelFilter = -1
-	LogLevelFilterDeprecatedInfo  LogLevelFilter = 0
-	LogLevelFilterDeprecatedWarn  LogLevelFilter = 1
-	LogLevelFilterDeprecatedError LogLevelFilter = 2
-	LogLevelFilterDeprecatedFatal LogLevelFilter = 3
-	LogLevelFilterAll             LogLevelFilter = -127
-	LogLevelFilterTrace           LogLevelFilter = 16
-	LogLevelFilterDebug           LogLevelFilter = 32
-	LogLevelFilterInfo            LogLevelFilter = 48
-	LogLevelFilterWarn            LogLevelFilter = 64
-	LogLevelFilterError           LogLevelFilter = 80
-	LogLevelFilterFatal           LogLevelFilter = 96
-	LogLevelFilterNone            LogLevelFilter = 127
-)
-
-func (_ LogLevelFilter) I_EnumValues() []LogLevelFilter {
-	return []LogLevelFilter{
-		LogLevelFilterDeprecatedNone,
-		LogLevelFilterDeprecatedInfo,
-		LogLevelFilterDeprecatedWarn,
-		LogLevelFilterDeprecatedError,
-		LogLevelFilterDeprecatedFatal,
-		LogLevelFilterAll,
-		LogLevelFilterTrace,
-		LogLevelFilterDebug,
-		LogLevelFilterInfo,
-		LogLevelFilterWarn,
-		LogLevelFilterError,
-		LogLevelFilterFatal,
-		LogLevelFilterNone,
-	}
-}
-
-func (_ LogLevelFilter) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x LogLevelFilter) IsUnknown() bool {
-	switch x {
-	case -1:
-		return false
-	case 0:
-		return false
-	case 1:
-		return false
-	case 2:
-		return false
-	case 3:
-		return false
-	case -127:
-		return false
-	case 16:
-		return false
-	case 32:
-		return false
-	case 48:
-		return false
-	case 64:
-		return false
-	case 80:
-		return false
-	case 96:
-		return false
-	case 127:
-		return false
-	}
-	return true
-}
-
-func (x LogLevelFilter) String() string {
-	switch x {
-	case -1:
-		return "DeprecatedNone"
-	case 0:
-		return "DeprecatedInfo"
-	case 1:
-		return "DeprecatedWarn"
-	case 2:
-		return "DeprecatedError"
-	case 3:
-		return "DeprecatedFatal"
-	case -127:
-		return "All"
-	case 16:
-		return "Trace"
-	case 32:
-		return "Debug"
-	case 48:
-		return "Info"
-	case 64:
-		return "Warn"
-	case 80:
-		return "Error"
-	case 96:
-		return "Fatal"
-	case 127:
-		return "None"
-	}
-	return "Unknown"
-}
 
 var _ _bindings.Enum = InterestChangeError(0)
 
@@ -181,15 +70,85 @@ func (x InterestChangeError) String() string {
 	return "Unknown"
 }
 
-type LogSinkWaitForInterestChangeResponse struct {
-	_    struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Data fuchsiadiagnostics.Interest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+var _ _bindings.Enum = LogLevelFilter(0)
+
+// Log levels used with log related filtering.
+// Filtering uses a heuristic based on a threshold of
+// minimum severity level - with any log equal to or
+// greater than the threshold being included in the
+// printable logs.
+type LogLevelFilter int8
+
+const (
+	LogLevelFilterDeprecatedInfoLoadBearingInChromium LogLevelFilter = 0
+	LogLevelFilterTrace                               LogLevelFilter = 16
+	LogLevelFilterDebug                               LogLevelFilter = 32
+	LogLevelFilterInfo                                LogLevelFilter = 48
+	LogLevelFilterWarn                                LogLevelFilter = 64
+	LogLevelFilterError                               LogLevelFilter = 80
+	LogLevelFilterFatal                               LogLevelFilter = 96
+	LogLevelFilterNone                                LogLevelFilter = 127
+)
+
+func (_ LogLevelFilter) I_EnumValues() []LogLevelFilter {
+	return []LogLevelFilter{
+		LogLevelFilterDeprecatedInfoLoadBearingInChromium,
+		LogLevelFilterTrace,
+		LogLevelFilterDebug,
+		LogLevelFilterInfo,
+		LogLevelFilterWarn,
+		LogLevelFilterError,
+		LogLevelFilterFatal,
+		LogLevelFilterNone,
+	}
 }
 
-var _mLogSinkWaitForInterestChangeResponse = _bindings.CreateLazyMarshaler(LogSinkWaitForInterestChangeResponse{})
+func (_ LogLevelFilter) I_EnumIsStrict() bool {
+	return true
+}
 
-func (msg *LogSinkWaitForInterestChangeResponse) Marshaler() _bindings.Marshaler {
-	return _mLogSinkWaitForInterestChangeResponse
+func (x LogLevelFilter) IsUnknown() bool {
+	switch x {
+	case 0:
+		return false
+	case 16:
+		return false
+	case 32:
+		return false
+	case 48:
+		return false
+	case 64:
+		return false
+	case 80:
+		return false
+	case 96:
+		return false
+	case 127:
+		return false
+	}
+	return true
+}
+
+func (x LogLevelFilter) String() string {
+	switch x {
+	case 0:
+		return "DeprecatedInfoLoadBearingInChromium"
+	case 16:
+		return "Trace"
+	case 32:
+		return "Debug"
+	case 48:
+		return "Info"
+	case 64:
+		return "Warn"
+	case 80:
+		return "Error"
+	case 96:
+		return "Fatal"
+	case 127:
+		return "None"
+	}
+	return "Unknown"
 }
 
 type LogFilterOptions struct {
@@ -238,6 +197,17 @@ func (msg *LogMessage) Marshaler() _bindings.Marshaler {
 	return _mLogMessage
 }
 
+type LogSinkWaitForInterestChangeResponse struct {
+	_    struct{}                    `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data fuchsiadiagnostics.Interest `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mLogSinkWaitForInterestChangeResponse = _bindings.CreateLazyMarshaler(LogSinkWaitForInterestChangeResponse{})
+
+func (msg *LogSinkWaitForInterestChangeResponse) Marshaler() _bindings.Marshaler {
+	return _mLogSinkWaitForInterestChangeResponse
+}
+
 type logWithCtxListenSafeRequest struct {
 	_           struct{}                        `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"4"`
@@ -275,6 +245,28 @@ func (msg *logWithCtxListenSafeWithSelectorsRequest) Marshaler() _bindings.Marsh
 	return _mlogWithCtxListenSafeWithSelectorsRequest
 }
 
+type logListenerSafeWithCtxLogRequest struct {
+	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Log LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mlogListenerSafeWithCtxLogRequest = _bindings.CreateLazyMarshaler(logListenerSafeWithCtxLogRequest{})
+
+func (msg *logListenerSafeWithCtxLogRequest) Marshaler() _bindings.Marshaler {
+	return _mlogListenerSafeWithCtxLogRequest
+}
+
+type logListenerSafeWithCtxLogManyRequest struct {
+	_   struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Log []LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
+}
+
+var _mlogListenerSafeWithCtxLogManyRequest = _bindings.CreateLazyMarshaler(logListenerSafeWithCtxLogManyRequest{})
+
+func (msg *logListenerSafeWithCtxLogManyRequest) Marshaler() _bindings.Marshaler {
+	return _mlogListenerSafeWithCtxLogManyRequest
+}
+
 type logSinkWithCtxConnectRequest struct {
 	_      struct{}   `fidl:"s" fidl_size_v1:"4" fidl_alignment_v1:"4" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Socket _zx.Socket `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -306,50 +298,6 @@ var _mlogSinkWithCtxConnectStructuredRequest = _bindings.CreateLazyMarshaler(log
 
 func (msg *logSinkWithCtxConnectStructuredRequest) Marshaler() _bindings.Marshaler {
 	return _mlogSinkWithCtxConnectStructuredRequest
-}
-
-type logListenerWithCtxLogRequest struct {
-	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Log LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mlogListenerWithCtxLogRequest = _bindings.CreateLazyMarshaler(logListenerWithCtxLogRequest{})
-
-func (msg *logListenerWithCtxLogRequest) Marshaler() _bindings.Marshaler {
-	return _mlogListenerWithCtxLogRequest
-}
-
-type logListenerWithCtxLogManyRequest struct {
-	_   struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Log []LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
-}
-
-var _mlogListenerWithCtxLogManyRequest = _bindings.CreateLazyMarshaler(logListenerWithCtxLogManyRequest{})
-
-func (msg *logListenerWithCtxLogManyRequest) Marshaler() _bindings.Marshaler {
-	return _mlogListenerWithCtxLogManyRequest
-}
-
-type logListenerSafeWithCtxLogRequest struct {
-	_   struct{}   `fidl:"s" fidl_size_v1:"64" fidl_alignment_v1:"8" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Log LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mlogListenerSafeWithCtxLogRequest = _bindings.CreateLazyMarshaler(logListenerSafeWithCtxLogRequest{})
-
-func (msg *logListenerSafeWithCtxLogRequest) Marshaler() _bindings.Marshaler {
-	return _mlogListenerSafeWithCtxLogRequest
-}
-
-type logListenerSafeWithCtxLogManyRequest struct {
-	_   struct{}     `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Log []LogMessage `fidl_offset_v1:"0" fidl_offset_v2:"0" fidl_bounds:""`
-}
-
-var _mlogListenerSafeWithCtxLogManyRequest = _bindings.CreateLazyMarshaler(logListenerSafeWithCtxLogManyRequest{})
-
-func (msg *logListenerSafeWithCtxLogManyRequest) Marshaler() _bindings.Marshaler {
-	return _mlogListenerSafeWithCtxLogManyRequest
 }
 
 type I_logSinkWaitForInterestChangeResultTag uint64
@@ -463,16 +411,6 @@ type LogWithCtx interface {
 
 type LogWithCtxTransitionalBase struct{}
 
-func (_ *LogWithCtxTransitionalBase) ListenSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error {
-	panic("Not Implemented")
-}
-func (_ *LogWithCtxTransitionalBase) DumpLogsSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error {
-	panic("Not Implemented")
-}
-func (_ *LogWithCtxTransitionalBase) ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []fuchsiadiagnostics.LogInterestSelector) error {
-	panic("Not Implemented")
-}
-
 type LogWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogWithCtxInterfaceRequest() (LogWithCtxInterfaceRequest, *LogWithCtxInterface, error) {
@@ -534,210 +472,6 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 }
 
 type LogEventProxy _bindings.ChannelProxy
-
-const (
-	LogSinkConnectOrdinal               uint64 = 0x64cc4b58ae95c61b
-	LogSinkWaitForInterestChangeOrdinal uint64 = 0x1dad20560c197242
-	LogSinkConnectStructuredOrdinal     uint64 = 0x635424b504b2a74c
-)
-
-type LogSinkWithCtxInterface _bindings.ChannelProxy
-
-// Send this socket to be drained.
-//
-// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
-// received over the socket.
-func (p *LogSinkWithCtxInterface) Connect(ctx_ _bindings.Context, socket _zx.Socket) error {
-	req_ := &logSinkWithCtxConnectRequest{Socket: socket}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectOrdinal, req_)
-	return err_
-}
-
-// LogSink implementers will return to this hanging-get whenever the scope of
-// their interest changes. Clients are expected to emit messages based on
-// the registered Interest. In the event that an empty interest is
-// conveyed, clients should emit messages based on their default
-// e.g. compile time configuration. Each client may only poll this once at a time.
-// Invoking WaitForInterestChange a second time before the first call returns will
-// result in an error being returned.
-func (p *LogSinkWithCtxInterface) WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error) {
-	var req_ _bindings.Message
-	resp_ := &logSinkWithCtxWaitForInterestChangeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSinkWaitForInterestChangeOrdinal, req_, resp_)
-	return (*resp_).Result, err_
-}
-
-// Send this socket to be drained, using the structured logs format.
-//
-// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be received over
-// the socket.
-func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error {
-	req_ := &logSinkWithCtxConnectStructuredRequest{Socket: socket}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectStructuredOrdinal, req_)
-	return err_
-}
-
-// Drains a program's logs.
-type LogSinkWithCtx interface {
-	// Send this socket to be drained.
-	//
-	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
-	// received over the socket.
-	Connect(ctx_ _bindings.Context, socket _zx.Socket) error
-	// LogSink implementers will return to this hanging-get whenever the scope of
-	// their interest changes. Clients are expected to emit messages based on
-	// the registered Interest. In the event that an empty interest is
-	// conveyed, clients should emit messages based on their default
-	// e.g. compile time configuration. Each client may only poll this once at a time.
-	// Invoking WaitForInterestChange a second time before the first call returns will
-	// result in an error being returned.
-	WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error)
-	// Send this socket to be drained, using the structured logs format.
-	//
-	// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be received over
-	// the socket.
-	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
-}
-
-type LogSinkWithCtxTransitionalBase struct{}
-
-func (_ *LogSinkWithCtxTransitionalBase) ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error {
-	panic("Not Implemented")
-}
-
-type LogSinkWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewLogSinkWithCtxInterfaceRequest() (LogSinkWithCtxInterfaceRequest, *LogSinkWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return LogSinkWithCtxInterfaceRequest(req), (*LogSinkWithCtxInterface)(cli), err
-}
-
-// Implements ServiceRequest.
-func (_ LogSinkWithCtxInterfaceRequest) Name() string {
-	return "fuchsia.logger.LogSink"
-}
-func (c LogSinkWithCtxInterfaceRequest) ToChannel() _zx.Channel {
-	return c.Channel
-}
-
-const LogSinkName = "fuchsia.logger.LogSink"
-
-type LogSinkWithCtxStub struct {
-	Impl LogSinkWithCtx
-}
-
-func (s_ *LogSinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	case LogSinkConnectOrdinal:
-		in_ := &logSinkWithCtxConnectRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Connect(args_.Ctx, (*in_).Socket)
-		return nil, false, err_
-	case LogSinkWaitForInterestChangeOrdinal:
-		result, err_ := s_.Impl.WaitForInterestChange(args_.Ctx)
-		out_ := &logSinkWithCtxWaitForInterestChangeResponse{Result: result}
-		return out_, true, err_
-	case LogSinkConnectStructuredOrdinal:
-		in_ := &logSinkWithCtxConnectStructuredRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.ConnectStructured(args_.Ctx, (*in_).Socket)
-		return nil, false, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type LogSinkEventProxy _bindings.ChannelProxy
-
-const (
-	LogListenerLogOrdinal     uint64 = 0x427f2fe40ec94ab8
-	LogListenerLogManyOrdinal uint64 = 0x1834352f26b3e4ac
-	LogListenerDoneOrdinal    uint64 = 0x613072ccb3e808da
-)
-
-type LogListenerWithCtxInterface _bindings.ChannelProxy
-
-func (p *LogListenerWithCtxInterface) Log(ctx_ _bindings.Context, log LogMessage) error {
-	req_ := &logListenerWithCtxLogRequest{Log: log}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogListenerLogOrdinal, req_)
-	return err_
-}
-
-func (p *LogListenerWithCtxInterface) LogMany(ctx_ _bindings.Context, log []LogMessage) error {
-	req_ := &logListenerWithCtxLogManyRequest{Log: log}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogListenerLogManyOrdinal, req_)
-	return err_
-}
-
-func (p *LogListenerWithCtxInterface) Done(ctx_ _bindings.Context) error {
-	var req_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogListenerDoneOrdinal, req_)
-	return err_
-}
-
-// Included temporarily for backwards compatiblity. Use `LogListenerSafe`.
-type LogListenerWithCtx interface {
-	Log(ctx_ _bindings.Context, log LogMessage) error
-	LogMany(ctx_ _bindings.Context, log []LogMessage) error
-	Done(ctx_ _bindings.Context) error
-}
-
-type LogListenerWithCtxTransitionalBase struct{}
-
-type LogListenerWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewLogListenerWithCtxInterfaceRequest() (LogListenerWithCtxInterfaceRequest, *LogListenerWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return LogListenerWithCtxInterfaceRequest(req), (*LogListenerWithCtxInterface)(cli), err
-}
-
-type LogListenerWithCtxStub struct {
-	Impl LogListenerWithCtx
-}
-
-func (s_ *LogListenerWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	case LogListenerLogOrdinal:
-		in_ := &logListenerWithCtxLogRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Log(args_.Ctx, (*in_).Log)
-		return nil, false, err_
-	case LogListenerLogManyOrdinal:
-		in_ := &logListenerWithCtxLogManyRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.LogMany(args_.Ctx, (*in_).Log)
-		return nil, false, err_
-	case LogListenerDoneOrdinal:
-		err_ := s_.Impl.Done(args_.Ctx)
-		return nil, false, err_
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type LogListenerEventProxy _bindings.ChannelProxy
 
 const (
 	LogListenerSafeLogOrdinal     uint64 = 0x51a39de355d5bd0a
@@ -841,3 +575,124 @@ func (s_ *LogListenerSafeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_b
 }
 
 type LogListenerSafeEventProxy _bindings.ChannelProxy
+
+const (
+	LogSinkConnectOrdinal               uint64 = 0x64cc4b58ae95c61b
+	LogSinkWaitForInterestChangeOrdinal uint64 = 0x1dad20560c197242
+	LogSinkConnectStructuredOrdinal     uint64 = 0x635424b504b2a74c
+)
+
+type LogSinkWithCtxInterface _bindings.ChannelProxy
+
+// Send this socket to be drained.
+//
+// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
+// received over the socket.
+func (p *LogSinkWithCtxInterface) Connect(ctx_ _bindings.Context, socket _zx.Socket) error {
+	req_ := &logSinkWithCtxConnectRequest{Socket: socket}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectOrdinal, req_)
+	return err_
+}
+
+// LogSink implementers will return to this hanging-get whenever the scope of
+// their interest changes. Clients are expected to emit messages based on
+// the registered Interest. In the event that an empty interest is
+// conveyed, clients should emit messages based on their default
+// e.g. compile time configuration. Each client may only poll this once at a time.
+// Invoking WaitForInterestChange a second time before the first call returns will
+// result in an error being returned.
+func (p *LogSinkWithCtxInterface) WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error) {
+	var req_ _bindings.Message
+	resp_ := &logSinkWithCtxWaitForInterestChangeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSinkWaitForInterestChangeOrdinal, req_, resp_)
+	return (*resp_).Result, err_
+}
+
+// Send this socket to be drained, using the structured logs format.
+//
+// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be received over
+// the socket.
+func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error {
+	req_ := &logSinkWithCtxConnectStructuredRequest{Socket: socket}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectStructuredOrdinal, req_)
+	return err_
+}
+
+// Drains a program's logs.
+type LogSinkWithCtx interface {
+	// Send this socket to be drained.
+	//
+	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
+	// received over the socket.
+	Connect(ctx_ _bindings.Context, socket _zx.Socket) error
+	// LogSink implementers will return to this hanging-get whenever the scope of
+	// their interest changes. Clients are expected to emit messages based on
+	// the registered Interest. In the event that an empty interest is
+	// conveyed, clients should emit messages based on their default
+	// e.g. compile time configuration. Each client may only poll this once at a time.
+	// Invoking WaitForInterestChange a second time before the first call returns will
+	// result in an error being returned.
+	WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error)
+	// Send this socket to be drained, using the structured logs format.
+	//
+	// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be received over
+	// the socket.
+	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
+}
+
+type LogSinkWithCtxTransitionalBase struct{}
+
+type LogSinkWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewLogSinkWithCtxInterfaceRequest() (LogSinkWithCtxInterfaceRequest, *LogSinkWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return LogSinkWithCtxInterfaceRequest(req), (*LogSinkWithCtxInterface)(cli), err
+}
+
+// Implements ServiceRequest.
+func (_ LogSinkWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.logger.LogSink"
+}
+func (c LogSinkWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const LogSinkName = "fuchsia.logger.LogSink"
+
+type LogSinkWithCtxStub struct {
+	Impl LogSinkWithCtx
+}
+
+func (s_ *LogSinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case LogSinkConnectOrdinal:
+		in_ := &logSinkWithCtxConnectRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Connect(args_.Ctx, (*in_).Socket)
+		return nil, false, err_
+	case LogSinkWaitForInterestChangeOrdinal:
+		result, err_ := s_.Impl.WaitForInterestChange(args_.Ctx)
+		out_ := &logSinkWithCtxWaitForInterestChangeResponse{Result: result}
+		return out_, true, err_
+	case LogSinkConnectStructuredOrdinal:
+		in_ := &logSinkWithCtxConnectStructuredRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.ConnectStructured(args_.Ctx, (*in_).Socket)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type LogSinkEventProxy _bindings.ChannelProxy

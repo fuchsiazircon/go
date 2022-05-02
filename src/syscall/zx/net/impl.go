@@ -70,37 +70,6 @@ func (msg *Ipv4Address) Marshaler() _bindings.Marshaler {
 	return _mIpv4Address
 }
 
-// Ipv6Address is expressed in network byte order, so the most significant byte
-// ("ff" in the address "ff02::1") will be at index 0.
-type Ipv6Address struct {
-	_    struct{}  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"1" fidl_size_v2:"16" fidl_alignment_v2:"1"`
-	Addr [16]uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mIpv6Address = _bindings.CreateLazyMarshaler(Ipv6Address{})
-
-func (msg *Ipv6Address) Marshaler() _bindings.Marshaler {
-	return _mIpv6Address
-}
-
-// An IP address with its subnet prefix length.
-type Subnet struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	// The IPv4 or IPv6 address.
-	Addr IpAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	// The prefix length of the netmask. E.g. for 192.168.1.0/24, the prefix
-	// length is 24, corresponding to a netmask of 255.255.255.0.
-	// For Ipv4, prefix_len must be in the range [0, 32].
-	// For Ipv6, prefix_len must be in the range [0, 128].
-	PrefixLen uint8 `fidl_offset_v1:"24" fidl_offset_v2:"16"`
-}
-
-var _mSubnet = _bindings.CreateLazyMarshaler(Subnet{})
-
-func (msg *Subnet) Marshaler() _bindings.Marshaler {
-	return _mSubnet
-}
-
 // An IPv4 address with its subnet prefix length.
 type Ipv4AddressWithPrefix struct {
 	_ struct{} `fidl:"s" fidl_size_v1:"5" fidl_alignment_v1:"1" fidl_size_v2:"5" fidl_alignment_v2:"1"`
@@ -114,33 +83,6 @@ var _mIpv4AddressWithPrefix = _bindings.CreateLazyMarshaler(Ipv4AddressWithPrefi
 
 func (msg *Ipv4AddressWithPrefix) Marshaler() _bindings.Marshaler {
 	return _mIpv4AddressWithPrefix
-}
-
-// An IPv6 address with its subnet prefix length.
-type Ipv6AddressWithPrefix struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"17" fidl_alignment_v1:"1" fidl_size_v2:"17" fidl_alignment_v2:"1"`
-	// The IPv6 address.
-	Addr Ipv6Address `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	// The prefix length. Must be in the range [0, 128].
-	PrefixLen uint8 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
-}
-
-var _mIpv6AddressWithPrefix = _bindings.CreateLazyMarshaler(Ipv6AddressWithPrefix{})
-
-func (msg *Ipv6AddressWithPrefix) Marshaler() _bindings.Marshaler {
-	return _mIpv6AddressWithPrefix
-}
-
-// A MAC address used to identify a network interface on the data link layer within the network.
-type MacAddress struct {
-	_      struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
-	Octets [6]uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-}
-
-var _mMacAddress = _bindings.CreateLazyMarshaler(MacAddress{})
-
-func (msg *MacAddress) Marshaler() _bindings.Marshaler {
-	return _mMacAddress
 }
 
 // An IPv4 socket address, composed of an IPv4 address and a port.
@@ -160,6 +102,34 @@ var _mIpv4SocketAddress = _bindings.CreateLazyMarshaler(Ipv4SocketAddress{})
 
 func (msg *Ipv4SocketAddress) Marshaler() _bindings.Marshaler {
 	return _mIpv4SocketAddress
+}
+
+// Ipv6Address is expressed in network byte order, so the most significant byte
+// ("ff" in the address "ff02::1") will be at index 0.
+type Ipv6Address struct {
+	_    struct{}  `fidl:"s" fidl_size_v1:"16" fidl_alignment_v1:"1" fidl_size_v2:"16" fidl_alignment_v2:"1"`
+	Addr [16]uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+}
+
+var _mIpv6Address = _bindings.CreateLazyMarshaler(Ipv6Address{})
+
+func (msg *Ipv6Address) Marshaler() _bindings.Marshaler {
+	return _mIpv6Address
+}
+
+// An IPv6 address with its subnet prefix length.
+type Ipv6AddressWithPrefix struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"17" fidl_alignment_v1:"1" fidl_size_v2:"17" fidl_alignment_v2:"1"`
+	// The IPv6 address.
+	Addr Ipv6Address `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// The prefix length. Must be in the range [0, 128].
+	PrefixLen uint8 `fidl_offset_v1:"16" fidl_offset_v2:"16"`
+}
+
+var _mIpv6AddressWithPrefix = _bindings.CreateLazyMarshaler(Ipv6AddressWithPrefix{})
+
+func (msg *Ipv6AddressWithPrefix) Marshaler() _bindings.Marshaler {
+	return _mIpv6AddressWithPrefix
 }
 
 // An IPV6 socket address, composed of an IPv6 address, a port, and a scope identifier.
@@ -193,67 +163,34 @@ func (msg *Ipv6SocketAddress) Marshaler() _bindings.Marshaler {
 	return _mIpv6SocketAddress
 }
 
-type I_ipAddressTag uint64
-
-const (
-	IpAddressIpv4 = 1 // 0x00000001
-	IpAddressIpv6 = 2 // 0x00000002
-)
-
-// Represents an IP address that may be either v4 or v6.
-type IpAddress struct {
-	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Ipv4           Ipv4Address `fidl_ordinal:"1"`
-	Ipv6           Ipv6Address `fidl_ordinal:"2"`
+// A MAC address used to identify a network interface on the data link layer within the network.
+type MacAddress struct {
+	_      struct{} `fidl:"s" fidl_size_v1:"6" fidl_alignment_v1:"1" fidl_size_v2:"6" fidl_alignment_v2:"1"`
+	Octets [6]uint8 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
 }
 
-var _mIpAddress = _bindings.CreateLazyMarshaler(IpAddress{})
+var _mMacAddress = _bindings.CreateLazyMarshaler(MacAddress{})
 
-func (msg *IpAddress) Marshaler() _bindings.Marshaler {
-	return _mIpAddress
+func (msg *MacAddress) Marshaler() _bindings.Marshaler {
+	return _mMacAddress
 }
 
-func (_m *IpAddress) reset() {
-	switch _m.I_ipAddressTag {
-	case 1:
-		var _zeroed Ipv4Address
-		_m.Ipv4 = _zeroed
-	case 2:
-		var _zeroed Ipv6Address
-		_m.Ipv6 = _zeroed
-	}
+// An IP address with its subnet prefix length.
+type Subnet struct {
+	_ struct{} `fidl:"s" fidl_size_v1:"32" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	// The IPv4 or IPv6 address.
+	Addr IpAddress `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	// The prefix length of the netmask. E.g. for 192.168.1.0/24, the prefix
+	// length is 24, corresponding to a netmask of 255.255.255.0.
+	// For Ipv4, prefix_len must be in the range [0, 32].
+	// For Ipv6, prefix_len must be in the range [0, 128].
+	PrefixLen uint8 `fidl_offset_v1:"24" fidl_offset_v2:"16"`
 }
 
-func (_m *IpAddress) Which() I_ipAddressTag {
-	return _m.I_ipAddressTag
-}
+var _mSubnet = _bindings.CreateLazyMarshaler(Subnet{})
 
-func (_m *IpAddress) Ordinal() uint64 {
-	return uint64(_m.I_ipAddressTag)
-}
-
-func (_m *IpAddress) SetIpv4(ipv4 Ipv4Address) {
-	_m.reset()
-	_m.I_ipAddressTag = IpAddressIpv4
-	_m.Ipv4 = ipv4
-}
-
-func IpAddressWithIpv4(ipv4 Ipv4Address) IpAddress {
-	var _u IpAddress
-	_u.SetIpv4(ipv4)
-	return _u
-}
-
-func (_m *IpAddress) SetIpv6(ipv6 Ipv6Address) {
-	_m.reset()
-	_m.I_ipAddressTag = IpAddressIpv6
-	_m.Ipv6 = ipv6
-}
-
-func IpAddressWithIpv6(ipv6 Ipv6Address) IpAddress {
-	var _u IpAddress
-	_u.SetIpv6(ipv6)
-	return _u
+func (msg *Subnet) Marshaler() _bindings.Marshaler {
+	return _mSubnet
 }
 
 type I_interfaceAddressTag uint64
@@ -324,6 +261,69 @@ func (_m *InterfaceAddress) SetIpv6(ipv6 Ipv6Address) {
 
 func InterfaceAddressWithIpv6(ipv6 Ipv6Address) InterfaceAddress {
 	var _u InterfaceAddress
+	_u.SetIpv6(ipv6)
+	return _u
+}
+
+type I_ipAddressTag uint64
+
+const (
+	IpAddressIpv4 = 1 // 0x00000001
+	IpAddressIpv6 = 2 // 0x00000002
+)
+
+// Represents an IP address that may be either v4 or v6.
+type IpAddress struct {
+	I_ipAddressTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Ipv4           Ipv4Address `fidl_ordinal:"1"`
+	Ipv6           Ipv6Address `fidl_ordinal:"2"`
+}
+
+var _mIpAddress = _bindings.CreateLazyMarshaler(IpAddress{})
+
+func (msg *IpAddress) Marshaler() _bindings.Marshaler {
+	return _mIpAddress
+}
+
+func (_m *IpAddress) reset() {
+	switch _m.I_ipAddressTag {
+	case 1:
+		var _zeroed Ipv4Address
+		_m.Ipv4 = _zeroed
+	case 2:
+		var _zeroed Ipv6Address
+		_m.Ipv6 = _zeroed
+	}
+}
+
+func (_m *IpAddress) Which() I_ipAddressTag {
+	return _m.I_ipAddressTag
+}
+
+func (_m *IpAddress) Ordinal() uint64 {
+	return uint64(_m.I_ipAddressTag)
+}
+
+func (_m *IpAddress) SetIpv4(ipv4 Ipv4Address) {
+	_m.reset()
+	_m.I_ipAddressTag = IpAddressIpv4
+	_m.Ipv4 = ipv4
+}
+
+func IpAddressWithIpv4(ipv4 Ipv4Address) IpAddress {
+	var _u IpAddress
+	_u.SetIpv4(ipv4)
+	return _u
+}
+
+func (_m *IpAddress) SetIpv6(ipv6 Ipv6Address) {
+	_m.reset()
+	_m.I_ipAddressTag = IpAddressIpv6
+	_m.Ipv6 = ipv6
+}
+
+func IpAddressWithIpv6(ipv6 Ipv6Address) IpAddress {
+	var _u IpAddress
 	_u.SetIpv6(ipv6)
 	return _u
 }
