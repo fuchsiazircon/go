@@ -52,6 +52,24 @@
       "parentUuid": "f05e76cd_9017f358",
       "revId": "8abe87d01741657ee7e4f24a2f4a8a28c1f14b20",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86460fa7_ac1da45e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 60144
+      },
+      "writtenOn": "2022-05-04T14:08:35Z",
+      "side": 1,
+      "message": "You\u0027re absolutely right, it\u0027s only referenced in initSyswaiter. I\u0027ll abandon this change (see https://fxrev.dev/669659 for the change adding goleak checks without needing this)",
+      "parentUuid": "feea22d7_80a1ce1a",
+      "revId": "8abe87d01741657ee7e4f24a2f4a8a28c1f14b20",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
