@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073a3060_8538244d",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-06T23:56:31Z",
+      "side": 1,
+      "message": "what does this do?",
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6bd30d_a44be544",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-06T23:56:31Z",
+      "side": 1,
+      "message": "can we indicate somehow that h is a handle?",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b04c25_dcd4ffb7",
+        "filename": "src/syscall/zx/threads_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-06T23:56:31Z",
+      "side": 1,
+      "message": "you should be able to emit the status",
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df82ee5f_5369e078",
+        "filename": "src/syscall/zx/threads_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-06T23:56:31Z",
+      "side": 1,
+      "message": "can this just be \"nil\"?",
+      "range": {
+        "startLine": 35,
+        "startChar": 71,
+        "endLine": 35,
+        "endChar": 90
+      },
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc2f705_e95fa7e4",
+        "filename": "src/syscall/zx/threads_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-06T23:56:31Z",
+      "side": 1,
+      "message": "probably want to say something about not writing to it and/or not closing it",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
