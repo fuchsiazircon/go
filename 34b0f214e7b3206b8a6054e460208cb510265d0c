@@ -54,6 +54,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da4edc2_d3cf5260",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-05-09T16:35:33Z",
+      "side": 1,
+      "message": "I think you\u0027re right, moved to function definitions instead.",
+      "parentUuid": "c5e8089e_28b6b443",
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6bd30d_a44be544",
@@ -125,6 +143,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29721720_d50a5b4e",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-05-09T16:35:33Z",
+      "side": 1,
+      "message": "Not sure that helps all that much `notify_new_thread_handle`. I\u0027d rather follow local convention already present here. Leaving as is.",
+      "parentUuid": "2656e0fd_c50a32f8",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28b04c25_dcd4ffb7",
@@ -174,6 +216,24 @@
       "side": 1,
       "message": "Ah, not being able to allocate is a problem. A comment to that effect would be OK with me.",
       "parentUuid": "fe82b1ba_81d277a9",
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb47d281_e09866e6",
+        "filename": "src/syscall/zx/threads_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-05-09T16:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2f30983_3f403b3b",
       "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
