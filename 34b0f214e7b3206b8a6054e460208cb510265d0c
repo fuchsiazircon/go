@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5e8089e_28b6b443",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-09T16:06:15Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem like a correct use; there\u0027s no implementation here - are you telling the linker to not split the stack? Doesn\u0027t make sense to me.",
+      "parentUuid": "758001a6_c70236bc",
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f6bd30d_a44be544",
         "filename": "src/runtime/os_fuchsia.go",
         "patchSetId": 4
@@ -85,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2656e0fd_c50a32f8",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-09T16:06:15Z",
+      "side": 1,
+      "message": "the word handle in the name might help.",
+      "parentUuid": "6b8af139_dacdad02",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28b04c25_dcd4ffb7",
         "filename": "src/syscall/zx/threads_fuchsia.go",
         "patchSetId": 4
@@ -114,6 +156,24 @@
       "side": 1,
       "message": "I can\u0027t allocate in any of these, I don\u0027t have fmt and panic takes a single argument. Can you help me see how I\u0027d do that? Are you suggesting `println`?",
       "parentUuid": "28b04c25_dcd4ffb7",
+      "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f30983_3f403b3b",
+        "filename": "src/syscall/zx/threads_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-05-09T16:06:15Z",
+      "side": 1,
+      "message": "Ah, not being able to allocate is a problem. A comment to that effect would be OK with me.",
+      "parentUuid": "fe82b1ba_81d277a9",
       "revId": "34b0f214e7b3206b8a6054e460208cb510265d0c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
