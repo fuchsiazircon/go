@@ -71,12 +71,6 @@ func zx_set_vmar_root(h uint32)
 //go:linkname zx_set_namespace syscall/zx.set_namespace
 func zx_set_namespace(m map[string]uint32)
 
-//go:linkname zx_notify_new_thread syscall/zx.notify_new_thread
-func zx_notify_new_thread(h uint32)
-
-//go:linkname zx_init_threads_channel syscall/zx.init_threads_channel
-func zx_init_threads_channel()
-
 type mOS struct {
 	thread     uint32
 	threadKoid uint64
@@ -229,8 +223,6 @@ func watchexceptions() {
 	}
 }
 
-var critlock mutex
-
 func osinit() {
 	if _cgo_get_initial_handles != nil {
 		cgocallm0(_cgo_get_initial_handles, unsafe.Pointer(&fdioHandles))
@@ -239,7 +231,6 @@ func osinit() {
 		}
 		zx_set_proc_handle(fdioHandles.processSelf)
 		zx_set_vmar_root(fdioHandles.vmarRootSelf)
-		zx_init_threads_channel()
 	} else {
 		println("runtime: fuchsia requires cgo")
 		exit(2)
@@ -285,7 +276,6 @@ func minit() {
 		return
 	}
 	getg().m.threadKoid = info.koid
-	zx_notify_new_thread(h)
 }
 
 //go:nosplit
