@@ -1,9 +1,0 @@
-{
-    "program": {
-        "args": [
-            "--test.timeout",
-            "2m"
-        ],
-        "binary": "test/go_zx_test"
-    }
-}
