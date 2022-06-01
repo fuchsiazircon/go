@@ -131,64 +131,78 @@ func TestWaitContext_Cancel(t *testing.T) {
 }
 
 func TestWaitContext_LocalClose(t *testing.T) {
-	event, err := zx.NewEvent(0)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer func() {
-		_ = event.Close()
-	}()
-	ch := make(chan waitResult, 100)
-	var wg sync.WaitGroup
-	for i := 0; i < cap(ch)-1; i++ {
-		wg.Add(1)
-		go func() {
-			wg.Done()
+	// We repeatedly run this test in a loop because we noticed it frequently fails
+	// iff it is the first test run. In the fail case it was receiving exclusively
+	// bad handles. This is due to how WaitContext must wait for zxwait.init() before
+	// it can actually listen for signals on a handle. By running multiple times, we guarantee
+	// zxwait.init() has time to complete.
+	attempt := 0
+	for {
+		event, err := zx.NewEvent(0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer func() {
+			_ = event.Close()
+		}()
+		ch := make(chan waitResult, 100)
+		var wg sync.WaitGroup
+		for i := 0; i < cap(ch)-1; i++ {
+			wg.Add(1)
+			go func() {
+				wg.Done()
+				obs, err := zxwait.WaitContext(context.Background(), *event.Handle(), 0)
+				ch <- waitResult{obs: obs, err: err}
+			}()
+		}
+		// Wait for all goroutines to be scheduled.
+		wg.Wait()
+		if err := event.Close(); err != nil {
+			t.Fatal(err)
+		}
+		// Guarantee at least one result happens after local close.
+		{
 			obs, err := zxwait.WaitContext(context.Background(), *event.Handle(), 0)
 			ch <- waitResult{obs: obs, err: err}
-		}()
-	}
-	// Wait for all goroutines to be scheduled.
-	wg.Wait()
-	if err := event.Close(); err != nil {
-		t.Fatal(err)
-	}
-	// Guarantee at least one result happens after local close.
-	{
-		obs, err := zxwait.WaitContext(context.Background(), *event.Handle(), 0)
-		ch <- waitResult{obs: obs, err: err}
-	}
-	var badHandle, cancelled int
-	for i := 0; i < cap(ch); i++ {
-		waitResult := <-ch
-		err := waitResult.err
-		switch err := err.(type) {
-		case *zx.Error:
-			obs := waitResult.obs
-			switch err.Status {
-			case zx.ErrBadHandle:
-				// This goroutine didn't get scheduled in time.
-				if want := zx.Signals(0); obs != want {
-					t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
-				}
-				badHandle++
-				continue
-			case zx.ErrCanceled:
-				if want := zx.Signals(zx.SignalHandleClosed); obs != want {
-					t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
-				}
-				cancelled++
-				continue
-			}
 		}
-		t.Errorf("%d: got zxwait.WaitContext(<closed handle>) = (_, %s), want = (_, %s or %s)", i, err, zx.ErrBadHandle, zx.ErrCanceled)
+		var badHandle, cancelled int
+		for i := 0; i < cap(ch); i++ {
+			waitResult := <-ch
+			err := waitResult.err
+			switch err := err.(type) {
+			case *zx.Error:
+				obs := waitResult.obs
+				switch err.Status {
+				case zx.ErrBadHandle:
+					// This goroutine didn't get scheduled in time.
+					if want := zx.Signals(0); obs != want {
+						t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
+					}
+					badHandle++
+					continue
+				case zx.ErrCanceled:
+					if want := zx.Signals(zx.SignalHandleClosed); obs != want {
+						t.Errorf("%d: got obs = %b, want = %b", i, obs, want)
+					}
+					cancelled++
+					continue
+				}
+			}
+			t.Errorf("%d: got zxwait.WaitContext(<closed handle>) = (_, %s), want = (_, %s or %s)", i, err, zx.ErrBadHandle, zx.ErrCanceled)
+		}
+		if badHandle == 0 {
+			t.Errorf("failed to observe post-close condition")
+		}
+		if cancelled != 0 {
+			// We have observed the cancelled condition.
+			break
+		}
+		attempt++
+		if attempt >= 100 {
+			t.Errorf("failed to observe pre-close condition after %d tries", attempt)
+		}
 	}
-	if badHandle == 0 {
-		t.Errorf("failed to observe post-close condition")
-	}
-	if cancelled == 0 {
-		t.Error("failed to observe pre-close condition")
-	}
+
 }
 
 func TestWaitContext_LocalCloseRace(t *testing.T) {
