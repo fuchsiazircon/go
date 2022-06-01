@@ -105,7 +105,7 @@ fuchsia_component("go-exec-test") {
 
 fuchsia_component("go-net-test") {
   testonly = true
-  manifest = "meta/go_net_test.cmx"
+  manifest = "meta/go_net_test.cml"
   deps = [ ":go_net_test" ]
 }
 
@@ -117,34 +117,37 @@ fuchsia_component("go-os-test") {
 
 fuchsia_component("go-pprof-test") {
   testonly = true
-  manifest = "meta/go_pprof_test.cmx"
+  manifest = "meta/go_pprof_test.cml"
   deps = [ ":go_pprof_test" ]
 }
 
 fuchsia_component("go-zx-test") {
   testonly = true
-  manifest = "meta/go_zx_test.cmx"
+  manifest = "meta/go_zx_test.cml"
   deps = [ ":go_zx_test" ]
 }
 
 fuchsia_component("go-zxwait-test") {
   testonly = true
-  manifest = "meta/go_zxwait_test.cmx"
+  manifest = "meta/go_zxwait_test.cml"
   deps = [ ":go_zxwait_test" ]
 }
 
 fuchsia_test_package("go-stdlib-tests") {
   # TODO(https://fxbug.dev/84695): Migrate to v2 components.
+  # Remaining:
+  #   - go-exec-test: blocked on dev/null
+  #   - go-os-test: blocked on dev/null
   test_components = [
     ":go-exec-test",
     ":go-net-test",
+    ":go-os-test",
     ":go-pprof-test",
     ":go-zx-test",
     ":go-zxwait-test",
-    ":go-os-test",
   ]
 
-  deps = [ "//src/connectivity/network/netstack:component-legacy" ]
+  deps = [ "//src/connectivity/network/netstack:component" ]
 
   test_specs = {
     environments = [ emu_env ]

@@ -1,4 +1,7 @@
 {
+    "include": [
+        "//src/sys/test_runners/gotests/default.shard.cml",
+    ],
     "program": {
         "args": [
             "--test.timeout",
