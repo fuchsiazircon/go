@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9960fefd_172d8cc8",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-08T23:48:18Z",
+      "side": 1,
+      "message": "CMLs should have copyright notices",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfa5376_34342bff",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-08T23:48:18Z",
+      "side": 1,
+      "message": "you should be able to use relative URLs here, just `#meta/netstack.cm`\n\nsee example: https://cs.opensource.google/fuchsia/fuchsia/+/main:src/sys/time/timekeeper/meta/unittests.cml;l\u003d17;drc\u003dcd29a5ed4a3d4d494fdae658b6273216ad9477af",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0aac9d1_072196b5",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-08T23:48:18Z",
+      "side": 1,
+      "message": "I *think* we can live without this bit, i don\u0027t recall completely, but peter might be able to say.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d016db3_3a0b7ea3",
+        "filename": "meta/go_pprof_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-08T23:48:18Z",
+      "side": 1,
+      "message": "ditto copyright",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6ec7f6_be1da331",
+        "filename": "meta/go_zx_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-08T23:48:18Z",
+      "side": 1,
+      "message": "ditto copyright",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c68250d_9fd267d7",
+        "filename": "meta/go_zxwait_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-08T23:48:18Z",
+      "side": 1,
+      "message": "ditto copyright",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
