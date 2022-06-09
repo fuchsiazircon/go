@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8ef213_0b6b855d",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:37:05Z",
+      "side": 1,
+      "message": "It is a bit more complex than what is recommended as part of the migration guides because we are modifying a runtime instead of framework or application code. In order to make the fix within runtime code it would mean adding a special case to `os.OpenFile` which I\u0027ve been steered away from.\n\nMore elegantly we can create a new component which routes the `/dev` directory so that we don\u0027t need to modify the component under test. This plan was suggested by the CF team. It is being tracked on fxb/84695.",
+      "parentUuid": "ebd008fb_fcb6c36c",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9960fefd_172d8cc8",
