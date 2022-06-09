@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c639ad3_f094f3b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-06-09T13:37:30Z",
+      "side": 1,
+      "message": "Thanks, this is great!",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd008fb_fcb6c36c",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-06-09T13:37:30Z",
+      "side": 1,
+      "message": "Are we tracking the work required for `/dev/null` support anywhere? If not, consider updating the bug to mention that it\u0027s required.\n\n[This doc](https://docs.google.com/document/d/1tWlJKq0SGZDbEal4R2OVYycB04ujqZIb3BzwFOLV9FU/edit#heading\u003dh.jx4pwisiare9) on the Chromium CFv2 migration suggests that an equivalent device doesn\u0027t exist in CFv2 and that `fdio_fd_create_null` can be used to create a `/dev/null`-like file descriptor.",
+      "range": {
+        "startLine": 139,
+        "startChar": 22,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9960fefd_172d8cc8",
@@ -14,6 +54,29 @@
       "writtenOn": "2022-06-08T23:48:18Z",
       "side": 1,
       "message": "CMLs should have copyright notices",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2e065f_43b8b7b4",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-06-09T13:37:30Z",
+      "side": 1,
+      "message": "does this test also want `\"syslog/client.shard.cml\"` ?",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 5
+      },
       "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -66,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbb4b3e0_bc277485",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-06-09T13:37:30Z",
+      "side": 1,
+      "message": "yeah i can\u0027t quite remember, if we\u0027re using `netstack` and not `netstack-debug` we might need it. worth running the tests without to see if it\u0027s unnecessary.",
+      "parentUuid": "b0aac9d1_072196b5",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d016db3_3a0b7ea3",
         "filename": "meta/go_pprof_test.cml",
         "patchSetId": 4
@@ -77,6 +164,29 @@
       "writtenOn": "2022-06-08T23:48:18Z",
       "side": 1,
       "message": "ditto copyright",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a023716_8520eba6",
+        "filename": "meta/go_pprof_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-06-09T13:37:30Z",
+      "side": 1,
+      "message": "i\u0027m not sure why this wouldn\u0027t have tripped tricium\u0027s format-checker, but see if running `fx format-code` changes these CMLs—i think the default format should have no quotes around the keys and always include a trailing comma, since it\u0027s ~JSON5",
+      "range": {
+        "startLine": 2,
+        "startChar": 4,
+        "endLine": 2,
+        "endChar": 5
+      },
       "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
