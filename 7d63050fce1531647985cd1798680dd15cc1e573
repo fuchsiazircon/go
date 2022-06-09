@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "218e7ad7_81cd8f8e",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-09T17:15:47Z",
+      "side": 1,
+      "message": "I don\u0027t think the runtime emits syslog, we probably don\u0027t need it",
+      "parentUuid": "8b5dadae_a8b443f7",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 5
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfa5376_34342bff",
         "filename": "meta/go_net_test.cml",
         "patchSetId": 4
@@ -255,6 +279,30 @@
       "side": 1,
       "message": "The tests don\u0027t pass without it.\nShould I be using `netstack-debug` instead?",
       "parentUuid": "b0aac9d1_072196b5",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9ffa8d_605c1ed6",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-09T17:15:47Z",
+      "side": 1,
+      "message": "Let\u0027s *not* use netstack-debug here, it generates a lot of log noise and makes these tests flaky (happened in the past). This is fine as is, thanks for checking tho",
+      "parentUuid": "866e005f_c244fe45",
       "range": {
         "startLine": 35,
         "startChar": 1,
