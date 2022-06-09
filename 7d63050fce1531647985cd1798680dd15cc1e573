@@ -58,6 +58,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "370dc625_9fd1f640",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9960fefd_172d8cc8",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a2e065f_43b8b7b4",
@@ -83,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b5dadae_a8b443f7",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "Do you have any tricks for checking?\nSo far I\u0027ve just been running `fx log` and checking for messages about missing SysLog",
+      "parentUuid": "5a2e065f_43b8b7b4",
+      "range": {
+        "startLine": 5,
+        "startChar": 4,
+        "endLine": 5,
+        "endChar": 5
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bfa5376_34342bff",
         "filename": "meta/go_net_test.cml",
         "patchSetId": 4
@@ -94,6 +136,30 @@
       "writtenOn": "2022-06-08T23:48:18Z",
       "side": 1,
       "message": "you should be able to use relative URLs here, just `#meta/netstack.cm`\n\nsee example: https://cs.opensource.google/fuchsia/fuchsia/+/main:src/sys/time/timekeeper/meta/unittests.cml;l\u003d17;drc\u003dcd29a5ed4a3d4d494fdae658b6273216ad9477af",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 60
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd62834_9586a1a1",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bfa5376_34342bff",
       "range": {
         "startLine": 17,
         "startChar": 19,
@@ -153,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "866e005f_c244fe45",
+        "filename": "meta/go_net_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "The tests don\u0027t pass without it.\nShould I be using `netstack-debug` instead?",
+      "parentUuid": "b0aac9d1_072196b5",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d016db3_3a0b7ea3",
         "filename": "meta/go_pprof_test.cml",
         "patchSetId": 4
@@ -164,6 +254,24 @@
       "writtenOn": "2022-06-08T23:48:18Z",
       "side": 1,
       "message": "ditto copyright",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffbcb2d_8d75f177",
+        "filename": "meta/go_pprof_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d016db3_3a0b7ea3",
       "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -191,6 +299,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db2b26e_05201d0f",
+        "filename": "meta/go_pprof_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "I didn\u0027t know about this command! Incredible :)",
+      "parentUuid": "5a023716_8520eba6",
+      "range": {
+        "startLine": 2,
+        "startChar": 4,
+        "endLine": 2,
+        "endChar": 5
+      },
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea6ec7f6_be1da331",
@@ -208,6 +340,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff1dc5f_40584c11",
+        "filename": "meta/go_zx_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6ec7f6_be1da331",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c68250d_9fd267d7",
@@ -221,6 +371,24 @@
       "writtenOn": "2022-06-08T23:48:18Z",
       "side": 1,
       "message": "ditto copyright",
+      "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd60079_e874d069",
+        "filename": "meta/go_zxwait_test.cml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-09T16:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c68250d_9fd267d7",
       "revId": "7d63050fce1531647985cd1798680dd15cc1e573",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
