@@ -1,0 +1,9 @@
+{
+    "program": {
+        "args": [
+            "--test.timeout",
+            "2m"
+        ],
+        "binary": "test/go_zxwait_test"
+    }
+}
