@@ -16,6 +16,24 @@
       "message": "Add a `Fixed:` line here for your flake as well so it gets closed when this lands",
       "revId": "c3b4b10fda9d243514cd329bdec77205fbb1be2e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62e64f5_7fbd6d31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-10T23:19:41Z",
+      "side": 1,
+      "message": "Done! Thanks",
+      "parentUuid": "f8f58c2b_09734b53",
+      "revId": "c3b4b10fda9d243514cd329bdec77205fbb1be2e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
