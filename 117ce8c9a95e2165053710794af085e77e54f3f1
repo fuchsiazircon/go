@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcfcfa6a_25ccb267",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-13T16:57:56Z",
+      "side": 1,
+      "message": "Good idea! \nDid a little more digging to confirm the theory and added a comment.",
+      "parentUuid": "2fb85322_949ba0e0",
+      "range": {
+        "startLine": 10,
+        "startChar": 160,
+        "endLine": 10,
+        "endChar": 212
+      },
+      "revId": "117ce8c9a95e2165053710794af085e77e54f3f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ad0933_6b455b10",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-13T14:25:06Z",
       "side": 1,
       "message": "per https://fuchsia.dev/fuchsia-src/contribute/commit-message-style-guide?hl\u003den#add-buffer, I think it\u0027s good to always put the `Change-Id` line last (and optionally add an empty line before it) in order not to confuse Gerrit",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "117ce8c9a95e2165053710794af085e77e54f3f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75423007_0a787e1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-13T16:57:56Z",
+      "side": 1,
+      "message": "Thank you for the link! Done.",
+      "parentUuid": "f1ad0933_6b455b10",
       "range": {
         "startLine": 25,
         "startChar": 0,
