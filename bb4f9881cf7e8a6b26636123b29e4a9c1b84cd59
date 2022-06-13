@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "587a23d6_4cbf065c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-13T20:01:00Z",
+      "side": 1,
+      "message": "brunodalbo@: if you don\u0027t have any objections I\u0027ll merge by EOD",
+      "revId": "bb4f9881cf7e8a6b26636123b29e4a9c1b84cd59",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
