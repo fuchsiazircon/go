@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d63421_7137f207",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-13T18:17:57Z",
+      "side": 1,
+      "message": "zxwait.init() should happen before all modules are loaded (https://www.digitalocean.com/community/tutorials/understanding-init-in-go)\n\n\nI think we can mention initialization (also because there\u0027s a [small initialization](http://cs/fuchsia/third_party/go/src/syscall/zx/zxwait/zxwait.go;l\u003d110;rcl\u003d32cae9eacb352680174e8a14b46c661c144a3edd) that is not in module init), but I don\u0027t thinkg `zxwait.init()` is at fault here",
+      "range": {
+        "startLine": 136,
+        "startChar": 62,
+        "endLine": 136,
+        "endChar": 75
+      },
+      "revId": "be3dcdab8db7e228e44a72ae359d4e9640bf334e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
