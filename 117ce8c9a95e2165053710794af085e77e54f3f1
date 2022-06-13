@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb85322_949ba0e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-06-13T14:25:06Z",
+      "side": 1,
+      "message": "would it be worth leaving an explanatory comment about this nuance above the retry loop in `TestWaitContext_LocalClose` to encode what we\u0027ve discovered?",
+      "range": {
+        "startLine": 10,
+        "startChar": 160,
+        "endLine": 10,
+        "endChar": 212
+      },
+      "revId": "117ce8c9a95e2165053710794af085e77e54f3f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ad0933_6b455b10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-06-13T14:25:06Z",
+      "side": 1,
+      "message": "per https://fuchsia.dev/fuchsia-src/contribute/commit-message-style-guide?hl\u003den#add-buffer, I think it\u0027s good to always put the `Change-Id` line last (and optionally add an empty line before it) in order not to confuse Gerrit",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "117ce8c9a95e2165053710794af085e77e54f3f1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
