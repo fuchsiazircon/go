@@ -46,6 +46,30 @@
       },
       "revId": "be3dcdab8db7e228e44a72ae359d4e9640bf334e",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a0befc_e2ea8ab9",
+        "filename": "src/syscall/zx/zxwait/zxwait_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-13T19:06:40Z",
+      "side": 1,
+      "message": "Updated with a hopefully more correct comment",
+      "parentUuid": "d03ea1b3_e201fde8",
+      "range": {
+        "startLine": 136,
+        "startChar": 62,
+        "endLine": 136,
+        "endChar": 75
+      },
+      "revId": "be3dcdab8db7e228e44a72ae359d4e9640bf334e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
