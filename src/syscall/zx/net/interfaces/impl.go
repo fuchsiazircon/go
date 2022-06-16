@@ -19,7 +19,7 @@ const (
 )
 
 type Empty struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"1" fidl_alignment_v1:"1" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
 
 var _mEmpty = _bindings.CreateLazyMarshaler(Empty{})
@@ -29,10 +29,10 @@ func (msg *Empty) Marshaler() _bindings.Marshaler {
 }
 
 type stateWithCtxGetWatcherRequest struct {
-	_ struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	// Options for configuring the interface state watcher.
-	Options WatcherOptions                 `fidl_offset_v1:"0" fidl_offset_v2:"0"`
-	Watcher WatcherWithCtxInterfaceRequest `fidl_offset_v1:"16" fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_bounds:"0"`
+	Options WatcherOptions                 `fidl_offset_v2:"0"`
+	Watcher WatcherWithCtxInterfaceRequest `fidl_offset_v2:"16" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
 var _mstateWithCtxGetWatcherRequest = _bindings.CreateLazyMarshaler(stateWithCtxGetWatcherRequest{})
@@ -42,14 +42,78 @@ func (msg *stateWithCtxGetWatcherRequest) Marshaler() _bindings.Marshaler {
 }
 
 type watcherWithCtxWatchResponse struct {
-	_     struct{} `fidl:"s" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Event Event    `fidl_offset_v1:"0" fidl_offset_v2:"0"`
+	_     struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Event Event    `fidl_offset_v2:"0"`
 }
 
 var _mwatcherWithCtxWatchResponse = _bindings.CreateLazyMarshaler(watcherWithCtxWatchResponse{})
 
 func (msg *watcherWithCtxWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mwatcherWithCtxWatchResponse
+}
+
+type I_deviceClassTag uint64
+
+const (
+	DeviceClassLoopback = 1 // 0x00000001
+	DeviceClassDevice   = 2 // 0x00000002
+)
+
+type DeviceClass struct {
+	I_deviceClassTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	// The interface is loopback.
+	Loopback Empty `fidl_ordinal:"1"`
+	// The interface's network device class.
+	Device fuchsiahardwarenetwork.DeviceClass `fidl_ordinal:"2"`
+}
+
+var _mDeviceClass = _bindings.CreateLazyMarshaler(DeviceClass{})
+
+func (msg *DeviceClass) Marshaler() _bindings.Marshaler {
+	return _mDeviceClass
+}
+
+func (_m *DeviceClass) reset() {
+	switch _m.I_deviceClassTag {
+	case 1:
+		var _zeroed Empty
+		_m.Loopback = _zeroed
+	case 2:
+		var _zeroed fuchsiahardwarenetwork.DeviceClass
+		_m.Device = _zeroed
+	}
+}
+
+func (_m *DeviceClass) Which() I_deviceClassTag {
+	return _m.I_deviceClassTag
+}
+
+func (_m *DeviceClass) Ordinal() uint64 {
+	return uint64(_m.I_deviceClassTag)
+}
+
+func (_m *DeviceClass) SetLoopback(loopback Empty) {
+	_m.reset()
+	_m.I_deviceClassTag = DeviceClassLoopback
+	_m.Loopback = loopback
+}
+
+func DeviceClassWithLoopback(loopback Empty) DeviceClass {
+	var _u DeviceClass
+	_u.SetLoopback(loopback)
+	return _u
+}
+
+func (_m *DeviceClass) SetDevice(device fuchsiahardwarenetwork.DeviceClass) {
+	_m.reset()
+	_m.I_deviceClassTag = DeviceClassDevice
+	_m.Device = device
+}
+
+func DeviceClassWithDevice(device fuchsiahardwarenetwork.DeviceClass) DeviceClass {
+	var _u DeviceClass
+	_u.SetDevice(device)
+	return _u
 }
 
 type I_eventTag uint64
@@ -63,7 +127,7 @@ const (
 )
 
 type Event struct {
-	I_eventTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_eventTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	// Properties of an interface that existed when watching started.
 	//
 	// All fields are set.
@@ -177,91 +241,8 @@ func EventWithIdle(idle Empty) Event {
 	return _u
 }
 
-type I_deviceClassTag uint64
-
-const (
-	DeviceClassLoopback = 1 // 0x00000001
-	DeviceClassDevice   = 2 // 0x00000002
-)
-
-type DeviceClass struct {
-	I_deviceClassTag `fidl:"x!" fidl_size_v1:"24" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	// The interface is loopback.
-	Loopback Empty `fidl_ordinal:"1"`
-	// The interface's network device class.
-	Device fuchsiahardwarenetwork.DeviceClass `fidl_ordinal:"2"`
-}
-
-var _mDeviceClass = _bindings.CreateLazyMarshaler(DeviceClass{})
-
-func (msg *DeviceClass) Marshaler() _bindings.Marshaler {
-	return _mDeviceClass
-}
-
-func (_m *DeviceClass) reset() {
-	switch _m.I_deviceClassTag {
-	case 1:
-		var _zeroed Empty
-		_m.Loopback = _zeroed
-	case 2:
-		var _zeroed fuchsiahardwarenetwork.DeviceClass
-		_m.Device = _zeroed
-	}
-}
-
-func (_m *DeviceClass) Which() I_deviceClassTag {
-	return _m.I_deviceClassTag
-}
-
-func (_m *DeviceClass) Ordinal() uint64 {
-	return uint64(_m.I_deviceClassTag)
-}
-
-func (_m *DeviceClass) SetLoopback(loopback Empty) {
-	_m.reset()
-	_m.I_deviceClassTag = DeviceClassLoopback
-	_m.Loopback = loopback
-}
-
-func DeviceClassWithLoopback(loopback Empty) DeviceClass {
-	var _u DeviceClass
-	_u.SetLoopback(loopback)
-	return _u
-}
-
-func (_m *DeviceClass) SetDevice(device fuchsiahardwarenetwork.DeviceClass) {
-	_m.reset()
-	_m.I_deviceClassTag = DeviceClassDevice
-	_m.Device = device
-}
-
-func DeviceClassWithDevice(device fuchsiahardwarenetwork.DeviceClass) DeviceClass {
-	var _u DeviceClass
-	_u.SetDevice(device)
-	return _u
-}
-
-type WatcherOptions struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData interface{}
-}
-
-var _mWatcherOptions = _bindings.CreateLazyMarshaler(WatcherOptions{})
-
-func (msg *WatcherOptions) Marshaler() _bindings.Marshaler {
-	return _mWatcherOptions
-}
-
-func (u *WatcherOptions) HasUnknownData() bool {
-	return u.I_unknownData != nil
-}
-
-func (u *WatcherOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
-	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
-}
-
 type Address struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The address and prefix length.
 	Addr        fuchsianet.Subnet `fidl_ordinal:"1"`
@@ -278,9 +259,6 @@ type Address struct {
 	// was generated and no meaning across host restarts.
 	ValidUntil        int64 `fidl_ordinal:"2"`
 	ValidUntilPresent bool
-	// The interface address.
-	Value        fuchsianet.InterfaceAddress `fidl_ordinal:"3"`
-	ValuePresent bool
 }
 
 var _mAddress = _bindings.CreateLazyMarshaler(Address{})
@@ -337,30 +315,6 @@ func (u *Address) ClearValidUntil() {
 	u.ValidUntilPresent = false
 }
 
-func (u *Address) SetValue(value fuchsianet.InterfaceAddress) {
-	u.Value = value
-	u.ValuePresent = true
-}
-
-func (u *Address) GetValue() fuchsianet.InterfaceAddress {
-	return u.Value
-}
-
-func (u *Address) GetValueWithDefault(_default fuchsianet.InterfaceAddress) fuchsianet.InterfaceAddress {
-	if !u.HasValue() {
-		return _default
-	}
-	return u.Value
-}
-
-func (u *Address) HasValue() bool {
-	return u.ValuePresent
-}
-
-func (u *Address) ClearValue() {
-	u.ValuePresent = false
-}
-
 func (u *Address) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
@@ -371,7 +325,7 @@ func (u *Address) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 // Properties of a network interface.
 type Properties struct {
-	_             struct{} `fidl:"t" fidl_size_v1:"16" fidl_alignment_v1:"8" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// An opaque identifier for the interface. Its value will not be reused
 	// even if the device is removed and subsequently re-added. Immutable.
@@ -576,6 +530,25 @@ func (u *Properties) HasUnknownData() bool {
 }
 
 func (u *Properties) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+type WatcherOptions struct {
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+}
+
+var _mWatcherOptions = _bindings.CreateLazyMarshaler(WatcherOptions{})
+
+func (msg *WatcherOptions) Marshaler() _bindings.Marshaler {
+	return _mWatcherOptions
+}
+
+func (u *WatcherOptions) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *WatcherOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 

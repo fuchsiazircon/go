@@ -173,6 +173,32 @@ func (u *SimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
+type ExampleProtocolWithCtxInterface _bindings.ChannelProxy
+
+type ExampleProtocolWithCtx interface {
+}
+
+type ExampleProtocolWithCtxTransitionalBase struct{}
+
+type ExampleProtocolWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewExampleProtocolWithCtxInterfaceRequest() (ExampleProtocolWithCtxInterfaceRequest, *ExampleProtocolWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return ExampleProtocolWithCtxInterfaceRequest(req), (*ExampleProtocolWithCtxInterface)(cli), err
+}
+
+type ExampleProtocolWithCtxStub struct {
+	Impl ExampleProtocolWithCtx
+}
+
+func (s_ *ExampleProtocolWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type ExampleProtocolEventProxy _bindings.ChannelProxy
+
 const (
 	Test1EchoOrdinal             uint64 = 0x4adc92c9e871ae62
 	Test1NoResponseOrdinal       uint64 = 0x584f4d438578f337
@@ -278,29 +304,3 @@ func (p *Test1EventProxy) Surprise(foo string) error {
 	event_ := &test1WithCtxSurpriseResponse{Foo: foo}
 	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
 }
-
-type ExampleProtocolWithCtxInterface _bindings.ChannelProxy
-
-type ExampleProtocolWithCtx interface {
-}
-
-type ExampleProtocolWithCtxTransitionalBase struct{}
-
-type ExampleProtocolWithCtxInterfaceRequest _bindings.InterfaceRequest
-
-func NewExampleProtocolWithCtxInterfaceRequest() (ExampleProtocolWithCtxInterfaceRequest, *ExampleProtocolWithCtxInterface, error) {
-	req, cli, err := _bindings.NewInterfaceRequest()
-	return ExampleProtocolWithCtxInterfaceRequest(req), (*ExampleProtocolWithCtxInterface)(cli), err
-}
-
-type ExampleProtocolWithCtxStub struct {
-	Impl ExampleProtocolWithCtx
-}
-
-func (s_ *ExampleProtocolWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
-	switch args_.Ordinal {
-	}
-	return nil, false, _bindings.ErrUnknownOrdinal
-}
-
-type ExampleProtocolEventProxy _bindings.ChannelProxy
