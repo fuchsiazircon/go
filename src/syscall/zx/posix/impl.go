@@ -11,12 +11,12 @@ import (
 )
 
 const (
-	// `EWOULDBLOCK` is aliased to `EAGAIN`.
-	Ewouldblock Errno = ErrnoEagain
 	// `EDEADLOCK` is aliased to `EDEADLK`.
 	Edeadlock Errno = ErrnoEdeadlk
 	// `ENOTSUP` is aliased to `EOPNOTSUPP`.
 	Enotsup Errno = ErrnoEopnotsupp
+	// `EWOULDBLOCK` is aliased to `EAGAIN`.
+	Ewouldblock Errno = ErrnoEagain
 )
 
 var _ _bindings.Enum = Errno(0)
