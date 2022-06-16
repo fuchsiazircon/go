@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3cb10d_8f95fb79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 45797
+      },
+      "writtenOn": "2022-06-16T13:12:37Z",
+      "side": 1,
+      "message": "I was just going to remove the experimental flag, and ran regen-fidl to test it, but saw there were lots of changes so figured I\u0027d submit it.",
+      "revId": "5e37b03919fd076a4b8af6d97539e98e74d7f971",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
