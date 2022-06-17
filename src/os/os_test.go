@@ -625,7 +625,7 @@ func TestReaddirnamesOneAtATime(t *testing.T) {
 	dir := "/usr/bin"
 	switch runtime.GOOS {
 	case "fuchsia":
-		dir = "/boot/bin"
+		dir = "/svc"
 	case "android":
 		dir = "/system/bin"
 	case "darwin", "ios":
