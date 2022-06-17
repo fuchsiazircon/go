@@ -1,0 +1,16 @@
+{
+    include: [ "//src/sys/test_runners/gotests/default.shard.cml" ],
+    program: {
+        binary: "test/go_fidl_test",
+        args: [
+            "--test.timeout",
+            "2m",
+        ],
+    },
+    use: [
+        {
+            storage: "data",
+            path: "/data",
+        },
+    ],
+}
