@@ -621,11 +621,11 @@ func smallReaddirnames(file *File, length int, t *testing.T) []string {
 func TestReaddirnamesOneAtATime(t *testing.T) {
 	t.Parallel()
 
-	// big directory that doesn't change often.
+	// a directory that doesn't change often.
 	dir := "/usr/bin"
 	switch runtime.GOOS {
 	case "fuchsia":
-		dir = "/boot/bin"
+		dir = "/svc"
 	case "android":
 		dir = "/system/bin"
 	case "darwin", "ios":
