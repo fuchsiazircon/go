@@ -95,7 +95,7 @@ go_test("go_zxwait_test") {
 
 fuchsia_component("go-exec-test") {
   testonly = true
-  manifest = "meta/go_exec_test.cmx"
+  manifest = "meta/go_exec_test.cml"
   deps = [
     ":go_exec_test",
     "//third_party/sbase:cat",
@@ -147,7 +147,10 @@ fuchsia_test_package("go-stdlib-tests") {
     ":go-zxwait-test",
   ]
 
-  deps = [ "//src/connectivity/network/netstack:component" ]
+  deps = [
+    "//src/connectivity/network/netstack:component",
+    "//src/storage/testing:storage_driver_test_realm",
+  ]
 
   test_specs = {
     environments = [ emu_env ]
