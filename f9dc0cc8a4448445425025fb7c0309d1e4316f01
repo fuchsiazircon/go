@@ -327,6 +327,24 @@
       "parentUuid": "1cd01d17_097e3fce",
       "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "408fb28f_21aa40b2",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 62504
+      },
+      "writtenOn": "2022-06-21T20:47:58Z",
+      "side": 1,
+      "message": "Done! Settled on /svc since that has 5 entries (better than 1 or 0). Please reopen if you want more done here.",
+      "parentUuid": "d698d549_ca2f8edc",
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
