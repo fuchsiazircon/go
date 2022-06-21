@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe84afa_bf988fda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "Body of commit message should be 100 columns wide, please apply throughout",
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4eb5a2_c6cbb75e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "it",
+      "range": {
+        "startLine": 11,
+        "startChar": 166,
+        "endLine": 11,
+        "endChar": 168
+      },
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6c8e55_7d6c4312",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "unnecessarily depends on `/boot/bin`",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 56
+      },
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a54fefd_e4e6bb2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "capitalize",
+      "range": {
+        "startLine": 11,
+        "startChar": 58,
+        "endLine": 11,
+        "endChar": 61
+      },
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12564f9_a5f831b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "are there any remaining cmxes?\n\nIf not you can do `Fixed: ` and it\u0027ll close the monorail bug once this merges",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 4
+      },
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc73a5db_a03aed92",
+        "filename": "meta/go_extended_fidl_test.cml",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "missing copyright",
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b07d34d_b738dd95",
+        "filename": "meta/go_fidl_test.cml",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "copyright",
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd01d17_097e3fce",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-06-21T16:27:30Z",
+      "side": 1,
+      "message": "We probably don\u0027t want to change this comment line, but if you want to add breadcrumbs about this being a readily available dir in Fuchsia add it above the fuchsia line.\n\nIf you want more entries (I guess you only have one) I *think* you could trick things by adding more use lines and aliasing the same single service multiple times. We should probably ensure we have at least a couple of entries here",
+      "revId": "f9dc0cc8a4448445425025fb7c0309d1e4316f01",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
