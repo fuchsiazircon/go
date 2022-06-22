@@ -49,10 +49,9 @@ type WaitItem struct {
 	Pending Signals
 } // zx_wait_item_t
 
-const HandleInvalid = Handle(0)
+const HandleInvalid Handle = 0
 
-// deprecated name
-const HANDLE_INVALID = Handle(0)
+const HandleFixedBitsMask Handle = 0x3 // ZX_HANDLE_FIXED_BITS_MASK
 
 const HandleSize = uint64(unsafe.Sizeof(Handle(0)))
 
