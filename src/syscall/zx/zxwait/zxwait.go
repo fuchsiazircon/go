@@ -13,6 +13,7 @@
 package zxwait
 
 import (
+	"runtime"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -21,9 +22,17 @@ import (
 	_ "unsafe" // for go:linkname
 )
 
+func getWaiter(handle zx.Handle) *waiter {
+	// TODO: are handles sufficiently well-distributed, or do we need to hash?
+	return &sys[int(handle)%len(sys)]
+}
+
 // WaitContext waits for signals on handle.
 func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
-	sysWaiterOnce.Do(sysWaiterInit)
+	sysWaiter := getWaiter(handle)
+	sysWaiter.init.Do(func() {
+		go sysWaiter.dequeue()
+	})
 	return sysWaiter.Wait(ctx, handle, signals)
 }
 
@@ -76,12 +85,10 @@ type waitingG struct {
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
-//
-// Currently there is only one instance of waiter per process, stored
-// in sysWaiter. It is however a self-contained object and multiple
-// of them can safely exist concurrently.
 type waiter struct {
 	port zx.Port
+
+	init sync.Once
 
 	mu struct {
 		sync.Mutex
@@ -93,21 +100,24 @@ type waiter struct {
 }
 
 func init() {
-	port, err := zx.NewPort(0)
-	if err != nil {
-		panic(err) // misuse of system call, no useful recovery
+	zx.SetZXWaitCloseFn(func(handle zx.Handle, cb func(zx.Handle) error) error {
+		return getWaiter(handle).close(handle, cb)
+	})
+}
+
+var sys = func() []waiter {
+	sys := make([]waiter, runtime.NumCPU())
+	for i := range sys {
+		sysWaiter := &sys[i]
+		port, err := zx.NewPort(0)
+		if err != nil {
+			panic(err) // misuse of system call, no useful recovery
+		}
+		sysWaiter.port = port
+		sysWaiter.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
 	}
-	sysWaiter.port = port
-	sysWaiter.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
-	zx.SetZXWaitCloseFn(sysWaiter.close)
-}
-
-var sysWaiterOnce sync.Once
-var sysWaiter waiter
-
-func sysWaiterInit() {
-	go sysWaiter.dequeue()
-}
+	return sys
+}()
 
 // dequeue is a dedicated goroutine to waiting on the waiter's port.
 func (w *waiter) dequeue() {
