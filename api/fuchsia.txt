@@ -92,8 +92,8 @@ pkg syscall/zx, const ErrUnavailable = -28
 pkg syscall/zx, const ErrUnavailable Status
 pkg syscall/zx, const ErrWrongType = -12
 pkg syscall/zx, const ErrWrongType Status
-pkg syscall/zx, const HANDLE_INVALID = 0
-pkg syscall/zx, const HANDLE_INVALID Handle
+pkg syscall/zx, const HandleFixedBitsMask = 3
+pkg syscall/zx, const HandleFixedBitsMask ideal-int
 pkg syscall/zx, const HandleInvalid = 0
 pkg syscall/zx, const HandleInvalid Handle
 pkg syscall/zx, const HandleOpDuplicate = 1
