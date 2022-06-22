@@ -51,8 +51,7 @@ type WaitItem struct {
 
 const HandleInvalid = Handle(0)
 
-// deprecated name
-const HANDLE_INVALID = Handle(0)
+const HandleFixedBitsMask = 0x3 // ZX_HANDLE_FIXED_BITS_MASK
 
 const HandleSize = uint64(unsafe.Sizeof(Handle(0)))
 
