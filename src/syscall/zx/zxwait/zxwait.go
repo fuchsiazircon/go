@@ -13,6 +13,8 @@
 package zxwait
 
 import (
+	"math/bits"
+	"runtime"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -21,10 +23,19 @@ import (
 	_ "unsafe" // for go:linkname
 )
 
+func getWaiter(handle zx.Handle) *waiter {
+	// Ignore the fixed bits of the handle to avoid clustering.
+	i := handle >> bits.Len(zx.HandleFixedBitsMask)
+	return &waiters[int(i)%len(waiters)]
+}
+
 // WaitContext waits for signals on handle.
 func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
-	sysWaiterOnce.Do(sysWaiterInit)
-	return sysWaiter.Wait(ctx, handle, signals)
+	w := getWaiter(handle)
+	w.init.Do(func() {
+		go w.dequeue()
+	})
+	return w.Wait(ctx, handle, signals)
 }
 
 func WithRetryContext(ctx context.Context, fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
@@ -76,12 +87,10 @@ type waitingG struct {
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
-//
-// Currently there is only one instance of waiter per process, stored
-// in sysWaiter. It is however a self-contained object and multiple
-// of them can safely exist concurrently.
 type waiter struct {
 	port zx.Port
+
+	init sync.Once
 
 	mu struct {
 		sync.Mutex
@@ -92,21 +101,22 @@ type waiter struct {
 	}
 }
 
+var waiters []waiter
+
 func init() {
-	port, err := zx.NewPort(0)
-	if err != nil {
-		panic(err) // misuse of system call, no useful recovery
+	waiters := make([]waiter, runtime.NumCPU())
+	for i := range waiters {
+		w := &waiters[i]
+		port, err := zx.NewPort(0)
+		if err != nil {
+			panic(err)
+		}
+		w.port = port
+		w.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
 	}
-	sysWaiter.port = port
-	sysWaiter.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
-	zx.SetZXWaitCloseFn(sysWaiter.close)
-}
-
-var sysWaiterOnce sync.Once
-var sysWaiter waiter
-
-func sysWaiterInit() {
-	go sysWaiter.dequeue()
+	zx.SetZXWaitCloseFn(func(handle zx.Handle, cb func(zx.Handle) error) error {
+		return getWaiter(handle).close(handle, cb)
+	})
 }
 
 // dequeue is a dedicated goroutine to waiting on the waiter's port.
