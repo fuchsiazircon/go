@@ -21,8 +21,12 @@ import (
 )
 
 func TestGcSys(t *testing.T) {
+<<<<<<< HEAD   (046cc7 [go] CMXtinction of third_party/go (CFv2 migration))
 	t.Skip("flaky test; https://github.com/golang/go/issues/37331")
 
+=======
+	t.Skip("skipping known-flaky test; golang.org/issue/37331")
+>>>>>>> BRANCH (26cdea [release-branch.go1.17] go1.17.11)
 	if os.Getenv("GOGC") == "off" {
 		t.Skip("skipping test; GOGC=off in environment")
 	}
