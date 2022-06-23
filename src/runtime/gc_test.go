@@ -21,8 +21,7 @@ import (
 )
 
 func TestGcSys(t *testing.T) {
-	t.Skip("flaky test; https://github.com/golang/go/issues/37331")
-
+	t.Skip("skipping known-flaky test; golang.org/issue/37331")
 	if os.Getenv("GOGC") == "off" {
 		t.Skip("skipping test; GOGC=off in environment")
 	}
