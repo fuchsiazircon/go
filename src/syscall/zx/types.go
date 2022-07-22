@@ -402,6 +402,8 @@ const (
 	SignalSocketPeerClosed        = SignalObject2
 	SignalSocketPeerWriteDisabled = SignalObject4
 	SignalSocketWriteDisabled     = SignalObject5
+	SignalSocketReadThreshold     = SignalObject10
+	SignalSocketWriteThreshold    = SignalObject11
 
 	// Port
 	SignalPortReadable   = SignalObject0
