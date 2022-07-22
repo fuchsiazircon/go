@@ -384,12 +384,16 @@ pkg syscall/zx, const SignalSocketPeerClosed = 4
 pkg syscall/zx, const SignalSocketPeerClosed ideal-int
 pkg syscall/zx, const SignalSocketPeerWriteDisabled = 16
 pkg syscall/zx, const SignalSocketPeerWriteDisabled ideal-int
+pkg syscall/zx, const SignalSocketReadThreshold = 1024
+pkg syscall/zx, const SignalSocketReadThreshold ideal-int
 pkg syscall/zx, const SignalSocketReadable = 1
 pkg syscall/zx, const SignalSocketReadable ideal-int
 pkg syscall/zx, const SignalSocketWritable = 2
 pkg syscall/zx, const SignalSocketWritable ideal-int
 pkg syscall/zx, const SignalSocketWriteDisabled = 32
 pkg syscall/zx, const SignalSocketWriteDisabled ideal-int
+pkg syscall/zx, const SignalSocketWriteThreshold = 2048
+pkg syscall/zx, const SignalSocketWriteThreshold ideal-int
 pkg syscall/zx, const SignalTaskSignalMask = 8
 pkg syscall/zx, const SignalTaskSignalMask ideal-int
 pkg syscall/zx, const SignalTaskTerminated = 8
