@@ -1,0 +1,4 @@
+pkg syscall/zx, const SignalSocketReadThreshold = 1024
+pkg syscall/zx, const SignalSocketReadThreshold ideal-int
+pkg syscall/zx, const SignalSocketWriteThreshold = 2048
+pkg syscall/zx, const SignalSocketWriteThreshold ideal-int
