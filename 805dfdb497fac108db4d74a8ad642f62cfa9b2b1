@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016c3736_85d4d046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-07-22T05:00:45Z",
+      "side": 1,
+      "message": "are these really the same as just readable and writeable? that suggests your latest change has subtly introduced a strange behavior; writing a packet with N bytes in the blocked case will set the threshold such that later writing a smaller packet will initially fail even if these remains sufficient space.\n\nit also means the logic can be simplified because these aren\u0027t distinct signals involved.",
+      "revId": "805dfdb497fac108db4d74a8ad642f62cfa9b2b1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
