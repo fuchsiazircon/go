@@ -34,6 +34,24 @@
       "parentUuid": "f937dee3_3e774447",
       "revId": "e9669c897d49324f1093ba6a4b126fe3e0b33829",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b7e610_a56ae88e",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-03T23:08:15Z",
+      "side": 1,
+      "message": "Thanks for pointing it out, I actively looked for it and missed it .",
+      "parentUuid": "969fbead_1ba9efc3",
+      "revId": "e9669c897d49324f1093ba6a4b126fe3e0b33829",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
