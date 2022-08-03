@@ -42,6 +42,8 @@ pkg syscall/zx, const ErrIODataIntegrity = -42
 pkg syscall/zx, const ErrIODataIntegrity Status
 pkg syscall/zx, const ErrIODataLoss = -43
 pkg syscall/zx, const ErrIODataLoss Status
+pkg syscall/zx, const ErrIONotPresent = -44
+pkg syscall/zx, const ErrIONotPresent Status
 pkg syscall/zx, const ErrIORefused = -41
 pkg syscall/zx, const ErrIORefused Status
 pkg syscall/zx, const ErrInternal = -1
@@ -515,6 +517,8 @@ pkg syscall/zx, const ZX_RREC_SELF_GENERIC ideal-int
 pkg syscall/zx, const ZX_RREC_SELF_ROOT = 1
 pkg syscall/zx, const ZX_RREC_SELF_ROOT ideal-int
 pkg syscall/zx, method (*Channel) Handle() *Handle
+pkg syscall/zx, method (*Error) Error() string
+pkg syscall/zx, method (*Error) Is(error) bool
 pkg syscall/zx, method (*Event) Handle() *Handle
 pkg syscall/zx, method (*Handle) IsValid() bool
 pkg syscall/zx, method (*Handle) Load() Handle
@@ -550,6 +554,9 @@ pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumBytes uint32
 pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumHandles uint32
 pkg syscall/zx, type Clock uint32
 pkg syscall/zx, type Duration int64
+pkg syscall/zx, type Error struct
+pkg syscall/zx, type Error struct, Status Status
+pkg syscall/zx, type Error struct, Text string
 pkg syscall/zx, type Event uint32
 pkg syscall/zx, type FIFOState struct
 pkg syscall/zx, type Handle uint32

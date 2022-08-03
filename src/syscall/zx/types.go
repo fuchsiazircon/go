@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+//go:generate stringer -type=Status -output=types_string.go
+
 package zx
 
 import "unsafe"
@@ -306,7 +308,7 @@ const (
 	ErrIORefused
 	ErrIODataIntegrity
 	ErrIODataLoss
-	_ // -44
+	ErrIONotPresent
 	_ // -45
 	_ // -46
 	_ // -47
