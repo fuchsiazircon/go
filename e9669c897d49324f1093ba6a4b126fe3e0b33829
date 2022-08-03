@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f937dee3_3e774447",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-03T22:46:11Z",
+      "side": 1,
+      "message": "Epitaphs in the rust bindings are [sticky](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/lib/fidl/rust/fidl/src/client.rs;l\u003d650;drc\u003d93d9ff77cb5993721d926a93a773f33737f5af80), I\u0027m not sure how they are in CPP, but I\u0027m fairly certain they\u0027re not sticky there (at least for hlcpp) - but also the model is quite different.\n\nShould it be sticky here?",
+      "revId": "e9669c897d49324f1093ba6a4b126fe3e0b33829",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
