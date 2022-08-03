@@ -5,7 +5,6 @@
 package zx
 
 import (
-	"internal/oserror"
 	"sync/atomic"
 	"unsafe"
 )
@@ -535,32 +534,4 @@ func (l *Log) Close() error {
 
 func RandRead(b []byte) {
 	Sys_cprng_draw(bytesPtr(b), uint(len(b)))
-}
-
-// Error is a Status with associated error text.
-// It is used as a Go error.
-type Error struct {
-	Status Status
-	Text   string
-}
-
-var _ error = (*Error)(nil)
-
-func (e *Error) Error() string {
-	if e.Text == "" {
-		return "zx.Status: " + e.Status.String()
-	}
-	return e.Status.String() + ": " + e.Text
-}
-
-func (e *Error) Is(target error) bool {
-	switch target {
-	case oserror.ErrPermission:
-		return e.Status == ErrAccessDenied
-	case oserror.ErrExist:
-		return e.Status == ErrAlreadyExists
-	case oserror.ErrNotExist:
-		return e.Status == ErrNotFound
-	}
-	return false
 }
