@@ -112,12 +112,38 @@ func (p *ChannelProxy) IsValid() bool {
 	return p.Channel.Handle().IsValid()
 }
 
+// Definitions taken from https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/public/zircon/fidl.h;l=626-646;drc=5fa0d1e94a4f52e3e902692ff181f5df2d737f13
+//
+// TODO(https://fxbug.dev/105740): Reference the wire format documentation when
+// it is correct.
+type messageEpitaph struct {
+	_     struct{}  `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Error zx.Status `fidl_offset_v2:"0"`
+}
+
+var mMessageEpitaph = MustCreateMarshaler(messageEpitaph{})
+
+func (*messageEpitaph) Marshaler() Marshaler {
+	return mMessageEpitaph
+}
+
+var _ Message = (*messageEpitaph)(nil)
+
+const epitaphOrdinal = 0xFFFFFFFFFFFFFFFF
+
 // Send sends the request over the channel with the specified ordinal
 // without a response.
 func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
-	// Messages that do not require a response should be written with transaction id 0.
-	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
-	err := p.send(0, ordinal, req)
+	err := func() error {
+		// Messages that do not require a response should be written with transaction id 0.
+		// (See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format#transactional-messages).
+		err := p.send(0, ordinal, req)
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrPeerClosed {
+			// There may still be data on the channel (perhaps an epitaph); try to read it.
+			return p.recv(0, epitaphOrdinal, nil)
+		}
+		return err
+	}()
 	if err != nil {
 		// TODO: do something with this error?
 		_ = channelClose(&p.Channel)
@@ -151,7 +177,7 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 // Recv waits for an event and writes the response into the response.
 func (p *ChannelProxy) Recv(ordinal uint64, resp Message) error {
 	// Messages that do not require a response should be written with transaction id 0.
-	// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
+	// (See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format#transactional-messages).
 	err := p.recv(0, ordinal, resp)
 	if err != nil {
 		// TODO: do something with this error?
@@ -205,20 +231,22 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 	defer p.mu.Unlock()
 
 	for {
-		// Check if a result for this txid already exists and handle it.
-		if txid == 0 {
-			if len(p.mu.zeroTxidResults) != 0 {
-				res := p.mu.zeroTxidResults[0]
-				// Reset the lost element to release references it holds, since
-				// slicing does not release the underlying memory.
-				p.mu.zeroTxidResults[0] = readResult{}
-				p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
-				return res.consume(ordinal, resp)
-			}
-		} else {
-			if res, ok := p.mu.results[txid]; ok {
-				delete(p.mu.results, txid)
-				return res.consume(ordinal, resp)
+		if ordinal != epitaphOrdinal {
+			// Check if a result for this txid already exists and handle it.
+			if txid == 0 {
+				if len(p.mu.zeroTxidResults) != 0 {
+					res := p.mu.zeroTxidResults[0]
+					// Reset the lost element to release references it holds, since
+					// slicing does not release the underlying memory.
+					p.mu.zeroTxidResults[0] = readResult{}
+					p.mu.zeroTxidResults = p.mu.zeroTxidResults[1:]
+					return res.consume(ordinal, resp)
+				}
+			} else {
+				if res, ok := p.mu.results[txid]; ok {
+					delete(p.mu.results, txid)
+					return res.consume(ordinal, resp)
+				}
 			}
 		}
 
@@ -253,6 +281,15 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 				handleInfos:     handleInfos,
 				poolBytes:       poolBytes,
 				poolHandleInfos: poolHandleInfos,
+			}
+
+			if header.Ordinal == epitaphOrdinal {
+				// This is an epitaph.
+				var epitaph messageEpitaph
+				if err := result.consume(header.Ordinal, &epitaph); err != nil {
+					return err
+				}
+				return &zx.Error{Status: epitaph.Error, Text: "received epitaph"}
 			}
 			if header.Txid == 0 {
 				p.mu.zeroTxidResults = append(p.mu.zeroTxidResults, result)
@@ -306,7 +343,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 			for {
 				p.mu.lastTxid++
 				// Transaction id 1 through 0x7fffffff are reserved for userspace.
-				// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
+				// (See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format#transactional-messages).
 				if id := p.mu.lastTxid & 0x7fffffff; id != 0 {
 					txid = id
 					break
@@ -321,7 +358,15 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 			return err
 		}
 
-		if err := p.send(txid, ordinal, req); err != nil {
+		switch err := p.send(txid, ordinal, req).(type) {
+		case nil:
+		case *zx.Error:
+			if err.Status == zx.ErrPeerClosed {
+				// There may still be data on the channel (perhaps an epitaph); try to read it.
+				break
+			}
+			return err
+		default:
 			return err
 		}
 		return p.recv(txid, ordinal, resp)
