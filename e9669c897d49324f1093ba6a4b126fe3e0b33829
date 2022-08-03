@@ -16,6 +16,24 @@
       "message": "Epitaphs in the rust bindings are [sticky](https://cs.opensource.google/fuchsia/fuchsia/+/main:src/lib/fidl/rust/fidl/src/client.rs;l\u003d650;drc\u003d93d9ff77cb5993721d926a93a773f33737f5af80), I\u0027m not sure how they are in CPP, but I\u0027m fairly certain they\u0027re not sticky there (at least for hlcpp) - but also the model is quite different.\n\nShould it be sticky here?",
       "revId": "e9669c897d49324f1093ba6a4b126fe3e0b33829",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "969fbead_1ba9efc3",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-03T23:04:47Z",
+      "side": 1,
+      "message": "they are sticky here, kinda. see p.mu.err in recv.\n\nit is true that sending another no-reply message won\u0027t see that error, it will see BadHandle, but that\u0027s also true for all other errors on the no-reply send path, so I don\u0027t think it is necessary to address here.",
+      "parentUuid": "f937dee3_3e774447",
+      "revId": "e9669c897d49324f1093ba6a4b126fe3e0b33829",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
