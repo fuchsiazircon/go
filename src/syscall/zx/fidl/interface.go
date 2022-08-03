@@ -198,6 +198,19 @@ func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleI
 	return objBytes[MessageHeaderSize:], handleInfos, nil
 }
 
+var _ Message = (*messageEpitaph)(nil)
+
+type messageEpitaph struct {
+	_     struct{}  `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Error zx.Status `fidl_offset_v2:"0"`
+}
+
+var mMessageEpitaph = MustCreateMarshaler(messageEpitaph{})
+
+func (*messageEpitaph) Marshaler() Marshaler {
+	return mMessageEpitaph
+}
+
 func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 	p.initOnce.Do(p.init)
 
@@ -254,6 +267,16 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 				poolBytes:       poolBytes,
 				poolHandleInfos: poolHandleInfos,
 			}
+
+			// See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format#epitaph_control_message_ordinal_0xffffffff.
+			if header.Ordinal == 0xFFFFFFFF {
+				// This is an epitaph.
+				var epitaph messageEpitaph
+				if err := result.consume(header.Ordinal, &epitaph); err != nil {
+					return err
+				}
+				return &zx.Error{Status: epitaph.Error}
+			}
 			if header.Txid == 0 {
 				p.mu.zeroTxidResults = append(p.mu.zeroTxidResults, result)
 			} else {
@@ -306,7 +329,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 			for {
 				p.mu.lastTxid++
 				// Transaction id 1 through 0x7fffffff are reserved for userspace.
-				// (See https://fuchsia.dev/fuchsia-src/development/languages/fidl/reference/wire-format).
+				// (See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format).
 				if id := p.mu.lastTxid & 0x7fffffff; id != 0 {
 					txid = id
 					break
@@ -321,7 +344,15 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 			return err
 		}
 
-		if err := p.send(txid, ordinal, req); err != nil {
+		switch err := p.send(txid, ordinal, req).(type) {
+		case nil:
+		case *zx.Error:
+			if err.Status == zx.ErrPeerClosed {
+				// There may still be data on the channel (perhaps an epitaph); try to read it.
+				break
+			}
+			return err
+		default:
 			return err
 		}
 		return p.recv(txid, ordinal, resp)
