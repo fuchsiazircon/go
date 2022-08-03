@@ -4,7 +4,10 @@
 
 package zx
 
-import "sync/atomic"
+import (
+	"internal/oserror"
+	"sync/atomic"
+)
 
 type Socket Handle
 type Event Handle
@@ -44,3 +47,31 @@ const (
 	ChannelMaxMessageBytes   = 65536
 	ChannelMaxMessageHandles = 64
 )
+
+// Error is a Status with associated error text.
+// It is used as a Go error.
+type Error struct {
+	Status Status
+	Text   string
+}
+
+var _ error = (*Error)(nil)
+
+func (e *Error) Error() string {
+	if e.Text == "" {
+		return "zx.Status: " + e.Status.String()
+	}
+	return e.Status.String() + ": " + e.Text
+}
+
+func (e *Error) Is(target error) bool {
+	switch target {
+	case oserror.ErrPermission:
+		return e.Status == ErrAccessDenied
+	case oserror.ErrExist:
+		return e.Status == ErrAlreadyExists
+	case oserror.ErrNotExist:
+		return e.Status == ErrNotFound
+	}
+	return false
+}

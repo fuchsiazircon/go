@@ -198,6 +198,21 @@ func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleI
 	return objBytes[MessageHeaderSize:], handleInfos, nil
 }
 
+const epitaphOrdinal = 0xFFFFFFFFFFFFFFFF
+
+var _ Message = (*messageEpitaph)(nil)
+
+type messageEpitaph struct {
+	_     struct{}  `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Error zx.Status `fidl_offset_v2:"0"`
+}
+
+var mMessageEpitaph = MustCreateMarshaler(messageEpitaph{})
+
+func (*messageEpitaph) Marshaler() Marshaler {
+	return mMessageEpitaph
+}
+
 func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 	p.initOnce.Do(p.init)
 
@@ -253,6 +268,14 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 				handleInfos:     handleInfos,
 				poolBytes:       poolBytes,
 				poolHandleInfos: poolHandleInfos,
+			}
+			if header.Ordinal == epitaphOrdinal {
+				// This is an epitaph.
+				var epitaph messageEpitaph
+				if err := result.consume(epitaphOrdinal, &epitaph); err != nil {
+					return err
+				}
+				return &zx.Error{Status: epitaph.Error}
 			}
 			if header.Txid == 0 {
 				p.mu.zeroTxidResults = append(p.mu.zeroTxidResults, result)
@@ -322,7 +345,10 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 		}
 
 		if err := p.send(txid, ordinal, req); err != nil {
-			return err
+			// There may still be data on the channel (perhaps an epitaph); try to read it.
+			if err, ok := err.(*zx.Error); !(ok && err.Status == zx.ErrPeerClosed) {
+				return err
+			}
 		}
 		return p.recv(txid, ordinal, resp)
 	}()
