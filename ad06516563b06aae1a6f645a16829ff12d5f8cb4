@@ -22,6 +22,30 @@
       },
       "revId": "ad06516563b06aae1a6f645a16829ff12d5f8cb4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d67f1f1_46675d27",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-03T22:03:18Z",
+      "side": 1,
+      "message": "Can you point me to the code that validates that in c++? I don\u0027t trust docs anymore.",
+      "parentUuid": "2df63ae9_460437b1",
+      "range": {
+        "startLine": 284,
+        "startChar": 38,
+        "endLine": 284,
+        "endChar": 40
+      },
+      "revId": "ad06516563b06aae1a6f645a16829ff12d5f8cb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
