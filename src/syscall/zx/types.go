@@ -306,7 +306,7 @@ const (
 	ErrIORefused
 	ErrIODataIntegrity
 	ErrIODataLoss
-	_ // -44
+	ErrIONotPresent
 	_ // -45
 	_ // -46
 	_ // -47
