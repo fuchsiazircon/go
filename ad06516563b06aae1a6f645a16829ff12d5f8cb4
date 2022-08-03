@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df63ae9_460437b1",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 5100
+      },
+      "writtenOn": "2022-08-03T22:02:16Z",
+      "side": 1,
+      "message": "I think we want to validate that txid \u003d\u003d 0",
+      "range": {
+        "startLine": 284,
+        "startChar": 38,
+        "endLine": 284,
+        "endChar": 40
+      },
+      "revId": "ad06516563b06aae1a6f645a16829ff12d5f8cb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
