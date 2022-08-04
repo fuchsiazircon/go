@@ -46,6 +46,30 @@
       },
       "revId": "ad06516563b06aae1a6f645a16829ff12d5f8cb4",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b343db_d2d5497e",
+        "filename": "src/syscall/zx/fidl/interface.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-04T16:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d67f1f1_46675d27",
+      "range": {
+        "startLine": 284,
+        "startChar": 38,
+        "endLine": 284,
+        "endChar": 40
+      },
+      "revId": "ad06516563b06aae1a6f645a16829ff12d5f8cb4",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
