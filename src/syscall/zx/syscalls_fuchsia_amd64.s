@@ -234,10 +234,6 @@ TEXT ·Sys_interrupt_ack(SB),NOSPLIT,$0
 TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_interrupt_trigger(SB)
 
-// func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
-TEXT ·Sys_interrupt_bind_vcpu(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_interrupt_bind_vcpu(SB)
-
 // func Sys_iommu_create(resource Handle, typ uint32, desc unsafe.Pointer, desc_size uint, out *Handle) Status
 TEXT ·Sys_iommu_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_iommu_create(SB)
@@ -378,6 +374,10 @@ TEXT ·Sys_pager_op_range(SB),NOSPLIT,$0
 TEXT ·Sys_pager_query_dirty_ranges(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pager_query_dirty_ranges(SB)
 
+// func Sys_pager_query_vmo_stats(pager Handle, pager_vmo Handle, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
+TEXT ·Sys_pager_query_vmo_stats(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_pager_query_vmo_stats(SB)
+
 // func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
 TEXT ·Sys_pc_firmware_tables(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pc_firmware_tables(SB)
@@ -477,6 +477,18 @@ TEXT ·Sys_profile_create(SB),NOSPLIT,$0
 // func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size uint, name *uint8, name_size uint, resource_out *Handle) Status
 TEXT ·Sys_resource_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_resource_create(SB)
+
+// func Sys_restricted_enter(options uint32, vector_table_ptr uintptr, context uintptr) Status
+TEXT ·Sys_restricted_enter(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_restricted_enter(SB)
+
+// func Sys_restricted_write_state(buffer unsafe.Pointer, buffer_size uint) Status
+TEXT ·Sys_restricted_write_state(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_restricted_write_state(SB)
+
+// func Sys_restricted_read_state(buffer unsafe.Pointer, buffer_size uint) Status
+TEXT ·Sys_restricted_read_state(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_restricted_read_state(SB)
 
 // func Sys_smc_call(handle Handle, parameters *SMCParameters, out_smc_result *SMCResult) Status
 TEXT ·Sys_smc_call(SB),NOSPLIT,$0

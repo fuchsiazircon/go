@@ -29,17 +29,20 @@ ir_file="${tmpout}/out.json"
 
 trap 'rm -rf -- "${tmpout}" && popd > /dev/null' EXIT
 
+declare -r repo=third_party/go
+
 # Parameters:
 # $1 = directory where fidl file is found.
 # $2 =  output of subdirectory of syscall/zx
 # $3..n = additional arguments needed to generate this target.
 function generate_file {
-  local source_dir=$1
+  declare -r source_dir=$1
   shift
-  local package_dir=$1
+  declare -r package_dir=$1
   shift
-  out_file=third_party/go/src/syscall/zx/"${package_dir}"/impl.go
-  copyright_line=$(grep -E "^// Copyright [0-9]+" "${out_file}" || \
+  declare -r file=src/syscall/zx/"${package_dir}"/impl.go
+  declare -r out_file=$repo/$file
+  declare -r copyright_line=$(git -C ${repo} show HEAD:"${file}" | grep -E "^// Copyright [0-9]+" || \
     echo "// Copyright $(date +%Y) The Fuchsia Authors. All rights reserved.")
   "${FUCHSIA_BUILD_DIR}"/$FIDLC \
     --json "${ir_file}" \
@@ -49,7 +52,7 @@ function generate_file {
     -json "${ir_file}" \
     -output-impl "${tmpout}/impl.go"
 
-  tmpfile=$(mktemp "${tmpout}/tmp.XXXXXXXX")
+  declare -r tmpfile=$(mktemp "${tmpout}/tmp.XXXXXXXX")
   echo "${copyright_line}" > "${tmpfile}"
   cat << EOF >> "${tmpfile}"
 // Use of this source code is governed by a BSD-style license that can be
@@ -65,39 +68,42 @@ EOF
   mv -- "${tmpfile}" "${out_file}"
 }
 
+# Ensure we don't leave stale files around.
+find $repo -path '*src/syscall/zx/*/impl.go' -exec rm {} \;
+
 generate_file {third_party/go/src/syscall/zx/,}fidl/internal/bindingstest \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
 
-generate_file sdk/fidl/fuchsia.mem mem \
+generate_file sdk/fidl/fuchsia.io io \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
 
-generate_file sdk/fidl/fuchsia.io io \
+generate_file sdk/fidl/fuchsia.net net
+
+generate_file sdk/fidl/fuchsia.net.name net/name \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
-  --files sdk/fidl/fuchsia.mem/*.fidl
+  --files sdk/fidl/fuchsia.net/*.fidl
 
 generate_file sdk/fidl/fuchsia.posix posix
 
 generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
-  --files sdk/fidl/fuchsia.mem/*.fidl \
   --files sdk/fidl/fuchsia.io/*.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl \
   --files sdk/fidl/fuchsia.hardware.network/*.fidl \
   --files sdk/fidl/fuchsia.net.interfaces/*.fidl \
   --files sdk/fidl/fuchsia.posix/*.fidl
 
-generate_file sdk/fidl/fuchsia.hardware.ethernet hardware/ethernet \
-  --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
-
 generate_file sdk/fidl/fuchsia.hardware.network hardware/network \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl
 
-generate_file sdk/fidl/fuchsia.net.name net/name \
+generate_file sdk/fidl/fuchsia.net.interfaces net/interfaces \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
-  --files sdk/fidl/fuchsia.net/*.fidl
+  --files sdk/fidl/fuchsia.net/*.fidl \
+  --files sdk/fidl/fuchsia.hardware.network/*.fidl
 
-generate_file sdk/fidl/fuchsia.net net
+generate_file sdk/fidl/fuchsia.mem mem \
+  --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
 
 generate_file sdk/fidl/fuchsia.diagnostics diagnostics \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
@@ -107,8 +113,3 @@ generate_file sdk/fidl/fuchsia.logger logger \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
   --files sdk/fidl/fuchsia.mem/*.fidl \
   --files sdk/fidl/fuchsia.diagnostics/*.fidl
-
-generate_file sdk/fidl/fuchsia.net.interfaces net/interfaces \
-  --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
-  --files sdk/fidl/fuchsia.net/*.fidl \
-  --files sdk/fidl/fuchsia.hardware.network/*.fidl
