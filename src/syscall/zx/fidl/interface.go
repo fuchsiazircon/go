@@ -116,20 +116,20 @@ func (p *ChannelProxy) IsValid() bool {
 //
 // TODO(https://fxbug.dev/105740): Reference the wire format documentation when
 // it is correct.
-type messageEpitaph struct {
+type EpitaphBody struct {
 	_     struct{}  `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Error zx.Status `fidl_offset_v2:"0"`
 }
 
-var mMessageEpitaph = MustCreateMarshaler(messageEpitaph{})
+var mEpitaphBody = MustCreateMarshaler(EpitaphBody{})
 
-func (*messageEpitaph) Marshaler() Marshaler {
-	return mMessageEpitaph
+func (*EpitaphBody) Marshaler() Marshaler {
+	return mEpitaphBody
 }
 
-var _ Message = (*messageEpitaph)(nil)
+var _ Message = (*EpitaphBody)(nil)
 
-const epitaphOrdinal = 0xFFFFFFFFFFFFFFFF
+const EpitaphOrdinal = 0xFFFFFFFFFFFFFFFF
 
 // Send sends the request over the channel with the specified ordinal
 // without a response.
@@ -140,7 +140,7 @@ func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
 		err := p.send(0, ordinal, req)
 		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrPeerClosed {
 			// There may still be data on the channel (perhaps an epitaph); try to read it.
-			return p.recv(0, epitaphOrdinal, nil)
+			return p.recv(0, EpitaphOrdinal, nil)
 		}
 		return err
 	}()
@@ -231,7 +231,7 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 	defer p.mu.Unlock()
 
 	for {
-		if ordinal != epitaphOrdinal {
+		if ordinal != EpitaphOrdinal {
 			// Check if a result for this txid already exists and handle it.
 			if txid == 0 {
 				if len(p.mu.zeroTxidResults) != 0 {
@@ -276,9 +276,9 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 				return err
 			}
 
-			if header.Txid == 0 && header.Ordinal == epitaphOrdinal {
+			if header.Txid == 0 && header.Ordinal == EpitaphOrdinal {
 				// This is an epitaph.
-				var epitaph messageEpitaph
+				var epitaph EpitaphBody
 				// NB: this does not use (*readResult).consume to avoid
 				// releasing the pooled buffers twice.
 				if err := Unmarshal(header.NewCtx(), objBytes, handleInfos, &epitaph); err != nil {
@@ -365,7 +365,7 @@ func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 		if err := p.send(txid, ordinal, req); err != nil {
 			if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrPeerClosed {
 				// There may still be data on the channel (perhaps an epitaph); try to read it.
-				return p.recv(0, epitaphOrdinal, nil)
+				return p.recv(0, EpitaphOrdinal, nil)
 			}
 			return err
 		}

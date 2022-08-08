@@ -238,10 +238,6 @@ func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
 
 //go:noescape
 //go:nosplit
-func Sys_interrupt_bind_vcpu(handle Handle, vcpu Handle, options uint32) Status
-
-//go:noescape
-//go:nosplit
 func Sys_iommu_create(resource Handle, typ uint32, desc unsafe.Pointer, desc_size uint, out *Handle) Status
 
 //go:noescape
@@ -382,6 +378,10 @@ func Sys_pager_query_dirty_ranges(pager Handle, pager_vmo Handle, offset uint64,
 
 //go:noescape
 //go:nosplit
+func Sys_pager_query_vmo_stats(pager Handle, pager_vmo Handle, options uint32, buffer unsafe.Pointer, buffer_size uint) Status
+
+//go:noescape
+//go:nosplit
 func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
 
 //go:noescape
@@ -479,6 +479,18 @@ func Sys_profile_create(root_job Handle, options uint32, profile *int, out *Hand
 //go:noescape
 //go:nosplit
 func Sys_resource_create(parent_rsrc Handle, options uint32, base uint64, size uint, name *uint8, name_size uint, resource_out *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_restricted_enter(options uint32, vector_table_ptr uintptr, context uintptr) Status
+
+//go:noescape
+//go:nosplit
+func Sys_restricted_write_state(buffer unsafe.Pointer, buffer_size uint) Status
+
+//go:noescape
+//go:nosplit
+func Sys_restricted_read_state(buffer unsafe.Pointer, buffer_size uint) Status
 
 //go:noescape
 //go:nosplit
