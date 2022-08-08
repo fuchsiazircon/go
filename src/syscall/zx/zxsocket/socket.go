@@ -56,7 +56,7 @@ func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
 		return nil, err
 	}
 	switch w := info.Which(); w {
-	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoPipe, io.NodeInfoVmofile, io.NodeInfoDevice, io.NodeInfoTty:
+	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoDevice, io.NodeInfoTty:
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
 	case io.NodeInfoSynchronousDatagramSocket:
 		return &DatagramSocket{
