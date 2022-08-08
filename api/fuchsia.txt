@@ -1108,6 +1108,8 @@ pkg syscall/zx/fdio, type FDIO interface, Unlink(string) error
 pkg syscall/zx/fdio, type FDIO interface, Write([]uint8) (int, error)
 pkg syscall/zx/fdio, type FDIO interface, WriteAt([]uint8, int64) (int, error)
 pkg syscall/zx/fdio, type Vtype uint32
+pkg syscall/zx/fidl, const EpitaphOrdinal = 18446744073709551615
+pkg syscall/zx/fidl, const EpitaphOrdinal ideal-int
 pkg syscall/zx/fidl, const ErrBadHandleEncoding = 12
 pkg syscall/zx/fidl, const ErrBadHandleEncoding ErrorCode
 pkg syscall/zx/fidl, const ErrBadInlineIndicatorEncoding = 15
@@ -1209,6 +1211,7 @@ pkg syscall/zx/fidl, method (*ChannelProxy) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (*ChannelProxy) IsValid() bool
 pkg syscall/zx/fidl, method (*ChannelProxy) Recv(uint64, Message) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Send(uint64, Message) error
+pkg syscall/zx/fidl, method (*EpitaphBody) Marshaler() Marshaler
 pkg syscall/zx/fidl, method (*InterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (*MessageHeader) IsSupportedVersion() bool
 pkg syscall/zx/fidl, method (*MessageHeader) Marshaler() Marshaler
@@ -1230,6 +1233,8 @@ pkg syscall/zx/fidl, type DispatchArgs struct, HandleInfos []zx.HandleInfo
 pkg syscall/zx/fidl, type DispatchArgs struct, Ordinal uint64
 pkg syscall/zx/fidl, type Enum interface { IsUnknown }
 pkg syscall/zx/fidl, type Enum interface, IsUnknown() bool
+pkg syscall/zx/fidl, type EpitaphBody struct
+pkg syscall/zx/fidl, type EpitaphBody struct, Error zx.Status
 pkg syscall/zx/fidl, type ErrorCode uint32
 pkg syscall/zx/fidl, type InterfaceRequest struct
 pkg syscall/zx/fidl, type InterfaceRequest struct, embedded zx.Channel
