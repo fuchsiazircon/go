@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d04df8_da83943d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-08T17:15:49Z",
+      "side": 1,
+      "message": "why?\n\ncan we add rationale in the commit message",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "2e39dc9205ce45eb4d3afb52c1b8b949c567a9ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
