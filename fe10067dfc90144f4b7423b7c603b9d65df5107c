@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf571f8e_af0afb06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-08T18:36:56Z",
+      "side": 1,
+      "message": "Need to update a bunch of code. Will send a parent CL.",
+      "revId": "fe10067dfc90144f4b7423b7c603b9d65df5107c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
