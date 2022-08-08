@@ -97,7 +97,7 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 
 	var base *socket.BaseSocketWithCtxInterface
 	if stringsHasPrefix(netName, "udp") {
-		result, err := provider.DatagramSocket(context.Background(), domain, socket.DatagramSocketProtocolUdp)
+		result, err := provider.DatagramSocketDeprecated(context.Background(), domain, socket.DatagramSocketProtocolUdp)
 		if err != nil {
 			return nil, err
 		}

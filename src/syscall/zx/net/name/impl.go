@@ -119,7 +119,14 @@ func (msg *dnsServerWatcherWithCtxWatchServersResponse) Marshaler() _bindings.Ma
 }
 
 type lookupWithCtxLookupIpRequest struct {
-	_        struct{}        `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
+	// The hostname to look up.
+	//
+	// Must be a valid host domain name; i.e. may not be an IP address in
+	// dotted-decimal notation.
+	//
+	// If it is an Internationalized Domain Name, it must be encoded as per
+	// RFC 3490.
 	Hostname string          `fidl_offset_v2:"0" fidl_bounds:"255"`
 	Options  LookupIpOptions `fidl_offset_v2:"16"`
 }
@@ -951,9 +958,6 @@ const (
 type LookupWithCtxInterface _bindings.ChannelProxy
 
 // Lookup a list of IP addresses by hostname.
-//
-// If `hostname` is an Internationalized Domain Name, it must be encoded as
-// per RFC 3490.
 func (p *LookupWithCtxInterface) LookupIp(ctx_ _bindings.Context, hostname string, options LookupIpOptions) (LookupLookupIpResult, error) {
 	req_ := &lookupWithCtxLookupIpRequest{Hostname: hostname, Options: options}
 	resp_ := &lookupWithCtxLookupIpResponse{}
@@ -972,9 +976,6 @@ func (p *LookupWithCtxInterface) LookupHostname(ctx_ _bindings.Context, addr fuc
 // Provides name and address resolution.
 type LookupWithCtx interface {
 	// Lookup a list of IP addresses by hostname.
-	//
-	// If `hostname` is an Internationalized Domain Name, it must be encoded as
-	// per RFC 3490.
 	LookupIp(ctx_ _bindings.Context, hostname string, options LookupIpOptions) (LookupLookupIpResult, error)
 	// Look up a hostname by IP address.
 	LookupHostname(ctx_ _bindings.Context, addr fuchsianet.IpAddress) (LookupLookupHostnameResult, error)

@@ -79,19 +79,6 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeWithCtxInterface) (result FDIO
 		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), zx.Event(zx.HandleInvalid))
 	case io.NodeInfoDirectory:
 		result = NewDirectoryWithCtx((*io.DirectoryWithCtxInterface)(node))
-	case io.NodeInfoPipe:
-		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
-			return nil, err
-		}
-		result = NewPipe(info.Pipe.Socket)
-	case io.NodeInfoVmofile:
-		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
-			return nil, err
-		}
-		result, err = NewVMOFile(info.Vmofile.Vmo, info.Vmofile.Offset, info.Vmofile.Length)
-		if err != nil {
-			return nil, err
-		}
 	default:
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
