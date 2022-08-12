@@ -33,6 +33,24 @@
       "message": "Looks like we have some NPEs. Michael, any ideas?",
       "revId": "8c0bffd5d23912cd070e8e896a84195c3a1e5706",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "798a1c28_557bf1d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2022-08-12T19:16:54Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/fuchsia/buildbucket/cr-buildbucket/8825321050471745841/+/u/failures/multiplied:QEMU-fuchsia-pkg:__fuchsia.com_netstack-bench-gotests_meta_netstack-bench-gotests.cm/attempt_0__fail_/failed:_fuchsia-pkg:__fuchsia.com_netstack-bench-gotests_meta_netstack-bench-gotests.cm/stdout-and-stderr.txt\n\nIt looks like runtime sigprof is panicking. I wonder if there\u0027s some gFromSP that isn\u0027t valid in our port? Is it valid for gp to be nil there? (Haven\u0027t had a chance to look yet)",
+      "parentUuid": "18cc6f60_85c1ba86",
+      "revId": "8c0bffd5d23912cd070e8e896a84195c3a1e5706",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
