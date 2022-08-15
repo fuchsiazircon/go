@@ -16,7 +16,7 @@ TEXT runtime·vdsoCall_zx_bti_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW iommu+0(FP), R0
 	MOVW options+4(FP), R1
@@ -35,7 +35,7 @@ TEXT runtime·vdsoCall_zx_bti_pin(SB),NOSPLIT,$0-60
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -58,7 +58,7 @@ TEXT runtime·vdsoCall_zx_bti_release_quarantine(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_bti_release_quarantine(SB)
@@ -74,7 +74,7 @@ TEXT runtime·vdsoCall_zx_cache_flush(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD addr+0(FP), R0
 	MOVD size+8(FP), R1
@@ -92,7 +92,7 @@ TEXT runtime·vdsoCall_zx_channel_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVD out0+8(FP), R1
@@ -110,7 +110,7 @@ TEXT runtime·vdsoCall_zx_channel_read(SB),NOSPLIT,$0-52
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -133,7 +133,7 @@ TEXT runtime·vdsoCall_zx_channel_read_etc(SB),NOSPLIT,$0-52
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -156,7 +156,7 @@ TEXT runtime·vdsoCall_zx_channel_write(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -177,7 +177,7 @@ TEXT runtime·vdsoCall_zx_channel_write_etc(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -198,7 +198,7 @@ TEXT runtime·vdsoCall_zx_channel_call_noretry(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -219,7 +219,7 @@ TEXT runtime·vdsoCall_zx_channel_call_finish(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD deadline+0(FP), R0
 	MOVD args+8(FP), R1
@@ -238,7 +238,7 @@ TEXT runtime·vdsoCall_zx_channel_call(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -261,7 +261,7 @@ TEXT runtime·vdsoCall_zx_channel_call_etc_noretry(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -282,7 +282,7 @@ TEXT runtime·vdsoCall_zx_channel_call_etc_finish(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD deadline+0(FP), R0
 	MOVD args+8(FP), R1
@@ -301,7 +301,7 @@ TEXT runtime·vdsoCall_zx_channel_call_etc(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -324,7 +324,7 @@ TEXT runtime·vdsoCall_zx_clock_get_monotonic(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_clock_get_monotonic(SB)
 	MOVD R0, ret+0(FP)
@@ -339,7 +339,7 @@ TEXT runtime·vdsoCall_zx_clock_get_monotonic_via_kernel(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_clock_get_monotonic_via_kernel(SB)
 	MOVD R0, ret+0(FP)
@@ -354,7 +354,7 @@ TEXT runtime·vdsoCall_zx_clock_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD options+0(FP), R0
 	MOVD args+8(FP), R1
@@ -372,7 +372,7 @@ TEXT runtime·vdsoCall_zx_clock_read(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD now+8(FP), R1
@@ -389,7 +389,7 @@ TEXT runtime·vdsoCall_zx_clock_get_details(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD options+8(FP), R1
@@ -407,7 +407,7 @@ TEXT runtime·vdsoCall_zx_clock_update(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD options+8(FP), R1
@@ -425,7 +425,7 @@ TEXT runtime·vdsoCall_zx_cprng_draw_once(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
@@ -442,7 +442,7 @@ TEXT runtime·vdsoCall_zx_cprng_draw(SB),NOSPLIT,$0-16
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
@@ -458,7 +458,7 @@ TEXT runtime·vdsoCall_zx_cprng_add_entropy(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
@@ -475,7 +475,7 @@ TEXT runtime·vdsoCall_zx_debug_read(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD buffer+8(FP), R1
@@ -494,7 +494,7 @@ TEXT runtime·vdsoCall_zx_debug_write(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
@@ -511,7 +511,7 @@ TEXT runtime·vdsoCall_zx_debug_send_command(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVD buffer+8(FP), R1
@@ -529,7 +529,7 @@ TEXT runtime·vdsoCall_zx_debuglog_create(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW options+4(FP), R1
@@ -547,7 +547,7 @@ TEXT runtime·vdsoCall_zx_debuglog_write(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -566,7 +566,7 @@ TEXT runtime·vdsoCall_zx_debuglog_read(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -585,7 +585,7 @@ TEXT runtime·vdsoCall_zx_event_create(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVD out+8(FP), R1
@@ -602,7 +602,7 @@ TEXT runtime·vdsoCall_zx_eventpair_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVD out0+8(FP), R1
@@ -620,7 +620,7 @@ TEXT runtime·vdsoCall_zx_exception_get_thread(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD out+8(FP), R1
@@ -637,7 +637,7 @@ TEXT runtime·vdsoCall_zx_exception_get_process(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD out+8(FP), R1
@@ -654,7 +654,7 @@ TEXT runtime·vdsoCall_zx_fifo_create(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD elem_count+0(FP), R0
 	MOVD elem_size+8(FP), R1
@@ -674,7 +674,7 @@ TEXT runtime·vdsoCall_zx_fifo_read(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD elem_size+8(FP), R1
@@ -694,7 +694,7 @@ TEXT runtime·vdsoCall_zx_fifo_write(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD elem_size+8(FP), R1
@@ -714,7 +714,7 @@ TEXT runtime·vdsoCall_zx_framebuffer_get_info(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVD format+8(FP), R1
@@ -734,7 +734,7 @@ TEXT runtime·vdsoCall_zx_framebuffer_set_range(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW vmo+4(FP), R1
@@ -756,7 +756,7 @@ TEXT runtime·vdsoCall_zx_futex_wait(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD value_ptr+0(FP), R0
 	MOVW current_value+8(FP), R1
@@ -775,7 +775,7 @@ TEXT runtime·vdsoCall_zx_futex_wake(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD value_ptr+0(FP), R0
 	MOVW wake_count+8(FP), R1
@@ -792,7 +792,7 @@ TEXT runtime·vdsoCall_zx_futex_requeue(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD value_ptr+0(FP), R0
 	MOVW wake_count+8(FP), R1
@@ -813,7 +813,7 @@ TEXT runtime·vdsoCall_zx_futex_wake_single_owner(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD value_ptr+0(FP), R0
 	BL vdso_zx_futex_wake_single_owner(SB)
@@ -829,7 +829,7 @@ TEXT runtime·vdsoCall_zx_futex_requeue_single_owner(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD value_ptr+0(FP), R0
 	MOVW current_value+8(FP), R1
@@ -849,7 +849,7 @@ TEXT runtime·vdsoCall_zx_futex_get_owner(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD value_ptr+0(FP), R0
 	MOVD koid+8(FP), R1
@@ -866,7 +866,7 @@ TEXT runtime·vdsoCall_zx_guest_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW options+4(FP), R1
@@ -885,7 +885,7 @@ TEXT runtime·vdsoCall_zx_guest_set_trap(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
@@ -906,7 +906,7 @@ TEXT runtime·vdsoCall_zx_handle_close(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_handle_close(SB)
@@ -922,7 +922,7 @@ TEXT runtime·vdsoCall_zx_handle_close_many(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD handles+0(FP), R0
 	MOVD num_handles+8(FP), R1
@@ -939,7 +939,7 @@ TEXT runtime·vdsoCall_zx_handle_duplicate(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW rights+4(FP), R1
@@ -957,7 +957,7 @@ TEXT runtime·vdsoCall_zx_handle_replace(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW rights+4(FP), R1
@@ -975,7 +975,7 @@ TEXT runtime·vdsoCall_zx_interrupt_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW src_obj+0(FP), R0
 	MOVW src_num+4(FP), R1
@@ -994,7 +994,7 @@ TEXT runtime·vdsoCall_zx_interrupt_bind(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW port_handle+4(FP), R1
@@ -1013,7 +1013,7 @@ TEXT runtime·vdsoCall_zx_interrupt_wait(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -1032,7 +1032,7 @@ TEXT runtime·vdsoCall_zx_interrupt_destroy(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_interrupt_destroy(SB)
@@ -1048,7 +1048,7 @@ TEXT runtime·vdsoCall_zx_interrupt_ack(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_interrupt_ack(SB)
@@ -1064,7 +1064,7 @@ TEXT runtime·vdsoCall_zx_interrupt_trigger(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -1082,7 +1082,7 @@ TEXT runtime·vdsoCall_zx_iommu_create(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW typ+4(FP), R1
@@ -1102,7 +1102,7 @@ TEXT runtime·vdsoCall_zx_ioports_request(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVD io_addr+4(FP), R1
@@ -1120,7 +1120,7 @@ TEXT runtime·vdsoCall_zx_ioports_release(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVD io_addr+4(FP), R1
@@ -1138,7 +1138,7 @@ TEXT runtime·vdsoCall_zx_job_create(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW parent_job+0(FP), R0
 	MOVW options+4(FP), R1
@@ -1156,7 +1156,7 @@ TEXT runtime·vdsoCall_zx_job_set_policy(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -1176,7 +1176,7 @@ TEXT runtime·vdsoCall_zx_job_set_critical(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW job+0(FP), R0
 	MOVW options+4(FP), R1
@@ -1194,7 +1194,7 @@ TEXT runtime·vdsoCall_zx_ktrace_read(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD data+8(FP), R1
@@ -1214,7 +1214,7 @@ TEXT runtime·vdsoCall_zx_ktrace_control(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW action+4(FP), R1
@@ -1233,7 +1233,7 @@ TEXT runtime·vdsoCall_zx_ktrace_write(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW id+4(FP), R1
@@ -1252,7 +1252,7 @@ TEXT runtime·vdsoCall_zx_nanosleep(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD deadline+0(FP), R0
 	BL vdso_zx_nanosleep(SB)
@@ -1268,7 +1268,7 @@ TEXT runtime·vdsoCall_zx_ticks_get(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_ticks_get(SB)
 	MOVD R0, ret+0(FP)
@@ -1283,7 +1283,7 @@ TEXT runtime·vdsoCall_zx_ticks_per_second(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_ticks_per_second(SB)
 	MOVD R0, ret+0(FP)
@@ -1298,7 +1298,7 @@ TEXT runtime·vdsoCall_zx_deadline_after(SB),NOSPLIT,$0-16
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD nanoseconds+0(FP), R0
 	BL vdso_zx_deadline_after(SB)
@@ -1314,7 +1314,7 @@ TEXT runtime·vdsoCall_zx_vmar_unmap_handle_close_thread_exit(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW vmar_handle+0(FP), R0
 	MOVD addr+8(FP), R1
@@ -1333,7 +1333,7 @@ TEXT runtime·vdsoCall_zx_futex_wake_handle_close_thread_exit(SB),NOSPLIT,$0-24
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD value_ptr+0(FP), R0
 	MOVW wake_count+8(FP), R1
@@ -1351,7 +1351,7 @@ TEXT runtime·vdsoCall_zx_ticks_get_via_kernel(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_ticks_get_via_kernel(SB)
 	MOVD R0, ret+0(FP)
@@ -1366,7 +1366,7 @@ TEXT runtime·vdsoCall_zx_msi_allocate(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW count+4(FP), R1
@@ -1384,7 +1384,7 @@ TEXT runtime·vdsoCall_zx_msi_create(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -1405,7 +1405,7 @@ TEXT runtime·vdsoCall_zx_mtrace_control(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
@@ -1426,7 +1426,7 @@ TEXT runtime·vdsoCall_zx_object_wait_one(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -1447,7 +1447,7 @@ TEXT runtime·vdsoCall_zx_object_wait_many(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVD items+0(FP), R0
@@ -1467,7 +1467,7 @@ TEXT runtime·vdsoCall_zx_object_wait_async(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW port+4(FP), R1
@@ -1487,7 +1487,7 @@ TEXT runtime·vdsoCall_zx_object_signal(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW clear_mask+4(FP), R1
@@ -1505,7 +1505,7 @@ TEXT runtime·vdsoCall_zx_object_signal_peer(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW clear_mask+4(FP), R1
@@ -1523,7 +1523,7 @@ TEXT runtime·vdsoCall_zx_object_get_property(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW property+4(FP), R1
@@ -1542,7 +1542,7 @@ TEXT runtime·vdsoCall_zx_object_set_property(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW property+4(FP), R1
@@ -1561,7 +1561,7 @@ TEXT runtime·vdsoCall_zx_object_get_info(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW topic+4(FP), R1
@@ -1582,7 +1582,7 @@ TEXT runtime·vdsoCall_zx_object_get_child(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD koid+8(FP), R1
@@ -1601,7 +1601,7 @@ TEXT runtime·vdsoCall_zx_object_set_profile(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW profile+4(FP), R1
@@ -1619,7 +1619,7 @@ TEXT runtime·vdsoCall_zx_pager_create(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVD out+8(FP), R1
@@ -1636,7 +1636,7 @@ TEXT runtime·vdsoCall_zx_pager_create_vmo(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW pager+0(FP), R0
 	MOVW options+4(FP), R1
@@ -1657,7 +1657,7 @@ TEXT runtime·vdsoCall_zx_pager_detach_vmo(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW pager+0(FP), R0
 	MOVW vmo+4(FP), R1
@@ -1674,7 +1674,7 @@ TEXT runtime·vdsoCall_zx_pager_supply_pages(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW pager+0(FP), R0
 	MOVW pager_vmo+4(FP), R1
@@ -1695,7 +1695,7 @@ TEXT runtime·vdsoCall_zx_pager_op_range(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW pager+0(FP), R0
 	MOVW op+4(FP), R1
@@ -1716,7 +1716,7 @@ TEXT runtime·vdsoCall_zx_pager_query_dirty_ranges(SB),NOSPLIT,$0-60
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW pager+0(FP), R0
 	MOVW pager_vmo+4(FP), R1
@@ -1739,7 +1739,7 @@ TEXT runtime·vdsoCall_zx_pager_query_vmo_stats(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW pager+0(FP), R0
 	MOVW pager_vmo+4(FP), R1
@@ -1759,7 +1759,7 @@ TEXT runtime·vdsoCall_zx_pc_firmware_tables(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD acpi_rsdp+8(FP), R1
@@ -1777,7 +1777,7 @@ TEXT runtime·vdsoCall_zx_pci_get_nth_device(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW index+4(FP), R1
@@ -1796,7 +1796,7 @@ TEXT runtime·vdsoCall_zx_pci_enable_bus_master(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW enable+4(FP), R1
@@ -1813,7 +1813,7 @@ TEXT runtime·vdsoCall_zx_pci_reset_device(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_pci_reset_device(SB)
@@ -1829,7 +1829,7 @@ TEXT runtime·vdsoCall_zx_pci_config_read(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD offset+4(FP), R1
@@ -1848,7 +1848,7 @@ TEXT runtime·vdsoCall_zx_pci_config_write(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD offset+4(FP), R1
@@ -1867,7 +1867,7 @@ TEXT runtime·vdsoCall_zx_pci_cfg_pio_rw(SB),NOSPLIT,$0-68
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD bus+8(FP), R1
@@ -1890,7 +1890,7 @@ TEXT runtime·vdsoCall_zx_pci_get_bar(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW bar_num+4(FP), R1
@@ -1909,7 +1909,7 @@ TEXT runtime·vdsoCall_zx_pci_map_interrupt(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW which_irq+4(FP), R1
@@ -1927,7 +1927,7 @@ TEXT runtime·vdsoCall_zx_pci_query_irq_mode(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW mode+4(FP), R1
@@ -1945,7 +1945,7 @@ TEXT runtime·vdsoCall_zx_pci_set_irq_mode(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW mode+4(FP), R1
@@ -1963,7 +1963,7 @@ TEXT runtime·vdsoCall_zx_pci_init(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD init_buf+8(FP), R1
@@ -1981,7 +1981,7 @@ TEXT runtime·vdsoCall_zx_pci_add_subtract_io_range(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW mmio+4(FP), R1
@@ -2001,7 +2001,7 @@ TEXT runtime·vdsoCall_zx_pmt_unpin(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_pmt_unpin(SB)
@@ -2017,7 +2017,7 @@ TEXT runtime·vdsoCall_zx_port_create(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVD out+8(FP), R1
@@ -2034,7 +2034,7 @@ TEXT runtime·vdsoCall_zx_port_queue(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD packet+8(FP), R1
@@ -2051,7 +2051,7 @@ TEXT runtime·vdsoCall_zx_port_wait(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -2071,7 +2071,7 @@ TEXT runtime·vdsoCall_zx_port_cancel(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW source+4(FP), R1
@@ -2089,7 +2089,7 @@ TEXT runtime·vdsoCall_zx_process_exit(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD retcode+0(FP), R0
 	BL vdso_zx_process_exit(SB)
@@ -2104,7 +2104,7 @@ TEXT runtime·vdsoCall_zx_process_create(SB),NOSPLIT,$0-52
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW job+0(FP), R0
 	MOVD name+8(FP), R1
@@ -2125,7 +2125,7 @@ TEXT runtime·vdsoCall_zx_process_start(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW thread+4(FP), R1
@@ -2146,7 +2146,7 @@ TEXT runtime·vdsoCall_zx_process_read_memory(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD vaddr+8(FP), R1
@@ -2166,7 +2166,7 @@ TEXT runtime·vdsoCall_zx_process_write_memory(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD vaddr+8(FP), R1
@@ -2186,7 +2186,7 @@ TEXT runtime·vdsoCall_zx_profile_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW root_job+0(FP), R0
 	MOVW options+4(FP), R1
@@ -2205,7 +2205,7 @@ TEXT runtime·vdsoCall_zx_resource_create(SB),NOSPLIT,$0-52
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW parent_rsrc+0(FP), R0
 	MOVW options+4(FP), R1
@@ -2227,7 +2227,7 @@ TEXT runtime·vdsoCall_zx_restricted_enter(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVD vector_table_ptr+8(FP), R1
@@ -2245,7 +2245,7 @@ TEXT runtime·vdsoCall_zx_restricted_write_state(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
@@ -2262,7 +2262,7 @@ TEXT runtime·vdsoCall_zx_restricted_read_state(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD buffer+0(FP), R0
 	MOVD buffer_size+8(FP), R1
@@ -2279,7 +2279,7 @@ TEXT runtime·vdsoCall_zx_smc_call(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD parameters+8(FP), R1
@@ -2297,7 +2297,7 @@ TEXT runtime·vdsoCall_zx_socket_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVD out0+8(FP), R1
@@ -2315,7 +2315,7 @@ TEXT runtime·vdsoCall_zx_socket_write(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -2335,7 +2335,7 @@ TEXT runtime·vdsoCall_zx_socket_read(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -2355,7 +2355,7 @@ TEXT runtime·vdsoCall_zx_socket_set_disposition(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW disposition+4(FP), R1
@@ -2373,7 +2373,7 @@ TEXT runtime·vdsoCall_zx_stream_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVW vmo+4(FP), R1
@@ -2392,7 +2392,7 @@ TEXT runtime·vdsoCall_zx_stream_writev(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -2414,7 +2414,7 @@ TEXT runtime·vdsoCall_zx_stream_writev_at(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -2437,7 +2437,7 @@ TEXT runtime·vdsoCall_zx_stream_readv(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -2459,7 +2459,7 @@ TEXT runtime·vdsoCall_zx_stream_readv_at(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -2482,7 +2482,7 @@ TEXT runtime·vdsoCall_zx_stream_seek(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW whence+4(FP), R1
@@ -2501,7 +2501,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_0(SB),NOSPLIT,$0-4
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_syscall_test_0(SB)
 	MOVW R0, ret+0(FP)
@@ -2516,7 +2516,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_1(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	BL vdso_zx_syscall_test_1(SB)
@@ -2532,7 +2532,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_2(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2549,7 +2549,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_3(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2567,7 +2567,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_4(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2586,7 +2586,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_5(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2606,7 +2606,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_6(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2627,7 +2627,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_7(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2649,7 +2649,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_8(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2672,7 +2672,7 @@ TEXT runtime·vdsoCall_zx_syscall_next_1(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW arg+0(FP), R0
 	BL vdso_zx_syscall_next_1(SB)
@@ -2688,7 +2688,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_wrapper(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW a+0(FP), R0
 	MOVW b+4(FP), R1
@@ -2706,7 +2706,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_handle_create(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW return_value+0(FP), R0
 	MOVD out+8(FP), R1
@@ -2723,7 +2723,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_widening_unsigned_narrow(SB),NOSPLIT,$0-3
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD a+0(FP), R0
 	MOVW b+8(FP), R1
@@ -2742,7 +2742,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_widening_signed_narrow(SB),NOSPLIT,$0-32
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD a+0(FP), R0
 	MOVW b+8(FP), R1
@@ -2761,7 +2761,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_widening_unsigned_wide(SB),NOSPLIT,$0-32
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD a+0(FP), R0
 	MOVW b+8(FP), R1
@@ -2780,7 +2780,7 @@ TEXT runtime·vdsoCall_zx_syscall_test_widening_signed_wide(SB),NOSPLIT,$0-32
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD a+0(FP), R0
 	MOVW b+8(FP), R1
@@ -2799,7 +2799,7 @@ TEXT runtime·vdsoCall_zx_system_get_dcache_line_size(SB),NOSPLIT,$0-4
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_system_get_dcache_line_size(SB)
 	MOVW R0, ret+0(FP)
@@ -2814,7 +2814,7 @@ TEXT runtime·vdsoCall_zx_system_get_num_cpus(SB),NOSPLIT,$0-4
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_system_get_num_cpus(SB)
 	MOVW R0, ret+0(FP)
@@ -2829,7 +2829,7 @@ TEXT runtime·vdsoCall_zx_system_get_version_string(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_system_get_version_string(SB)
 	MOVD R0, ret+0(FP)
@@ -2844,7 +2844,7 @@ TEXT runtime·vdsoCall_zx_system_get_page_size(SB),NOSPLIT,$0-4
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_system_get_page_size(SB)
 	MOVW R0, ret+0(FP)
@@ -2859,7 +2859,7 @@ TEXT runtime·vdsoCall_zx_system_get_physmem(SB),NOSPLIT,$0-8
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_system_get_physmem(SB)
 	MOVD R0, ret+0(FP)
@@ -2874,7 +2874,7 @@ TEXT runtime·vdsoCall_zx_system_get_features(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW kind+0(FP), R0
 	MOVD features+8(FP), R1
@@ -2891,7 +2891,7 @@ TEXT runtime·vdsoCall_zx_system_get_event(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW root_job+0(FP), R0
 	MOVW kind+4(FP), R1
@@ -2909,7 +2909,7 @@ TEXT runtime·vdsoCall_zx_system_set_performance_info(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW topic+4(FP), R1
@@ -2928,7 +2928,7 @@ TEXT runtime·vdsoCall_zx_system_get_performance_info(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW topic+4(FP), R1
@@ -2948,7 +2948,7 @@ TEXT runtime·vdsoCall_zx_system_mexec(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW kernel_vmo+4(FP), R1
@@ -2966,7 +2966,7 @@ TEXT runtime·vdsoCall_zx_system_mexec_payload_get(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVD buffer+8(FP), R1
@@ -2984,7 +2984,7 @@ TEXT runtime·vdsoCall_zx_system_powerctl(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVW cmd+4(FP), R1
@@ -3002,7 +3002,7 @@ TEXT runtime·vdsoCall_zx_task_suspend(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD token+8(FP), R1
@@ -3019,7 +3019,7 @@ TEXT runtime·vdsoCall_zx_task_suspend_token(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD token+8(FP), R1
@@ -3036,7 +3036,7 @@ TEXT runtime·vdsoCall_zx_task_create_exception_channel(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -3054,7 +3054,7 @@ TEXT runtime·vdsoCall_zx_task_kill(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_task_kill(SB)
@@ -3070,7 +3070,7 @@ TEXT runtime·vdsoCall_zx_thread_exit(SB),NOSPLIT,$0-0
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	BL vdso_zx_thread_exit(SB)
 	MOVD g_m(g), R21
@@ -3084,7 +3084,7 @@ TEXT runtime·vdsoCall_zx_thread_create(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW process+0(FP), R0
 	MOVD name+8(FP), R1
@@ -3104,7 +3104,7 @@ TEXT runtime·vdsoCall_zx_thread_start(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD thread_entry+8(FP), R1
@@ -3124,7 +3124,7 @@ TEXT runtime·vdsoCall_zx_thread_read_state(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
@@ -3143,7 +3143,7 @@ TEXT runtime·vdsoCall_zx_thread_write_state(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
@@ -3162,7 +3162,7 @@ TEXT runtime·vdsoCall_zx_thread_legacy_yield(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	BL vdso_zx_thread_legacy_yield(SB)
@@ -3178,7 +3178,7 @@ TEXT runtime·vdsoCall_zx_timer_create(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW options+0(FP), R0
 	MOVW clock_id+4(FP), R1
@@ -3196,7 +3196,7 @@ TEXT runtime·vdsoCall_zx_timer_set(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD deadline+8(FP), R1
@@ -3214,7 +3214,7 @@ TEXT runtime·vdsoCall_zx_timer_cancel(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_timer_cancel(SB)
@@ -3230,7 +3230,7 @@ TEXT runtime·vdsoCall_zx_vcpu_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW guest+0(FP), R0
 	MOVW options+4(FP), R1
@@ -3249,7 +3249,7 @@ TEXT runtime·vdsoCall_zx_vcpu_enter(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -3268,7 +3268,7 @@ TEXT runtime·vdsoCall_zx_vcpu_kick(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_vcpu_kick(SB)
@@ -3284,7 +3284,7 @@ TEXT runtime·vdsoCall_zx_vcpu_interrupt(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW vector+4(FP), R1
@@ -3301,7 +3301,7 @@ TEXT runtime·vdsoCall_zx_vcpu_read_state(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
@@ -3320,7 +3320,7 @@ TEXT runtime·vdsoCall_zx_vcpu_write_state(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW kind+4(FP), R1
@@ -3339,7 +3339,7 @@ TEXT runtime·vdsoCall_zx_vmar_allocate(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW parent_vmar+0(FP), R0
 	MOVW options+4(FP), R1
@@ -3360,7 +3360,7 @@ TEXT runtime·vdsoCall_zx_vmar_destroy(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	BL vdso_zx_vmar_destroy(SB)
@@ -3376,7 +3376,7 @@ TEXT runtime·vdsoCall_zx_vmar_map(SB),NOSPLIT,$0-52
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -3398,7 +3398,7 @@ TEXT runtime·vdsoCall_zx_vmar_unmap(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD addr+8(FP), R1
@@ -3416,7 +3416,7 @@ TEXT runtime·vdsoCall_zx_vmar_protect(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -3435,7 +3435,7 @@ TEXT runtime·vdsoCall_zx_vmar_op_range(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW op+4(FP), R1
@@ -3456,7 +3456,7 @@ TEXT runtime·vdsoCall_zx_vmo_create(SB),NOSPLIT,$0-28
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVD size+0(FP), R0
 	MOVW options+8(FP), R1
@@ -3474,7 +3474,7 @@ TEXT runtime·vdsoCall_zx_vmo_read(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -3495,7 +3495,7 @@ TEXT runtime·vdsoCall_zx_vmo_write(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -3516,7 +3516,7 @@ TEXT runtime·vdsoCall_zx_vmo_get_size(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD size+8(FP), R1
@@ -3533,7 +3533,7 @@ TEXT runtime·vdsoCall_zx_vmo_set_size(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVD size+8(FP), R1
@@ -3550,7 +3550,7 @@ TEXT runtime·vdsoCall_zx_vmo_op_range(SB),NOSPLIT,$0-44
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	CALL runtime·entersyscall(SB)
 	MOVW handle+0(FP), R0
@@ -3573,7 +3573,7 @@ TEXT runtime·vdsoCall_zx_vmo_create_child(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW options+4(FP), R1
@@ -3593,7 +3593,7 @@ TEXT runtime·vdsoCall_zx_vmo_set_cache_policy(SB),NOSPLIT,$0-12
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW cache_policy+4(FP), R1
@@ -3610,7 +3610,7 @@ TEXT runtime·vdsoCall_zx_vmo_replace_as_executable(SB),NOSPLIT,$0-20
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW handle+0(FP), R0
 	MOVW vmex+4(FP), R1
@@ -3628,7 +3628,7 @@ TEXT runtime·vdsoCall_zx_vmo_create_contiguous(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW bti+0(FP), R0
 	MOVD size+8(FP), R1
@@ -3647,7 +3647,7 @@ TEXT runtime·vdsoCall_zx_vmo_create_physical(SB),NOSPLIT,$0-36
 	MOVD g_m(g), R21
 	MOVD LR, m_vdsoPC(R21)
 	DMB $0xe
-	MOVD RSP, R20
+	MOVD $ret-8(FP), R20 // caller's SP
 	MOVD R20, m_vdsoSP(R21)
 	MOVW resource+0(FP), R0
 	MOVD paddr+8(FP), R1
