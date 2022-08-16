@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build fuchsia || plan9
-// +build fuchsia plan9
 
 package runtime
 
