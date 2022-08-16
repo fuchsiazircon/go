@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12eff36_72a3af59",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 17806
+      },
+      "writtenOn": "2022-08-16T19:16:37Z",
+      "side": 1,
+      "message": "How important is correctness here?\n\nThe thread name I assume is just to aid debugging. What is the purpose of zx_notify_new_thread?\n\n(I\u0027m gauging how hard I need to think about whether this is missing edge cases)\n\nEdit: Ah, I thought this was new code in this CL, but it was just between patch sets.",
+      "range": {
+        "startLine": 293,
+        "startChar": 1,
+        "endLine": 293,
+        "endChar": 9
+      },
+      "revId": "e9171c551f0c8f832b81d2fef86b5903a02d7872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08be1c3_10afc53c",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 17806
+      },
+      "writtenOn": "2022-08-16T19:16:37Z",
+      "side": 1,
+      "message": "nit: mp\n\nAll uses of `_g_.m` in this function can be `mp`.",
+      "range": {
+        "startLine": 293,
+        "startChar": 13,
+        "endLine": 293,
+        "endChar": 18
+      },
+      "revId": "e9171c551f0c8f832b81d2fef86b5903a02d7872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
