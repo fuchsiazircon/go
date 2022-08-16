@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build aix || dragonfly || freebsd || fuchsia || (js && wasm) || linux || netbsd || openbsd || solaris
-// +build aix dragonfly freebsd fuchsia js,wasm linux netbsd openbsd solaris
 
 package poll
 
