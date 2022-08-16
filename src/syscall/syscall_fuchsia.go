@@ -5,7 +5,6 @@
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and fdio doesn't build on not-Fuchsia.
 //go:build fuchsia
-// +build fuchsia
 
 package syscall
 
@@ -461,14 +460,20 @@ func Close(fd int) (err error) {
 	if fd < fdsOff {
 		return EINVAL
 	}
-	fdsMu.Lock()
-	if fd-fdsOff > len(fds) {
-		fdsMu.Unlock()
-		return EINVAL
+	f, err := func() (fdio.FDIO, error) {
+		i := fd - fdsOff
+		fdsMu.Lock()
+		defer fdsMu.Unlock()
+		if i >= len(fds) {
+			return nil, EINVAL
+		}
+		f := fds[i]
+		fds[i] = nil
+		return f, nil
+	}()
+	if err != nil {
+		return err
 	}
-	f := fds[fd-fdsOff]
-	fds[fd-fdsOff] = nil
-	fdsMu.Unlock()
 	return f.Close()
 }
 
@@ -580,10 +585,22 @@ func OpenFDIO(f fdio.FDIO) (fd int) {
 	return i + fdsOff
 }
 
-func Fstat(fd int, stat *Stat_t) (err error) {
-	fdsMu.Lock()
-	f := fds[fd-fdsOff]
-	fdsMu.Unlock()
+func Fstat(fd int, stat *Stat_t) error {
+	if fd < fdsOff {
+		return EINVAL
+	}
+	f, err := func() (fdio.FDIO, error) {
+		i := fd - fdsOff
+		fdsMu.Lock()
+		defer fdsMu.Unlock()
+		if i >= len(fds) {
+			return nil, EINVAL
+		}
+		return fds[i], nil
+	}()
+	if err != nil {
+		return err
+	}
 
 	attr, err := f.GetAttr()
 	if err != nil {

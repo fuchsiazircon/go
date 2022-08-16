@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build !cgo || netgo || fuchsia
-// +build !cgo netgo fuchsia
 
 package net
 

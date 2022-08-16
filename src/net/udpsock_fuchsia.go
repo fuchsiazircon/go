@@ -2,12 +2,13 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//+build fuchsia
+//go:build fuchsia
 
 package net
 
 import (
 	"context"
+	"net/netip"
 	"syscall"
 	"syscall/zx/net"
 	"syscall/zx/posix/socket"
@@ -35,30 +36,41 @@ func (a *UDPAddr) sockaddr(domain socket.Domain) (addr net.SocketAddress, err er
 }
 
 func (c *UDPConn) readFrom(b []byte, addr *UDPAddr) (int, *UDPAddr, error) {
-	n, _, _, addr, err := c.readMsgInner(b, addr, nil)
-	return n, addr, err
-}
-
-func (c *UDPConn) readMsg(b, oob []byte) (n, oobn, flags int, addr *UDPAddr, err error) {
-	return c.readMsgInner(b, &UDPAddr{}, oob)
-}
-
-func (c *UDPConn) readMsgInner(b []byte, addr *UDPAddr, oob []byte) (n, oobn, flags int, _ *UDPAddr, err error) {
-	n, flags, address, err := c.fd.readMsg(b)
+	n, _, address, err := c.fd.readMsg(b)
 	if err != nil {
-		return 0, 0, 0, nil, err
+		return 0, nil, err
 	}
 	ip, port := socketAddrToIpPort(address)
 	*addr = UDPAddr{
 		IP:   ip,
 		Port: port,
 	}
-	return n, 0, flags, addr, nil
+	return n, addr, nil
+}
+
+func (c *UDPConn) readFromAddrPort(b []byte) (int, netip.AddrPort, error) {
+	n, _, address, err := c.fd.readMsg(b)
+	if err != nil {
+		return 0, netip.AddrPort{}, err
+	}
+	return n, socketAddrToAddrPort(address), nil
+}
+
+func (c *UDPConn) readMsg(b, oob []byte) (n, oobn, flags int, _ netip.AddrPort, err error) {
+	n, flags, address, err := c.fd.readMsg(b)
+	if err != nil {
+		return 0, 0, 0, netip.AddrPort{}, err
+	}
+	return n, 0, flags, socketAddrToAddrPort(address), nil
 }
 
 func (c *UDPConn) writeTo(b []byte, addr *UDPAddr) (int, error) {
 	n, _, err := c.writeMsg(b, nil, addr)
 	return n, err
+}
+
+func (c *UDPConn) writeToAddrPort(b []byte, addr netip.AddrPort) (int, error) {
+	return c.writeTo(b, UDPAddrFromAddrPort(addr)) // TODO: optimize instead of allocating
 }
 
 func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error) {
@@ -83,6 +95,10 @@ func (c *UDPConn) writeMsg(b, oob []byte, addr *UDPAddr) (n, oobn int, err error
 		n, err = c.fd.sendMsg(b, addr)
 		return n, 0, err
 	}
+}
+
+func (c *UDPConn) writeMsgAddrPort(b, oob []byte, addr netip.AddrPort) (n, oobn int, err error) {
+	return c.writeMsg(b, oob, UDPAddrFromAddrPort(addr)) // TODO: optimize instead of allocating
 }
 
 func (sd *sysDialer) dialUDP(ctx context.Context, laddr, raddr *UDPAddr) (*UDPConn, error) {

@@ -10,6 +10,7 @@ var threadQueue struct {
 
 // init_threads_channel initializes a channel that is used as buffer for created
 // threads. It must be called from os_init.
+//
 //go:nosplit
 func init_threads_channel() {
 	if status := Sys_channel_create(0, threadQueue.writer.Handle(), threadQueue.reader.Handle()); status != ErrOk {
@@ -23,6 +24,7 @@ func init_threads_channel() {
 // for later retrieval by applications. We can't do anything a lot fancier than
 // this because minit is a very restricted environment where we can't allocate
 // or do much else.
+//
 //go:nosplit
 func notify_new_thread(h int32) {
 	var dup Handle
