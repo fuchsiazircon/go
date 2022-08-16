@@ -69,6 +69,30 @@
       },
       "revId": "e9171c551f0c8f832b81d2fef86b5903a02d7872",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261695e5_46a7c0b8",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-16T19:34:21Z",
+      "side": 1,
+      "message": "Answering your question about `zx_notify_new_thread`. We expose the threads the runtime creates so we can hand them over to this centralized thread policy scheduling service in Fuchsia which can set thread profiles/priorities.",
+      "parentUuid": "a12eff36_72a3af59",
+      "range": {
+        "startLine": 293,
+        "startChar": 1,
+        "endLine": 293,
+        "endChar": 9
+      },
+      "revId": "e9171c551f0c8f832b81d2fef86b5903a02d7872",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
