@@ -14,8 +14,13 @@ if (is_host && current_toolchain == toolchain_variant.base) {
   compiled_action("makeroot") {
     visibility = [ ":makefuchsia" ]
 
-    depfile = "$target_gen_dir/$target_name.d"
-    outputs = [ "$target_gen_dir/$target_name.stamp" ]
+    _depfile = "$target_gen_dir/$target_name.d"
+    inputs = [
+      ".git/index",
+      ".gitignore",
+    ]
+    _output = "$target_gen_dir/$target_name.stamp"
+    outputs = [ _output ]
 
     tool = "makeroot"
     args = [
@@ -25,9 +30,9 @@ if (is_host && current_toolchain == toolchain_variant.base) {
       rebase_path(_go_root, root_build_dir),
 
       "--depfile",
-      rebase_path(depfile, root_build_dir),
+      rebase_path(_depfile, root_build_dir),
       "--stamp-file",
-      rebase_path(outputs[0], root_build_dir),
+      rebase_path(_output, root_build_dir),
     ]
   }
 
@@ -35,8 +40,9 @@ if (is_host && current_toolchain == toolchain_variant.base) {
     visibility = [ ":go_runtime" ]
     deps = [ ":makeroot" ]
 
-    depfile = "$target_gen_dir/$target_name.d"
-    outputs = [ "$target_gen_dir/$target_name.stamp" ]
+    _depfile = "$target_gen_dir/$target_name.d"
+    _output = "$target_gen_dir/$target_name.stamp"
+    outputs = [ _output ]
 
     tool = "makefuchsia"
     args = [
@@ -54,9 +60,9 @@ if (is_host && current_toolchain == toolchain_variant.base) {
       rebase_path(sysroot, root_build_dir),
 
       "--depfile",
-      rebase_path(depfile, root_build_dir),
+      rebase_path(_depfile, root_build_dir),
       "--stamp-file",
-      rebase_path(outputs[0], root_build_dir),
+      rebase_path(_output, root_build_dir),
     ]
   }
 }
