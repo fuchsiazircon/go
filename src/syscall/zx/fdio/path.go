@@ -13,10 +13,10 @@ import "internal/bytealg"
 // It differs from path.Split primarily in that it begins searching for path
 // separators from the front of the path, as opposed to from the back. The
 // semantics for various other path types also differ:
-//  * Rooted paths, or paths not containing a file name (i.e. slash is the last
-//    character in the path) results in empty strings returned for directory and
-//    file.
-//  * Paths containing no slash return the whole path as the directory.
+//   - Rooted paths, or paths not containing a file name (i.e. slash is the last
+//     character in the path) results in empty strings returned for directory and
+//     file.
+//   - Paths containing no slash return the whole path as the directory.
 func pathSplitForward(path string) (dir, file string) {
 	slash := bytealg.IndexByte([]byte(path), '/')
 	if slash == 0 || slash == len(path)-1 {
