@@ -7,6 +7,8 @@ package runtime
 // Needed for go:linkname.
 import _ "unsafe"
 
+import "internal/abi"
+
 type sigctxt struct {
 	regs generalRegs
 }
@@ -68,7 +70,7 @@ func (c *sigctxt) prepareExceptionPanic() {
 	//	R2 - PC at moment of fault
 	c.regs.r[1] = c.lr()
 	c.regs.r[2] = c.pc()
-	c.pushCall(funcPC(xx_panicmem), uintptr(c.pc()))
+	c.pushCall(abi.FuncPCABI0(xx_panicmem), uintptr(c.pc()))
 }
 
 //go:nosplit
