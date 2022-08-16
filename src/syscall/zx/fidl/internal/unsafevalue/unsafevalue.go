@@ -191,9 +191,11 @@ func runtimeTypeFromReflectType(rt reflect.Type) runtimeType {
 }
 
 // unsafeNew is equivalent to reflect.New(rt).Elem().UnsafeAddr().
+//
 //go:linkname unsafeNew reflect.unsafe_New
 func unsafeNew(rtype runtimeType) unsafe.Pointer
 
 // unsafe_NewArray allocates a new array of the specified type.
+//
 //go:linkname unsafe_NewArray reflect.unsafe_NewArray
 func unsafe_NewArray(rtype runtimeType, length int) unsafe.Pointer
