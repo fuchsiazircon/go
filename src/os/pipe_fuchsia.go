@@ -4,7 +4,7 @@
 
 // `go mod` ignores file names for the purpose of resolving
 // dependencies, and fdio doesn't build on not-Fuchsia.
-// +build fuchsia
+//go:build fuchsia
 
 package os
 

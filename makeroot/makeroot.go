@@ -14,7 +14,6 @@ import (
 	"bytes"
 	"flag"
 	"io"
-	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
@@ -41,11 +40,11 @@ func main() {
 	buf.WriteString(*stampPath)
 	buf.WriteByte(':')
 
-	cmd := exec.Command("git", "ls-files", "--cached", "--others", "--exclude-standard", "-z")
-	cmd.Dir = *sourceGoroot
-	cmd.Env = []string{
-		"PATH=" + os.Getenv("PATH"),
+	git, err := exec.LookPath("git")
+	if err != nil {
+		log.Fatal(err)
 	}
+	cmd := exec.Command(git, "-C", *sourceGoroot, "ls-files", "--cached", "--others", "--exclude-standard", "-z")
 	out, err := cmd.Output()
 	if err != nil {
 		log.Fatal(err)
@@ -73,7 +72,7 @@ func main() {
 			if err != nil {
 				log.Fatal(err)
 			}
-			if err := os.MkdirAll(dstDir, info.Mode()); err != nil {
+			if err := os.MkdirAll(dstDir, info.Mode()|os.ModePerm); err != nil {
 				log.Fatal(err)
 			}
 		} else if err != nil {
@@ -101,7 +100,7 @@ func main() {
 	}
 	buf.WriteByte('\n')
 
-	if err := ioutil.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
+	if err := os.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
 		log.Fatal(err)
 	}
 
