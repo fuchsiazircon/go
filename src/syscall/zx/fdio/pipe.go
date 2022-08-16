@@ -5,7 +5,6 @@
 // Go's distribution tools attempt to compile everything; this file
 // depends on zxwait, which doesn't compile in not-Fuchsia.
 //go:build fuchsia
-// +build fuchsia
 
 package fdio
 

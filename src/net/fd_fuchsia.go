@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//+build fuchsia
+//go:build fuchsia
 
 // TODO: move to using fd_unix for fuchsia?
 
@@ -12,6 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"internal/poll"
+	"net/netip"
 	"os"
 	"runtime"
 	"syscall"
@@ -145,6 +146,19 @@ func socketAddrToIpPort(addr net.SocketAddress) (IP, int) {
 		return addr.Ipv4.Address.Addr[:], int(addr.Ipv4.Port)
 	case net.SocketAddressIpv6:
 		return addr.Ipv6.Address.Addr[:], int(addr.Ipv6.Port)
+	default:
+		panic(fmt.Sprintf("unrecognized SocketAddress variant %d", addr.Which()))
+	}
+}
+
+func socketAddrToAddrPort(addr net.SocketAddress) netip.AddrPort {
+	switch addr.Which() {
+	case net.SocketAddressIpv4:
+		ipaddr := netip.AddrFrom4(addr.Ipv4.Address.Addr)
+		return netip.AddrPortFrom(ipaddr, addr.Ipv4.Port)
+	case net.SocketAddressIpv6:
+		ipaddr := netip.AddrFrom16(addr.Ipv6.Address.Addr)
+		return netip.AddrPortFrom(ipaddr, addr.Ipv6.Port)
 	default:
 		panic(fmt.Sprintf("unrecognized SocketAddress variant %d", addr.Which()))
 	}
