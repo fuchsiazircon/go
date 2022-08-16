@@ -10,7 +10,6 @@ import (
 	"bytes"
 	"flag"
 	"fmt"
-	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
@@ -107,8 +106,8 @@ func main() {
 
 	buf.WriteByte('\n')
 
-	if err := ioutil.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
-		log.Fatalf("ioutil.WriteFile(%s, _, os.ModePerm): %s", *depfilePath, err)
+	if err := os.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
+		log.Fatalf("os.WriteFile(%s, _, os.ModePerm): %s", *depfilePath, err)
 	}
 
 	f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)

@@ -97,4 +97,7 @@ type signal string
 func (s signal) String() string { return string(s) }
 func (s signal) Signal()        {}
 
-var Interrupt = signal("signal_interrupt")
+var (
+	Interrupt Signal = signal("signal_interrupt")
+	Kill      Signal = signal("signal_kill")
+)

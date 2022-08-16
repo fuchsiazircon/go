@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build !js
-// +build !js
 
 package net
 
@@ -31,10 +30,7 @@ func TestSendfile(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("hangs on fuchsia")
 	}
-	ln, err := newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln := newLocalListener(t, "tcp")
 	defer ln.Close()
 
 	errc := make(chan error, 1)
@@ -104,10 +100,7 @@ func TestSendfileParts(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("hangs on fuchsia")
 	}
-	ln, err := newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln := newLocalListener(t, "tcp")
 	defer ln.Close()
 
 	errc := make(chan error, 1)
@@ -165,10 +158,7 @@ func TestSendfileSeeked(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("hangs on fuchsia")
 	}
-	ln, err := newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln := newLocalListener(t, "tcp")
 	defer ln.Close()
 
 	const seekTo = 65 << 10
@@ -237,10 +227,7 @@ func TestSendfilePipe(t *testing.T) {
 
 	t.Parallel()
 
-	ln, err := newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln := newLocalListener(t, "tcp")
 	defer ln.Close()
 
 	r, w, err := os.Pipe()
@@ -332,10 +319,7 @@ func TestSendfileOnWriteTimeoutExceeded(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("zxsocket does not implement deadlines")
 	}
-	ln, err := newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln := newLocalListener(t, "tcp")
 	defer ln.Close()
 
 	errc := make(chan error, 1)

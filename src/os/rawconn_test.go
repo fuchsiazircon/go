@@ -4,7 +4,6 @@
 
 // Test use of raw connections.
 //go:build !fuchsia && !plan9 && !js
-// +build !fuchsia,!plan9,!js
 
 package os_test
 

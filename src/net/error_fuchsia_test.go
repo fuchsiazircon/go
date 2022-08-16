@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build fuchsia !plan9,!windows,!unix
+//go:build fuchsia || (!plan9 && !windows && !unix)
 
 package net
 
@@ -32,4 +32,8 @@ func samePlatformError(err, want error) bool {
 		err = sys.Err
 	}
 	return err == want
+}
+
+func isENOBUFS(err error) bool {
+	return false
 }
