@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build fuchsia || linux || netbsd || (js && wasm)
-// +build fuchsia linux netbsd js,wasm
 
 package os
 
