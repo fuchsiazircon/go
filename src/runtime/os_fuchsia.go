@@ -5,6 +5,7 @@
 package runtime
 
 import (
+	"internal/abi"
 	"runtime/internal/atomic"
 	"unsafe"
 )
@@ -296,14 +297,14 @@ func minit() {
 		// There are some known functions that we can compare against,
 		// unfortunately we can't use FuncForPC here because of the write
 		// barriers imposed by the callers.
-		switch funcPC(mp.mstartfn) {
-		case funcPC(sysmon):
+		switch abi.FuncPCABIInternal(mp.mstartfn) {
+		case abi.FuncPCABIInternal(sysmon):
 			threadName = "sysmon"
-		case funcPC(watchexceptions):
+		case abi.FuncPCABIInternal(watchexceptions):
 			threadName = "watchexceptions"
-		case funcPC(profileLoop):
+		case abi.FuncPCABIInternal(profileLoop):
 			threadName = "profileLoop"
-		case funcPC(templateThread):
+		case abi.FuncPCABIInternal(templateThread):
 			threadName = "templateThread"
 		default:
 			threadName = "unknown-runtime-thread"
@@ -426,7 +427,7 @@ func newosproc(mp *m) {
 		exit(2)
 	}
 
-	status = sys_thread_start(h, unsafe.Pointer(funcPC(threadinit)), stk, uintptr(unsafe.Pointer(mp)), 0)
+	status = sys_thread_start(h, unsafe.Pointer(abi.FuncPCABI0(threadinit)), stk, uintptr(unsafe.Pointer(mp)), 0)
 	if status < 0 {
 		println("runtime: newosproc sys_thread_start failed:", h)
 		exit(2)

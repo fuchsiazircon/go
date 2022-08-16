@@ -5,7 +5,6 @@
 // Go's distribution tools attempt to compile everything; this file
 // depends on types that don't compile in not-Fuchsia.
 //go:build fuchsia
-// +build fuchsia
 
 // Package zxwait implements a Zircon port waiter compatible with goroutines.
 //

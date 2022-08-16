@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build linux || freebsd || dragonfly || solaris
-// +build linux freebsd dragonfly solaris
 
 package rand
 
@@ -34,7 +33,7 @@ func TestBatched(t *testing.T) {
 func TestBatchedError(t *testing.T) {
 	b := batched(func(p []byte) error { return errors.New("") }, 5)
 	if b(make([]byte, 13)) == nil {
-		t.Fatal("batched function should have returned an error")
+		t.Fatal("batched function should have returned error")
 	}
 }
 
