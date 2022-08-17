@@ -35,6 +35,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678df52e_96a06dab",
+        "filename": "src/internal/goos/zgoos_fuchsia.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-17T15:49:08Z",
+      "side": 1,
+      "message": "I had faked it instead of actually generating this file. Done now.",
+      "parentUuid": "48d8ee34_ece896b2",
+      "revId": "edfa255a35dc1625ae0dfec45ef7c898b97f4e63",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591d0951_39f4221f",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-17T15:18:56Z",
       "side": 1,
       "message": "`// +build` for build tags is deprecated in favor of `//go:build`, with the former being phased out of use within the go source tree. In this merge, most cases where `//go:build` is introduced also remove the `// +build` tag, but there are a few cases (like this) where that doesn\u0027t happen. Is this a result of whether or not there was a merge conflict to introduce the `//go:build` line or did some of these get missed?",
+      "revId": "edfa255a35dc1625ae0dfec45ef7c898b97f4e63",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088aa95c_7d567e90",
+        "filename": "src/net/error_fuchsia_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-17T15:49:08Z",
+      "side": 1,
+      "message": "These aren\u0027t removed because the removal isn\u0027t automated; upstream removed theirs, but not ours (this is a fuchsia-specific file). I\u0027ve done a manual pass to remove them.",
+      "parentUuid": "591d0951_39f4221f",
       "revId": "edfa255a35dc1625ae0dfec45ef7c898b97f4e63",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
