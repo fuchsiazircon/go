@@ -6,6 +6,7 @@ package runtime_test
 
 import (
 	"fmt"
+	"internal/goos"
 	. "runtime"
 	"runtime/internal/sys"
 	"testing"
@@ -168,7 +169,11 @@ func TestPageAllocGrow(t *testing.T) {
 	}
 	// Disable these tests on iOS since we have a small address space.
 	// See #46860.
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	if PageAlloc64Bit != 0 && sys.GoosIos == 0 {
+=======
+	if PageAlloc64Bit != 0 && goos.IsIos == 0 {
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 		tests["ExtremelyDiscontiguous"] = test{
 			chunks: []ChunkIdx{
 				BaseChunkIdx,
@@ -576,7 +581,11 @@ func TestPageAllocAlloc(t *testing.T) {
 	}
 	// Disable these tests on iOS since we have a small address space.
 	// See #46860.
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	if PageAlloc64Bit != 0 && sys.GoosIos == 0 {
+=======
+	if PageAlloc64Bit != 0 && goos.IsIos == 0 {
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 		const chunkIdxBigJump = 0x100000 // chunk index offset which translates to O(TiB)
 
 		// This test attempts to trigger a bug wherein we look at unmapped summary
