@@ -96,13 +96,12 @@ func TestMkdirAllWithSymlink(t *testing.T) {
 
 func TestMkdirAllAtSlash(t *testing.T) {
 	switch runtime.GOOS {
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	case "android", "fuchsia", "plan9", "windows":
+=======
+	case "android", "ios", "plan9", "windows":
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 		t.Skipf("skipping on %s", runtime.GOOS)
-	case "darwin", "ios":
-		switch runtime.GOARCH {
-		case "arm64":
-			t.Skipf("skipping on darwin/arm64, mkdir returns EPERM")
-		}
 	}
 	RemoveAll("/_go_os_test")
 	const dir = "/_go_os_test/dir"
