@@ -5,11 +5,15 @@
 // Declarations for operating systems implementing time.now
 // indirectly, in terms of walltime and nanotime assembly.
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 //go:build !faketime && !fuchsia && !windows && !(linux && amd64)
 // +build !faketime
 // +build !fuchsia
 // +build !windows
 // +build !linux !amd64
+=======
+//go:build !faketime && !windows && !(linux && amd64)
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 package runtime
 

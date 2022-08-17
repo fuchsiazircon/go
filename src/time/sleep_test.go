@@ -7,6 +7,10 @@ package time_test
 import (
 	"errors"
 	"fmt"
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
+=======
+	"internal/testenv"
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 	"math/rand"
 	"runtime"
 	"strings"
@@ -531,6 +535,10 @@ func TestZeroTimer(t *testing.T) {
 // Test that rapidly moving a timer earlier doesn't cause it to get dropped.
 // Issue 47329.
 func TestTimerModifiedEarlier(t *testing.T) {
+	if runtime.GOOS == "plan9" && runtime.GOARCH == "arm" {
+		testenv.SkipFlaky(t, 50470)
+	}
+
 	past := Until(Unix(0, 0))
 	count := 1000
 	fail := 0

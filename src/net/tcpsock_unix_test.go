@@ -2,8 +2,12 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 //go:build !fuchsia && !js && !plan9 && !windows
 // +build !fuchsia,!js,!plan9,!windows
+=======
+//go:build !js && !plan9 && !windows
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 package net
 
@@ -23,10 +27,7 @@ func TestTCPSpuriousConnSetupCompletion(t *testing.T) {
 		t.Skip("skipping in short mode")
 	}
 
-	ln, err := newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln := newLocalListener(t, "tcp")
 	var wg sync.WaitGroup
 	wg.Add(1)
 	go func(ln Listener) {
