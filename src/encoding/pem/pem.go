@@ -78,6 +78,7 @@ func removeSpacesAndTabs(data []byte) []byte {
 var pemStart = []byte("\n-----BEGIN ")
 var pemEnd = []byte("\n-----END ")
 var pemEndOfLine = []byte("-----")
+var colon = []byte(":")
 
 // Decode will find the next PEM formatted block (certificate, private key
 // etc) in the input. It returns that block and the remainder of the input. If
@@ -90,8 +91,13 @@ func Decode(data []byte) (p *Block, rest []byte) {
 	for {
 		if bytes.HasPrefix(rest, pemStart[1:]) {
 			rest = rest[len(pemStart)-1:]
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 		} else if i := bytes.Index(rest, pemStart); i >= 0 {
 			rest = rest[i+len(pemStart) : len(rest)]
+=======
+		} else if _, after, ok := bytes.Cut(rest, pemStart); ok {
+			rest = after
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 		} else {
 			return nil, data
 		}
@@ -116,6 +122,7 @@ func Decode(data []byte) (p *Block, rest []byte) {
 			}
 			line, next := getLine(rest)
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 			i := bytes.IndexByte(line, ':')
 			if i == -1 {
 				break
@@ -123,6 +130,14 @@ func Decode(data []byte) (p *Block, rest []byte) {
 
 			// TODO(agl): need to cope with values that spread across lines.
 			key, val := line[:i], line[i+1:]
+=======
+			key, val, ok := bytes.Cut(line, colon)
+			if !ok {
+				break
+			}
+
+			// TODO(agl): need to cope with values that spread across lines.
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 			key = bytes.TrimSpace(key)
 			val = bytes.TrimSpace(val)
 			p.Headers[string(key)] = string(val)

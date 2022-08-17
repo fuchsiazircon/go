@@ -3,7 +3,10 @@
 // license that can be found in the LICENSE file.
 
 //go:build darwin && !ios
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 // +build darwin,!ios
+=======
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 package unix
 

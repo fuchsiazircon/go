@@ -1211,6 +1211,7 @@ func TestCVE202127919(t *testing.T) {
 	}
 	if _, err := r.File[0].Open(); err != nil {
 		t.Errorf("Error opening file: %v", err)
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	}
 }
 
@@ -1333,6 +1334,8 @@ func TestReadDataDescriptor(t *testing.T) {
 				t.Errorf("got UncompressedSize %#x; want %#x", desc.uncompressedSize, test.want.uncompressedSize)
 			}
 		})
+=======
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 	}
 }
 
