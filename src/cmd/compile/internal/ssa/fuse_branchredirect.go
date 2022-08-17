@@ -78,11 +78,15 @@ func fuseBranchRedirect(f *Func) bool {
 					if v.Op != OpPhi {
 						continue
 					}
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 					n := len(v.Args)
 					v.Args[k].Uses--
 					v.Args[k] = v.Args[n-1]
 					v.Args[n-1] = nil
 					v.Args = v.Args[:n-1]
+=======
+					b.removePhiArg(v, k)
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 					phielimValue(v)
 				}
 				// Fix up child to have one more predecessor.

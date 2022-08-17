@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build !js
-// +build !js
 
 package net
 
@@ -562,6 +561,7 @@ third:
 }
 
 func TestCloseError(t *testing.T) {
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("fuchsia does not comply; uses EFUCHSIA")
 	}
@@ -569,6 +569,9 @@ func TestCloseError(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+=======
+	ln := newLocalListener(t, "tcp")
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 	defer ln.Close()
 	c, err := Dial(ln.Addr().Network(), ln.Addr().String())
 	if err != nil {
@@ -676,10 +679,7 @@ func TestAcceptError(t *testing.T) {
 			c.Close()
 		}
 	}
-	ls, err := newLocalServer("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ls := newLocalServer(t, "tcp")
 	if err := ls.buildup(handler); err != nil {
 		ls.teardown()
 		t.Fatal(err)
@@ -787,10 +787,7 @@ func TestFileError(t *testing.T) {
 		t.Error("should fail")
 	}
 
-	ln, err = newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln = newLocalListener(t, "tcp")
 
 	for i := 0; i < 3; i++ {
 		f, err := ln.(*TCPListener).File()

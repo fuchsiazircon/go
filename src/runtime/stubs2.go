@@ -2,8 +2,12 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 //go:build !aix && !darwin && !fuchsia && !js && !openbsd && !plan9 && !solaris && !windows
 // +build !aix,!darwin,!fuchsia,!js,!openbsd,!plan9,!solaris,!windows
+=======
+//go:build !aix && !darwin && !js && !openbsd && !plan9 && !solaris && !windows
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 package runtime
 

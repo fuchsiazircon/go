@@ -3,7 +3,10 @@
 // license that can be found in the LICENSE file.
 
 //go:build 386 || arm || mips || mipsle || wasm
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 // +build 386 arm mips mipsle wasm
+=======
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 // wasm is a treated as a 32-bit architecture for the purposes of the page
 // allocator, even though it has 64-bit pointers. This is because any wasm
