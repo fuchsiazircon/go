@@ -3,18 +3,10 @@
 // license that can be found in the LICENSE file.
 
 //go:build linux && (mips || mipsle)
-// +build linux
-// +build mips mipsle
 
 package syscall
 
 import "unsafe"
-
-// archHonorsR2 captures the fact that r2 is honored by the
-// runtime.GOARCH.  Syscall conventions are generally r1, r2, err :=
-// syscall(trap, ...).  Not all architectures define r2 in their
-// ABI. See "man syscall".
-const archHonorsR2 = true
 
 const _SYS_setgroups = SYS_SETGROUPS
 
@@ -112,6 +104,7 @@ func setTimeval(sec, usec int64) Timeval {
 	return Timeval{Sec: int32(sec), Usec: int32(usec)}
 }
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 //sysnb pipe2(p *[2]_C_int, flags int) (err error)
 
 func Pipe2(p []int, flags int) (err error) {
@@ -140,6 +133,8 @@ func Pipe(p []int) (err error) {
 	return err
 }
 
+=======
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 //sys	mmap2(addr uintptr, length uintptr, prot int, flags int, fd int, pageOffset uintptr) (xaddr uintptr, err error)
 
 func mmap(addr uintptr, length uintptr, prot int, flags int, fd int, offset int64) (xaddr uintptr, err error) {
