@@ -3,8 +3,12 @@
 // license that can be found in the LICENSE file.
 
 // Test use of raw connections.
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 //go:build !fuchsia && !plan9 && !js
 // +build !fuchsia,!plan9,!js
+=======
+//go:build !plan9 && !js
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 package os_test
 

@@ -2,8 +2,12 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 //go:build aix || darwin || dragonfly || freebsd || fuchsia || linux || netbsd || openbsd || solaris
 // +build aix darwin dragonfly freebsd fuchsia linux netbsd openbsd solaris
+=======
+//go:build aix || darwin || dragonfly || freebsd || linux || netbsd || openbsd || solaris
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 package cgo
 
