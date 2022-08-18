@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a005227a_9c43ec10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2022-08-18T02:43:07Z",
+      "side": 1,
+      "message": "Looks like fxrev.dev/713729 fixes the CQ issues (NICE!); this merge LGTM.",
+      "revId": "08bdb803400bf60e5e1348962caa1651d776bd62",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
