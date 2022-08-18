@@ -3,7 +3,10 @@
 // license that can be found in the LICENSE file.
 
 //go:build amd64 || arm64 || mips64 || mips64le || ppc64 || ppc64le || riscv64 || s390x
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 // +build amd64 arm64 mips64 mips64le ppc64 ppc64le riscv64 s390x
+=======
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 package runtime
 
