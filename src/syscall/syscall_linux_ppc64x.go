@@ -3,16 +3,8 @@
 // license that can be found in the LICENSE file.
 
 //go:build linux && (ppc64 || ppc64le)
-// +build linux
-// +build ppc64 ppc64le
 
 package syscall
-
-// archHonorsR2 captures the fact that r2 is honored by the
-// runtime.GOARCH.  Syscall conventions are generally r1, r2, err :=
-// syscall(trap, ...).  Not all architectures define r2 in their
-// ABI. See "man syscall".
-const archHonorsR2 = false
 
 const _SYS_setgroups = SYS_SETGROUPS
 
@@ -82,6 +74,7 @@ func setTimeval(sec, usec int64) Timeval {
 	return Timeval{Sec: sec, Usec: usec}
 }
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 func Pipe(p []int) (err error) {
 	if len(p) != 2 {
 		return EINVAL
@@ -110,6 +103,8 @@ func Pipe2(p []int, flags int) (err error) {
 	return
 }
 
+=======
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 func (r *PtraceRegs) PC() uint64 { return r.Nip }
 
 func (r *PtraceRegs) SetPC(pc uint64) { r.Nip = pc }

@@ -2,8 +2,12 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 //go:build aix || darwin || dragonfly || freebsd || fuchsia || (js && wasm) || linux || netbsd || openbsd || solaris || plan9
 // +build aix darwin dragonfly freebsd fuchsia js,wasm linux netbsd openbsd solaris plan9
+=======
+//go:build aix || darwin || dragonfly || freebsd || (js && wasm) || linux || netbsd || openbsd || solaris || plan9
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 
 // Unix environment variables.
 

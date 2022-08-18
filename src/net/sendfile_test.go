@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build !js
-// +build !js
 
 package net
 
@@ -28,6 +27,7 @@ const (
 )
 
 func TestSendfile(t *testing.T) {
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("hangs on fuchsia")
 	}
@@ -35,6 +35,9 @@ func TestSendfile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+=======
+	ln := newLocalListener(t, "tcp")
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 	defer ln.Close()
 
 	errc := make(chan error, 1)
@@ -101,6 +104,7 @@ func TestSendfile(t *testing.T) {
 }
 
 func TestSendfileParts(t *testing.T) {
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("hangs on fuchsia")
 	}
@@ -108,6 +112,9 @@ func TestSendfileParts(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+=======
+	ln := newLocalListener(t, "tcp")
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 	defer ln.Close()
 
 	errc := make(chan error, 1)
@@ -162,6 +169,7 @@ func TestSendfileParts(t *testing.T) {
 }
 
 func TestSendfileSeeked(t *testing.T) {
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("hangs on fuchsia")
 	}
@@ -169,6 +177,9 @@ func TestSendfileSeeked(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+=======
+	ln := newLocalListener(t, "tcp")
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 	defer ln.Close()
 
 	const seekTo = 65 << 10
@@ -237,10 +248,7 @@ func TestSendfilePipe(t *testing.T) {
 
 	t.Parallel()
 
-	ln, err := newLocalListener("tcp")
-	if err != nil {
-		t.Fatal(err)
-	}
+	ln := newLocalListener(t, "tcp")
 	defer ln.Close()
 
 	r, w, err := os.Pipe()
@@ -329,6 +337,7 @@ func TestSendfilePipe(t *testing.T) {
 
 // Issue 43822: tests that returns EOF when conn write timeout.
 func TestSendfileOnWriteTimeoutExceeded(t *testing.T) {
+<<<<<<< HEAD   (e058f3 [fuchsia] lookup profile gp from sp)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("zxsocket does not implement deadlines")
 	}
@@ -336,6 +345,9 @@ func TestSendfileOnWriteTimeoutExceeded(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+=======
+	ln := newLocalListener(t, "tcp")
+>>>>>>> BRANCH (be5915 [release-branch.go1.18] go1.18.5)
 	defer ln.Close()
 
 	errc := make(chan error, 1)
