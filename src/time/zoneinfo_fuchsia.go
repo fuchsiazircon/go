@@ -4,4 +4,4 @@
 
 package time
 
-var zoneSources = []string{}
+var platformZoneSources = []string{}
