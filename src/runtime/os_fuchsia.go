@@ -292,27 +292,26 @@ func minit() {
 	mp.thread = h
 
 	isWorker := mp.p != 0 || mp.nextp != 0
-	threadName := "go-worker"
+	threadName := []byte("go-worker")
 	if !isWorker {
 		// There are some known functions that we can compare against,
 		// unfortunately we can't use FuncForPC here because of the write
 		// barriers imposed by the callers.
 		switch abi.FuncPCABIInternal(mp.mstartfn) {
 		case abi.FuncPCABIInternal(sysmon):
-			threadName = "sysmon"
+			threadName = []byte("sysmon")
 		case abi.FuncPCABIInternal(watchexceptions):
-			threadName = "watchexceptions"
+			threadName = []byte("watchexceptions")
 		case abi.FuncPCABIInternal(profileLoop):
-			threadName = "profileLoop"
+			threadName = []byte("profileLoop")
 		case abi.FuncPCABIInternal(templateThread):
-			threadName = "templateThread"
+			threadName = []byte("templateThread")
 		default:
-			threadName = "unknown-runtime-thread"
+			threadName = []byte("unknown-runtime-thread")
 		}
 	}
 
-	prop := []byte(threadName)
-	if status := vdsoCall_zx_object_set_property(h, propName, unsafe.Pointer(&prop[0]), uint(len(prop))); status != 0 {
+	if status := vdsoCall_zx_object_set_property(h, propName, unsafe.Pointer(&threadName[0]), uint(len(threadName))); status != 0 {
 		println("runtime: vdsoCall_zx_object_set_property failed: ", status)
 		exit(2)
 	}
