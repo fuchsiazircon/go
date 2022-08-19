@@ -34,6 +34,7 @@ import _ "rsc.io/sampler"
 -- go.mod --
 module example
 
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 go 1.18
 
 require rsc.io/sampler v1.3.0
@@ -46,6 +47,20 @@ require (
 module example/sub
 
 go 1.18
+=======
+go 1.19
+
+require rsc.io/sampler v1.3.0
+
+require (
+	golang.org/x/text v0.0.0-20170915032832-14c0d48ead0c // indirect
+	rsc.io/testonly v1.0.0 // indirect
+)
+-- sub/go.mod --
+module example/sub
+
+go 1.19
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 require rsc.io/quote v1.5.1
 

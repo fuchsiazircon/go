@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 //go:build aix || darwin || dragonfly || freebsd || fuchsia || (js && wasm) || linux || netbsd || openbsd || solaris || windows
+=======
+//go:build unix || (js && wasm) || windows
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 package net
 

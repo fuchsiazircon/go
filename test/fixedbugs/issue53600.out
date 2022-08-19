@@ -6,3 +6,7 @@ done
 9223372036854775805 false
 9223372036854775807 false
 done
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
+=======
+9223372036854775807
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 // Copyright 2014 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -30,3 +31,5 @@ func getRandomBatch(p []byte) (err error) {
 	}
 	return err
 }
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 //go:build aix || darwin || dragonfly || freebsd || fuchsia || linux || netbsd || openbsd || solaris
+=======
+//go:build unix
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 // Package fdtest provides test helpers for working with file descriptors across exec.
 package fdtest
