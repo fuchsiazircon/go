@@ -5142,14 +5142,7 @@ func sysmon() {
 				incidlelocked(1)
 			}
 		}
-		if (GOOS == "fuchsia" || GOOS == "netbsd") && needSysmonWorkaround {
-			// TODO(https://fxbug.dev/93043): See if removing "fuchsia" above is OK now (go1.18rc1).
-			//
-			// Something broke in go1.17beta1. We don't know what, but this seems to
-			// work around the problem. Probably netpoll_stub is broken. Without
-			// this, we see `time.AfterFunc(time.Second, f)` call `f` after 10
-			// seconds in rare cases.
-			//
+		if GOOS == "netbsd" && needSysmonWorkaround {
 			// netpoll is responsible for waiting for timer
 			// expiration, so we typically don't have to worry
 			// about starting an M to service timers. (Note that
