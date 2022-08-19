@@ -12,8 +12,13 @@ import (
 func (c *Certificate) systemVerify(opts *VerifyOptions) (chains [][]*Certificate, err error) {
 	certs := macOS.CFArrayCreateMutable()
 	defer macOS.ReleaseCFArray(certs)
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 	leaf := macOS.SecCertificateCreateWithData(c.Raw)
 	if leaf == 0 {
+=======
+	leaf, err := macOS.SecCertificateCreateWithData(c.Raw)
+	if err != nil {
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 		return nil, errors.New("invalid leaf certificate")
 	}
 	macOS.CFArrayAppendValue(certs, leaf)
@@ -23,8 +28,13 @@ func (c *Certificate) systemVerify(opts *VerifyOptions) (chains [][]*Certificate
 			if err != nil {
 				return nil, err
 			}
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 			sc := macOS.SecCertificateCreateWithData(c.Raw)
 			if sc != 0 {
+=======
+			sc, err := macOS.SecCertificateCreateWithData(c.Raw)
+			if err == nil {
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 				macOS.CFArrayAppendValue(certs, sc)
 			}
 		}

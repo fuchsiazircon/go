@@ -4,7 +4,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 package go1_12
+=======
+package p
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 type resultFlags uint
 

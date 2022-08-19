@@ -40,7 +40,11 @@ func TestNewMethodSet(t *testing.T) {
 		"var a T1; type ( T1 T2; T2 interface{ f() } )":              {{"f", []int{0}, true}},
 		"var a T1; type ( T1 interface{ T2 }; T2 interface{ f() } )": {{"f", []int{0}, true}},
 
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 		// Genric interfaces
+=======
+		// Generic interfaces
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 		"var a T[int]; type T[P any] interface{ f() }":                                     {{"f", []int{0}, true}},
 		"var a T1[int]; type ( T1[P any] T2[P]; T2[P any] interface{ f() } )":              {{"f", []int{0}, true}},
 		"var a T1[int]; type ( T1[P any] interface{ T2[P] }; T2[P any] interface{ f() } )": {{"f", []int{0}, true}},

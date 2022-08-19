@@ -1083,6 +1083,7 @@ func TestUnmarshalWhitespaceAttrs(t *testing.T) {
 	}
 }
 
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 func TestCVE202230633(t *testing.T) {
 	if runtime.GOARCH == "wasm" {
 		t.Skip("causes memory exhaustion on js/wasm")
@@ -1110,4 +1111,48 @@ func TestCVE202228131(t *testing.T) {
 	} else if !errors.Is(err, errExeceededMaxUnmarshalDepth) {
 		t.Fatalf("Unmarshal unexpected error: got %q, want %q", err, errExeceededMaxUnmarshalDepth)
 	}
+=======
+// golang.org/issues/53350
+func TestUnmarshalIntoNil(t *testing.T) {
+	type T struct {
+		A int `xml:"A"`
+	}
+
+	var nilPointer *T
+	err := Unmarshal([]byte("<T><A>1</A></T>"), nilPointer)
+
+	if err == nil {
+		t.Fatalf("no error in unmarshalling")
+	}
+
+}
+
+func TestCVE202228131(t *testing.T) {
+	type nested struct {
+		Parent *nested `xml:",any"`
+	}
+	var n nested
+	err := Unmarshal(bytes.Repeat([]byte("<a>"), maxUnmarshalDepth+1), &n)
+	if err == nil {
+		t.Fatal("Unmarshal did not fail")
+	} else if !errors.Is(err, errExeceededMaxUnmarshalDepth) {
+		t.Fatalf("Unmarshal unexpected error: got %q, want %q", err, errExeceededMaxUnmarshalDepth)
+	}
+}
+
+func TestCVE202230633(t *testing.T) {
+	if testing.Short() {
+		t.Skip("test requires significant memory")
+	}
+	defer func() {
+		p := recover()
+		if p != nil {
+			t.Fatal("Unmarshal panicked")
+		}
+	}()
+	var example struct {
+		Things []string
+	}
+	Unmarshal(bytes.Repeat([]byte("<a>"), 17_000_000), &example)
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 }
