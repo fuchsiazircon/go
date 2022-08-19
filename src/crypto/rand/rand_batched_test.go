@@ -2,13 +2,19 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build linux || freebsd || dragonfly || solaris
+//go:build unix
 
 package rand
 
 import (
 	"bytes"
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 	"errors"
+=======
+	"encoding/binary"
+	"errors"
+	prand "math/rand"
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 	"testing"
 )
 
@@ -30,16 +36,61 @@ func TestBatched(t *testing.T) {
 	}
 }
 
+func TestBatchedBuffering(t *testing.T) {
+	var prandSeed [8]byte
+	Read(prandSeed[:])
+	prand.Seed(int64(binary.LittleEndian.Uint64(prandSeed[:])))
+
+	backingStore := make([]byte, 1<<23)
+	prand.Read(backingStore)
+	backingMarker := backingStore[:]
+	output := make([]byte, len(backingStore))
+	outputMarker := output[:]
+
+	fillBatched := batched(func(p []byte) error {
+		n := copy(p, backingMarker)
+		backingMarker = backingMarker[n:]
+		return nil
+	}, 731)
+
+	for len(outputMarker) > 0 {
+		max := 9200
+		if max > len(outputMarker) {
+			max = len(outputMarker)
+		}
+		howMuch := prand.Intn(max + 1)
+		if err := fillBatched(outputMarker[:howMuch]); err != nil {
+			t.Fatalf("batched function returned error: %s", err)
+		}
+		outputMarker = outputMarker[howMuch:]
+	}
+	if !bytes.Equal(backingStore, output) {
+		t.Error("incorrect batch result")
+	}
+}
+
 func TestBatchedError(t *testing.T) {
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 	b := batched(func(p []byte) error { return errors.New("") }, 5)
 	if b(make([]byte, 13)) == nil {
 		t.Fatal("batched function should have returned error")
+=======
+	b := batched(func(p []byte) error { return errors.New("failure") }, 5)
+	if b(make([]byte, 13)) == nil {
+		t.Fatal("batched function should have returned an error")
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 	}
 }
 
 func TestBatchedEmpty(t *testing.T) {
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 	b := batched(func(p []byte) error { return errors.New("") }, 5)
 	if err := b(make([]byte, 0)); err != nil {
 		t.Fatalf("empty slice should always return nil: %s", err)
+=======
+	b := batched(func(p []byte) error { return errors.New("failure") }, 5)
+	if b(make([]byte, 0)) != nil {
+		t.Fatal("empty slice should always return successful")
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 	}
 }

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 // Copyright 2022 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -45,3 +46,5 @@ func _[P C[C[P]]]() {}
 func _[P C[C /* ERROR "C\[Q\] does not implement comparable" */ [Q /* ERROR "Q does not implement comparable" */]], Q func()]() {}
 func _[P [10]C[P]]() {}
 func _[P struct{ f C[C[P]]}]() {}
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

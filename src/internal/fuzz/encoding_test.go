@@ -213,6 +213,14 @@ uint(18446744073709551615)`
 					panic("unreachable")
 				}
 			}(),
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
+=======
+		},
+		{
+			desc: "windows new line",
+			in:   "go test fuzz v1\r\nint(0)\r\n",
+			want: "go test fuzz v1\nint(0)",
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 		},
 	}
 	for _, test := range tests {

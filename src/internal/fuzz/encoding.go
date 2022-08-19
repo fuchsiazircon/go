@@ -12,6 +12,10 @@ import (
 	"go/token"
 	"math"
 	"strconv"
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
+=======
+	"strings"
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 	"unicode/utf8"
 )
 
@@ -106,8 +110,9 @@ func unmarshalCorpusFile(b []byte) ([]any, error) {
 	if len(lines) < 2 {
 		return nil, fmt.Errorf("must include version and at least one value")
 	}
-	if string(lines[0]) != encVersion1 {
-		return nil, fmt.Errorf("unknown encoding version: %s", lines[0])
+	version := strings.TrimSuffix(string(lines[0]), "\r")
+	if version != encVersion1 {
+		return nil, fmt.Errorf("unknown encoding version: %s", version)
 	}
 	var vals []any
 	for _, line := range lines[1:] {
