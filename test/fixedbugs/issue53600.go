@@ -12,6 +12,7 @@ func main() {
 	f()
 	g()
 	h()
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 }
 func f() {
 	for i := int64(math.MaxInt64); i <= math.MaxInt64; i++ {
@@ -38,5 +39,44 @@ func h() {
 			return
 		}
 		println(i, i < 0)
+=======
+	j(math.MinInt64)
+}
+func f() {
+	for i := int64(math.MaxInt64); i <= math.MaxInt64; i++ {
+		if i < 0 {
+			println("done")
+			return
+		}
+		println(i, i < 0)
+	}
+}
+func g() {
+	for i := int64(math.MaxInt64) - 1; i <= math.MaxInt64; i++ {
+		if i < 0 {
+			println("done")
+			return
+		}
+		println(i, i < 0)
+	}
+}
+func h() {
+	for i := int64(math.MaxInt64) - 2; i <= math.MaxInt64; i += 2 {
+		if i < 0 {
+			println("done")
+			return
+		}
+		println(i, i < 0)
+	}
+}
+
+//go:noinline
+func j(i int64) {
+	for j := int64(math.MaxInt64); j <= i-1; j++ {
+		if j < 0 {
+			break
+		}
+		println(j)
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 	}
 }

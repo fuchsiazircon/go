@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 // Copyright 2021 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -47,3 +48,5 @@ func _() {
 	var _ Tf0 /* ERROR got 1 arguments but 2 type parameters */ [int]
 	var _ Tf1 /* ERROR got 1 arguments but 3 type parameters */ [int]
 }
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

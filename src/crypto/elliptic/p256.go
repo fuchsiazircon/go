@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5ca02e Merge tag 'go1.18.5' into HEAD)
 // Copyright 2013 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -1193,3 +1194,5 @@ func p256ToBig(in *[p256Limbs]uint32) *big.Int {
 	result.Mod(result, p256Params.P)
 	return result
 }
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
