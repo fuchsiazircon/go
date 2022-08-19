@@ -74,8 +74,12 @@ find $repo -path '*src/syscall/zx/*/impl.go' -exec rm {} \;
 generate_file {third_party/go/src/syscall/zx/,}fidl/internal/bindingstest \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
 
-generate_file sdk/fidl/fuchsia.io io \
+generate_file sdk/fidl/fuchsia.unknown unknown \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl
+
+generate_file sdk/fidl/fuchsia.io io \
+  --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
+  --files sdk/fidl/fuchsia.unknown/*.fidl
 
 generate_file sdk/fidl/fuchsia.net net
 
@@ -87,6 +91,7 @@ generate_file sdk/fidl/fuchsia.posix posix
 
 generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
+  --files sdk/fidl/fuchsia.unknown/*.fidl \
   --files sdk/fidl/fuchsia.io/*.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl \
   --files sdk/fidl/fuchsia.hardware.network/*.fidl \

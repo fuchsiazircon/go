@@ -19,6 +19,7 @@ import (
 	"syscall/zx/io"
 	"syscall/zx/net"
 	"syscall/zx/posix/socket"
+	"syscall/zx/unknown"
 	"syscall/zx/zxwait"
 )
 
@@ -55,7 +56,7 @@ func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
 		return nil, err
 	}
 	switch w := info.Which(); w {
-	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoDevice, io.NodeInfoTty:
+	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoTty:
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
 	case io.NodeInfoSynchronousDatagramSocket:
 		return &DatagramSocket{
@@ -262,9 +263,9 @@ func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *z
 			return err
 		}
 		switch result.Which() {
-		case io.Node2CloseResultErr:
+		case unknown.CloseableCloseResultErr:
 			return &zx.Error{Status: zx.Status(result.Err), Text: "zxsocket.Socket.Close"}
-		case io.Node2CloseResultResponse:
+		case unknown.CloseableCloseResultResponse:
 			return nil
 		default:
 			panic("unknown variant")
