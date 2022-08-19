@@ -13,6 +13,7 @@ import (
 	"syscall/zx/fidl"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
+	"syscall/zx/unknown"
 )
 
 func zxStatusToError(status int32, err error, text string) error {
@@ -74,8 +75,6 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeWithCtxInterface) (result FDIO
 		result = &Node{NodeWithCtxInterface: node}
 	case io.NodeInfoFile:
 		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), info.File.Event)
-	case io.NodeInfoDevice:
-		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), zx.Event(zx.HandleInvalid))
 	case io.NodeInfoDirectory:
 		result = NewDirectoryWithCtx((*io.DirectoryWithCtxInterface)(node))
 	default:
@@ -141,9 +140,9 @@ func (n *Node) Close() error {
 			return err
 		}
 		switch result.Which() {
-		case io.Node2CloseResultErr:
+		case unknown.QueryableCloseResultErr:
 			return &zx.Error{Status: zx.Status(result.Err), Text: "io.node.Close"}
-		case io.Node2CloseResultResponse:
+		case unknown.QueryableCloseResultResponse:
 			return nil
 		default:
 			panic("unknown variant")
