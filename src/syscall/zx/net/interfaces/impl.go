@@ -241,10 +241,104 @@ func EventWithIdle(idle Empty) Event {
 	return _u
 }
 
+type I_preferredLifetimeInfoTag uint64
+
+const (
+	PreferredLifetimeInfoPreferredUntil = 1 // 0x00000001
+	PreferredLifetimeInfoDeprecated     = 2 // 0x00000002
+)
+
+// Information about the preferred lifetime of an IP address or delegated
+// prefix.
+type PreferredLifetimeInfo struct {
+	I_preferredLifetimeInfoTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	// The end of the preferred lifetime.
+	//
+	// The address/prefix should *not* be considered deprecated if `zx.time`
+	// is in the past. `preferred_until` is exchanged as a means to inform
+	// the deadline where deprecation is expected to happen.
+	//
+	// The preferred lifetime of addresses is defined in
+	// [RFC 4862, section 2](https://tools.ietf.org/html/rfc4862#section-2).
+	//
+	// Addresses configured using a delegated prefix must have a preferred
+	// lifetime no longer than that of the prefix according to
+	// [RFC 8415, section 6.3](https://datatracker.ietf.org/doc/html/rfc8415#section-6.3).
+	//
+	// Must be greater than 0. If `zx.time.INFINITE`, the preferred lifetime
+	// does not expire.
+	PreferredUntil int64 `fidl_ordinal:"1"`
+	// The address/prefix is deprecated.
+	//
+	// Deprecated addresses should no longer be used for initiating
+	// new connections unless explicitly requested, or if no other
+	// non-deprecated addresses are assigned (as described in
+	// [RFC 4862, section 1](https://tools.ietf.org/html/rfc4862#section-1)).
+	//
+	// Addresses configured using a deprecated delegated prefix must also be
+	// deprecated according to
+	// [RFC 8415, section 6.3](https://datatracker.ietf.org/doc/html/rfc8415#section-6.3).
+	//
+	// An address/prefix can become undeprecated if its preferred lifetime is
+	// extended.
+	Deprecated Empty `fidl_ordinal:"2"`
+}
+
+var _mPreferredLifetimeInfo = _bindings.CreateLazyMarshaler(PreferredLifetimeInfo{})
+
+func (msg *PreferredLifetimeInfo) Marshaler() _bindings.Marshaler {
+	return _mPreferredLifetimeInfo
+}
+
+func (_m *PreferredLifetimeInfo) reset() {
+	switch _m.I_preferredLifetimeInfoTag {
+	case 1:
+		var _zeroed int64
+		_m.PreferredUntil = _zeroed
+	case 2:
+		var _zeroed Empty
+		_m.Deprecated = _zeroed
+	}
+}
+
+func (_m *PreferredLifetimeInfo) Which() I_preferredLifetimeInfoTag {
+	return _m.I_preferredLifetimeInfoTag
+}
+
+func (_m *PreferredLifetimeInfo) Ordinal() uint64 {
+	return uint64(_m.I_preferredLifetimeInfoTag)
+}
+
+func (_m *PreferredLifetimeInfo) SetPreferredUntil(preferredUntil int64) {
+	_m.reset()
+	_m.I_preferredLifetimeInfoTag = PreferredLifetimeInfoPreferredUntil
+	_m.PreferredUntil = preferredUntil
+}
+
+func PreferredLifetimeInfoWithPreferredUntil(preferredUntil int64) PreferredLifetimeInfo {
+	var _u PreferredLifetimeInfo
+	_u.SetPreferredUntil(preferredUntil)
+	return _u
+}
+
+func (_m *PreferredLifetimeInfo) SetDeprecated(deprecated Empty) {
+	_m.reset()
+	_m.I_preferredLifetimeInfoTag = PreferredLifetimeInfoDeprecated
+	_m.Deprecated = deprecated
+}
+
+func PreferredLifetimeInfoWithDeprecated(deprecated Empty) PreferredLifetimeInfo {
+	var _u PreferredLifetimeInfo
+	_u.SetDeprecated(deprecated)
+	return _u
+}
+
 type Address struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// The address and prefix length.
+	//
+	// Required.
 	Addr        fuchsianet.Subnet `fidl_ordinal:"1"`
 	AddrPresent bool
 	// The time after which the address will no longer be valid.
@@ -257,8 +351,15 @@ type Address struct {
 	// [monotonic clock semantics](https://fuchsia.dev/fuchsia-src/concepts/time/monotonic),
 	// which implies that it has no meaning outside of the host on which it
 	// was generated and no meaning across host restarts.
+	//
+	// Required.
 	ValidUntil        int64 `fidl_ordinal:"2"`
 	ValidUntilPresent bool
+	// Preferred lifetime information.
+	//
+	// Required.
+	PreferredLifetimeInfo        PreferredLifetimeInfo `fidl_ordinal:"3"`
+	PreferredLifetimeInfoPresent bool
 }
 
 var _mAddress = _bindings.CreateLazyMarshaler(Address{})
@@ -313,6 +414,30 @@ func (u *Address) HasValidUntil() bool {
 
 func (u *Address) ClearValidUntil() {
 	u.ValidUntilPresent = false
+}
+
+func (u *Address) SetPreferredLifetimeInfo(preferredLifetimeInfo PreferredLifetimeInfo) {
+	u.PreferredLifetimeInfo = preferredLifetimeInfo
+	u.PreferredLifetimeInfoPresent = true
+}
+
+func (u *Address) GetPreferredLifetimeInfo() PreferredLifetimeInfo {
+	return u.PreferredLifetimeInfo
+}
+
+func (u *Address) GetPreferredLifetimeInfoWithDefault(_default PreferredLifetimeInfo) PreferredLifetimeInfo {
+	if !u.HasPreferredLifetimeInfo() {
+		return _default
+	}
+	return u.PreferredLifetimeInfo
+}
+
+func (u *Address) HasPreferredLifetimeInfo() bool {
+	return u.PreferredLifetimeInfoPresent
+}
+
+func (u *Address) ClearPreferredLifetimeInfo() {
+	u.PreferredLifetimeInfoPresent = false
 }
 
 func (u *Address) HasUnknownData() bool {
