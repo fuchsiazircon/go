@@ -48,25 +48,24 @@ func sys_handle_close(handle uint32) int32
 func sys_vmar_protect(handle uint32, options uint32, addr unsafe.Pointer, len uint64) int32
 
 //go:nosplit
-func sysAlloc(n uintptr, sysStat *sysMemStat) unsafe.Pointer {
+func sysAllocOS(n uintptr) unsafe.Pointer {
 	var p unsafe.Pointer
-	sysMmap(unsafe.Pointer(&p), n, permRead|permWrite)
+	sysMmapOS(unsafe.Pointer(&p), n, permRead|permWrite)
 	if uintptr(p) < 4096 {
 		println("runtime: sysMmap failed n=", n)
 		exit(2)
 	}
-	sysStat.add(int64(n))
 	return p
 }
 
-func sysUnused(v unsafe.Pointer, n uintptr) {
+func sysUnusedOS(v unsafe.Pointer, n uintptr) {
 	if status := sys_vmar_op_range(fdioHandles.vmarRootSelf, vmoOpDecommit, uint64(uintptr(v)), uint64(n), nil, 0); status != 0 {
 		println("runtime: sys_vmar_op_range failed: ", status)
 		exit(2)
 	}
 }
 
-func sysUsed(v unsafe.Pointer, n uintptr) {
+func sysUsedOS(v unsafe.Pointer, n uintptr) {
 	// TODO(dho): Maybe implement this based on ZX_VMO_OP_COMMIT
 	//
 	// Note, pages are committed (allocated) for VMOs on demand, as per
@@ -75,19 +74,18 @@ func sysUsed(v unsafe.Pointer, n uintptr) {
 	// per https://fuchsia.dev/fuchsia-src/reference/syscalls/vmar_op_range.
 }
 
-func sysHugePage(v unsafe.Pointer, n uintptr) {
+func sysHugePageOS(v unsafe.Pointer, n uintptr) {
 }
 
 //go:nosplit
-func sysFree(v unsafe.Pointer, n uintptr, sysStat *sysMemStat) {
-	sysStat.add(-int64(n))
+func sysFreeOS(v unsafe.Pointer, n uintptr) {
 	if status := sys_vmar_unmap(fdioHandles.vmarRootSelf, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_unmap failed: ", status)
 		exit(2)
 	}
 }
 
-func sysMmap(ptr unsafe.Pointer, sz uintptr, flags uint32) {
+func sysMmapOS(ptr unsafe.Pointer, sz uintptr, flags uint32) {
 	var h uint32
 	if status := sys_vmo_create(uint64(sz), 0, &h); status != 0 {
 		println("runtime: sys_vmo_create failed: ", status)
@@ -111,19 +109,17 @@ func sysMmap(ptr unsafe.Pointer, sz uintptr, flags uint32) {
 	}
 }
 
-func sysReserve(v unsafe.Pointer, n uintptr) unsafe.Pointer {
+func sysReserveOS(v unsafe.Pointer, n uintptr) unsafe.Pointer {
 	p := v
-	sysMmap(unsafe.Pointer(&p), n, 0)
+	sysMmapOS(unsafe.Pointer(&p), n, 0)
 	return p
 }
 
-func sysFault(v unsafe.Pointer, n uintptr) {
+func sysFaultOS(v unsafe.Pointer, n uintptr) {
 	println("TODO sysFault")
 }
 
-func sysMap(v unsafe.Pointer, n uintptr, sysStat *sysMemStat) {
-	sysStat.add(int64(n))
-
+func sysMapOS(v unsafe.Pointer, n uintptr) {
 	if status := sys_vmar_protect(fdioHandles.vmarRootSelf, permRead|permWrite, v, uint64(n)); status != 0 {
 		println("runtime: sys_vmar_protect failed: ", status)
 		exit(2)
