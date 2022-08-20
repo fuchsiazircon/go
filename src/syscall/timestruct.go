@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 //go:build aix || darwin || dragonfly || freebsd || fuchsia || (js && wasm) || linux || netbsd || openbsd || solaris
+=======
+//go:build unix || (js && wasm)
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 package syscall
 

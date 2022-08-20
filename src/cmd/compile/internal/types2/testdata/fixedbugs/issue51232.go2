@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 // Copyright 2022 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -28,3 +29,5 @@ func NewConcrete[RCT RC[RG], RG any](Rc RCT) F /* ERROR got 1 arguments */ [RCT]
 		makeFn: nil,
 	}
 }
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

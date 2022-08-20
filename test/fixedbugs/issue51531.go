@@ -1,4 +1,8 @@
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 // errorcheck -G=3 -lang=go1.17
+=======
+// errorcheck -lang=go1.17
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 // Copyright 2021 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style

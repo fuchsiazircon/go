@@ -1,4 +1,8 @@
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 // run -gcflags=-G=3
+=======
+// run
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 // Copyright 2022 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
