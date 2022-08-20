@@ -279,8 +279,8 @@ func Fchdir(fd int) (err error) {
 	return errors.New("Fchdir unimplemented")
 }
 
-func CloseOnExec(r int) {
-	panic("syscall.CloseOnExec TODO")
+func CloseOnExec(fd int) {
+	// nothing to do - no exec
 }
 
 func SetNonblock(fd int, nonblocking bool) (err error) {

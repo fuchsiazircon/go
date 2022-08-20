@@ -20,9 +20,6 @@ func TestExecutable(t *testing.T) {
 	testenv.MustHaveExec(t)
 	ep, err := os.Executable()
 	if err != nil {
-		if runtime.GOOS == "fuchsia" {
-			t.Skipf("Executable failed on %s: %v, expected", runtime.GOOS, err) // TODO(dhobsd): rebase
-		}
 		t.Fatalf("Executable failed: %v", err)
 	}
 	// we want fn to be of the form "dir/prog"
@@ -39,13 +36,16 @@ func TestExecutable(t *testing.T) {
 	// forge argv[0] for child, so that we can verify we could correctly
 	// get real path of the executable without influenced by argv[0].
 	cmd.Args = []string{"-", "-test.run=XXXX"}
-	if runtime.GOOS == "openbsd" || runtime.GOOS == "aix" {
-		// OpenBSD and AIX rely on argv[0]
+	if runtime.GOOS == "openbsd" || runtime.GOOS == "fuchsia" || runtime.GOOS == "aix" {
+		// OpenBSD, Fuchsia, and AIX rely on argv[0]
 		cmd.Args[0] = fn
 	}
 	cmd.Env = append(os.Environ(), fmt.Sprintf("%s=1", executable_EnvVar))
 	out, err := cmd.CombinedOutput()
 	if err != nil {
+		if runtime.GOOS == "fuchsia" {
+			t.Skip("launching relative to cmd.Path is not implemented on fuchsia")
+		}
 		t.Fatalf("exec(self) failed: %v", err)
 	}
 	outs := string(out)
