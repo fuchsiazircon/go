@@ -22,10 +22,7 @@ package cgo
 #cgo openbsd LDFLAGS: -lpthread
 #cgo aix LDFLAGS: -Wl,-berok
 #cgo solaris LDFLAGS: -lxnet
-#cgo illumos LDFLAGS: -lsocket
-
-// Issue 35247.
-#cgo darwin CFLAGS: -Wno-nullability-completeness
+#cgo solaris LDFLAGS: -lsocket
 
 // TODO(fxbug.dev/27052): Remove darwin CFLAGS hack when we figure out the cause of these failures on Mac
 #cgo !darwin CFLAGS: -Wall -Werror
