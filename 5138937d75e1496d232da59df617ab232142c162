@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bce8ab_fc70fd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2022-08-22T20:09:25Z",
+      "side": 1,
+      "message": "Thank you!",
+      "revId": "5138937d75e1496d232da59df617ab232142c162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da536699_0d2ce3c2",
+        "filename": "src/os/sys_fuchsia.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2022-08-22T20:09:25Z",
+      "side": 1,
+      "message": "can we drop this section of the comment that\u0027s only relevant to the sys_unix impl?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 64
+      },
+      "revId": "5138937d75e1496d232da59df617ab232142c162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
