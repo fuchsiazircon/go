@@ -39,6 +39,30 @@
       },
       "revId": "5138937d75e1496d232da59df617ab232142c162",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0853f4_06196a30",
+        "filename": "src/os/sys_fuchsia.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-22T20:20:36Z",
+      "side": 1,
+      "message": "Removed the comment altogether.",
+      "parentUuid": "da536699_0d2ce3c2",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 64
+      },
+      "revId": "5138937d75e1496d232da59df617ab232142c162",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
