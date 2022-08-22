@@ -798,7 +798,11 @@ func TestNetIP(t *testing.T) {
 	}
 }
 
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 func TestIngoreDepthLimit(t *testing.T) {
+=======
+func TestIgnoreDepthLimit(t *testing.T) {
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 	// We don't test the actual depth limit because it requires building an
 	// extremely large message, which takes quite a while.
 	oldNestingDepth := maxIgnoreNestingDepth
