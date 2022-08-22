@@ -3,7 +3,12 @@
 // license that can be found in the LICENSE file.
 
 // Test broken pipes on Unix systems.
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 //go:build !fuchsia && !plan9 && !js
+=======
+//
+//go:build !plan9 && !js
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 
 package os_test
 
