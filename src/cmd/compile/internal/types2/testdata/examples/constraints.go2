@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 // Copyright 2021 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -78,3 +79,5 @@ type (
 	_ interface{ Number | error /* ERROR cannot use error in union */ }
 	_ interface{ Ordered | comparable /* ERROR cannot use comparable in union */ }
 )
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

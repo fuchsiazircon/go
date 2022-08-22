@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 // Copyright 2012 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -380,3 +381,5 @@ const _ = maxInt << /* ERROR constant shift overflow */ 2
 const _ = 1 << /* ERROR constant shift overflow */ prec
 
 const _ = ^ /* ERROR constant bitwise complement overflow */ maxInt
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

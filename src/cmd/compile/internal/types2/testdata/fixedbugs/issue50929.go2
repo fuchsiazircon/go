@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 // Copyright 2022 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -66,3 +67,5 @@ func MMD[Rc RC /* ERROR got 1 arguments */ [RG], RG any, G any]() M /* ERROR got
 
 	return M /* ERROR got 2 arguments */ [Rc, RG]{}
 }
+=======
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)

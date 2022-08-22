@@ -6,11 +6,23 @@
 
 cd sub
 exec git init .
+<<<<<<< HEAD   (64e41f Regenerate FIDL and syscalls)
 exec git add sub.go
 exec git commit -m 'initial state'
 cd ..
 
 exec git init
+=======
+exec git config user.name 'Nameless Gopher'
+exec git config user.email 'nobody@golang.org'
+exec git add sub.go
+exec git commit -m 'initial state'
+cd ..
+
+exec git init
+exec git config user.name 'Nameless Gopher'
+exec git config user.email 'nobody@golang.org'
+>>>>>>> BRANCH (434562 [release-branch.go1.19] go1.19)
 exec git submodule add ./sub
 exec git add go.mod example.go
 exec git commit -m 'initial state'
