@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1107f0d_97bbf6f0",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-24T16:59:51Z",
+      "side": 1,
+      "message": "want to initialize this into a var so we don\u0027t pay `bits.Len32` every time? (I\u0027m not sure if the compiler optimizes this)",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 58
+      },
+      "revId": "aa38263c87826734c56d1bfa32854165b09a4f70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
