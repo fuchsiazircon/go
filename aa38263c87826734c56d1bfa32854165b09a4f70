@@ -22,6 +22,30 @@
       },
       "revId": "aa38263c87826734c56d1bfa32854165b09a4f70",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47f5a07_a20e1ca9",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-08-24T17:38:42Z",
+      "side": 1,
+      "message": "Removed this.",
+      "parentUuid": "d1107f0d_97bbf6f0",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 58
+      },
+      "revId": "aa38263c87826734c56d1bfa32854165b09a4f70",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
