@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da7a0c2_d8122812",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-24T00:13:40Z",
+      "side": 1,
+      "message": "Guess we want to hash or drop the last two bits given zircon chat",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "22a4c5c21b747415e81b8c72e7a30f5a083252f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5515ea8d_2edc984c",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-24T00:13:40Z",
+      "side": 1,
+      "message": "nit: I find the [package initialization rules](https://go.dev/ref/spec#Package_initialization) in go to be a bit black-boxy. Given we already have an `init` function there, would it make sense to initialize `sys` there?",
+      "revId": "22a4c5c21b747415e81b8c72e7a30f5a083252f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e141b1_9e530e51",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-24T00:13:40Z",
+      "side": 1,
+      "message": "should we call this `waiters` or `sysWaiters` or `waiterCollection`? `sys` is not super descriptive.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 7
+      },
+      "revId": "22a4c5c21b747415e81b8c72e7a30f5a083252f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
