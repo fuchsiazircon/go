@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba4b1083_a19b42e5",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2022-08-24T01:49:24Z",
+      "side": 1,
+      "message": "Sorry, can you add a little more context here? I am not in that chat.\n\nIn particular, I\u0027m wondering how this patch deals with locality.",
+      "parentUuid": "2da7a0c2_d8122812",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "22a4c5c21b747415e81b8c72e7a30f5a083252f9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5515ea8d_2edc984c",
         "filename": "src/syscall/zx/zxwait/zxwait.go",
         "patchSetId": 5
