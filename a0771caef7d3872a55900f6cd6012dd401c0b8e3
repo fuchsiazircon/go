@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "101a82e2_7da0e3bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 60144
+      },
+      "writtenOn": "2022-08-26T17:20:00Z",
+      "side": 1,
+      "message": "Nice, thanks.",
+      "parentUuid": "809b64d1_85a16224",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "a0771caef7d3872a55900f6cd6012dd401c0b8e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "903e0387_3d5cfbc7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-26T16:25:12Z",
       "side": 1,
       "message": "we aren\u0027t invoking go here, so perhaps we shouldn\u0027t mention this flag at all?",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "a0771caef7d3872a55900f6cd6012dd401c0b8e3",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af00b74d_8d7f6ee7",
+        "filename": "makefuchsia/makefuchsia.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 60144
+      },
+      "writtenOn": "2022-08-26T17:20:00Z",
+      "side": 1,
+      "message": "Good point, removed mention of the flag and instead explained that go1.18 invokes git in order to embed version information into built binaries.",
+      "parentUuid": "903e0387_3d5cfbc7",
       "range": {
         "startLine": 82,
         "startChar": 6,
