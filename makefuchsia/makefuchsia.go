@@ -78,6 +78,17 @@ func main() {
 			fmt.Sprintf("GOCACHE=%s", gocache),
 			fmt.Sprintf("GOROOT_BOOTSTRAP=%s", gorootBootstrap),
 			fmt.Sprintf("PATH=%s", strings.Join(path, ":")),
+			// At the time of writing, we are in the process of upgrading from go1.17
+			// to go1.18, so our `go` command does not yet understand the
+			// `-buildvcs=false` setting. Unfortunately we have a number of build
+			// targets that declare the git index as an input, and git likes to
+			// refresh the index on certain operations. Setting this environment
+			// variable suppresses the index refresh behavior, and should allow us to
+			// upgrade to go1.18 without breaking build convergence. See also
+			// https://fxbug.dev/93875 for this issue popping up elsewhere.
+			// While this cmd does not directly invoke `go`, it runs a script that
+			// itself invokes `go` (see //third_party/go/src/make.bash).
+			"GIT_OPTIONAL_LOCKS=0",
 		},
 		Dir: filepath.Join(*goroot, "src"),
 	}
