@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db7bd6a_97711404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-08-29T22:15:20Z",
+      "side": 1,
+      "message": "Perfcompare results are a bit all over the place and it doesn\u0027t seem like we bought back the regression that we incurred from fxbug.dev/107828\n```\nfuchsia.fidl_microbenchmarks: Go/Encode/ByteArray/16/WallTime             slower            1.003-1.019    185 +/- 0 ns      187.0 +/- 1.5 ns\nfuchsia.fidl_microbenchmarks: Go/Encode/ByteVectorLimit/1/WallTime        faster            0.991-0.991    211 +/- 0 ns      209 +/- 0 ns\nfuchsia.fidl_microbenchmarks: Go/Encode/Media/StreamPacket/WallTime       faster            0.968-0.998    231.2 +/- 1.7 ns  227.2 +/- 1.7 ns\nfuchsia.fidl_microbenchmarks: Go/Encode/MessageHeader/WallTime            slower            1.002-1.012    183 +/- 0 ns      184.20 +/- 0.92 ns\nfuchsia.fidl_microbenchmarks: Go/Encode/String/4096/WallTime              faster            0.953-0.983    959.0 +/- 5.0 ns  928.2 +/- 9.9 ns\nfuchsia.fidl_microbenchmarks: Go/Encode/Table/SingleSet/1_of_63/WallTime  faster            0.981-0.995    435.0 +/- 1.5 ns  429.8 +/- 1.7 ns\nfuchsia.fidl_microbenchmarks: Go/Encode/Table/Unset/16/WallTime           faster            0.984-0.999    267.4 +/- 1.1 ns  265.20 +/- 0.92 ns\n```\n\n\nany chance the lazy init thing is having more impact that these bounds checks?\n",
+      "revId": "a11868046d87b132282d711c0e65ca43c8850133",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
