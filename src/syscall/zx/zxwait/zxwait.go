@@ -32,11 +32,7 @@ func getWaiter(handle zx.Handle) *waiter {
 
 // WaitContext waits for signals on handle.
 func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
-	w := getWaiter(handle)
-	w.init.Do(func() {
-		go w.dequeue()
-	})
-	return w.Wait(ctx, handle, signals)
+	return getWaiter(handle).Wait(ctx, handle, signals)
 }
 
 func WithRetryContext(ctx context.Context, fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
@@ -91,8 +87,6 @@ type waitingG struct {
 type waiter struct {
 	port zx.Port
 
-	init sync.Once
-
 	mu struct {
 		sync.Mutex
 		free []*waitingG
@@ -115,6 +109,7 @@ var waiters = func() []waiter {
 		}
 		w.port = port
 		w.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
+		go w.dequeue()
 	}
 	return waiters
 }()
