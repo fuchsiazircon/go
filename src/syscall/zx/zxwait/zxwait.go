@@ -22,11 +22,7 @@ import (
 )
 
 func getWaiter(handle zx.Handle) *waiter {
-	// Ignore the fixed bits of the handle to avoid clustering.
-	//
-	// See ZX_HANDLE_FIXED_BITS_MASK.
-	i := uint(handle>>2) % uint(len(waiters))
-	return &waiters[i]
+	return gWaiter
 }
 
 // WaitContext waits for signals on handle.
@@ -95,22 +91,16 @@ type waiter struct {
 	}
 }
 
-var waiters = func() []waiter {
-	waiters := make([]waiter, 1)
-	// Perform initialization over a local variable rather than a global to
-	// avoid bounds checks. See
-	// https://github.com/golang/go/issues/54753#issuecomment-1230746579.
-	for i := range waiters {
-		w := &waiters[i]
-		port, err := zx.NewPort(0)
-		if err != nil {
-			panic(err)
-		}
-		w.port = port
-		w.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
-		go w.dequeue()
+var gWaiter = func() *waiter {
+	var w waiter
+	port, err := zx.NewPort(0)
+	if err != nil {
+		panic(err)
 	}
-	return waiters
+	w.port = port
+	w.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
+	go w.dequeue()
+	return &w
 }()
 
 func init() {
