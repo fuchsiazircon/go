@@ -26,8 +26,13 @@ func getWaiter(handle zx.Handle) *waiter {
 	// Ignore the fixed bits of the handle to avoid clustering.
 	//
 	// See ZX_HANDLE_FIXED_BITS_MASK.
-	i := handle >> 2
-	return &waiters[int(i)%len(waiters)]
+	i := int(handle>>2) % len(waiters)
+	// TODO(https://github.com/golang/go/issues/54755): Do something more
+	// sensible when doing so doesn't add bounds checks.
+	if i < len(waiters) {
+		return &waiters[i]
+	}
+	panic("unreachable unless waiters slice is empty")
 }
 
 // WaitContext waits for signals on handle.
@@ -106,7 +111,9 @@ var waiters []waiter
 
 func init() {
 	waiters = make([]waiter, runtime.NumCPU())
-	for i := range waiters {
+	// TODO(https://github.com/golang/go/issues/54753): `for i := range waiters`
+	// results in a bounds check.
+	for i := 0; i < len(waiters); i++ {
 		w := &waiters[i]
 		port, err := zx.NewPort(0)
 		if err != nil {
