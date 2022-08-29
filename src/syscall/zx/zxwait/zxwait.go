@@ -13,7 +13,6 @@
 package zxwait
 
 import (
-	"runtime"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -97,7 +96,7 @@ type waiter struct {
 }
 
 var waiters = func() []waiter {
-	waiters := make([]waiter, runtime.NumCPU())
+	waiters := make([]waiter, 1)
 	// Perform initialization over a local variable rather than a global to
 	// avoid bounds checks. See
 	// https://github.com/golang/go/issues/54753#issuecomment-1230746579.
