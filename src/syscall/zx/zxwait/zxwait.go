@@ -13,6 +13,7 @@
 package zxwait
 
 import (
+	"runtime"
 	"strconv"
 	"sync"
 	"sync/atomic"
@@ -21,10 +22,17 @@ import (
 	_ "unsafe" // for go:linkname
 )
 
+func getWaiter(handle zx.Handle) *waiter {
+	// Ignore the fixed bits of the handle to avoid clustering.
+	//
+	// See ZX_HANDLE_FIXED_BITS_MASK.
+	i := uint(handle>>2) % uint(len(waiters))
+	return &waiters[i]
+}
+
 // WaitContext waits for signals on handle.
 func WaitContext(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
-	sysWaiterOnce.Do(sysWaiterInit)
-	return sysWaiter.Wait(ctx, handle, signals)
+	return getWaiter(handle).Wait(ctx, handle, signals)
 }
 
 func WithRetryContext(ctx context.Context, fn func() error, handle zx.Handle, ready, closed zx.Signals) error {
@@ -76,10 +84,6 @@ type waitingG struct {
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
-//
-// Currently there is only one instance of waiter per process, stored
-// in sysWaiter. It is however a self-contained object and multiple
-// of them can safely exist concurrently.
 type waiter struct {
 	port zx.Port
 
@@ -92,21 +96,28 @@ type waiter struct {
 	}
 }
 
-func init() {
-	port, err := zx.NewPort(0)
-	if err != nil {
-		panic(err) // misuse of system call, no useful recovery
+var waiters = func() []waiter {
+	waiters := make([]waiter, runtime.NumCPU())
+	// Perform initialization over a local variable rather than a global to
+	// avoid bounds checks. See
+	// https://github.com/golang/go/issues/54753#issuecomment-1230746579.
+	for i := range waiters {
+		w := &waiters[i]
+		port, err := zx.NewPort(0)
+		if err != nil {
+			panic(err)
+		}
+		w.port = port
+		w.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
+		go w.dequeue()
 	}
-	sysWaiter.port = port
-	sysWaiter.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
-	zx.SetZXWaitCloseFn(sysWaiter.close)
-}
+	return waiters
+}()
 
-var sysWaiterOnce sync.Once
-var sysWaiter waiter
-
-func sysWaiterInit() {
-	go sysWaiter.dequeue()
+func init() {
+	zx.SetZXWaitCloseFn(func(handle zx.Handle, cb func(zx.Handle) error) error {
+		return getWaiter(handle).close(handle, cb)
+	})
 }
 
 // dequeue is a dedicated goroutine to waiting on the waiter's port.
@@ -118,7 +129,10 @@ func (w *waiter) dequeue() {
 		}
 
 		w.mu.Lock()
-		waiting := w.mu.all[pkt.Hdr.Key]
+		var waiting *waitingG
+		if key := pkt.Hdr.Key; key < uint64(len(w.mu.all)) {
+			waiting = w.mu.all[key]
+		}
 		w.mu.Unlock()
 
 		switch pkt.Hdr.Type {
