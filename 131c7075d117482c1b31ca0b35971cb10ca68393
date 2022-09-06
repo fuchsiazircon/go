@@ -22,6 +22,30 @@
       },
       "revId": "131c7075d117482c1b31ca0b35971cb10ca68393",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2c9158_df2d340d",
+        "filename": "src/runtime/proc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-09-06T14:27:48Z",
+      "side": 1,
+      "message": "It won\u0027t happen automatically.\n\nI\u0027m not yet sure this fixes the problem (perfcompare is running). I\u0027ll update this comment and create a new bug if I find that this does fix the problem. 93043 was tracking upgrading to Go1.18, which no longer feels appropriate.",
+      "parentUuid": "7e2e4854_3313394c",
+      "range": {
+        "startLine": 5146,
+        "startChar": 29,
+        "endLine": 5146,
+        "endChar": 34
+      },
+      "revId": "131c7075d117482c1b31ca0b35971cb10ca68393",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
