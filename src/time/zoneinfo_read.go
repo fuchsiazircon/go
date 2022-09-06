@@ -549,7 +549,7 @@ func loadLocation(name string, sources []string) (z *Location, firstErr error) {
 			firstErr = err
 		}
 	}
-	if source, ok := gorootZoneSource(runtime.GOROOT()); ok {
+	if source, ok := gorootZoneSource(goroot()); ok {
 		zoneData, err := loadTzinfo(name, source)
 		if err == nil {
 			if z, err = LoadLocationFromTZData(name, zoneData); err == nil {
