@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2e4854_3313394c",
+        "filename": "src/runtime/proc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 5146,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-09-06T14:25:51Z",
+      "side": 1,
+      "message": "Do we need to reopen this bug? Will that happen automatically?",
+      "range": {
+        "startLine": 5146,
+        "startChar": 29,
+        "endLine": 5146,
+        "endChar": 34
+      },
+      "revId": "131c7075d117482c1b31ca0b35971cb10ca68393",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
