@@ -4,4 +4,8 @@
 
 package time
 
-var platformZoneSources = []string{}
+var platformZoneSources []string
+
+func initLocal() {
+	localLoc.name = "UTC"
+}
