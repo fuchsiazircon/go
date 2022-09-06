@@ -7,7 +7,6 @@ package time_test
 import (
 	"errors"
 	"fmt"
-	"internal/testenv"
 	"os"
 	"reflect"
 	"testing"
@@ -138,7 +137,7 @@ func TestLoadLocationFromTZData(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	gorootSource, ok := time.GorootZoneSource(testenv.GOROOT(t))
+	gorootSource, ok := time.GorootZoneSource(time.Goroot())
 	if !ok {
 		t.Fatal("Failed to locate tzinfo source in GOROOT.")
 	}
@@ -229,7 +228,7 @@ var slimTests = []struct {
 
 func TestLoadLocationFromTZDataSlim(t *testing.T) {
 	for _, test := range slimTests {
-		tzData, err := os.ReadFile("testdata/" + test.fileName)
+		tzData, err := os.ReadFile(time.Goroot() + "/src/time/testdata/" + test.fileName)
 		if err != nil {
 			t.Error(err)
 			continue

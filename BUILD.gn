@@ -92,6 +92,10 @@ go_test("go_pprof_test") {
   gopackages = [ "runtime/pprof" ]
 }
 
+go_test("go_time_test") {
+  gopackages = [ "time" ]
+}
+
 go_test("go_zx_test") {
   gopackages = [ "syscall/zx" ]
 }
@@ -128,6 +132,31 @@ fuchsia_component("go-pprof-test") {
   deps = [ ":go_pprof_test" ]
 }
 
+resource("zoneinfo") {
+  sources = [ rebase_path("lib/time/zoneinfo.zip") ]
+  outputs = [ "lib/time/{{source_file_part}}" ]
+}
+
+resource("time_testdata") {
+  sources = [
+    rebase_path("src/time/testdata/2020b_Europe_Berlin"),
+    rebase_path("src/time/testdata/2021a_America_Nuuk"),
+    rebase_path("src/time/testdata/2021a_Asia_Gaza"),
+    rebase_path("src/time/testdata/2021a_Europe_Dublin"),
+  ]
+  outputs = [ "src/time/testdata/{{source_file_part}}" ]
+}
+
+fuchsia_component("go-time-test") {
+  testonly = true
+  manifest = "meta/go_time_test.cml"
+  deps = [
+    ":go_time_test",
+    ":time_testdata",
+    ":zoneinfo",
+  ]
+}
+
 fuchsia_component("go-zx-test") {
   testonly = true
   manifest = "meta/go_zx_test.cml"
@@ -146,6 +175,7 @@ fuchsia_test_package("go-stdlib-tests") {
     ":go-net-test",
     ":go-os-test",
     ":go-pprof-test",
+    ":go-time-test",
     ":go-zx-test",
     ":go-zxwait-test",
   ]

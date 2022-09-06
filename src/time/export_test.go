@@ -29,6 +29,7 @@ func ResetZoneinfoForTesting() {
 
 var (
 	DisablePlatformSources = disablePlatformSources
+	Goroot                 = goroot
 	GorootZoneSource       = gorootZoneSource
 	ParseTimeZone          = parseTimeZone
 	SetMono                = (*Time).setMono
