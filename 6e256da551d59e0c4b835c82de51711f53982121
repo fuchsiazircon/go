@@ -41,6 +41,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1630998_287ebf50",
+        "filename": "src/time/sys_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-09-07T19:07:42Z",
+      "side": 1,
+      "message": "Dunno. Reverted.",
+      "parentUuid": "67e81790_c79487c1",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6e256da551d59e0c4b835c82de51711f53982121",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2e2f838_9f51a3e2",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-09-07T19:04:51Z",
       "side": 1,
       "message": "Does this file need to be added to a BUILD rule somewhere?",
+      "revId": "6e256da551d59e0c4b835c82de51711f53982121",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be923a8_1ddfca9f",
+        "filename": "src/time/sys_unix_notfuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-09-07T19:07:42Z",
+      "side": 1,
+      "message": "No. See https://fuchsia.googlesource.com/third_party/go/+/refs/heads/main/makeroot/makeroot.go#47.\n\nIn short, we cheat; our build system does not enumerate all sources in this repo.",
+      "parentUuid": "d2e2f838_9f51a3e2",
       "revId": "6e256da551d59e0c4b835c82de51711f53982121",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
