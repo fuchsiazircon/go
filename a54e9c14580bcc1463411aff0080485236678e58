@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4bfd33e_b01b95d0",
+        "filename": "src/time/sys_unix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2022-09-07T18:39:12Z",
+      "side": 0,
+      "message": "Since this is for testing, do we want to check for GOOS and panic at runtime instead of changing `sys_unix` in a way that makes evolution harder?",
+      "revId": "a54e9c14580bcc1463411aff0080485236678e58",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
