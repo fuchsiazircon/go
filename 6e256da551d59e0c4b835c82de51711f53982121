@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1101a75a_59ddae06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-09-07T19:04:51Z",
+      "side": 1,
+      "message": "Thanks for enabling the time unit tests!",
+      "revId": "6e256da551d59e0c4b835c82de51711f53982121",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e81790_c79487c1",
+        "filename": "src/time/sys_fuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-09-07T19:04:51Z",
+      "side": 1,
+      "message": "Do we still want to update the year if the copyright notice is re: The Go Authors? I don\u0027t really know how copyright notices work in forks.",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6e256da551d59e0c4b835c82de51711f53982121",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e2f838_9f51a3e2",
+        "filename": "src/time/sys_unix_notfuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-09-07T19:04:51Z",
+      "side": 1,
+      "message": "Does this file need to be added to a BUILD rule somewhere?",
+      "revId": "6e256da551d59e0c4b835c82de51711f53982121",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
