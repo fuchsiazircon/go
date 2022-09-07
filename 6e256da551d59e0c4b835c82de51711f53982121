@@ -98,6 +98,24 @@
       "parentUuid": "d2e2f838_9f51a3e2",
       "revId": "6e256da551d59e0c4b835c82de51711f53982121",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f15951_5fe70b55",
+        "filename": "src/time/sys_unix_notfuchsia.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 47170
+      },
+      "writtenOn": "2022-09-07T19:09:24Z",
+      "side": 1,
+      "message": "Gotcha, thanks for the pointer",
+      "parentUuid": "3be923a8_1ddfca9f",
+      "revId": "6e256da551d59e0c4b835c82de51711f53982121",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
