@@ -16,6 +16,24 @@
       "message": "Since this is for testing, do we want to check for GOOS and panic at runtime instead of changing `sys_unix` in a way that makes evolution harder?",
       "revId": "a54e9c14580bcc1463411aff0080485236678e58",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50597347_d27196cd",
+        "filename": "src/time/sys_unix.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-09-07T18:40:04Z",
+      "side": 0,
+      "message": "I don\u0027t understand the suggestion. syscall.Kill is not defined in Fuchsia.",
+      "parentUuid": "e4bfd33e_b01b95d0",
+      "revId": "a54e9c14580bcc1463411aff0080485236678e58",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
