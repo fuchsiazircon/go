@@ -24,9 +24,7 @@ package cgo
 #cgo solaris LDFLAGS: -lxnet
 #cgo solaris LDFLAGS: -lsocket
 
-// TODO(fxbug.dev/27052): Remove darwin CFLAGS hack when we figure out the cause of these failures on Mac
-#cgo !darwin CFLAGS: -Wall -Werror
-#cgo darwin CFLAGS: -Wall -Wno-unused-command-line-argument -Werror
+#cgo CFLAGS: -Wall -Werror
 
 #cgo solaris CPPFLAGS: -D_POSIX_PTHREAD_SEMANTICS
 
