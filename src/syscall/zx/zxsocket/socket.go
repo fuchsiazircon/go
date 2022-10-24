@@ -51,19 +51,19 @@ type Socket interface {
 
 // NewSocket creates a new Socket.
 func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
-	info, err := base.Describe(context.Background())
+	info, err := base.DescribeDeprecated(context.Background())
 	if err != nil {
 		return nil, err
 	}
 	switch w := info.Which(); w {
-	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoTty:
+	case io.NodeInfoDeprecatedService, io.NodeInfoDeprecatedFile, io.NodeInfoDeprecatedDirectory, io.NodeInfoDeprecatedTty:
 		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
-	case io.NodeInfoSynchronousDatagramSocket:
+	case io.NodeInfoDeprecatedSynchronousDatagramSocket:
 		return &DatagramSocket{
 			client: socket.SynchronousDatagramSocketWithCtxInterface{Channel: base.Channel},
 			event:  info.SynchronousDatagramSocket.Event,
 		}, nil
-	case io.NodeInfoStreamSocket:
+	case io.NodeInfoDeprecatedStreamSocket:
 		return &StreamSocket{
 			client: socket.StreamSocketWithCtxInterface{Channel: base.Channel},
 			socket: info.StreamSocket.Socket,
