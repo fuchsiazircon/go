@@ -94,7 +94,7 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 		return nil, err
 	}
 
-	var base *socket.BaseSocketWithCtxInterface
+	var sock zxsocket.Socket
 	if stringsHasPrefix(netName, "udp") {
 		result, err := provider.DatagramSocketDeprecated(context.Background(), domain, socket.DatagramSocketProtocolUdp)
 		if err != nil {
@@ -104,7 +104,10 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 		case socket.ProviderDatagramSocketResultErr:
 			return nil, syscall.Errno(result.Err)
 		case socket.ProviderDatagramSocketResultResponse:
-			base = &socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel}
+			sock, err = zxsocket.NewDatagramSocket(result.Response.S)
+			if err != nil {
+				return nil, err
+			}
 		default:
 			panic(fmt.Sprintf("unrecognized fuchsia.posix.socket/Provider.DatagramSocket result %d", result.Which()))
 		}
@@ -117,16 +120,15 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 		case socket.ProviderStreamSocketResultErr:
 			return nil, syscall.Errno(result.Err)
 		case socket.ProviderStreamSocketResultResponse:
-			base = &socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel}
+			sock, err = zxsocket.NewStreamSocket(result.Response.S)
+			if err != nil {
+				return nil, err
+			}
 		default:
 			panic(fmt.Sprintf("unrecognized fuchsia.posix.socket/Provider.StreamSocket result %d", result.Which()))
 		}
 	}
 
-	sock, err := zxsocket.NewSocket(base)
-	if err != nil {
-		return nil, err
-	}
 	fd := newFD(sock, domain, netName)
 	if laddr != nil {
 		addr, err := laddr.sockaddr(domain)
