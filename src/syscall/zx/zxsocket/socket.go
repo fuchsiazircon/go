@@ -10,7 +10,6 @@ package zxsocket
 
 import (
 	stdio "io"
-	"strconv"
 	"strings"
 	"syscall"
 	"syscall/zx"
@@ -47,30 +46,6 @@ type Socket interface {
 	GetPeerName() (net.SocketAddress, error)
 	GetSockName() (net.SocketAddress, error)
 	SetKeepAlive(bool) error
-}
-
-// NewSocket creates a new Socket.
-func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
-	info, err := base.DescribeDeprecated(context.Background())
-	if err != nil {
-		return nil, err
-	}
-	switch w := info.Which(); w {
-	case io.NodeInfoDeprecatedService, io.NodeInfoDeprecatedFile, io.NodeInfoDeprecatedDirectory, io.NodeInfoDeprecatedTty:
-		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
-	case io.NodeInfoDeprecatedSynchronousDatagramSocket:
-		return &DatagramSocket{
-			client: socket.SynchronousDatagramSocketWithCtxInterface{Channel: base.Channel},
-			event:  info.SynchronousDatagramSocket.Event,
-		}, nil
-	case io.NodeInfoDeprecatedStreamSocket:
-		return &StreamSocket{
-			client: socket.StreamSocketWithCtxInterface{Channel: base.Channel},
-			socket: info.StreamSocket.Socket,
-		}, nil
-	default:
-		panic("unknown node info tag " + strconv.FormatInt(int64(w), 10))
-	}
 }
 
 type stub struct{}
@@ -125,17 +100,6 @@ func (*stub) ReadDirents(uint64) ([]byte, error) {
 
 func (*stub) Rewind() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Rewind"}
-}
-
-func clone(client socket.BaseSocketWithCtx) (Socket, error) {
-	req, obj, err := io.NewNodeWithCtxInterfaceRequest()
-	if err != nil {
-		return nil, err
-	}
-	if err := client.Clone(context.Background(), 0, req); err != nil {
-		return nil, err
-	}
-	return NewSocket((*socket.BaseSocketWithCtxInterface)(obj))
 }
 
 func bind(client socket.BaseNetworkSocketWithCtx, addr net.SocketAddress) error {
@@ -284,38 +248,66 @@ func closeSocket(client socket.BaseSocketWithCtx, channel *zx.Channel, handle *z
 type DatagramSocket struct {
 	stub
 
-	client socket.SynchronousDatagramSocketWithCtxInterface
+	client *socket.SynchronousDatagramSocketWithCtxInterface
 	event  zx.Handle
+}
+
+func NewDatagramSocket(client *socket.SynchronousDatagramSocketWithCtxInterface) (*DatagramSocket, error) {
+	info, err := client.Describe(context.Background())
+	if err != nil {
+		return nil, err
+	}
+	if !info.HasEvent() {
+		return nil, &zx.Error{
+			Status: zx.ErrInvalidArgs,
+			Text:   "SynchronousDatagramSocket without event",
+		}
+	}
+	return &DatagramSocket{
+		client: client,
+		event:  info.GetEvent(),
+	}, nil
+}
+
+func (s *DatagramSocket) clone() (*DatagramSocket, error) {
+	req, obj, err := socket.NewSynchronousDatagramSocketWithCtxInterfaceRequest()
+	if err != nil {
+		return nil, err
+	}
+	if err := s.client.Clone2(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
+		return nil, err
+	}
+	return NewDatagramSocket(obj)
 }
 
 // Clone implements Socket.
 func (s *DatagramSocket) Clone() (fdio.FDIO, error) {
-	return clone(&s.client)
+	return s.clone()
 }
 
 // Bind implements Socket.
 func (s *DatagramSocket) Bind(addr net.SocketAddress) error {
-	return bind(&s.client, addr)
+	return bind(s.client, addr)
 }
 
 // Connect implements Socket.
 func (s *DatagramSocket) Connect(addr net.SocketAddress) error {
-	return connect(&s.client, addr)
+	return connect(s.client, addr)
 }
 
 // GetPeerName implements Socket.
 func (s *DatagramSocket) GetPeerName() (net.SocketAddress, error) {
-	return getPeerName(&s.client)
+	return getPeerName(s.client)
 }
 
 // GetSockName implements Socket.
 func (s *DatagramSocket) GetSockName() (net.SocketAddress, error) {
-	return getSockName(&s.client)
+	return getSockName(s.client)
 }
 
 // SetKeepAlive implements Socket.
 func (s *DatagramSocket) SetKeepAlive(keepalive bool) error {
-	return setKeepAlive(&s.client, keepalive)
+	return setKeepAlive(s.client, keepalive)
 }
 
 func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, error) {
@@ -388,7 +380,7 @@ func (s *DatagramSocket) SendMsg(b []byte, addr net.SocketAddress) (int, error) 
 
 // Close implements fdio.FDIO.
 func (s *DatagramSocket) Close() error {
-	return closeSocket(&s.client, &s.client.Channel, &s.event)
+	return closeSocket(s.client, &s.client.Channel, &s.event)
 }
 
 // Handles implements fdio.FDIO.
@@ -411,38 +403,66 @@ func (s *DatagramSocket) Write(data []byte) (int, error) {
 type StreamSocket struct {
 	stub
 
-	client socket.StreamSocketWithCtxInterface
+	client *socket.StreamSocketWithCtxInterface
 	socket zx.Socket
+}
+
+func NewStreamSocket(client *socket.StreamSocketWithCtxInterface) (*StreamSocket, error) {
+	info, err := client.Describe(context.Background())
+	if err != nil {
+		return nil, err
+	}
+	if !info.HasSocket() {
+		return nil, &zx.Error{
+			Status: zx.ErrInvalidArgs,
+			Text:   "StreamSocket without socket",
+		}
+	}
+	return &StreamSocket{
+		client: client,
+		socket: info.GetSocket(),
+	}, nil
+}
+
+func (s *StreamSocket) clone() (*StreamSocket, error) {
+	req, obj, err := socket.NewStreamSocketWithCtxInterfaceRequest()
+	if err != nil {
+		return nil, err
+	}
+	if err := s.client.Clone2(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
+		return nil, err
+	}
+	return NewStreamSocket(obj)
 }
 
 // Clone implements Socket.
 func (s *StreamSocket) Clone() (fdio.FDIO, error) {
-	return clone(&s.client)
+	return s.clone()
 }
 
 // Bind implements Socket.
 func (s *StreamSocket) Bind(addr net.SocketAddress) error {
-	return bind(&s.client, addr)
+	return bind(s.client, addr)
 }
 
 // Connect implements Socket.
 func (s *StreamSocket) Connect(addr net.SocketAddress) error {
-	return connect(&s.client, addr)
+	return connect(s.client, addr)
 }
 
 // GetPeerName implements Socket.
 func (s *StreamSocket) GetPeerName() (net.SocketAddress, error) {
-	return getPeerName(&s.client)
+	return getPeerName(s.client)
 }
 
 // GetSockName implements Socket.
 func (s *StreamSocket) GetSockName() (net.SocketAddress, error) {
-	return getSockName(&s.client)
+	return getSockName(s.client)
 }
 
 // SetKeepAlive implements Socket.
 func (s *StreamSocket) SetKeepAlive(keepalive bool) error {
-	return setKeepAlive(&s.client, keepalive)
+	return setKeepAlive(s.client, keepalive)
 }
 
 // SetNoDelay sets the SOL_TCP, TCP_NODELAY socket option.
@@ -502,11 +522,11 @@ func (s *StreamSocket) Accept(wantAddr bool) (*StreamSocket, *net.SocketAddress,
 	case socket.StreamSocketAcceptResultErr:
 		return nil, nil, syscall.Errno(result.Err)
 	case socket.StreamSocketAcceptResultResponse:
-		newS, err := NewSocket(&socket.BaseSocketWithCtxInterface{Channel: result.Response.S.Channel})
+		newS, err := NewStreamSocket(&result.Response.S)
 		if err != nil {
 			return nil, nil, err
 		}
-		return newS.(*StreamSocket), result.Response.Addr, nil
+		return newS, result.Response.Addr, nil
 	default:
 		panic("unreachable")
 	}
@@ -536,7 +556,7 @@ func (s *StreamSocket) Wait(ctx context.Context, signals zx.Signals) (zx.Signals
 
 // Close implements fdio.FDIO.
 func (s *StreamSocket) Close() error {
-	return closeSocket(&s.client, &s.client.Channel, s.socket.Handle())
+	return closeSocket(s.client, &s.client.Channel, s.socket.Handle())
 }
 
 // Handles implements fdio.FDIO.
