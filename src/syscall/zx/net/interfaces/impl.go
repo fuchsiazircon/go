@@ -7,6 +7,7 @@
 package interfaces
 
 import (
+	_strings "strings"
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 	fuchsiahardwarenetwork "syscall/zx/hardware/network"
@@ -17,6 +18,66 @@ const (
 	// The maximum length of an interface name.
 	InterfaceNameLength uint8 = 15
 )
+
+var _ _bindings.Bits = AddressPropertiesInterest(0)
+
+type AddressPropertiesInterest uint64
+
+const (
+	AddressPropertiesInterestValidUntil            AddressPropertiesInterest = 1
+	AddressPropertiesInterestPreferredLifetimeInfo AddressPropertiesInterest = 2
+	AddressPropertiesInterest_Mask                 AddressPropertiesInterest = 3
+)
+
+func (_ AddressPropertiesInterest) I_BitsMask() AddressPropertiesInterest {
+	return AddressPropertiesInterest_Mask
+}
+
+func (_ AddressPropertiesInterest) I_BitsIsStrict() bool {
+	return false
+}
+
+func (x AddressPropertiesInterest) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x AddressPropertiesInterest) GetUnknownBits() uint64 {
+	return uint64(^AddressPropertiesInterest_Mask & x)
+}
+
+func (x AddressPropertiesInterest) InvertBits() AddressPropertiesInterest {
+	return AddressPropertiesInterest_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x AddressPropertiesInterest) HasBits(mask AddressPropertiesInterest) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x AddressPropertiesInterest) ClearBits(mask AddressPropertiesInterest) AddressPropertiesInterest {
+	return ^mask & x
+}
+
+func (x AddressPropertiesInterest) String() string {
+	var buf _strings.Builder
+	if 1&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ValidUntil")
+	}
+	if 2&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("PreferredLifetimeInfo")
+	}
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
+}
 
 type Empty struct {
 	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
@@ -130,17 +191,18 @@ type Event struct {
 	I_eventTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	// Properties of an interface that existed when watching started.
 	//
-	// All fields are set.
+	// All interested fields and [`Properties.id`] are set.
 	Existing Properties `fidl_ordinal:"1"`
 	// Properties of an interface that was added while watching.
 	//
-	// All fields are set.
+	// All interested fields and [`Properties.id`] are set.
 	Added Properties `fidl_ordinal:"2"`
 	// ID of an interface that was removed while watching.
 	Removed uint64 `fidl_ordinal:"3"`
 	// Properties of an interface that changed while watching.
 	//
-	// Only [`Properties.id`] and changed fields are set.
+	// Only [`Properties.id`] and interested fields which have changed
+	// are set with the new values.
 	Changed Properties `fidl_ordinal:"4"`
 	// Sentinel value indicating no more [`existing`] events will be
 	// sent.
@@ -352,12 +414,12 @@ type Address struct {
 	// which implies that it has no meaning outside of the host on which it
 	// was generated and no meaning across host restarts.
 	//
-	// Required.
+	// Optional; may be omitted due to disinterest.
 	ValidUntil        int64 `fidl_ordinal:"2"`
 	ValidUntilPresent bool
 	// Preferred lifetime information.
 	//
-	// Required.
+	// Optional; may be omitted due to disinterest.
 	PreferredLifetimeInfo        PreferredLifetimeInfo `fidl_ordinal:"3"`
 	PreferredLifetimeInfoPresent bool
 }
@@ -457,6 +519,9 @@ type Properties struct {
 	Id        uint64 `fidl_ordinal:"1"`
 	IdPresent bool
 	// The addresses currently assigned to the interface.
+	//
+	// Addresses are sorted on [`Address.addr`], and no two addresses can
+	// have the same `Address.addr` value.
 	Addresses        []Address `fidl_bounds:"" fidl_ordinal:"2"`
 	AddressesPresent bool
 	// The device is enabled and its physical state is online.
@@ -661,12 +726,41 @@ func (u *Properties) GetUnknownData() map[uint64]_bindings.UnknownData {
 type WatcherOptions struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
+	// Bitfield for registering interest in address properties.
+	//
+	// Optional; interpreted as all bits set to 0 if not present.
+	AddressPropertiesInterest        AddressPropertiesInterest `fidl_ordinal:"1"`
+	AddressPropertiesInterestPresent bool
 }
 
 var _mWatcherOptions = _bindings.CreateLazyMarshaler(WatcherOptions{})
 
 func (msg *WatcherOptions) Marshaler() _bindings.Marshaler {
 	return _mWatcherOptions
+}
+
+func (u *WatcherOptions) SetAddressPropertiesInterest(addressPropertiesInterest AddressPropertiesInterest) {
+	u.AddressPropertiesInterest = addressPropertiesInterest
+	u.AddressPropertiesInterestPresent = true
+}
+
+func (u *WatcherOptions) GetAddressPropertiesInterest() AddressPropertiesInterest {
+	return u.AddressPropertiesInterest
+}
+
+func (u *WatcherOptions) GetAddressPropertiesInterestWithDefault(_default AddressPropertiesInterest) AddressPropertiesInterest {
+	if !u.HasAddressPropertiesInterest() {
+		return _default
+	}
+	return u.AddressPropertiesInterest
+}
+
+func (u *WatcherOptions) HasAddressPropertiesInterest() bool {
+	return u.AddressPropertiesInterestPresent
+}
+
+func (u *WatcherOptions) ClearAddressPropertiesInterest() {
+	u.AddressPropertiesInterestPresent = false
 }
 
 func (u *WatcherOptions) HasUnknownData() bool {
@@ -688,8 +782,8 @@ type StateWithCtxInterface _bindings.ChannelProxy
 // The server enqueues interface addition, deletion and property changes as
 // they occur, which can then be retrieved via the pipelined protocol.
 //
-// + request `options` specifies the behavior of the [`Watcher`].
-// + request `watcher` grants access to a [`Watcher`]. Closed if the queue
+//   - request `options` specifies the behavior of the [`Watcher`].
+//   - request `watcher` grants access to a [`Watcher`]. Closed if the queue
 //     cannot be allocated or if the queue is full when the server attempts
 //     to enqueue an event.
 func (p *StateWithCtxInterface) GetWatcher(ctx_ _bindings.Context, options WatcherOptions, watcher WatcherWithCtxInterfaceRequest) error {
@@ -778,11 +872,7 @@ type WatcherWithCtxInterface _bindings.ChannelProxy
 // assume that the order in which they observe the interface changes is the
 // order in which the changes occurred.
 //
-// - response `event` the interface change event. Properties of an added or
-//     existing interface will have all fields present. Property change
-//     events will always have the interface ID field present (the ID never
-//     changes); while other fields will only be present with the new value
-//     if the property has changed.
+// - response `event` the interface change event.
 func (p *WatcherWithCtxInterface) Watch(ctx_ _bindings.Context) (Event, error) {
 	var req_ _bindings.Message
 	resp_ := &watcherWithCtxWatchResponse{}
@@ -811,11 +901,7 @@ type WatcherWithCtx interface {
 	// assume that the order in which they observe the interface changes is the
 	// order in which the changes occurred.
 	//
-	// - response `event` the interface change event. Properties of an added or
-	//     existing interface will have all fields present. Property change
-	//     events will always have the interface ID field present (the ID never
-	//     changes); while other fields will only be present with the new value
-	//     if the property has changed.
+	// - response `event` the interface change event.
 	Watch(ctx_ _bindings.Context) (Event, error)
 }
 

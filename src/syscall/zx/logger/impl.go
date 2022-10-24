@@ -604,8 +604,8 @@ func (p *LogSinkWithCtxInterface) WaitForInterestChange(ctx_ _bindings.Context) 
 
 // Send this socket to be drained, using the structured logs format.
 //
-// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be received over
-// the socket.
+// See //docs/reference/platform-spec/diagnostics/logs-encoding.md for what is expected to be
+// received over the socket.
 func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error {
 	req_ := &logSinkWithCtxConnectStructuredRequest{Socket: socket}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectStructuredOrdinal, req_)
@@ -629,8 +629,8 @@ type LogSinkWithCtx interface {
 	WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error)
 	// Send this socket to be drained, using the structured logs format.
 	//
-	// See //docs/reference/diagnostics/logs/encoding.md for what is expected to be received over
-	// the socket.
+	// See //docs/reference/platform-spec/diagnostics/logs-encoding.md for what is expected to be
+	// received over the socket.
 	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
 }
 

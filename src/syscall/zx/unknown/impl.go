@@ -43,9 +43,9 @@ func (msg *closeableWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type queryableWithCtxQueryResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// Identifies the underlying protocol.
-	Protocol uint64 `fidl_offset_v2:"0"`
+	Protocol []uint8 `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mqueryableWithCtxQueryResponse = _bindings.CreateLazyMarshaler(queryableWithCtxQueryResponse{})
@@ -237,7 +237,7 @@ const (
 
 type QueryableWithCtxInterface _bindings.ChannelProxy
 
-func (p *QueryableWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error) {
+func (p *QueryableWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &queryableWithCtxQueryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(QueryableQueryOrdinal, req_, resp_)
@@ -246,14 +246,10 @@ func (p *QueryableWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error
 
 // Provides a means of identifying a type-erased protocol.
 type QueryableWithCtx interface {
-	Query(ctx_ _bindings.Context) (uint64, error)
+	Query(ctx_ _bindings.Context) ([]uint8, error)
 }
 
 type QueryableWithCtxTransitionalBase struct{}
-
-func (_ *QueryableWithCtxTransitionalBase) Query(ctx_ _bindings.Context) (uint64, error) {
-	panic("Not Implemented")
-}
 
 type QueryableWithCtxInterfaceRequest _bindings.InterfaceRequest
 
