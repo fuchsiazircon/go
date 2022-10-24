@@ -2610,6 +2610,31 @@ TEXT runtime·vdsoCall_zx_process_create(SB),NOSPLIT,$8-52
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
+// func vdsoCall_zx_process_create_shared(shared_proc uint32, options uint32, name unsafe.Pointer, name_size uint, proc_handle unsafe.Pointer, restricted_vmar_handle unsafe.Pointer) int32
+TEXT runtime·vdsoCall_zx_process_create_shared(SB),NOSPLIT,$8-44
+	GO_ARGS
+	NO_LOCAL_POINTERS
+	get_tls(CX)
+	MOVQ g(CX), AX
+	MOVQ g_m(AX), R14
+	PUSHQ R14
+	LEAQ ret+0(FP), DX
+	MOVQ -8(DX), CX
+	MOVQ CX, m_vdsoPC(R14)
+	MOVQ DX, m_vdsoSP(R14)
+	MOVL shared_proc+0(FP), DI
+	MOVL options+4(FP), SI
+	MOVQ name+8(FP), DX
+	MOVQ name_size+16(FP), CX
+	MOVQ proc_handle+24(FP), R8
+	MOVQ restricted_vmar_handle+32(FP), R9
+	MOVQ vdso_zx_process_create_shared(SB), AX
+	CALL AX
+	MOVL AX, ret+40(FP)
+	POPQ R14
+	MOVQ $0, m_vdsoSP(R14)
+	RET
+
 // func vdsoCall_zx_process_start(handle uint32, thread uint32, entry uintptr, stack uintptr, arg1 uint32, arg2 uintptr) int32
 TEXT runtime·vdsoCall_zx_process_start(SB),NOSPLIT,$8-44
 	GO_ARGS

@@ -458,6 +458,10 @@ TEXT ·Sys_process_exit(SB),NOSPLIT,$0
 TEXT ·Sys_process_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_process_create(SB)
 
+// func Sys_process_create_shared(shared_proc Handle, options uint32, name *uint8, name_size uint, proc_handle *Handle, restricted_vmar_handle *Handle) Status
+TEXT ·Sys_process_create_shared(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_process_create_shared(SB)
+
 // func Sys_process_start(handle Handle, thread Handle, entry Vaddr, stack Vaddr, arg1 Handle, arg2 uintptr) Status
 TEXT ·Sys_process_start(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_process_start(SB)
