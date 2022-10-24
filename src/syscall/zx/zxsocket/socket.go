@@ -10,7 +10,6 @@ package zxsocket
 
 import (
 	stdio "io"
-	"strconv"
 	"strings"
 	"syscall"
 	"syscall/zx"
@@ -51,25 +50,49 @@ type Socket interface {
 
 // NewSocket creates a new Socket.
 func NewSocket(base *socket.BaseSocketWithCtxInterface) (Socket, error) {
-	info, err := base.Describe(context.Background())
+	protocol, err := base.Query(context.Background())
 	if err != nil {
 		return nil, err
 	}
-	switch w := info.Which(); w {
-	case io.NodeInfoService, io.NodeInfoFile, io.NodeInfoDirectory, io.NodeInfoTty:
-		return nil, &zx.Error{Status: zx.ErrInternal, Text: "zxsocket.NewSocket"}
-	case io.NodeInfoSynchronousDatagramSocket:
-		return &DatagramSocket{
-			client: socket.SynchronousDatagramSocketWithCtxInterface{Channel: base.Channel},
-			event:  info.SynchronousDatagramSocket.Event,
-		}, nil
-	case io.NodeInfoStreamSocket:
+	switch protocol := string(protocol); protocol {
+	case socket.StreamSocketProtocolName:
+		client := socket.StreamSocketWithCtxInterface{
+			Channel: base.Channel,
+		}
+		info, err := client.Describe(context.Background())
+		if err != nil {
+			return nil, err
+		}
+		if !info.HasSocket() {
+			return nil, &zx.Error{
+				Status: zx.ErrInvalidArgs,
+				Text:   "StreamSocket without socket",
+			}
+		}
 		return &StreamSocket{
-			client: socket.StreamSocketWithCtxInterface{Channel: base.Channel},
-			socket: info.StreamSocket.Socket,
+			client: client,
+			socket: info.GetSocket(),
+		}, nil
+	case socket.SynchronousDatagramSocketProtocolName:
+		client := socket.SynchronousDatagramSocketWithCtxInterface{
+			Channel: base.Channel,
+		}
+		info, err := client.Describe(context.Background())
+		if err != nil {
+			return nil, err
+		}
+		if !info.HasEvent() {
+			return nil, &zx.Error{
+				Status: zx.ErrInvalidArgs,
+				Text:   "SynchronousDatagramSocket without event",
+			}
+		}
+		return &DatagramSocket{
+			client: client,
+			event:  info.GetEvent(),
 		}, nil
 	default:
-		panic("unknown node info tag " + strconv.FormatInt(int64(w), 10))
+		panic("unknown protocol: " + protocol)
 	}
 }
 
@@ -128,11 +151,11 @@ func (*stub) Rewind() error {
 }
 
 func clone(client socket.BaseSocketWithCtx) (Socket, error) {
-	req, obj, err := io.NewNodeWithCtxInterfaceRequest()
+	req, obj, err := unknown.NewCloneableWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
-	if err := client.Clone(context.Background(), 0, req); err != nil {
+	if err := client.Clone2(context.Background(), req); err != nil {
 		return nil, err
 	}
 	return NewSocket((*socket.BaseSocketWithCtxInterface)(obj))
