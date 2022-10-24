@@ -31,7 +31,7 @@ func (f *File) fileInterface() *io.FileWithCtxInterface {
 	return (*io.FileWithCtxInterface)(f.Node.NodeWithCtxInterface)
 }
 
-func (f *File) GetBackingMemory(flags io.VmoFlags) (io.File2GetBackingMemoryResult, error) {
+func (f *File) GetBackingMemory(flags io.VmoFlags) (io.FileGetBackingMemoryResult, error) {
 	return f.fileInterface().GetBackingMemory(context.Background(), flags)
 }
 
@@ -63,9 +63,9 @@ func (f *File) read(data []byte, off int64) (int, error) {
 					return nil, err
 				}
 				switch result.Which() {
-				case io.File2ReadResultErr:
+				case io.ReadableReadResultErr:
 					return nil, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Read"}
-				case io.File2ReadResultResponse:
+				case io.ReadableReadResultResponse:
 					return result.Response.Data, nil
 				default:
 					panic("unknown variant")
@@ -80,9 +80,9 @@ func (f *File) read(data []byte, off int64) (int, error) {
 					return nil, err
 				}
 				switch result.Which() {
-				case io.File2ReadAtResultErr:
+				case io.FileReadAtResultErr:
 					return nil, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.ReadAt"}
-				case io.File2ReadAtResultResponse:
+				case io.FileReadAtResultResponse:
 					return result.Response.Data, nil
 				default:
 					panic("unknown variant")
@@ -133,9 +133,9 @@ func (f *File) write(data []byte, off int64) (int, error) {
 					return 0, err
 				}
 				switch result.Which() {
-				case io.File2WriteResultErr:
+				case io.WritableWriteResultErr:
 					return 0, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Write"}
-				case io.File2WriteResultResponse:
+				case io.WritableWriteResultResponse:
 					return result.Response.ActualCount, nil
 				default:
 					panic("unknown variant")
@@ -150,9 +150,9 @@ func (f *File) write(data []byte, off int64) (int, error) {
 					return 0, err
 				}
 				switch result.Which() {
-				case io.File2WriteAtResultErr:
+				case io.FileWriteAtResultErr:
 					return 0, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.WriteAt"}
-				case io.File2WriteAtResultResponse:
+				case io.FileWriteAtResultResponse:
 					return result.Response.ActualCount, nil
 				default:
 					panic("unknown variant")
@@ -188,9 +188,9 @@ func (f *File) Seek(offset int64, whence int) (int64, error) {
 		return -1, err
 	}
 	switch result.Which() {
-	case io.File2SeekResultErr:
+	case io.FileSeekResultErr:
 		return -1, &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Seek"}
-	case io.File2SeekResultResponse:
+	case io.FileSeekResultResponse:
 		return int64(result.Response.OffsetFromStart), nil
 	default:
 		panic("unknown variant")
@@ -204,9 +204,9 @@ func (f *File) Resize(length uint64) error {
 		return err
 	}
 	switch result.Which() {
-	case io.File2ResizeResultErr:
+	case io.FileResizeResultErr:
 		return &zx.Error{Status: zx.Status(result.Err), Text: "io.file.Seek"}
-	case io.File2ResizeResultResponse:
+	case io.FileResizeResultResponse:
 		return nil
 	default:
 		panic("unknown variant")

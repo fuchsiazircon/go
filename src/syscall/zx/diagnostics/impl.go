@@ -35,9 +35,6 @@ const (
 	// Complete inspect hierarchies on the system.
 	DataTypeInspect DataType = 1
 
-	// Start|Stop|Running|DiagnosticsReady events on the system.
-	DataTypeLifecycle DataType = 2
-
 	// Log streams on the system.
 	DataTypeLogs DataType = 3
 )
@@ -45,7 +42,6 @@ const (
 func (_ DataType) I_EnumValues() []DataType {
 	return []DataType{
 		DataTypeInspect,
-		DataTypeLifecycle,
 		DataTypeLogs,
 	}
 }
@@ -58,8 +54,6 @@ func (x DataType) IsUnknown() bool {
 	switch x {
 	case 1:
 		return false
-	case 2:
-		return false
 	case 3:
 		return false
 	}
@@ -70,8 +64,6 @@ func (x DataType) String() string {
 	switch x {
 	case 1:
 		return "Inspect"
-	case 2:
-		return "Lifecycle"
 	case 3:
 		return "Logs"
 	}
@@ -913,18 +905,24 @@ func (_m *TreeSelector) GetUnknownData() _bindings.UnknownData {
 //
 // Component selectors support wildcarding, which will glob a single "level" of a
 // component moniker. eg:
-//    core/*/echo
+//
+//	core/*/echo
+//
 // will match all echo instances running only in realms directly under core, but none
 // nested further.
 //
 // Component selectors also support a recursive wildcard, which will glob multiple
 // "levels" of a component moniker. eg:
-//    core/**
+//
+//	core/**
+//
 // will match all component instances running under core/ and all descendants of it.
 // Note that the wildcard does not select core itself. Clients that wish to choose a
 // subtree including the root should pass two selectors, eg:
-//    core
-//    core/**
+//
+//	core
+//	core/**
+//
 // The recursive wildcard is only allowed as the final segment of the selector.
 type ComponentSelector struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
@@ -1120,13 +1118,16 @@ func (u *PerformanceConfiguration) GetUnknownData() map[uint64]_bindings.Unknown
 //
 // These selectors are represented in text form as three segments, colon delimited,
 // specifying:
-//         <component_moniker>:<node_selector>:<property_selector>
-// Examples:
-//    Property selection:
-//         realm1/realm2/echo.cmx:root/active_users:user_count
 //
-//    Subtree selection:
-//         realm1/realm2/echo.cmx:root/active_users
+//	<component_moniker>:<node_selector>:<property_selector>
+//
+// Examples:
+//
+//	Property selection:
+//	     realm1/realm2/echo.cmx:root/active_users:user_count
+//
+//	Subtree selection:
+//	     realm1/realm2/echo.cmx:root/active_users
 type Selector struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -1409,22 +1410,27 @@ const (
 type ArchiveAccessorWithCtxInterface _bindings.ChannelProxy
 
 // Creates an iterator over diagnostics data on the system.
-//   * The iterator may be finite by streaming in SNAPSHOT mode, serving only the
+//
+//   - The iterator may be finite by streaming in SNAPSHOT mode, serving only the
 //     current state of diagnostics data on the system.
-//   * The iterator may be infinite by streaming in either SNAPSHOT_THEN_SUBSCRIBE
+//
+//   - The iterator may be infinite by streaming in either SNAPSHOT_THEN_SUBSCRIBE
 //     or SUBSCRIBE mode; the prior first provides iteration over the current state of
 //     the sytem, and then both provide ongoing iteration over newly arriving diagnostics
 //     data.
 //
-// + request `result stream` a [fuchsia.diagnostics/BatchIterator] that diagnostic
-//   records are exposed to the client over.
-//   * epitaphs:
-//      - INVALID_ARGS: A required argument in the StreamParameters struct was missing.
-//      - WRONG_TYPE: A selector provided by the StreamParameters struct was incorrectly
-//                    formatted.
+//   - request `result stream` a [fuchsia.diagnostics/BatchIterator] that diagnostic
+//     records are exposed to the client over.
 //
-// + request `stream_parameters` is a [fuchsia.diagnostics/StreamParameter] which
-//   specifies how to configure the stream.
+//   - epitaphs:
+//
+//   - INVALID_ARGS: A required argument in the StreamParameters struct was missing.
+//
+//   - WRONG_TYPE: A selector provided by the StreamParameters struct was incorrectly
+//     formatted.
+//
+//   - request `stream_parameters` is a [fuchsia.diagnostics/StreamParameter] which
+//     specifies how to configure the stream.
 func (p *ArchiveAccessorWithCtxInterface) StreamDiagnostics(ctx_ _bindings.Context, streamParameters StreamParameters, resultStream BatchIteratorWithCtxInterfaceRequest) error {
 	req_ := &archiveAccessorWithCtxStreamDiagnosticsRequest{StreamParameters: streamParameters, ResultStream: resultStream}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(ArchiveAccessorStreamDiagnosticsOrdinal, req_)
@@ -1511,19 +1517,19 @@ type BatchIteratorWithCtxInterface _bindings.ChannelProxy
 // When the BatchIterator is serving results via subscription model, calls to GetNext will
 // hang until there is new data available, it will not return an empty vector.
 //
-// - returns a vector of FormattedContent structs. Clients connected to a
-//   Batch are expected to call GetNext() until an empty vector
-//   is returned, denoting that the entire data hierarchy has been read.
+//   - returns a vector of FormattedContent structs. Clients connected to a
+//     Batch are expected to call GetNext() until an empty vector
+//     is returned, denoting that the entire data hierarchy has been read.
 //
-// * error a [fuchsia.diagnostics/ReaderError]
-//   value indicating that there was an issue reading the underlying data hierarchies
-//   or formatting those hierarchies to populate the `batch`. Note, these
-//   issues do not include a single component's data hierarchy failing to be read.
-//   The iterator is tolerant of individual component data sources failing to be read,
-//   whether that failure is a timeout or a malformed binary file.
-//   In the event that a GetNext call fails, that subset of the data hierarchy results is
-//   dropped, but future calls to GetNext will provide new subsets of
-//   FormattedDataHierarchies.
+//   - error a [fuchsia.diagnostics/ReaderError]
+//     value indicating that there was an issue reading the underlying data hierarchies
+//     or formatting those hierarchies to populate the `batch`. Note, these
+//     issues do not include a single component's data hierarchy failing to be read.
+//     The iterator is tolerant of individual component data sources failing to be read,
+//     whether that failure is a timeout or a malformed binary file.
+//     In the event that a GetNext call fails, that subset of the data hierarchy results is
+//     dropped, but future calls to GetNext will provide new subsets of
+//     FormattedDataHierarchies.
 func (p *BatchIteratorWithCtxInterface) GetNext(ctx_ _bindings.Context) (BatchIteratorGetNextResult, error) {
 	var req_ _bindings.Message
 	resp_ := &batchIteratorWithCtxGetNextResponse{}

@@ -62,7 +62,7 @@ func (err *multiError) Error() string {
 	return errStr
 }
 
-func nodeFromInfo(info *io.NodeInfo, node *io.NodeWithCtxInterface) (result FDIO, err error) {
+func nodeFromInfo(info *io.NodeInfoDeprecated, node *io.NodeWithCtxInterface) (result FDIO, err error) {
 	if info == nil {
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
@@ -70,12 +70,12 @@ func nodeFromInfo(info *io.NodeInfo, node *io.NodeWithCtxInterface) (result FDIO
 		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 	}
 	switch info.Which() {
-	case io.NodeInfoService:
+	case io.NodeInfoDeprecatedService:
 		// TODO(mknyszek): Figure out the correct type to return here.
 		result = &Node{NodeWithCtxInterface: node}
-	case io.NodeInfoFile:
+	case io.NodeInfoDeprecatedFile:
 		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), info.File.Event)
-	case io.NodeInfoDirectory:
+	case io.NodeInfoDeprecatedDirectory:
 		result = NewDirectoryWithCtx((*io.DirectoryWithCtxInterface)(node))
 	default:
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {

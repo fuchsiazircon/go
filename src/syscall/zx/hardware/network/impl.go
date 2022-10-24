@@ -1338,6 +1338,17 @@ func (msg *portWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mportWithCtxCloneRequest
 }
 
+type portWithCtxGetDiagnosticsRequest struct {
+	_           struct{}                           `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Diagnostics DiagnosticsWithCtxInterfaceRequest `fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
+}
+
+var _mportWithCtxGetDiagnosticsRequest = _bindings.CreateLazyMarshaler(portWithCtxGetDiagnosticsRequest{})
+
+func (msg *portWithCtxGetDiagnosticsRequest) Marshaler() _bindings.Marshaler {
+	return _mportWithCtxGetDiagnosticsRequest
+}
+
 type portWatcherWithCtxWatchResponse struct {
 	_     struct{}        `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Event DevicePortEvent `fidl_offset_v2:"0"`
@@ -2516,6 +2527,133 @@ func (u *SessionInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
+type PortGetCountersResponse struct {
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The total number of ingress frames on this port.
+	RxFrames        uint64 `fidl_ordinal:"1"`
+	RxFramesPresent bool
+	// The total number of ingress bytes on this port.
+	RxBytes        uint64 `fidl_ordinal:"2"`
+	RxBytesPresent bool
+	// The total number of egress frames on this port.
+	TxFrames        uint64 `fidl_ordinal:"3"`
+	TxFramesPresent bool
+	// The total number of egress bytes on this port.
+	TxBytes        uint64 `fidl_ordinal:"4"`
+	TxBytesPresent bool
+}
+
+var _mPortGetCountersResponse = _bindings.CreateLazyMarshaler(PortGetCountersResponse{})
+
+func (msg *PortGetCountersResponse) Marshaler() _bindings.Marshaler {
+	return _mPortGetCountersResponse
+}
+
+func (u *PortGetCountersResponse) SetRxFrames(rxFrames uint64) {
+	u.RxFrames = rxFrames
+	u.RxFramesPresent = true
+}
+
+func (u *PortGetCountersResponse) GetRxFrames() uint64 {
+	return u.RxFrames
+}
+
+func (u *PortGetCountersResponse) GetRxFramesWithDefault(_default uint64) uint64 {
+	if !u.HasRxFrames() {
+		return _default
+	}
+	return u.RxFrames
+}
+
+func (u *PortGetCountersResponse) HasRxFrames() bool {
+	return u.RxFramesPresent
+}
+
+func (u *PortGetCountersResponse) ClearRxFrames() {
+	u.RxFramesPresent = false
+}
+
+func (u *PortGetCountersResponse) SetRxBytes(rxBytes uint64) {
+	u.RxBytes = rxBytes
+	u.RxBytesPresent = true
+}
+
+func (u *PortGetCountersResponse) GetRxBytes() uint64 {
+	return u.RxBytes
+}
+
+func (u *PortGetCountersResponse) GetRxBytesWithDefault(_default uint64) uint64 {
+	if !u.HasRxBytes() {
+		return _default
+	}
+	return u.RxBytes
+}
+
+func (u *PortGetCountersResponse) HasRxBytes() bool {
+	return u.RxBytesPresent
+}
+
+func (u *PortGetCountersResponse) ClearRxBytes() {
+	u.RxBytesPresent = false
+}
+
+func (u *PortGetCountersResponse) SetTxFrames(txFrames uint64) {
+	u.TxFrames = txFrames
+	u.TxFramesPresent = true
+}
+
+func (u *PortGetCountersResponse) GetTxFrames() uint64 {
+	return u.TxFrames
+}
+
+func (u *PortGetCountersResponse) GetTxFramesWithDefault(_default uint64) uint64 {
+	if !u.HasTxFrames() {
+		return _default
+	}
+	return u.TxFrames
+}
+
+func (u *PortGetCountersResponse) HasTxFrames() bool {
+	return u.TxFramesPresent
+}
+
+func (u *PortGetCountersResponse) ClearTxFrames() {
+	u.TxFramesPresent = false
+}
+
+func (u *PortGetCountersResponse) SetTxBytes(txBytes uint64) {
+	u.TxBytes = txBytes
+	u.TxBytesPresent = true
+}
+
+func (u *PortGetCountersResponse) GetTxBytes() uint64 {
+	return u.TxBytes
+}
+
+func (u *PortGetCountersResponse) GetTxBytesWithDefault(_default uint64) uint64 {
+	if !u.HasTxBytes() {
+		return _default
+	}
+	return u.TxBytes
+}
+
+func (u *PortGetCountersResponse) HasTxBytes() bool {
+	return u.TxBytesPresent
+}
+
+func (u *PortGetCountersResponse) ClearTxBytes() {
+	u.TxBytesPresent = false
+}
+
+func (u *PortGetCountersResponse) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *PortGetCountersResponse) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 const (
 	DeviceGetInfoOrdinal        uint64 = 0x3c500ca9341e8f56
 	DeviceOpenSessionOrdinal    uint64 = 0x25940b82146dcf67
@@ -2753,6 +2891,57 @@ func (s_ *DeviceInstanceWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 type DeviceInstanceEventProxy _bindings.ChannelProxy
 
 const (
+	DiagnosticsLogDebugInfoToSyslogOrdinal uint64 = 0x4222897dfe1f4b4a
+)
+
+type DiagnosticsWithCtxInterface _bindings.ChannelProxy
+
+// Requests that the device produces debugging information in the system
+// logs.
+//
+// The call returns once device debug information has been produced.
+func (p *DiagnosticsWithCtxInterface) LogDebugInfoToSyslog(ctx_ _bindings.Context) error {
+	var req_ _bindings.Message
+	var resp_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DiagnosticsLogDebugInfoToSyslogOrdinal, req_, resp_)
+	return err_
+}
+
+// Provides two way communications between device and upper layers to exchange
+// device health information.
+type DiagnosticsWithCtx interface {
+	// Requests that the device produces debugging information in the system
+	// logs.
+	//
+	// The call returns once device debug information has been produced.
+	LogDebugInfoToSyslog(ctx_ _bindings.Context) error
+}
+
+type DiagnosticsWithCtxTransitionalBase struct{}
+
+type DiagnosticsWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewDiagnosticsWithCtxInterfaceRequest() (DiagnosticsWithCtxInterfaceRequest, *DiagnosticsWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return DiagnosticsWithCtxInterfaceRequest(req), (*DiagnosticsWithCtxInterface)(cli), err
+}
+
+type DiagnosticsWithCtxStub struct {
+	Impl DiagnosticsWithCtx
+}
+
+func (s_ *DiagnosticsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case DiagnosticsLogDebugInfoToSyslogOrdinal:
+		err_ := s_.Impl.LogDebugInfoToSyslog(args_.Ctx)
+		return nil, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type DiagnosticsEventProxy _bindings.ChannelProxy
+
+const (
 	MacAddressingGetUnicastAddressOrdinal      uint64 = 0x2c60b82a4ecfaebe
 	MacAddressingSetModeOrdinal                uint64 = 0x6297b8dbf03c58c
 	MacAddressingAddMulticastAddressOrdinal    uint64 = 0xf5637ff11cf0c25
@@ -2950,6 +3139,8 @@ const (
 	PortGetMacOrdinal           uint64 = 0x2c6ec2988aefc0f6
 	PortGetDeviceOrdinal        uint64 = 0x7de34747235d2d80
 	PortCloneOrdinal            uint64 = 0x4e4764150b4942d3
+	PortGetCountersOrdinal      uint64 = 0x6a213b03c4fcbbac
+	PortGetDiagnosticsOrdinal   uint64 = 0x381faa4ed75e399c
 )
 
 type PortWithCtxInterface _bindings.ChannelProxy
@@ -3019,6 +3210,23 @@ func (p *PortWithCtxInterface) Clone(ctx_ _bindings.Context, port PortWithCtxInt
 	return err_
 }
 
+// Retrieves a snapshot of traffic counters on this port.
+func (p *PortWithCtxInterface) GetCounters(ctx_ _bindings.Context) (PortGetCountersResponse, error) {
+	var req_ _bindings.Message
+	resp_ := &PortGetCountersResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(PortGetCountersOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Grants access to [`Diagnostics`] for this port.
+//
+// + request `diagnostics` grants access to diagnostics information.
+func (p *PortWithCtxInterface) GetDiagnostics(ctx_ _bindings.Context, diagnostics DiagnosticsWithCtxInterfaceRequest) error {
+	req_ := &portWithCtxGetDiagnosticsRequest{Diagnostics: diagnostics}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(PortGetDiagnosticsOrdinal, req_)
+	return err_
+}
+
 // A logical port belonging to a [`Device`].
 type PortWithCtx interface {
 	// Obtain information about port.
@@ -3054,6 +3262,12 @@ type PortWithCtx interface {
 	//
 	// + request `port` the server end for the new connection.
 	Clone(ctx_ _bindings.Context, port PortWithCtxInterfaceRequest) error
+	// Retrieves a snapshot of traffic counters on this port.
+	GetCounters(ctx_ _bindings.Context) (PortGetCountersResponse, error)
+	// Grants access to [`Diagnostics`] for this port.
+	//
+	// + request `diagnostics` grants access to diagnostics information.
+	GetDiagnostics(ctx_ _bindings.Context, diagnostics DiagnosticsWithCtxInterfaceRequest) error
 }
 
 type PortWithCtxTransitionalBase struct{}
@@ -3122,6 +3336,21 @@ func (s_ *PortWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 			return nil, false, err_
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Port)
+		return nil, false, err_
+	case PortGetCountersOrdinal:
+		payload, err_ := s_.Impl.GetCounters(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case PortGetDiagnosticsOrdinal:
+		in_ := &portWithCtxGetDiagnosticsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.GetDiagnostics(args_.Ctx, (*in_).Diagnostics)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -3276,12 +3505,12 @@ func (p *SessionWithCtxInterface) Close(ctx_ _bindings.Context) error {
 //
 // The session is closed with an error epitaph if an invalid buffer descriptor
 // is sent over either the tx or rx FIFOs. Invalid descriptors include:
-//    - Descriptor index larger than [`SessionInfo.descriptor_count`].
-//    - Descriptor chains larger than [`MAX_DESCRIPTOR_CHAIN`].
-//    - rx buffers smaller than [`Info.min_rx_buffer_length`].
-//    - tx buffers smaller than [`Info.min_tx_buffer_length`].
-//    - tx buffers not respecting [`Info.min_tx_buffer_head`] or
-//      [`Info.min_tx_buffer_tail`].
+//   - Descriptor index larger than [`SessionInfo.descriptor_count`].
+//   - Descriptor chains larger than [`MAX_DESCRIPTOR_CHAIN`].
+//   - rx buffers smaller than [`Info.min_rx_buffer_length`].
+//   - tx buffers smaller than [`Info.min_tx_buffer_length`].
+//   - tx buffers not respecting [`Info.min_tx_buffer_head`] or
+//     [`Info.min_tx_buffer_tail`].
 type SessionWithCtx interface {
 	// Attaches the session to `port`.
 	//

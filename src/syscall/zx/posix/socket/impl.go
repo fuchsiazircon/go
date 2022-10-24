@@ -17,6 +17,7 @@ import (
 )
 
 const (
+	DatagramSocketProtocolName string = "fuchsia.posix.socket/DatagramSocket"
 	// Constant bounding the number of eventpairs returned by Netstack to clients
 	// of the fast protocol.
 	//
@@ -24,7 +25,9 @@ const (
 	// is defined in `//zircon/system/public/zircon/types.h` and bounds the number of eventpairs
 	// in a single call to `zx_object_wait_many`. The bias leaves room to allow clients to wait
 	// for errors on the zircon socket in the same call.
-	FastUdpWaitManyMaximumItems uint32 = 63
+	FastUdpWaitManyMaximumItems           uint32 = 63
+	StreamSocketProtocolName              string = "fuchsia.posix.socket/StreamSocket"
+	SynchronousDatagramSocketProtocolName string = "fuchsia.posix.socket/SynchronousDatagramSocket"
 )
 
 var _ _bindings.Enum = DatagramSocketProtocol(0)
@@ -833,18 +836,6 @@ func (x ShutdownMode) String() string {
 	return buf.String()
 }
 
-type BaseDatagramSocketGetInfoDeprecatedResponse struct {
-	_      struct{}               `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"4"`
-	Domain Domain                 `fidl_offset_v2:"0"`
-	Proto  DatagramSocketProtocol `fidl_offset_v2:"4"`
-}
-
-var _mBaseDatagramSocketGetInfoDeprecatedResponse = _bindings.CreateLazyMarshaler(BaseDatagramSocketGetInfoDeprecatedResponse{})
-
-func (msg *BaseDatagramSocketGetInfoDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mBaseDatagramSocketGetInfoDeprecatedResponse
-}
-
 type BaseDatagramSocketGetInfoResponse struct {
 	_      struct{}               `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	Domain Domain                 `fidl_offset_v2:"0"`
@@ -1647,6 +1638,10 @@ func (msg *Ipv6PktInfoRecvControlData) Marshaler() _bindings.Marshaler {
 	return _mIpv6PktInfoRecvControlData
 }
 
+// IPv6-specific disposition of sent data.
+//
+// This is currently a struct instead of a table as it is meant to match
+// `in6_pktinfo` which is not expected to grow.
 type Ipv6PktInfoSendControlData struct {
 	_ struct{} `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	// The interface index from which the IPv6 packet should be sent.
@@ -2041,20 +2036,6 @@ func (msg *StreamSocketSetTcpWindowClampResponse) Marshaler() _bindings.Marshale
 	return _mStreamSocketSetTcpWindowClampResponse
 }
 
-type SynchronousDatagramSocketRecvMsgDeprecatedResponse struct {
-	_         struct{}                      `fidl:"s" fidl_size_v2:"56" fidl_alignment_v2:"8"`
-	Addr      *fuchsianet.SocketAddress     `fidl_offset_v2:"0"`
-	Data      []uint8                       `fidl_offset_v2:"16" fidl_bounds:""`
-	Control   DatagramSocketRecvControlData `fidl_offset_v2:"32"`
-	Truncated uint32                        `fidl_offset_v2:"48"`
-}
-
-var _mSynchronousDatagramSocketRecvMsgDeprecatedResponse = _bindings.CreateLazyMarshaler(SynchronousDatagramSocketRecvMsgDeprecatedResponse{})
-
-func (msg *SynchronousDatagramSocketRecvMsgDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mSynchronousDatagramSocketRecvMsgDeprecatedResponse
-}
-
 type SynchronousDatagramSocketRecvMsgResponse struct {
 	_         struct{}                      `fidl:"s" fidl_size_v2:"56" fidl_alignment_v2:"8"`
 	Addr      *fuchsianet.SocketAddress     `fidl_offset_v2:"0"`
@@ -2067,17 +2048,6 @@ var _mSynchronousDatagramSocketRecvMsgResponse = _bindings.CreateLazyMarshaler(S
 
 func (msg *SynchronousDatagramSocketRecvMsgResponse) Marshaler() _bindings.Marshaler {
 	return _mSynchronousDatagramSocketRecvMsgResponse
-}
-
-type SynchronousDatagramSocketSendMsgDeprecatedResponse struct {
-	_   struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
-	Len int64    `fidl_offset_v2:"0"`
-}
-
-var _mSynchronousDatagramSocketSendMsgDeprecatedResponse = _bindings.CreateLazyMarshaler(SynchronousDatagramSocketSendMsgDeprecatedResponse{})
-
-func (msg *SynchronousDatagramSocketSendMsgDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mSynchronousDatagramSocketSendMsgDeprecatedResponse
 }
 
 type SynchronousDatagramSocketSendMsgResponse struct {
@@ -2129,9 +2099,9 @@ func (msg *baseDatagramSocketWithCtxCloseResponse) Marshaler() _bindings.Marshal
 }
 
 type baseDatagramSocketWithCtxQueryResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// Identifies the underlying protocol.
-	Protocol uint64 `fidl_offset_v2:"0"`
+	Protocol []uint8 `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mbaseDatagramSocketWithCtxQueryResponse = _bindings.CreateLazyMarshaler(baseDatagramSocketWithCtxQueryResponse{})
@@ -2152,21 +2122,21 @@ func (msg *baseDatagramSocketWithCtxCloneRequest) Marshaler() _bindings.Marshale
 	return _mbaseDatagramSocketWithCtxCloneRequest
 }
 
-type baseDatagramSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v2:"0"`
+type baseDatagramSocketWithCtxDescribeDeprecatedResponse struct {
+	_    struct{}                     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"0"`
 }
 
-var _mbaseDatagramSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseDatagramSocketWithCtxDescribeResponse{})
+var _mbaseDatagramSocketWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(baseDatagramSocketWithCtxDescribeDeprecatedResponse{})
 
-func (msg *baseDatagramSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseDatagramSocketWithCtxDescribeResponse
+func (msg *baseDatagramSocketWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseDatagramSocketWithCtxDescribeDeprecatedResponse
 }
 
 type baseDatagramSocketWithCtxOnOpenResponse struct {
-	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32               `fidl_offset_v2:"0"`
-	Info *fuchsiaio.NodeInfo `fidl_offset_v2:"8"`
+	_    struct{}                      `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32                         `fidl_offset_v2:"0"`
+	Info *fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"8"`
 }
 
 var _mbaseDatagramSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(baseDatagramSocketWithCtxOnOpenResponse{})
@@ -3509,17 +3479,6 @@ func (msg *baseDatagramSocketWithCtxGetInfoResponse) Marshaler() _bindings.Marsh
 	return _mbaseDatagramSocketWithCtxGetInfoResponse
 }
 
-type baseDatagramSocketWithCtxGetInfoDeprecatedResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseDatagramSocketGetInfoDeprecatedResult `fidl_offset_v2:"0"`
-}
-
-var _mbaseDatagramSocketWithCtxGetInfoDeprecatedResponse = _bindings.CreateLazyMarshaler(baseDatagramSocketWithCtxGetInfoDeprecatedResponse{})
-
-func (msg *baseDatagramSocketWithCtxGetInfoDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseDatagramSocketWithCtxGetInfoDeprecatedResponse
-}
-
 type baseNetworkSocketWithCtxClone2Request struct {
 	_       struct{}                                        `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Request fuchsiaunknown.CloneableWithCtxInterfaceRequest `fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
@@ -3543,9 +3502,9 @@ func (msg *baseNetworkSocketWithCtxCloseResponse) Marshaler() _bindings.Marshale
 }
 
 type baseNetworkSocketWithCtxQueryResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// Identifies the underlying protocol.
-	Protocol uint64 `fidl_offset_v2:"0"`
+	Protocol []uint8 `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mbaseNetworkSocketWithCtxQueryResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxQueryResponse{})
@@ -3566,21 +3525,21 @@ func (msg *baseNetworkSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler
 	return _mbaseNetworkSocketWithCtxCloneRequest
 }
 
-type baseNetworkSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v2:"0"`
+type baseNetworkSocketWithCtxDescribeDeprecatedResponse struct {
+	_    struct{}                     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"0"`
 }
 
-var _mbaseNetworkSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxDescribeResponse{})
+var _mbaseNetworkSocketWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxDescribeDeprecatedResponse{})
 
-func (msg *baseNetworkSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseNetworkSocketWithCtxDescribeResponse
+func (msg *baseNetworkSocketWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseNetworkSocketWithCtxDescribeDeprecatedResponse
 }
 
 type baseNetworkSocketWithCtxOnOpenResponse struct {
-	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32               `fidl_offset_v2:"0"`
-	Info *fuchsiaio.NodeInfo `fidl_offset_v2:"8"`
+	_    struct{}                      `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32                         `fidl_offset_v2:"0"`
+	Info *fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"8"`
 }
 
 var _mbaseNetworkSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(baseNetworkSocketWithCtxOnOpenResponse{})
@@ -4935,9 +4894,9 @@ func (msg *baseSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type baseSocketWithCtxQueryResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// Identifies the underlying protocol.
-	Protocol uint64 `fidl_offset_v2:"0"`
+	Protocol []uint8 `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mbaseSocketWithCtxQueryResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxQueryResponse{})
@@ -4958,21 +4917,21 @@ func (msg *baseSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mbaseSocketWithCtxCloneRequest
 }
 
-type baseSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v2:"0"`
+type baseSocketWithCtxDescribeDeprecatedResponse struct {
+	_    struct{}                     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"0"`
 }
 
-var _mbaseSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxDescribeResponse{})
+var _mbaseSocketWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxDescribeDeprecatedResponse{})
 
-func (msg *baseSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mbaseSocketWithCtxDescribeResponse
+func (msg *baseSocketWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mbaseSocketWithCtxDescribeDeprecatedResponse
 }
 
 type baseSocketWithCtxOnOpenResponse struct {
-	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32               `fidl_offset_v2:"0"`
-	Info *fuchsiaio.NodeInfo `fidl_offset_v2:"8"`
+	_    struct{}                      `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32                         `fidl_offset_v2:"0"`
+	Info *fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"8"`
 }
 
 var _mbaseSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(baseSocketWithCtxOnOpenResponse{})
@@ -5578,9 +5537,9 @@ func (msg *datagramSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type datagramSocketWithCtxQueryResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// Identifies the underlying protocol.
-	Protocol uint64 `fidl_offset_v2:"0"`
+	Protocol []uint8 `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mdatagramSocketWithCtxQueryResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxQueryResponse{})
@@ -5601,21 +5560,21 @@ func (msg *datagramSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdatagramSocketWithCtxCloneRequest
 }
 
-type datagramSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v2:"0"`
+type datagramSocketWithCtxDescribeDeprecatedResponse struct {
+	_    struct{}                     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"0"`
 }
 
-var _mdatagramSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxDescribeResponse{})
+var _mdatagramSocketWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxDescribeDeprecatedResponse{})
 
-func (msg *datagramSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxDescribeResponse
+func (msg *datagramSocketWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mdatagramSocketWithCtxDescribeDeprecatedResponse
 }
 
 type datagramSocketWithCtxOnOpenResponse struct {
-	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32               `fidl_offset_v2:"0"`
-	Info *fuchsiaio.NodeInfo `fidl_offset_v2:"8"`
+	_    struct{}                      `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32                         `fidl_offset_v2:"0"`
+	Info *fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"8"`
 }
 
 var _mdatagramSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxOnOpenResponse{})
@@ -6958,17 +6917,6 @@ func (msg *datagramSocketWithCtxGetInfoResponse) Marshaler() _bindings.Marshaler
 	return _mdatagramSocketWithCtxGetInfoResponse
 }
 
-type datagramSocketWithCtxGetInfoDeprecatedResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseDatagramSocketGetInfoDeprecatedResult `fidl_offset_v2:"0"`
-}
-
-var _mdatagramSocketWithCtxGetInfoDeprecatedResponse = _bindings.CreateLazyMarshaler(datagramSocketWithCtxGetInfoDeprecatedResponse{})
-
-func (msg *datagramSocketWithCtxGetInfoDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mdatagramSocketWithCtxGetInfoDeprecatedResponse
-}
-
 type datagramSocketWithCtxSendMsgPreflightResponse struct {
 	_      struct{}                             `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Result DatagramSocketSendMsgPreflightResult `fidl_offset_v2:"0"`
@@ -7160,9 +7108,9 @@ func (msg *streamSocketWithCtxCloseResponse) Marshaler() _bindings.Marshaler {
 }
 
 type streamSocketWithCtxQueryResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// Identifies the underlying protocol.
-	Protocol uint64 `fidl_offset_v2:"0"`
+	Protocol []uint8 `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _mstreamSocketWithCtxQueryResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxQueryResponse{})
@@ -7183,21 +7131,21 @@ func (msg *streamSocketWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mstreamSocketWithCtxCloneRequest
 }
 
-type streamSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v2:"0"`
+type streamSocketWithCtxDescribeDeprecatedResponse struct {
+	_    struct{}                     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"0"`
 }
 
-var _mstreamSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxDescribeResponse{})
+var _mstreamSocketWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxDescribeDeprecatedResponse{})
 
-func (msg *streamSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _mstreamSocketWithCtxDescribeResponse
+func (msg *streamSocketWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _mstreamSocketWithCtxDescribeDeprecatedResponse
 }
 
 type streamSocketWithCtxOnOpenResponse struct {
-	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32               `fidl_offset_v2:"0"`
-	Info *fuchsiaio.NodeInfo `fidl_offset_v2:"8"`
+	_    struct{}                      `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32                         `fidl_offset_v2:"0"`
+	Info *fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"8"`
 }
 
 var _mstreamSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(streamSocketWithCtxOnOpenResponse{})
@@ -9047,9 +8995,9 @@ func (msg *synchronousDatagramSocketWithCtxCloseResponse) Marshaler() _bindings.
 }
 
 type synchronousDatagramSocketWithCtxQueryResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	_ struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	// Identifies the underlying protocol.
-	Protocol uint64 `fidl_offset_v2:"0"`
+	Protocol []uint8 `fidl_offset_v2:"0" fidl_bounds:""`
 }
 
 var _msynchronousDatagramSocketWithCtxQueryResponse = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxQueryResponse{})
@@ -9070,21 +9018,21 @@ func (msg *synchronousDatagramSocketWithCtxCloneRequest) Marshaler() _bindings.M
 	return _msynchronousDatagramSocketWithCtxCloneRequest
 }
 
-type synchronousDatagramSocketWithCtxDescribeResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info fuchsiaio.NodeInfo `fidl_offset_v2:"0"`
+type synchronousDatagramSocketWithCtxDescribeDeprecatedResponse struct {
+	_    struct{}                     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Info fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"0"`
 }
 
-var _msynchronousDatagramSocketWithCtxDescribeResponse = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxDescribeResponse{})
+var _msynchronousDatagramSocketWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxDescribeDeprecatedResponse{})
 
-func (msg *synchronousDatagramSocketWithCtxDescribeResponse) Marshaler() _bindings.Marshaler {
-	return _msynchronousDatagramSocketWithCtxDescribeResponse
+func (msg *synchronousDatagramSocketWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
+	return _msynchronousDatagramSocketWithCtxDescribeDeprecatedResponse
 }
 
 type synchronousDatagramSocketWithCtxOnOpenResponse struct {
-	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
-	S    int32               `fidl_offset_v2:"0"`
-	Info *fuchsiaio.NodeInfo `fidl_offset_v2:"8"`
+	_    struct{}                      `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	S    int32                         `fidl_offset_v2:"0"`
+	Info *fuchsiaio.NodeInfoDeprecated `fidl_offset_v2:"8"`
 }
 
 var _msynchronousDatagramSocketWithCtxOnOpenResponse = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxOnOpenResponse{})
@@ -10427,42 +10375,6 @@ func (msg *synchronousDatagramSocketWithCtxGetInfoResponse) Marshaler() _binding
 	return _msynchronousDatagramSocketWithCtxGetInfoResponse
 }
 
-type synchronousDatagramSocketWithCtxGetInfoDeprecatedResponse struct {
-	_      struct{}                                  `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result BaseDatagramSocketGetInfoDeprecatedResult `fidl_offset_v2:"0"`
-}
-
-var _msynchronousDatagramSocketWithCtxGetInfoDeprecatedResponse = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxGetInfoDeprecatedResponse{})
-
-func (msg *synchronousDatagramSocketWithCtxGetInfoDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _msynchronousDatagramSocketWithCtxGetInfoDeprecatedResponse
-}
-
-type synchronousDatagramSocketWithCtxRecvMsgDeprecatedRequest struct {
-	_           struct{}     `fidl:"s" fidl_size_v2:"12" fidl_alignment_v2:"4"`
-	WantAddr    bool         `fidl_offset_v2:"0"`
-	DataLen     uint32       `fidl_offset_v2:"4"`
-	WantControl bool         `fidl_offset_v2:"8"`
-	Flags       RecvMsgFlags `fidl_offset_v2:"10"`
-}
-
-var _msynchronousDatagramSocketWithCtxRecvMsgDeprecatedRequest = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxRecvMsgDeprecatedRequest{})
-
-func (msg *synchronousDatagramSocketWithCtxRecvMsgDeprecatedRequest) Marshaler() _bindings.Marshaler {
-	return _msynchronousDatagramSocketWithCtxRecvMsgDeprecatedRequest
-}
-
-type synchronousDatagramSocketWithCtxRecvMsgDeprecatedResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result SynchronousDatagramSocketRecvMsgDeprecatedResult `fidl_offset_v2:"0"`
-}
-
-var _msynchronousDatagramSocketWithCtxRecvMsgDeprecatedResponse = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxRecvMsgDeprecatedResponse{})
-
-func (msg *synchronousDatagramSocketWithCtxRecvMsgDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _msynchronousDatagramSocketWithCtxRecvMsgDeprecatedResponse
-}
-
 type synchronousDatagramSocketWithCtxRecvMsgRequest struct {
 	_           struct{}     `fidl:"s" fidl_size_v2:"12" fidl_alignment_v2:"4"`
 	WantAddr    bool         `fidl_offset_v2:"0"`
@@ -10488,31 +10400,6 @@ func (msg *synchronousDatagramSocketWithCtxRecvMsgResponse) Marshaler() _binding
 	return _msynchronousDatagramSocketWithCtxRecvMsgResponse
 }
 
-type synchronousDatagramSocketWithCtxSendMsgDeprecatedRequest struct {
-	_       struct{}                      `fidl:"s" fidl_size_v2:"56" fidl_alignment_v2:"8"`
-	Addr    *fuchsianet.SocketAddress     `fidl_offset_v2:"0"`
-	Data    []uint8                       `fidl_offset_v2:"16" fidl_bounds:""`
-	Control DatagramSocketSendControlData `fidl_offset_v2:"32"`
-	Flags   SendMsgFlags                  `fidl_offset_v2:"48"`
-}
-
-var _msynchronousDatagramSocketWithCtxSendMsgDeprecatedRequest = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxSendMsgDeprecatedRequest{})
-
-func (msg *synchronousDatagramSocketWithCtxSendMsgDeprecatedRequest) Marshaler() _bindings.Marshaler {
-	return _msynchronousDatagramSocketWithCtxSendMsgDeprecatedRequest
-}
-
-type synchronousDatagramSocketWithCtxSendMsgDeprecatedResponse struct {
-	_      struct{}                                         `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Result SynchronousDatagramSocketSendMsgDeprecatedResult `fidl_offset_v2:"0"`
-}
-
-var _msynchronousDatagramSocketWithCtxSendMsgDeprecatedResponse = _bindings.CreateLazyMarshaler(synchronousDatagramSocketWithCtxSendMsgDeprecatedResponse{})
-
-func (msg *synchronousDatagramSocketWithCtxSendMsgDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _msynchronousDatagramSocketWithCtxSendMsgDeprecatedResponse
-}
-
 type synchronousDatagramSocketWithCtxSendMsgRequest struct {
 	_       struct{}                      `fidl:"s" fidl_size_v2:"56" fidl_alignment_v2:"8"`
 	Addr    *fuchsianet.SocketAddress     `fidl_offset_v2:"0"`
@@ -10536,68 +10423,6 @@ var _msynchronousDatagramSocketWithCtxSendMsgResponse = _bindings.CreateLazyMars
 
 func (msg *synchronousDatagramSocketWithCtxSendMsgResponse) Marshaler() _bindings.Marshaler {
 	return _msynchronousDatagramSocketWithCtxSendMsgResponse
-}
-
-type I_baseDatagramSocketGetInfoDeprecatedResultTag uint64
-
-const (
-	BaseDatagramSocketGetInfoDeprecatedResultResponse = 1 // 0x00000001
-	BaseDatagramSocketGetInfoDeprecatedResultErr      = 2 // 0x00000002
-)
-
-type BaseDatagramSocketGetInfoDeprecatedResult struct {
-	I_baseDatagramSocketGetInfoDeprecatedResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                       BaseDatagramSocketGetInfoDeprecatedResponse `fidl_ordinal:"1"`
-	Err                                            fuchsiaposix.Errno                          `fidl_ordinal:"2"`
-}
-
-var _mBaseDatagramSocketGetInfoDeprecatedResult = _bindings.CreateLazyMarshaler(BaseDatagramSocketGetInfoDeprecatedResult{})
-
-func (msg *BaseDatagramSocketGetInfoDeprecatedResult) Marshaler() _bindings.Marshaler {
-	return _mBaseDatagramSocketGetInfoDeprecatedResult
-}
-
-func (_m *BaseDatagramSocketGetInfoDeprecatedResult) reset() {
-	switch _m.I_baseDatagramSocketGetInfoDeprecatedResultTag {
-	case 1:
-		var _zeroed BaseDatagramSocketGetInfoDeprecatedResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *BaseDatagramSocketGetInfoDeprecatedResult) Which() I_baseDatagramSocketGetInfoDeprecatedResultTag {
-	return _m.I_baseDatagramSocketGetInfoDeprecatedResultTag
-}
-
-func (_m *BaseDatagramSocketGetInfoDeprecatedResult) Ordinal() uint64 {
-	return uint64(_m.I_baseDatagramSocketGetInfoDeprecatedResultTag)
-}
-
-func (_m *BaseDatagramSocketGetInfoDeprecatedResult) SetResponse(response BaseDatagramSocketGetInfoDeprecatedResponse) {
-	_m.reset()
-	_m.I_baseDatagramSocketGetInfoDeprecatedResultTag = BaseDatagramSocketGetInfoDeprecatedResultResponse
-	_m.Response = response
-}
-
-func BaseDatagramSocketGetInfoDeprecatedResultWithResponse(response BaseDatagramSocketGetInfoDeprecatedResponse) BaseDatagramSocketGetInfoDeprecatedResult {
-	var _u BaseDatagramSocketGetInfoDeprecatedResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *BaseDatagramSocketGetInfoDeprecatedResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_baseDatagramSocketGetInfoDeprecatedResultTag = BaseDatagramSocketGetInfoDeprecatedResultErr
-	_m.Err = err
-}
-
-func BaseDatagramSocketGetInfoDeprecatedResultWithErr(err fuchsiaposix.Errno) BaseDatagramSocketGetInfoDeprecatedResult {
-	var _u BaseDatagramSocketGetInfoDeprecatedResult
-	_u.SetErr(err)
-	return _u
 }
 
 type I_baseDatagramSocketGetInfoResultTag uint64
@@ -17546,68 +17371,6 @@ func StreamSocketSetTcpWindowClampResultWithErr(err fuchsiaposix.Errno) StreamSo
 	return _u
 }
 
-type I_synchronousDatagramSocketRecvMsgDeprecatedResultTag uint64
-
-const (
-	SynchronousDatagramSocketRecvMsgDeprecatedResultResponse = 1 // 0x00000001
-	SynchronousDatagramSocketRecvMsgDeprecatedResultErr      = 2 // 0x00000002
-)
-
-type SynchronousDatagramSocketRecvMsgDeprecatedResult struct {
-	I_synchronousDatagramSocketRecvMsgDeprecatedResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                              SynchronousDatagramSocketRecvMsgDeprecatedResponse `fidl_ordinal:"1"`
-	Err                                                   fuchsiaposix.Errno                                 `fidl_ordinal:"2"`
-}
-
-var _mSynchronousDatagramSocketRecvMsgDeprecatedResult = _bindings.CreateLazyMarshaler(SynchronousDatagramSocketRecvMsgDeprecatedResult{})
-
-func (msg *SynchronousDatagramSocketRecvMsgDeprecatedResult) Marshaler() _bindings.Marshaler {
-	return _mSynchronousDatagramSocketRecvMsgDeprecatedResult
-}
-
-func (_m *SynchronousDatagramSocketRecvMsgDeprecatedResult) reset() {
-	switch _m.I_synchronousDatagramSocketRecvMsgDeprecatedResultTag {
-	case 1:
-		var _zeroed SynchronousDatagramSocketRecvMsgDeprecatedResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *SynchronousDatagramSocketRecvMsgDeprecatedResult) Which() I_synchronousDatagramSocketRecvMsgDeprecatedResultTag {
-	return _m.I_synchronousDatagramSocketRecvMsgDeprecatedResultTag
-}
-
-func (_m *SynchronousDatagramSocketRecvMsgDeprecatedResult) Ordinal() uint64 {
-	return uint64(_m.I_synchronousDatagramSocketRecvMsgDeprecatedResultTag)
-}
-
-func (_m *SynchronousDatagramSocketRecvMsgDeprecatedResult) SetResponse(response SynchronousDatagramSocketRecvMsgDeprecatedResponse) {
-	_m.reset()
-	_m.I_synchronousDatagramSocketRecvMsgDeprecatedResultTag = SynchronousDatagramSocketRecvMsgDeprecatedResultResponse
-	_m.Response = response
-}
-
-func SynchronousDatagramSocketRecvMsgDeprecatedResultWithResponse(response SynchronousDatagramSocketRecvMsgDeprecatedResponse) SynchronousDatagramSocketRecvMsgDeprecatedResult {
-	var _u SynchronousDatagramSocketRecvMsgDeprecatedResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *SynchronousDatagramSocketRecvMsgDeprecatedResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_synchronousDatagramSocketRecvMsgDeprecatedResultTag = SynchronousDatagramSocketRecvMsgDeprecatedResultErr
-	_m.Err = err
-}
-
-func SynchronousDatagramSocketRecvMsgDeprecatedResultWithErr(err fuchsiaposix.Errno) SynchronousDatagramSocketRecvMsgDeprecatedResult {
-	var _u SynchronousDatagramSocketRecvMsgDeprecatedResult
-	_u.SetErr(err)
-	return _u
-}
-
 type I_synchronousDatagramSocketRecvMsgResultTag uint64
 
 const (
@@ -17666,68 +17429,6 @@ func (_m *SynchronousDatagramSocketRecvMsgResult) SetErr(err fuchsiaposix.Errno)
 
 func SynchronousDatagramSocketRecvMsgResultWithErr(err fuchsiaposix.Errno) SynchronousDatagramSocketRecvMsgResult {
 	var _u SynchronousDatagramSocketRecvMsgResult
-	_u.SetErr(err)
-	return _u
-}
-
-type I_synchronousDatagramSocketSendMsgDeprecatedResultTag uint64
-
-const (
-	SynchronousDatagramSocketSendMsgDeprecatedResultResponse = 1 // 0x00000001
-	SynchronousDatagramSocketSendMsgDeprecatedResultErr      = 2 // 0x00000002
-)
-
-type SynchronousDatagramSocketSendMsgDeprecatedResult struct {
-	I_synchronousDatagramSocketSendMsgDeprecatedResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	Response                                              SynchronousDatagramSocketSendMsgDeprecatedResponse `fidl_ordinal:"1"`
-	Err                                                   fuchsiaposix.Errno                                 `fidl_ordinal:"2"`
-}
-
-var _mSynchronousDatagramSocketSendMsgDeprecatedResult = _bindings.CreateLazyMarshaler(SynchronousDatagramSocketSendMsgDeprecatedResult{})
-
-func (msg *SynchronousDatagramSocketSendMsgDeprecatedResult) Marshaler() _bindings.Marshaler {
-	return _mSynchronousDatagramSocketSendMsgDeprecatedResult
-}
-
-func (_m *SynchronousDatagramSocketSendMsgDeprecatedResult) reset() {
-	switch _m.I_synchronousDatagramSocketSendMsgDeprecatedResultTag {
-	case 1:
-		var _zeroed SynchronousDatagramSocketSendMsgDeprecatedResponse
-		_m.Response = _zeroed
-	case 2:
-		var _zeroed fuchsiaposix.Errno
-		_m.Err = _zeroed
-	}
-}
-
-func (_m *SynchronousDatagramSocketSendMsgDeprecatedResult) Which() I_synchronousDatagramSocketSendMsgDeprecatedResultTag {
-	return _m.I_synchronousDatagramSocketSendMsgDeprecatedResultTag
-}
-
-func (_m *SynchronousDatagramSocketSendMsgDeprecatedResult) Ordinal() uint64 {
-	return uint64(_m.I_synchronousDatagramSocketSendMsgDeprecatedResultTag)
-}
-
-func (_m *SynchronousDatagramSocketSendMsgDeprecatedResult) SetResponse(response SynchronousDatagramSocketSendMsgDeprecatedResponse) {
-	_m.reset()
-	_m.I_synchronousDatagramSocketSendMsgDeprecatedResultTag = SynchronousDatagramSocketSendMsgDeprecatedResultResponse
-	_m.Response = response
-}
-
-func SynchronousDatagramSocketSendMsgDeprecatedResultWithResponse(response SynchronousDatagramSocketSendMsgDeprecatedResponse) SynchronousDatagramSocketSendMsgDeprecatedResult {
-	var _u SynchronousDatagramSocketSendMsgDeprecatedResult
-	_u.SetResponse(response)
-	return _u
-}
-
-func (_m *SynchronousDatagramSocketSendMsgDeprecatedResult) SetErr(err fuchsiaposix.Errno) {
-	_m.reset()
-	_m.I_synchronousDatagramSocketSendMsgDeprecatedResultTag = SynchronousDatagramSocketSendMsgDeprecatedResultErr
-	_m.Err = err
-}
-
-func SynchronousDatagramSocketSendMsgDeprecatedResultWithErr(err fuchsiaposix.Errno) SynchronousDatagramSocketSendMsgDeprecatedResult {
-	var _u SynchronousDatagramSocketSendMsgDeprecatedResult
 	_u.SetErr(err)
 	return _u
 }
@@ -19344,7 +19045,7 @@ func (u *TcpInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-type DatagramSocketDescribe2Response struct {
+type DatagramSocketDescribeResponse struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// `ZX_SOCKET_DATAGRAM` on which data is sent and received.
@@ -19356,91 +19057,119 @@ type DatagramSocketDescribe2Response struct {
 	// Size of the buffer used to receive Rx metadata.
 	RxMetaBufSize        uint64 `fidl_ordinal:"3"`
 	RxMetaBufSizePresent bool
+	// Identifies the version of the protocol used to encode and decode
+	// metadata sent alongside payloads over the socket.
+	MetadataEncodingProtocolVersion        fuchsiaio.UdpMetadataEncodingProtocolVersion `fidl_ordinal:"4"`
+	MetadataEncodingProtocolVersionPresent bool
 }
 
-var _mDatagramSocketDescribe2Response = _bindings.CreateLazyMarshaler(DatagramSocketDescribe2Response{})
+var _mDatagramSocketDescribeResponse = _bindings.CreateLazyMarshaler(DatagramSocketDescribeResponse{})
 
-func (msg *DatagramSocketDescribe2Response) Marshaler() _bindings.Marshaler {
-	return _mDatagramSocketDescribe2Response
+func (msg *DatagramSocketDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mDatagramSocketDescribeResponse
 }
 
-func (u *DatagramSocketDescribe2Response) SetSocket(socket _zx.Socket) {
+func (u *DatagramSocketDescribeResponse) SetSocket(socket _zx.Socket) {
 	u.Socket = socket
 	u.SocketPresent = true
 }
 
-func (u *DatagramSocketDescribe2Response) GetSocket() _zx.Socket {
+func (u *DatagramSocketDescribeResponse) GetSocket() _zx.Socket {
 	return u.Socket
 }
 
-func (u *DatagramSocketDescribe2Response) GetSocketWithDefault(_default _zx.Socket) _zx.Socket {
+func (u *DatagramSocketDescribeResponse) GetSocketWithDefault(_default _zx.Socket) _zx.Socket {
 	if !u.HasSocket() {
 		return _default
 	}
 	return u.Socket
 }
 
-func (u *DatagramSocketDescribe2Response) HasSocket() bool {
+func (u *DatagramSocketDescribeResponse) HasSocket() bool {
 	return u.SocketPresent
 }
 
-func (u *DatagramSocketDescribe2Response) ClearSocket() {
+func (u *DatagramSocketDescribeResponse) ClearSocket() {
 	u.SocketPresent = false
 }
 
-func (u *DatagramSocketDescribe2Response) SetTxMetaBufSize(txMetaBufSize uint64) {
+func (u *DatagramSocketDescribeResponse) SetTxMetaBufSize(txMetaBufSize uint64) {
 	u.TxMetaBufSize = txMetaBufSize
 	u.TxMetaBufSizePresent = true
 }
 
-func (u *DatagramSocketDescribe2Response) GetTxMetaBufSize() uint64 {
+func (u *DatagramSocketDescribeResponse) GetTxMetaBufSize() uint64 {
 	return u.TxMetaBufSize
 }
 
-func (u *DatagramSocketDescribe2Response) GetTxMetaBufSizeWithDefault(_default uint64) uint64 {
+func (u *DatagramSocketDescribeResponse) GetTxMetaBufSizeWithDefault(_default uint64) uint64 {
 	if !u.HasTxMetaBufSize() {
 		return _default
 	}
 	return u.TxMetaBufSize
 }
 
-func (u *DatagramSocketDescribe2Response) HasTxMetaBufSize() bool {
+func (u *DatagramSocketDescribeResponse) HasTxMetaBufSize() bool {
 	return u.TxMetaBufSizePresent
 }
 
-func (u *DatagramSocketDescribe2Response) ClearTxMetaBufSize() {
+func (u *DatagramSocketDescribeResponse) ClearTxMetaBufSize() {
 	u.TxMetaBufSizePresent = false
 }
 
-func (u *DatagramSocketDescribe2Response) SetRxMetaBufSize(rxMetaBufSize uint64) {
+func (u *DatagramSocketDescribeResponse) SetRxMetaBufSize(rxMetaBufSize uint64) {
 	u.RxMetaBufSize = rxMetaBufSize
 	u.RxMetaBufSizePresent = true
 }
 
-func (u *DatagramSocketDescribe2Response) GetRxMetaBufSize() uint64 {
+func (u *DatagramSocketDescribeResponse) GetRxMetaBufSize() uint64 {
 	return u.RxMetaBufSize
 }
 
-func (u *DatagramSocketDescribe2Response) GetRxMetaBufSizeWithDefault(_default uint64) uint64 {
+func (u *DatagramSocketDescribeResponse) GetRxMetaBufSizeWithDefault(_default uint64) uint64 {
 	if !u.HasRxMetaBufSize() {
 		return _default
 	}
 	return u.RxMetaBufSize
 }
 
-func (u *DatagramSocketDescribe2Response) HasRxMetaBufSize() bool {
+func (u *DatagramSocketDescribeResponse) HasRxMetaBufSize() bool {
 	return u.RxMetaBufSizePresent
 }
 
-func (u *DatagramSocketDescribe2Response) ClearRxMetaBufSize() {
+func (u *DatagramSocketDescribeResponse) ClearRxMetaBufSize() {
 	u.RxMetaBufSizePresent = false
 }
 
-func (u *DatagramSocketDescribe2Response) HasUnknownData() bool {
+func (u *DatagramSocketDescribeResponse) SetMetadataEncodingProtocolVersion(metadataEncodingProtocolVersion fuchsiaio.UdpMetadataEncodingProtocolVersion) {
+	u.MetadataEncodingProtocolVersion = metadataEncodingProtocolVersion
+	u.MetadataEncodingProtocolVersionPresent = true
+}
+
+func (u *DatagramSocketDescribeResponse) GetMetadataEncodingProtocolVersion() fuchsiaio.UdpMetadataEncodingProtocolVersion {
+	return u.MetadataEncodingProtocolVersion
+}
+
+func (u *DatagramSocketDescribeResponse) GetMetadataEncodingProtocolVersionWithDefault(_default fuchsiaio.UdpMetadataEncodingProtocolVersion) fuchsiaio.UdpMetadataEncodingProtocolVersion {
+	if !u.HasMetadataEncodingProtocolVersion() {
+		return _default
+	}
+	return u.MetadataEncodingProtocolVersion
+}
+
+func (u *DatagramSocketDescribeResponse) HasMetadataEncodingProtocolVersion() bool {
+	return u.MetadataEncodingProtocolVersionPresent
+}
+
+func (u *DatagramSocketDescribeResponse) ClearMetadataEncodingProtocolVersion() {
+	u.MetadataEncodingProtocolVersionPresent = false
+}
+
+func (u *DatagramSocketDescribeResponse) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *DatagramSocketDescribe2Response) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *DatagramSocketDescribeResponse) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -19455,6 +19184,13 @@ type DatagramSocketSendMsgPreflightRequest struct {
 	// Required if the method receiver is not connected.
 	To        fuchsianet.SocketAddress `fidl_ordinal:"1"`
 	ToPresent bool
+	// Information controlling the local interface and/or address used when
+	// sending an IPv6 packet.
+	//
+	// If absent, indicates that the stack is free to choose an appropriate
+	// outgoing route.
+	Ipv6Pktinfo        Ipv6PktInfoSendControlData `fidl_ordinal:"2"`
+	Ipv6PktinfoPresent bool
 }
 
 var _mDatagramSocketSendMsgPreflightRequest = _bindings.CreateLazyMarshaler(DatagramSocketSendMsgPreflightRequest{})
@@ -19487,6 +19223,30 @@ func (u *DatagramSocketSendMsgPreflightRequest) ClearTo() {
 	u.ToPresent = false
 }
 
+func (u *DatagramSocketSendMsgPreflightRequest) SetIpv6Pktinfo(ipv6Pktinfo Ipv6PktInfoSendControlData) {
+	u.Ipv6Pktinfo = ipv6Pktinfo
+	u.Ipv6PktinfoPresent = true
+}
+
+func (u *DatagramSocketSendMsgPreflightRequest) GetIpv6Pktinfo() Ipv6PktInfoSendControlData {
+	return u.Ipv6Pktinfo
+}
+
+func (u *DatagramSocketSendMsgPreflightRequest) GetIpv6PktinfoWithDefault(_default Ipv6PktInfoSendControlData) Ipv6PktInfoSendControlData {
+	if !u.HasIpv6Pktinfo() {
+		return _default
+	}
+	return u.Ipv6Pktinfo
+}
+
+func (u *DatagramSocketSendMsgPreflightRequest) HasIpv6Pktinfo() bool {
+	return u.Ipv6PktinfoPresent
+}
+
+func (u *DatagramSocketSendMsgPreflightRequest) ClearIpv6Pktinfo() {
+	u.Ipv6PktinfoPresent = false
+}
+
 func (u *DatagramSocketSendMsgPreflightRequest) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
@@ -19495,7 +19255,7 @@ func (u *DatagramSocketSendMsgPreflightRequest) GetUnknownData() map[uint64]_bin
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-type StreamSocketDescribe2Response struct {
+type StreamSocketDescribeResponse struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// `ZX_SOCKET_STREAM` on which data is sent and received.
@@ -19503,45 +19263,45 @@ type StreamSocketDescribe2Response struct {
 	SocketPresent bool
 }
 
-var _mStreamSocketDescribe2Response = _bindings.CreateLazyMarshaler(StreamSocketDescribe2Response{})
+var _mStreamSocketDescribeResponse = _bindings.CreateLazyMarshaler(StreamSocketDescribeResponse{})
 
-func (msg *StreamSocketDescribe2Response) Marshaler() _bindings.Marshaler {
-	return _mStreamSocketDescribe2Response
+func (msg *StreamSocketDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mStreamSocketDescribeResponse
 }
 
-func (u *StreamSocketDescribe2Response) SetSocket(socket _zx.Socket) {
+func (u *StreamSocketDescribeResponse) SetSocket(socket _zx.Socket) {
 	u.Socket = socket
 	u.SocketPresent = true
 }
 
-func (u *StreamSocketDescribe2Response) GetSocket() _zx.Socket {
+func (u *StreamSocketDescribeResponse) GetSocket() _zx.Socket {
 	return u.Socket
 }
 
-func (u *StreamSocketDescribe2Response) GetSocketWithDefault(_default _zx.Socket) _zx.Socket {
+func (u *StreamSocketDescribeResponse) GetSocketWithDefault(_default _zx.Socket) _zx.Socket {
 	if !u.HasSocket() {
 		return _default
 	}
 	return u.Socket
 }
 
-func (u *StreamSocketDescribe2Response) HasSocket() bool {
+func (u *StreamSocketDescribeResponse) HasSocket() bool {
 	return u.SocketPresent
 }
 
-func (u *StreamSocketDescribe2Response) ClearSocket() {
+func (u *StreamSocketDescribeResponse) ClearSocket() {
 	u.SocketPresent = false
 }
 
-func (u *StreamSocketDescribe2Response) HasUnknownData() bool {
+func (u *StreamSocketDescribeResponse) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *StreamSocketDescribe2Response) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *StreamSocketDescribeResponse) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-type SynchronousDatagramSocketDescribe2Response struct {
+type SynchronousDatagramSocketDescribeResponse struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData interface{}
 	// Signals additional information about the state of the socket such as
@@ -19550,41 +19310,41 @@ type SynchronousDatagramSocketDescribe2Response struct {
 	EventPresent bool
 }
 
-var _mSynchronousDatagramSocketDescribe2Response = _bindings.CreateLazyMarshaler(SynchronousDatagramSocketDescribe2Response{})
+var _mSynchronousDatagramSocketDescribeResponse = _bindings.CreateLazyMarshaler(SynchronousDatagramSocketDescribeResponse{})
 
-func (msg *SynchronousDatagramSocketDescribe2Response) Marshaler() _bindings.Marshaler {
-	return _mSynchronousDatagramSocketDescribe2Response
+func (msg *SynchronousDatagramSocketDescribeResponse) Marshaler() _bindings.Marshaler {
+	return _mSynchronousDatagramSocketDescribeResponse
 }
 
-func (u *SynchronousDatagramSocketDescribe2Response) SetEvent(event _zx.Handle) {
+func (u *SynchronousDatagramSocketDescribeResponse) SetEvent(event _zx.Handle) {
 	u.Event = event
 	u.EventPresent = true
 }
 
-func (u *SynchronousDatagramSocketDescribe2Response) GetEvent() _zx.Handle {
+func (u *SynchronousDatagramSocketDescribeResponse) GetEvent() _zx.Handle {
 	return u.Event
 }
 
-func (u *SynchronousDatagramSocketDescribe2Response) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
+func (u *SynchronousDatagramSocketDescribeResponse) GetEventWithDefault(_default _zx.Handle) _zx.Handle {
 	if !u.HasEvent() {
 		return _default
 	}
 	return u.Event
 }
 
-func (u *SynchronousDatagramSocketDescribe2Response) HasEvent() bool {
+func (u *SynchronousDatagramSocketDescribeResponse) HasEvent() bool {
 	return u.EventPresent
 }
 
-func (u *SynchronousDatagramSocketDescribe2Response) ClearEvent() {
+func (u *SynchronousDatagramSocketDescribeResponse) ClearEvent() {
 	u.EventPresent = false
 }
 
-func (u *SynchronousDatagramSocketDescribe2Response) HasUnknownData() bool {
+func (u *SynchronousDatagramSocketDescribeResponse) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *SynchronousDatagramSocketDescribe2Response) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *SynchronousDatagramSocketDescribeResponse) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -19593,7 +19353,7 @@ const (
 	BaseDatagramSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	BaseDatagramSocketQueryOrdinal                      uint64 = 0x2658edee9decfc06
 	BaseDatagramSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	BaseDatagramSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	BaseDatagramSocketDescribeDeprecatedOrdinal         uint64 = 0xffcec215078dea0
 	BaseDatagramSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
 	BaseDatagramSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	BaseDatagramSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
@@ -19677,7 +19437,6 @@ const (
 	BaseDatagramSocketSetIpv6ReceivePacketInfoOrdinal   uint64 = 0x19259775b1a92768
 	BaseDatagramSocketGetIpv6ReceivePacketInfoOrdinal   uint64 = 0x7acd4a2775baec75
 	BaseDatagramSocketGetInfoOrdinal                    uint64 = 0x48aa0a1f6a32d2ed
-	BaseDatagramSocketGetInfoDeprecatedOrdinal          uint64 = 0x6e3122a6b1830c0f
 )
 
 type BaseDatagramSocketWithCtxInterface _bindings.ChannelProxy
@@ -19705,7 +19464,7 @@ func (p *BaseDatagramSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuch
 	return (*resp_).Result, err_
 }
 
-func (p *BaseDatagramSocketWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error) {
+func (p *BaseDatagramSocketWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &baseDatagramSocketWithCtxQueryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketQueryOrdinal, req_, resp_)
@@ -19740,10 +19499,10 @@ func (p *BaseDatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags
 // If the `Describe` operation fails, the connection is closed.
 //
 // This method does not require any rights.
-func (p *BaseDatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error) {
+func (p *BaseDatagramSocketWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error) {
 	var req_ _bindings.Message
-	resp_ := &baseDatagramSocketWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketDescribeOrdinal, req_, resp_)
+	resp_ := &baseDatagramSocketWithCtxDescribeDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketDescribeDeprecatedOrdinal, req_, resp_)
 	return (*resp_).Info, err_
 }
 
@@ -19752,7 +19511,7 @@ func (p *BaseDatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (f
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 // (the same as would be returned by `Describe`).
-func (p *BaseDatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfo, error) {
+func (p *BaseDatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfoDeprecated, error) {
 	resp_ := &baseDatagramSocketWithCtxOnOpenResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(BaseDatagramSocketOnOpenOrdinal, resp_)
 	return (*resp_).S, (*resp_).Info, err_
@@ -19811,9 +19570,9 @@ func (p *BaseDatagramSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Cont
 
 // Creates another connection to the same node.
 //
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
+//   - `object_request` is the server end of a channel created for the new
+//     connection. The caller may proceed to send messages on the
+//     corresponding client end right away.
 func (p *BaseDatagramSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	req_ := &baseDatagramSocketWithCtxReopenRequest{RightsRequest: rightsRequest, ObjectRequest: objectRequest}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseDatagramSocketReopenOrdinal, req_)
@@ -19862,9 +19621,9 @@ func (p *BaseDatagramSocketWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Co
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 //
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
+//   - `query` a bit-mask specifying which attributes to fetch. The server
+//     should not return more than necessary.
+//   - `attributes` the returned attributes.
 //
 // This method requires the [`Rights.GET_ATTRIBUTES`] right.
 func (p *BaseDatagramSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
@@ -20475,17 +20234,6 @@ func (p *BaseDatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Ba
 	return (*resp_).Result, err_
 }
 
-// Retrieves creation information from the socket.
-//
-// - response `domain` the socket's associated domain.
-// - response `proto` the socket's associated protocol.
-func (p *BaseDatagramSocketWithCtxInterface) GetInfoDeprecated(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoDeprecatedResult, error) {
-	var req_ _bindings.Message
-	resp_ := &baseDatagramSocketWithCtxGetInfoDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketGetInfoDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Result, err_
-}
-
 // Base protocol shared by all datagram sockets.
 //
 // Complete implementations of a datagram socket should compose this protocol.
@@ -20502,7 +20250,7 @@ type BaseDatagramSocketWithCtx interface {
 	// to calling `Close` without knowing when the close has completed or its
 	// status.
 	Close(ctx_ _bindings.Context) (fuchsiaunknown.CloseableCloseResult, error)
-	Query(ctx_ _bindings.Context) (uint64, error)
+	Query(ctx_ _bindings.Context) ([]uint8, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -20526,7 +20274,7 @@ type BaseDatagramSocketWithCtx interface {
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -20758,18 +20506,10 @@ type BaseDatagramSocketWithCtx interface {
 	// - response `domain` the socket's associated domain.
 	// - response `proto` the socket's associated protocol.
 	GetInfo(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoResult, error)
-	// Retrieves creation information from the socket.
-	//
-	// - response `domain` the socket's associated domain.
-	// - response `proto` the socket's associated protocol.
-	GetInfoDeprecated(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoDeprecatedResult, error)
 }
 
 type BaseDatagramSocketWithCtxTransitionalBase struct{}
 
-func (_ *BaseDatagramSocketWithCtxTransitionalBase) Query(ctx_ _bindings.Context) (uint64, error) {
-	panic("Not Implemented")
-}
 func (_ *BaseDatagramSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
@@ -20823,9 +20563,9 @@ func (s_ *BaseDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) 
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case BaseDatagramSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := &baseDatagramSocketWithCtxDescribeResponse{Info: info}
+	case BaseDatagramSocketDescribeDeprecatedOrdinal:
+		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
+		out_ := &baseDatagramSocketWithCtxDescribeDeprecatedResponse{Info: info}
 		return out_, true, err_
 	case BaseDatagramSocketGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
@@ -21478,17 +21218,13 @@ func (s_ *BaseDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) 
 		result, err_ := s_.Impl.GetInfo(args_.Ctx)
 		out_ := &baseDatagramSocketWithCtxGetInfoResponse{Result: result}
 		return out_, true, err_
-	case BaseDatagramSocketGetInfoDeprecatedOrdinal:
-		result, err_ := s_.Impl.GetInfoDeprecated(args_.Ctx)
-		out_ := &baseDatagramSocketWithCtxGetInfoDeprecatedResponse{Result: result}
-		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type BaseDatagramSocketEventProxy _bindings.ChannelProxy
 
-func (p *BaseDatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
+func (p *BaseDatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfoDeprecated) error {
 	event_ := &baseDatagramSocketWithCtxOnOpenResponse{S: s, Info: info}
 	return ((*_bindings.ChannelProxy)(p)).Send(BaseDatagramSocketOnOpenOrdinal, event_)
 }
@@ -21502,7 +21238,7 @@ const (
 	BaseNetworkSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	BaseNetworkSocketQueryOrdinal                      uint64 = 0x2658edee9decfc06
 	BaseNetworkSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	BaseNetworkSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	BaseNetworkSocketDescribeDeprecatedOrdinal         uint64 = 0xffcec215078dea0
 	BaseNetworkSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
 	BaseNetworkSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	BaseNetworkSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
@@ -21612,7 +21348,7 @@ func (p *BaseNetworkSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchs
 	return (*resp_).Result, err_
 }
 
-func (p *BaseNetworkSocketWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error) {
+func (p *BaseNetworkSocketWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &baseNetworkSocketWithCtxQueryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketQueryOrdinal, req_, resp_)
@@ -21647,10 +21383,10 @@ func (p *BaseNetworkSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags 
 // If the `Describe` operation fails, the connection is closed.
 //
 // This method does not require any rights.
-func (p *BaseNetworkSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error) {
+func (p *BaseNetworkSocketWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error) {
 	var req_ _bindings.Message
-	resp_ := &baseNetworkSocketWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketDescribeOrdinal, req_, resp_)
+	resp_ := &baseNetworkSocketWithCtxDescribeDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketDescribeDeprecatedOrdinal, req_, resp_)
 	return (*resp_).Info, err_
 }
 
@@ -21659,7 +21395,7 @@ func (p *BaseNetworkSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fu
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 // (the same as would be returned by `Describe`).
-func (p *BaseNetworkSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfo, error) {
+func (p *BaseNetworkSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfoDeprecated, error) {
 	resp_ := &baseNetworkSocketWithCtxOnOpenResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(BaseNetworkSocketOnOpenOrdinal, resp_)
 	return (*resp_).S, (*resp_).Info, err_
@@ -21718,9 +21454,9 @@ func (p *BaseNetworkSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Conte
 
 // Creates another connection to the same node.
 //
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
+//   - `object_request` is the server end of a channel created for the new
+//     connection. The caller may proceed to send messages on the
+//     corresponding client end right away.
 func (p *BaseNetworkSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	req_ := &baseNetworkSocketWithCtxReopenRequest{RightsRequest: rightsRequest, ObjectRequest: objectRequest}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketReopenOrdinal, req_)
@@ -21769,9 +21505,9 @@ func (p *BaseNetworkSocketWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Con
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 //
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
+//   - `query` a bit-mask specifying which attributes to fetch. The server
+//     should not return more than necessary.
+//   - `attributes` the returned attributes.
 //
 // This method requires the [`Rights.GET_ATTRIBUTES`] right.
 func (p *BaseNetworkSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
@@ -22385,7 +22121,7 @@ type BaseNetworkSocketWithCtx interface {
 	// to calling `Close` without knowing when the close has completed or its
 	// status.
 	Close(ctx_ _bindings.Context) (fuchsiaunknown.CloseableCloseResult, error)
-	Query(ctx_ _bindings.Context) (uint64, error)
+	Query(ctx_ _bindings.Context) ([]uint8, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -22409,7 +22145,7 @@ type BaseNetworkSocketWithCtx interface {
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -22640,9 +22376,6 @@ type BaseNetworkSocketWithCtx interface {
 
 type BaseNetworkSocketWithCtxTransitionalBase struct{}
 
-func (_ *BaseNetworkSocketWithCtxTransitionalBase) Query(ctx_ _bindings.Context) (uint64, error) {
-	panic("Not Implemented")
-}
 func (_ *BaseNetworkSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
@@ -22696,9 +22429,9 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case BaseNetworkSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := &baseNetworkSocketWithCtxDescribeResponse{Info: info}
+	case BaseNetworkSocketDescribeDeprecatedOrdinal:
+		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
+		out_ := &baseNetworkSocketWithCtxDescribeDeprecatedResponse{Info: info}
 		return out_, true, err_
 	case BaseNetworkSocketGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
@@ -23353,7 +23086,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 
 type BaseNetworkSocketEventProxy _bindings.ChannelProxy
 
-func (p *BaseNetworkSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
+func (p *BaseNetworkSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfoDeprecated) error {
 	event_ := &baseNetworkSocketWithCtxOnOpenResponse{S: s, Info: info}
 	return ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketOnOpenOrdinal, event_)
 }
@@ -23367,7 +23100,7 @@ const (
 	BaseSocketCloseOrdinal                  uint64 = 0x5ac5d459ad7f657e
 	BaseSocketQueryOrdinal                  uint64 = 0x2658edee9decfc06
 	BaseSocketCloneOrdinal                  uint64 = 0x5a61678f293ce16f
-	BaseSocketDescribeOrdinal               uint64 = 0xffcec215078dea0
+	BaseSocketDescribeDeprecatedOrdinal     uint64 = 0xffcec215078dea0
 	BaseSocketOnOpenOrdinal                 uint64 = 0x7fc7bbb1dbfd1972
 	BaseSocketGetAttrOrdinal                uint64 = 0x78985e216314dafd
 	BaseSocketSetAttrOrdinal                uint64 = 0x4186c0f40d938f46
@@ -23433,7 +23166,7 @@ func (p *BaseSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchsiaunkno
 	return (*resp_).Result, err_
 }
 
-func (p *BaseSocketWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error) {
+func (p *BaseSocketWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &baseSocketWithCtxQueryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketQueryOrdinal, req_, resp_)
@@ -23468,10 +23201,10 @@ func (p *BaseSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags fuchsia
 // If the `Describe` operation fails, the connection is closed.
 //
 // This method does not require any rights.
-func (p *BaseSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error) {
+func (p *BaseSocketWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error) {
 	var req_ _bindings.Message
-	resp_ := &baseSocketWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketDescribeOrdinal, req_, resp_)
+	resp_ := &baseSocketWithCtxDescribeDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketDescribeDeprecatedOrdinal, req_, resp_)
 	return (*resp_).Info, err_
 }
 
@@ -23480,7 +23213,7 @@ func (p *BaseSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 // (the same as would be returned by `Describe`).
-func (p *BaseSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfo, error) {
+func (p *BaseSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfoDeprecated, error) {
 	resp_ := &baseSocketWithCtxOnOpenResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(BaseSocketOnOpenOrdinal, resp_)
 	return (*resp_).S, (*resp_).Info, err_
@@ -23539,9 +23272,9 @@ func (p *BaseSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (in
 
 // Creates another connection to the same node.
 //
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
+//   - `object_request` is the server end of a channel created for the new
+//     connection. The caller may proceed to send messages on the
+//     corresponding client end right away.
 func (p *BaseSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	req_ := &baseSocketWithCtxReopenRequest{RightsRequest: rightsRequest, ObjectRequest: objectRequest}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseSocketReopenOrdinal, req_)
@@ -23590,9 +23323,9 @@ func (p *BaseSocketWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Context) (
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 //
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
+//   - `query` a bit-mask specifying which attributes to fetch. The server
+//     should not return more than necessary.
+//   - `attributes` the returned attributes.
 //
 // This method requires the [`Rights.GET_ATTRIBUTES`] right.
 func (p *BaseSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
@@ -23854,7 +23587,7 @@ type BaseSocketWithCtx interface {
 	// to calling `Close` without knowing when the close has completed or its
 	// status.
 	Close(ctx_ _bindings.Context) (fuchsiaunknown.CloseableCloseResult, error)
-	Query(ctx_ _bindings.Context) (uint64, error)
+	Query(ctx_ _bindings.Context) ([]uint8, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -23878,7 +23611,7 @@ type BaseSocketWithCtx interface {
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -24021,9 +23754,6 @@ type BaseSocketWithCtx interface {
 
 type BaseSocketWithCtxTransitionalBase struct{}
 
-func (_ *BaseSocketWithCtxTransitionalBase) Query(ctx_ _bindings.Context) (uint64, error) {
-	panic("Not Implemented")
-}
 func (_ *BaseSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
@@ -24077,9 +23807,9 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case BaseSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := &baseSocketWithCtxDescribeResponse{Info: info}
+	case BaseSocketDescribeDeprecatedOrdinal:
+		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
+		out_ := &baseSocketWithCtxDescribeDeprecatedResponse{Info: info}
 		return out_, true, err_
 	case BaseSocketGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
@@ -24366,7 +24096,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 
 type BaseSocketEventProxy _bindings.ChannelProxy
 
-func (p *BaseSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
+func (p *BaseSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfoDeprecated) error {
 	event_ := &baseSocketWithCtxOnOpenResponse{S: s, Info: info}
 	return ((*_bindings.ChannelProxy)(p)).Send(BaseSocketOnOpenOrdinal, event_)
 }
@@ -24380,7 +24110,7 @@ const (
 	DatagramSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	DatagramSocketQueryOrdinal                      uint64 = 0x2658edee9decfc06
 	DatagramSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	DatagramSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	DatagramSocketDescribeDeprecatedOrdinal         uint64 = 0xffcec215078dea0
 	DatagramSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
 	DatagramSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	DatagramSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
@@ -24464,8 +24194,7 @@ const (
 	DatagramSocketSetIpv6ReceivePacketInfoOrdinal   uint64 = 0x19259775b1a92768
 	DatagramSocketGetIpv6ReceivePacketInfoOrdinal   uint64 = 0x7acd4a2775baec75
 	DatagramSocketGetInfoOrdinal                    uint64 = 0x48aa0a1f6a32d2ed
-	DatagramSocketGetInfoDeprecatedOrdinal          uint64 = 0x6e3122a6b1830c0f
-	DatagramSocketDescribe2Ordinal                  uint64 = 0xbf1e2f0a86601f3
+	DatagramSocketDescribeOrdinal                   uint64 = 0xbf1e2f0a86601f3
 	DatagramSocketSendMsgPreflightOrdinal           uint64 = 0x5362e668e777248a
 	DatagramSocketRecvMsgPostflightOrdinal          uint64 = 0x1a7cdeca5f3eb8e2
 )
@@ -24495,7 +24224,7 @@ func (p *DatagramSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchsiau
 	return (*resp_).Result, err_
 }
 
-func (p *DatagramSocketWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error) {
+func (p *DatagramSocketWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &datagramSocketWithCtxQueryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketQueryOrdinal, req_, resp_)
@@ -24530,10 +24259,10 @@ func (p *DatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags fuc
 // If the `Describe` operation fails, the connection is closed.
 //
 // This method does not require any rights.
-func (p *DatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error) {
+func (p *DatagramSocketWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error) {
 	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketDescribeOrdinal, req_, resp_)
+	resp_ := &datagramSocketWithCtxDescribeDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketDescribeDeprecatedOrdinal, req_, resp_)
 	return (*resp_).Info, err_
 }
 
@@ -24542,7 +24271,7 @@ func (p *DatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchs
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 // (the same as would be returned by `Describe`).
-func (p *DatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfo, error) {
+func (p *DatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfoDeprecated, error) {
 	resp_ := &datagramSocketWithCtxOnOpenResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DatagramSocketOnOpenOrdinal, resp_)
 	return (*resp_).S, (*resp_).Info, err_
@@ -24601,9 +24330,9 @@ func (p *DatagramSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context)
 
 // Creates another connection to the same node.
 //
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
+//   - `object_request` is the server end of a channel created for the new
+//     connection. The caller may proceed to send messages on the
+//     corresponding client end right away.
 func (p *DatagramSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	req_ := &datagramSocketWithCtxReopenRequest{RightsRequest: rightsRequest, ObjectRequest: objectRequest}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketReopenOrdinal, req_)
@@ -24652,9 +24381,9 @@ func (p *DatagramSocketWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Contex
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 //
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
+//   - `query` a bit-mask specifying which attributes to fetch. The server
+//     should not return more than necessary.
+//   - `attributes` the returned attributes.
 //
 // This method requires the [`Rights.GET_ATTRIBUTES`] right.
 func (p *DatagramSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
@@ -25265,21 +24994,10 @@ func (p *DatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Context) (BaseDa
 	return (*resp_).Result, err_
 }
 
-// Retrieves creation information from the socket.
-//
-// - response `domain` the socket's associated domain.
-// - response `proto` the socket's associated protocol.
-func (p *DatagramSocketWithCtxInterface) GetInfoDeprecated(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoDeprecatedResult, error) {
+func (p *DatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (DatagramSocketDescribeResponse, error) {
 	var req_ _bindings.Message
-	resp_ := &datagramSocketWithCtxGetInfoDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetInfoDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Result, err_
-}
-
-func (p *DatagramSocketWithCtxInterface) Describe2(ctx_ _bindings.Context) (DatagramSocketDescribe2Response, error) {
-	var req_ _bindings.Message
-	resp_ := &DatagramSocketDescribe2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketDescribe2Ordinal, req_, resp_)
+	resp_ := &DatagramSocketDescribeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketDescribeOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -25322,7 +25040,7 @@ type DatagramSocketWithCtx interface {
 	// to calling `Close` without knowing when the close has completed or its
 	// status.
 	Close(ctx_ _bindings.Context) (fuchsiaunknown.CloseableCloseResult, error)
-	Query(ctx_ _bindings.Context) (uint64, error)
+	Query(ctx_ _bindings.Context) ([]uint8, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -25346,7 +25064,7 @@ type DatagramSocketWithCtx interface {
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -25578,12 +25296,7 @@ type DatagramSocketWithCtx interface {
 	// - response `domain` the socket's associated domain.
 	// - response `proto` the socket's associated protocol.
 	GetInfo(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoResult, error)
-	// Retrieves creation information from the socket.
-	//
-	// - response `domain` the socket's associated domain.
-	// - response `proto` the socket's associated protocol.
-	GetInfoDeprecated(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoDeprecatedResult, error)
-	Describe2(ctx_ _bindings.Context) (DatagramSocketDescribe2Response, error)
+	Describe(ctx_ _bindings.Context) (DatagramSocketDescribeResponse, error)
 	// Validates that data can be sent.
 	//
 	// + request `args` the requested disposition of data to be sent.
@@ -25598,9 +25311,6 @@ type DatagramSocketWithCtx interface {
 
 type DatagramSocketWithCtxTransitionalBase struct{}
 
-func (_ *DatagramSocketWithCtxTransitionalBase) Query(ctx_ _bindings.Context) (uint64, error) {
-	panic("Not Implemented")
-}
 func (_ *DatagramSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
@@ -25654,9 +25364,9 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case DatagramSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := &datagramSocketWithCtxDescribeResponse{Info: info}
+	case DatagramSocketDescribeDeprecatedOrdinal:
+		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
+		out_ := &datagramSocketWithCtxDescribeDeprecatedResponse{Info: info}
 		return out_, true, err_
 	case DatagramSocketGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
@@ -26309,12 +26019,8 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		result, err_ := s_.Impl.GetInfo(args_.Ctx)
 		out_ := &datagramSocketWithCtxGetInfoResponse{Result: result}
 		return out_, true, err_
-	case DatagramSocketGetInfoDeprecatedOrdinal:
-		result, err_ := s_.Impl.GetInfoDeprecated(args_.Ctx)
-		out_ := &datagramSocketWithCtxGetInfoDeprecatedResponse{Result: result}
-		return out_, true, err_
-	case DatagramSocketDescribe2Ordinal:
-		payload, err_ := s_.Impl.Describe2(args_.Ctx)
+	case DatagramSocketDescribeOrdinal:
+		payload, err_ := s_.Impl.Describe(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
 	case DatagramSocketSendMsgPreflightOrdinal:
@@ -26339,7 +26045,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 
 type DatagramSocketEventProxy _bindings.ChannelProxy
 
-func (p *DatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
+func (p *DatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfoDeprecated) error {
 	event_ := &datagramSocketWithCtxOnOpenResponse{S: s, Info: info}
 	return ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketOnOpenOrdinal, event_)
 }
@@ -26561,7 +26267,7 @@ const (
 	StreamSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	StreamSocketQueryOrdinal                      uint64 = 0x2658edee9decfc06
 	StreamSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	StreamSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	StreamSocketDescribeDeprecatedOrdinal         uint64 = 0xffcec215078dea0
 	StreamSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
 	StreamSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	StreamSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
@@ -26644,7 +26350,7 @@ const (
 	StreamSocketGetIpv6TrafficClassOrdinal        uint64 = 0x6baf6eed8fc2f04
 	StreamSocketSetIpv6ReceivePacketInfoOrdinal   uint64 = 0x19259775b1a92768
 	StreamSocketGetIpv6ReceivePacketInfoOrdinal   uint64 = 0x7acd4a2775baec75
-	StreamSocketDescribe2Ordinal                  uint64 = 0x29e22969a7dadc32
+	StreamSocketDescribeOrdinal                   uint64 = 0x29e22969a7dadc32
 	StreamSocketListenOrdinal                     uint64 = 0x3d0a65ced3d10108
 	StreamSocketAcceptOrdinal                     uint64 = 0x5ab7ad620424c163
 	StreamSocketGetInfoOrdinal                    uint64 = 0x87cfa55d19f878f
@@ -26702,7 +26408,7 @@ func (p *StreamSocketWithCtxInterface) Close(ctx_ _bindings.Context) (fuchsiaunk
 	return (*resp_).Result, err_
 }
 
-func (p *StreamSocketWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error) {
+func (p *StreamSocketWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &streamSocketWithCtxQueryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketQueryOrdinal, req_, resp_)
@@ -26737,10 +26443,10 @@ func (p *StreamSocketWithCtxInterface) Clone(ctx_ _bindings.Context, flags fuchs
 // If the `Describe` operation fails, the connection is closed.
 //
 // This method does not require any rights.
-func (p *StreamSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error) {
+func (p *StreamSocketWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error) {
 	var req_ _bindings.Message
-	resp_ := &streamSocketWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketDescribeOrdinal, req_, resp_)
+	resp_ := &streamSocketWithCtxDescribeDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketDescribeDeprecatedOrdinal, req_, resp_)
 	return (*resp_).Info, err_
 }
 
@@ -26749,7 +26455,7 @@ func (p *StreamSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsia
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 // (the same as would be returned by `Describe`).
-func (p *StreamSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfo, error) {
+func (p *StreamSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfoDeprecated, error) {
 	resp_ := &streamSocketWithCtxOnOpenResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(StreamSocketOnOpenOrdinal, resp_)
 	return (*resp_).S, (*resp_).Info, err_
@@ -26808,9 +26514,9 @@ func (p *StreamSocketWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (
 
 // Creates another connection to the same node.
 //
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
+//   - `object_request` is the server end of a channel created for the new
+//     connection. The caller may proceed to send messages on the
+//     corresponding client end right away.
 func (p *StreamSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	req_ := &streamSocketWithCtxReopenRequest{RightsRequest: rightsRequest, ObjectRequest: objectRequest}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(StreamSocketReopenOrdinal, req_)
@@ -26859,9 +26565,9 @@ func (p *StreamSocketWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Context)
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 //
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
+//   - `query` a bit-mask specifying which attributes to fetch. The server
+//     should not return more than necessary.
+//   - `attributes` the returned attributes.
 //
 // This method requires the [`Rights.GET_ATTRIBUTES`] right.
 func (p *StreamSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
@@ -27461,10 +27167,10 @@ func (p *StreamSocketWithCtxInterface) GetIpv6ReceivePacketInfo(ctx_ _bindings.C
 	return (*resp_).Result, err_
 }
 
-func (p *StreamSocketWithCtxInterface) Describe2(ctx_ _bindings.Context) (StreamSocketDescribe2Response, error) {
+func (p *StreamSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (StreamSocketDescribeResponse, error) {
 	var req_ _bindings.Message
-	resp_ := &StreamSocketDescribe2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketDescribe2Ordinal, req_, resp_)
+	resp_ := &StreamSocketDescribeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketDescribeOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -27737,7 +27443,7 @@ type StreamSocketWithCtx interface {
 	// to calling `Close` without knowing when the close has completed or its
 	// status.
 	Close(ctx_ _bindings.Context) (fuchsiaunknown.CloseableCloseResult, error)
-	Query(ctx_ _bindings.Context) (uint64, error)
+	Query(ctx_ _bindings.Context) ([]uint8, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -27761,7 +27467,7 @@ type StreamSocketWithCtx interface {
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -27988,7 +27694,7 @@ type StreamSocketWithCtx interface {
 	SetIpv6ReceivePacketInfo(ctx_ _bindings.Context, value bool) (BaseNetworkSocketSetIpv6ReceivePacketInfoResult, error)
 	// Get `SOL_IPV6` -> `IPV6_RECVPKTINFO`.
 	GetIpv6ReceivePacketInfo(ctx_ _bindings.Context) (BaseNetworkSocketGetIpv6ReceivePacketInfoResult, error)
-	Describe2(ctx_ _bindings.Context) (StreamSocketDescribe2Response, error)
+	Describe(ctx_ _bindings.Context) (StreamSocketDescribeResponse, error)
 	// Begins listening for new incoming connections. At most `backlog`
 	// connections will be buffered.
 	Listen(ctx_ _bindings.Context, backlog int16) (StreamSocketListenResult, error)
@@ -28054,9 +27760,6 @@ type StreamSocketWithCtx interface {
 
 type StreamSocketWithCtxTransitionalBase struct{}
 
-func (_ *StreamSocketWithCtxTransitionalBase) Query(ctx_ _bindings.Context) (uint64, error) {
-	panic("Not Implemented")
-}
 func (_ *StreamSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
@@ -28110,9 +27813,9 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case StreamSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := &streamSocketWithCtxDescribeResponse{Info: info}
+	case StreamSocketDescribeDeprecatedOrdinal:
+		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
+		out_ := &streamSocketWithCtxDescribeDeprecatedResponse{Info: info}
 		return out_, true, err_
 	case StreamSocketGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
@@ -28761,8 +28464,8 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		result, err_ := s_.Impl.GetIpv6ReceivePacketInfo(args_.Ctx)
 		out_ := &streamSocketWithCtxGetIpv6ReceivePacketInfoResponse{Result: result}
 		return out_, true, err_
-	case StreamSocketDescribe2Ordinal:
-		payload, err_ := s_.Impl.Describe2(args_.Ctx)
+	case StreamSocketDescribeOrdinal:
+		payload, err_ := s_.Impl.Describe(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
 	case StreamSocketListenOrdinal:
@@ -29011,7 +28714,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 
 type StreamSocketEventProxy _bindings.ChannelProxy
 
-func (p *StreamSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
+func (p *StreamSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfoDeprecated) error {
 	event_ := &streamSocketWithCtxOnOpenResponse{S: s, Info: info}
 	return ((*_bindings.ChannelProxy)(p)).Send(StreamSocketOnOpenOrdinal, event_)
 }
@@ -29025,7 +28728,7 @@ const (
 	SynchronousDatagramSocketCloseOrdinal                      uint64 = 0x5ac5d459ad7f657e
 	SynchronousDatagramSocketQueryOrdinal                      uint64 = 0x2658edee9decfc06
 	SynchronousDatagramSocketCloneOrdinal                      uint64 = 0x5a61678f293ce16f
-	SynchronousDatagramSocketDescribeOrdinal                   uint64 = 0xffcec215078dea0
+	SynchronousDatagramSocketDescribeDeprecatedOrdinal         uint64 = 0xffcec215078dea0
 	SynchronousDatagramSocketOnOpenOrdinal                     uint64 = 0x7fc7bbb1dbfd1972
 	SynchronousDatagramSocketGetAttrOrdinal                    uint64 = 0x78985e216314dafd
 	SynchronousDatagramSocketSetAttrOrdinal                    uint64 = 0x4186c0f40d938f46
@@ -29109,11 +28812,8 @@ const (
 	SynchronousDatagramSocketSetIpv6ReceivePacketInfoOrdinal   uint64 = 0x19259775b1a92768
 	SynchronousDatagramSocketGetIpv6ReceivePacketInfoOrdinal   uint64 = 0x7acd4a2775baec75
 	SynchronousDatagramSocketGetInfoOrdinal                    uint64 = 0x48aa0a1f6a32d2ed
-	SynchronousDatagramSocketGetInfoDeprecatedOrdinal          uint64 = 0x6e3122a6b1830c0f
-	SynchronousDatagramSocketDescribe2Ordinal                  uint64 = 0x585f20b73631070d
-	SynchronousDatagramSocketRecvMsgDeprecatedOrdinal          uint64 = 0x715341bb02f02b7a
+	SynchronousDatagramSocketDescribeOrdinal                   uint64 = 0x585f20b73631070d
 	SynchronousDatagramSocketRecvMsgOrdinal                    uint64 = 0x28e494e48fb5dbf3
-	SynchronousDatagramSocketSendMsgDeprecatedOrdinal          uint64 = 0x359b626d62a7f17b
 	SynchronousDatagramSocketSendMsgOrdinal                    uint64 = 0x12dc2fceab6cefaa
 )
 
@@ -29142,7 +28842,7 @@ func (p *SynchronousDatagramSocketWithCtxInterface) Close(ctx_ _bindings.Context
 	return (*resp_).Result, err_
 }
 
-func (p *SynchronousDatagramSocketWithCtxInterface) Query(ctx_ _bindings.Context) (uint64, error) {
+func (p *SynchronousDatagramSocketWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, error) {
 	var req_ _bindings.Message
 	resp_ := &synchronousDatagramSocketWithCtxQueryResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketQueryOrdinal, req_, resp_)
@@ -29177,10 +28877,10 @@ func (p *SynchronousDatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context
 // If the `Describe` operation fails, the connection is closed.
 //
 // This method does not require any rights.
-func (p *SynchronousDatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error) {
+func (p *SynchronousDatagramSocketWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error) {
 	var req_ _bindings.Message
-	resp_ := &synchronousDatagramSocketWithCtxDescribeResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketDescribeOrdinal, req_, resp_)
+	resp_ := &synchronousDatagramSocketWithCtxDescribeDeprecatedResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketDescribeDeprecatedOrdinal, req_, resp_)
 	return (*resp_).Info, err_
 }
 
@@ -29189,7 +28889,7 @@ func (p *SynchronousDatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Cont
 // Indicates the success or failure of the open operation, and optionally describes the
 // object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 // (the same as would be returned by `Describe`).
-func (p *SynchronousDatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfo, error) {
+func (p *SynchronousDatagramSocketWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *fuchsiaio.NodeInfoDeprecated, error) {
 	resp_ := &synchronousDatagramSocketWithCtxOnOpenResponse{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(SynchronousDatagramSocketOnOpenOrdinal, resp_)
 	return (*resp_).S, (*resp_).Info, err_
@@ -29248,9 +28948,9 @@ func (p *SynchronousDatagramSocketWithCtxInterface) QueryFilesystem(ctx_ _bindin
 
 // Creates another connection to the same node.
 //
-// + `object_request` is the server end of a channel created for the new
-//   connection. The caller may proceed to send messages on the
-//   corresponding client end right away.
+//   - `object_request` is the server end of a channel created for the new
+//     connection. The caller may proceed to send messages on the
+//     corresponding client end right away.
 func (p *SynchronousDatagramSocketWithCtxInterface) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	req_ := &synchronousDatagramSocketWithCtxReopenRequest{RightsRequest: rightsRequest, ObjectRequest: objectRequest}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(SynchronousDatagramSocketReopenOrdinal, req_)
@@ -29299,9 +28999,9 @@ func (p *SynchronousDatagramSocketWithCtxInterface) GetConnectionInfo(ctx_ _bind
 // If a particular attribute is not applicable or not supported,
 // filesystems should leave the corresponding field absent.
 //
-// + `query` a bit-mask specifying which attributes to fetch. The server
-//   should not return more than necessary.
-// - `attributes` the returned attributes.
+//   - `query` a bit-mask specifying which attributes to fetch. The server
+//     should not return more than necessary.
+//   - `attributes` the returned attributes.
 //
 // This method requires the [`Rights.GET_ATTRIBUTES`] right.
 func (p *SynchronousDatagramSocketWithCtxInterface) GetAttributes(ctx_ _bindings.Context, query fuchsiaio.NodeAttributesQuery) (fuchsiaio.Node2GetAttributesResult, error) {
@@ -29912,58 +29612,27 @@ func (p *SynchronousDatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Conte
 	return (*resp_).Result, err_
 }
 
-// Retrieves creation information from the socket.
-//
-// - response `domain` the socket's associated domain.
-// - response `proto` the socket's associated protocol.
-func (p *SynchronousDatagramSocketWithCtxInterface) GetInfoDeprecated(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoDeprecatedResult, error) {
+func (p *SynchronousDatagramSocketWithCtxInterface) Describe(ctx_ _bindings.Context) (SynchronousDatagramSocketDescribeResponse, error) {
 	var req_ _bindings.Message
-	resp_ := &synchronousDatagramSocketWithCtxGetInfoDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketGetInfoDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Result, err_
-}
-
-func (p *SynchronousDatagramSocketWithCtxInterface) Describe2(ctx_ _bindings.Context) (SynchronousDatagramSocketDescribe2Response, error) {
-	var req_ _bindings.Message
-	resp_ := &SynchronousDatagramSocketDescribe2Response{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketDescribe2Ordinal, req_, resp_)
+	resp_ := &SynchronousDatagramSocketDescribeResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketDescribeOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
 // Receives a message from the socket.
 //
-// + request `want_addr` request message's source address information to be
-//   returned.
-// + request `data_len` the maximum allowed length of the response data
-//   buffer.
-// + request `want_control` request ancillary data to be returned.
-// + request `flags` flags for the receive request.
-// - response `addr` the message's source address information, if requested.
-// - response `data` the message.
-// - response `control` control messages, if requested.
-// - response `truncated` indicates whether or not the returned message was
-//   truncated.
-func (p *SynchronousDatagramSocketWithCtxInterface) RecvMsgDeprecated(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (SynchronousDatagramSocketRecvMsgDeprecatedResult, error) {
-	req_ := &synchronousDatagramSocketWithCtxRecvMsgDeprecatedRequest{WantAddr: wantAddr, DataLen: dataLen, WantControl: wantControl, Flags: flags}
-	resp_ := &synchronousDatagramSocketWithCtxRecvMsgDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketRecvMsgDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Result, err_
-}
-
-// Receives a message from the socket.
-//
-// + request `want_addr` request message's source address information to
-//   be returned.
-// + request `data_len` the maximum allowed length of the response data
-//   buffer.
-// + request `want_control` request ancillary data to be returned.
-// + request `flags` flags for the receive request.
-// - response `addr` the message's source address information, if
-//   requested.
-// - response `data` the message.
-// - response `control` control messages, if requested.
-// - response `truncated` indicates whether or not the returned message
-//   was truncated.
+//   - request `want_addr` request message's source address information to
+//     be returned.
+//   - request `data_len` the maximum allowed length of the response data
+//     buffer.
+//   - request `want_control` request ancillary data to be returned.
+//   - request `flags` flags for the receive request.
+//   - response `addr` the message's source address information, if
+//     requested.
+//   - response `data` the message.
+//   - response `control` control messages, if requested.
+//   - response `truncated` indicates whether or not the returned message
+//     was truncated.
 func (p *SynchronousDatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (SynchronousDatagramSocketRecvMsgResult, error) {
 	req_ := &synchronousDatagramSocketWithCtxRecvMsgRequest{WantAddr: wantAddr, DataLen: dataLen, WantControl: wantControl, Flags: flags}
 	resp_ := &synchronousDatagramSocketWithCtxRecvMsgResponse{}
@@ -29973,27 +29642,12 @@ func (p *SynchronousDatagramSocketWithCtxInterface) RecvMsg(ctx_ _bindings.Conte
 
 // Sends a message on the socket.
 //
-// + request `addr` the address to send the message to. If unset, will
-//   send to the connected peer.
-// + request `data` the message.
-// + request `control` ancillary data.
-// + request `flags` flags for the send request.
-// - response `len` the number of bytes sent.
-func (p *SynchronousDatagramSocketWithCtxInterface) SendMsgDeprecated(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (SynchronousDatagramSocketSendMsgDeprecatedResult, error) {
-	req_ := &synchronousDatagramSocketWithCtxSendMsgDeprecatedRequest{Addr: addr, Data: data, Control: control, Flags: flags}
-	resp_ := &synchronousDatagramSocketWithCtxSendMsgDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketSendMsgDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Result, err_
-}
-
-// Sends a message on the socket.
-//
-// + request `addr` the address to send the message to. If unset, will send
-//   to the connected peer.
-// + request `data` the message.
-// + request `control` ancillary data.
-// + request `flags` flags for the send request.
-// - response `len` the number of bytes sent.
+//   - request `addr` the address to send the message to. If unset, will send
+//     to the connected peer.
+//   - request `data` the message.
+//   - request `control` ancillary data.
+//   - request `flags` flags for the send request.
+//   - response `len` the number of bytes sent.
 func (p *SynchronousDatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (SynchronousDatagramSocketSendMsgResult, error) {
 	req_ := &synchronousDatagramSocketWithCtxSendMsgRequest{Addr: addr, Data: data, Control: control, Flags: flags}
 	resp_ := &synchronousDatagramSocketWithCtxSendMsgResponse{}
@@ -30028,7 +29682,7 @@ type SynchronousDatagramSocketWithCtx interface {
 	// to calling `Close` without knowing when the close has completed or its
 	// status.
 	Close(ctx_ _bindings.Context) (fuchsiaunknown.CloseableCloseResult, error)
-	Query(ctx_ _bindings.Context) (uint64, error)
+	Query(ctx_ _bindings.Context) ([]uint8, error)
 	// Create another connection to the same remote object.
 	//
 	// `flags` may be any of:
@@ -30052,7 +29706,7 @@ type SynchronousDatagramSocketWithCtx interface {
 	// If the `Describe` operation fails, the connection is closed.
 	//
 	// This method does not require any rights.
-	Describe(ctx_ _bindings.Context) (fuchsiaio.NodeInfo, error)
+	DescribeDeprecated(ctx_ _bindings.Context) (fuchsiaio.NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -30284,26 +29938,7 @@ type SynchronousDatagramSocketWithCtx interface {
 	// - response `domain` the socket's associated domain.
 	// - response `proto` the socket's associated protocol.
 	GetInfo(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoResult, error)
-	// Retrieves creation information from the socket.
-	//
-	// - response `domain` the socket's associated domain.
-	// - response `proto` the socket's associated protocol.
-	GetInfoDeprecated(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoDeprecatedResult, error)
-	Describe2(ctx_ _bindings.Context) (SynchronousDatagramSocketDescribe2Response, error)
-	// Receives a message from the socket.
-	//
-	// + request `want_addr` request message's source address information to be
-	//   returned.
-	// + request `data_len` the maximum allowed length of the response data
-	//   buffer.
-	// + request `want_control` request ancillary data to be returned.
-	// + request `flags` flags for the receive request.
-	// - response `addr` the message's source address information, if requested.
-	// - response `data` the message.
-	// - response `control` control messages, if requested.
-	// - response `truncated` indicates whether or not the returned message was
-	//   truncated.
-	RecvMsgDeprecated(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (SynchronousDatagramSocketRecvMsgDeprecatedResult, error)
+	Describe(ctx_ _bindings.Context) (SynchronousDatagramSocketDescribeResponse, error)
 	// Receives a message from the socket.
 	//
 	// + request `want_addr` request message's source address information to
@@ -30321,15 +29956,6 @@ type SynchronousDatagramSocketWithCtx interface {
 	RecvMsg(ctx_ _bindings.Context, wantAddr bool, dataLen uint32, wantControl bool, flags RecvMsgFlags) (SynchronousDatagramSocketRecvMsgResult, error)
 	// Sends a message on the socket.
 	//
-	// + request `addr` the address to send the message to. If unset, will
-	//   send to the connected peer.
-	// + request `data` the message.
-	// + request `control` ancillary data.
-	// + request `flags` flags for the send request.
-	// - response `len` the number of bytes sent.
-	SendMsgDeprecated(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (SynchronousDatagramSocketSendMsgDeprecatedResult, error)
-	// Sends a message on the socket.
-	//
 	// + request `addr` the address to send the message to. If unset, will send
 	//   to the connected peer.
 	// + request `data` the message.
@@ -30341,9 +29967,6 @@ type SynchronousDatagramSocketWithCtx interface {
 
 type SynchronousDatagramSocketWithCtxTransitionalBase struct{}
 
-func (_ *SynchronousDatagramSocketWithCtxTransitionalBase) Query(ctx_ _bindings.Context) (uint64, error) {
-	panic("Not Implemented")
-}
 func (_ *SynchronousDatagramSocketWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *fuchsiaio.RightsRequest, objectRequest _zx.Channel) error {
 	panic("Not Implemented")
 }
@@ -30397,9 +30020,9 @@ func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.Dispatc
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case SynchronousDatagramSocketDescribeOrdinal:
-		info, err_ := s_.Impl.Describe(args_.Ctx)
-		out_ := &synchronousDatagramSocketWithCtxDescribeResponse{Info: info}
+	case SynchronousDatagramSocketDescribeDeprecatedOrdinal:
+		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
+		out_ := &synchronousDatagramSocketWithCtxDescribeDeprecatedResponse{Info: info}
 		return out_, true, err_
 	case SynchronousDatagramSocketGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
@@ -31052,25 +30675,9 @@ func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.Dispatc
 		result, err_ := s_.Impl.GetInfo(args_.Ctx)
 		out_ := &synchronousDatagramSocketWithCtxGetInfoResponse{Result: result}
 		return out_, true, err_
-	case SynchronousDatagramSocketGetInfoDeprecatedOrdinal:
-		result, err_ := s_.Impl.GetInfoDeprecated(args_.Ctx)
-		out_ := &synchronousDatagramSocketWithCtxGetInfoDeprecatedResponse{Result: result}
-		return out_, true, err_
-	case SynchronousDatagramSocketDescribe2Ordinal:
-		payload, err_ := s_.Impl.Describe2(args_.Ctx)
+	case SynchronousDatagramSocketDescribeOrdinal:
+		payload, err_ := s_.Impl.Describe(args_.Ctx)
 		out_ := &payload
-		return out_, true, err_
-	case SynchronousDatagramSocketRecvMsgDeprecatedOrdinal:
-		in_ := &synchronousDatagramSocketWithCtxRecvMsgDeprecatedRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.RecvMsgDeprecated(args_.Ctx, (*in_).WantAddr, (*in_).DataLen, (*in_).WantControl, (*in_).Flags)
-		out_ := &synchronousDatagramSocketWithCtxRecvMsgDeprecatedResponse{Result: result}
 		return out_, true, err_
 	case SynchronousDatagramSocketRecvMsgOrdinal:
 		in_ := &synchronousDatagramSocketWithCtxRecvMsgRequest{}
@@ -31083,18 +30690,6 @@ func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.Dispatc
 		}
 		result, err_ := s_.Impl.RecvMsg(args_.Ctx, (*in_).WantAddr, (*in_).DataLen, (*in_).WantControl, (*in_).Flags)
 		out_ := &synchronousDatagramSocketWithCtxRecvMsgResponse{Result: result}
-		return out_, true, err_
-	case SynchronousDatagramSocketSendMsgDeprecatedOrdinal:
-		in_ := &synchronousDatagramSocketWithCtxSendMsgDeprecatedRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		result, err_ := s_.Impl.SendMsgDeprecated(args_.Ctx, (*in_).Addr, (*in_).Data, (*in_).Control, (*in_).Flags)
-		out_ := &synchronousDatagramSocketWithCtxSendMsgDeprecatedResponse{Result: result}
 		return out_, true, err_
 	case SynchronousDatagramSocketSendMsgOrdinal:
 		in_ := &synchronousDatagramSocketWithCtxSendMsgRequest{}
@@ -31114,7 +30709,7 @@ func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.Dispatc
 
 type SynchronousDatagramSocketEventProxy _bindings.ChannelProxy
 
-func (p *SynchronousDatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfo) error {
+func (p *SynchronousDatagramSocketEventProxy) OnOpen(s int32, info *fuchsiaio.NodeInfoDeprecated) error {
 	event_ := &synchronousDatagramSocketWithCtxOnOpenResponse{S: s, Info: info}
 	return ((*_bindings.ChannelProxy)(p)).Send(SynchronousDatagramSocketOnOpenOrdinal, event_)
 }
