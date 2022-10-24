@@ -128,6 +128,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_port_cancel", 0x5166105f, &vdso_zx_port_cancel},
 	{"_zx_process_exit", 0xc7f8a64d, &vdso_zx_process_exit},
 	{"_zx_process_create", 0xa3a21647, &vdso_zx_process_create},
+	{"_zx_process_create_shared", 0xcc9e43dd, &vdso_zx_process_create_shared},
 	{"_zx_process_start", 0xc80873a1, &vdso_zx_process_start},
 	{"_zx_process_read_memory", 0x883ab627, &vdso_zx_process_read_memory},
 	{"_zx_process_write_memory", 0x18162116, &vdso_zx_process_write_memory},
@@ -326,6 +327,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_port_cancel zx_port_cancel
 //go:cgo_import_dynamic vdso_zx_process_exit zx_process_exit
 //go:cgo_import_dynamic vdso_zx_process_create zx_process_create
+//go:cgo_import_dynamic vdso_zx_process_create_shared zx_process_create_shared
 //go:cgo_import_dynamic vdso_zx_process_start zx_process_start
 //go:cgo_import_dynamic vdso_zx_process_read_memory zx_process_read_memory
 //go:cgo_import_dynamic vdso_zx_process_write_memory zx_process_write_memory
@@ -523,6 +525,7 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_port_cancel vdso_zx_port_cancel
 //go:linkname vdso_zx_process_exit vdso_zx_process_exit
 //go:linkname vdso_zx_process_create vdso_zx_process_create
+//go:linkname vdso_zx_process_create_shared vdso_zx_process_create_shared
 //go:linkname vdso_zx_process_start vdso_zx_process_start
 //go:linkname vdso_zx_process_read_memory vdso_zx_process_read_memory
 //go:linkname vdso_zx_process_write_memory vdso_zx_process_write_memory
@@ -1061,6 +1064,10 @@ func vdsoCall_zx_process_create(job uint32, name unsafe.Pointer, name_size uint,
 
 //go:noescape
 //go:nosplit
+func vdsoCall_zx_process_create_shared(shared_proc uint32, options uint32, name unsafe.Pointer, name_size uint, proc_handle unsafe.Pointer, restricted_vmar_handle unsafe.Pointer) int32
+
+//go:noescape
+//go:nosplit
 func vdsoCall_zx_process_start(handle uint32, thread uint32, entry uintptr, stack uintptr, arg1 uint32, arg2 uintptr) int32
 
 //go:noescape
@@ -1505,6 +1512,7 @@ var (
 	vdso_zx_port_cancel                           uintptr
 	vdso_zx_process_exit                          uintptr
 	vdso_zx_process_create                        uintptr
+	vdso_zx_process_create_shared                 uintptr
 	vdso_zx_process_start                         uintptr
 	vdso_zx_process_read_memory                   uintptr
 	vdso_zx_process_write_memory                  uintptr

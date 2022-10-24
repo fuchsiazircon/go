@@ -462,6 +462,10 @@ func Sys_process_create(job Handle, name *uint8, name_size uint, options uint32,
 
 //go:noescape
 //go:nosplit
+func Sys_process_create_shared(shared_proc Handle, options uint32, name *uint8, name_size uint, proc_handle *Handle, restricted_vmar_handle *Handle) Status
+
+//go:noescape
+//go:nosplit
 func Sys_process_start(handle Handle, thread Handle, entry Vaddr, stack Vaddr, arg1 Handle, arg2 uintptr) Status
 
 //go:noescape
