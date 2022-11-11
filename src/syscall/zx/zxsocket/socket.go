@@ -23,7 +23,7 @@ import (
 )
 
 // These constants mirror those defined in
-// https://cs.opensource.google/fuchsia/fuchsia/+/main:sdk/lib/fdio/socket.cc
+// https://cs.opensource.google/fuchsia/fuchsia/+/main:sdk/lib/zxio/socket.cc
 const (
 	SignalStreamIncoming  = zx.SignalUser0
 	SignalStreamConnected = zx.SignalUser3
