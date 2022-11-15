@@ -813,7 +813,7 @@ func setThreadCPUProfiler(hz int32) {
 	}
 }
 
-func exitThread(wait *uint32) {}
+func exitThread(wait *atomic.Uint32) {}
 
 //go:nosplit
 //go:nowritebarrierrec
