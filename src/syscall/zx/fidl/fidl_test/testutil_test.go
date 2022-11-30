@@ -89,10 +89,8 @@ func (ex encodeSuccessCase) check(t *testing.T) {
 }
 
 type decodeSuccessCase struct {
-	name    string
-	context fidl.MarshalerContext
-	// TODO(fxbug.dev/116269): Remove input, use typ instead.
-	input          fidl.Message
+	name           string
+	context        fidl.MarshalerContext
 	typ            reflect.Type
 	bytes          []byte
 	handleInfos    []zx.HandleInfo
@@ -108,12 +106,7 @@ func (ex decodeSuccessCase) check(t *testing.T) {
 				}
 			}
 		})
-		typ := ex.typ
-		// TODO(fxbug.dev/116269): Remove, use ex.typ unconditionally.
-		if typ == nil {
-			typ = reflect.TypeOf(ex.input)
-		}
-		output, err := decode(ex.context, typ, ex.bytes, ex.handleInfos)
+		output, err := decode(ex.context, ex.typ, ex.bytes, ex.handleInfos)
 		if err != nil {
 			t.Fatalf("failed: %s", err)
 		}
