@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bf9129_5ac7f11a",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2868,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-09T16:03:10Z",
+      "side": 1,
+      "message": "This reverts to the upstream form; it is necessary because `err` is now overwritten below (also from upstream).",
+      "range": {
+        "startLine": 2865,
+        "startChar": 0,
+        "endLine": 2868,
+        "endChar": 2
+      },
+      "revId": "0b62911a2071cb80ee6fe3441567bd00eb3c7fb1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
