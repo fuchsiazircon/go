@@ -2828,7 +2828,7 @@ func TestOpenFileKeepsPermissions(t *testing.T) {
 
 func TestDirFS(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("TODO(dhobsd): fix")
+		t.Skip("OS package test data not provided on Fuchsia")
 	}
 	// On Windows, we force the MFT to update by reading the actual metadata from GetFileInformationByHandle and then
 	// explicitly setting that. Otherwise it might get out of sync with FindFirstFile. See golang.org/issues/42637.
@@ -2875,6 +2875,9 @@ func TestDirFS(t *testing.T) {
 }
 
 func TestDirFSRootDir(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("OS package test data not provided on Fuchsia")
+	}
 	cwd, err := os.Getwd()
 	if err != nil {
 		t.Fatal(err)
