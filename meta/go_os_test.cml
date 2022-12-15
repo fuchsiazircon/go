@@ -24,7 +24,7 @@
     ],
     use: [
         {
-            directory: "dev",
+            directory: "dev-topological",
             from: "#driver-test-realm",
             rights: [ "rw*" ],
             path: "/dev",
