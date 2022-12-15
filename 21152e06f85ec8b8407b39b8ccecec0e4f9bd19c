@@ -22,6 +22,30 @@
       },
       "revId": "21152e06f85ec8b8407b39b8ccecec0e4f9bd19c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c5cd3a_35697af0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-15T20:14:28Z",
+      "side": 1,
+      "message": "They don\u0027t in this repo!\n\nI went a different way with this; see https://fxrev.dev/778122.\n\nHolding off on this CL until that one goes in.",
+      "parentUuid": "482cc54b_90473e3d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "21152e06f85ec8b8407b39b8ccecec0e4f9bd19c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
