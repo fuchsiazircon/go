@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3f9084_cd0549dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33101
+      },
+      "writtenOn": "2022-12-15T20:35:36Z",
+      "side": 1,
+      "message": "Amazing! I didn\u0027t realize tests were spinning up an entire DriverTestRealm just to use a dev-null and dev-zero. Thanks for fixing this.",
+      "revId": "dccb07c28c9e12c0c9039c8c400062d505132d46",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
