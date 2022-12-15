@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482cc54b_90473e3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 33101
+      },
+      "writtenOn": "2022-12-15T18:43:42Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer a more understandable \"Replace dev with dev-topological\"\n\nAlso I believe all CLs need commit tags",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "21152e06f85ec8b8407b39b8ccecec0e4f9bd19c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
