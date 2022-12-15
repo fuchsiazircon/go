@@ -15,31 +15,11 @@
             "2m",
         ],
     },
-    children: [
-        {
-            name: "driver-test-realm",
-            url: "#meta/storage_driver_test_realm.cm",
-            startup: "eager",
-        },
-    ],
     use: [
         {
-            directory: "dev",
-            from: "#driver-test-realm",
-            rights: [ "rw*" ],
-            path: "/dev",
+            protocol: "dev-null",
+            path: "/dev/null",
         },
         { protocol: "fuchsia.process.Launcher" },
-    ],
-    offer: [
-        {
-            protocol: [
-                "fuchsia.logger.LogSink",
-                "fuchsia.process.Launcher",
-                "fuchsia.scheduler.ProfileProvider",
-            ],
-            from: "parent",
-            to: [ "#driver-test-realm" ],
-        },
     ],
 }

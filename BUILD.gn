@@ -182,7 +182,6 @@ fuchsia_test_package("go-stdlib-tests") {
 
   deps = [
     "//src/connectivity/network/netstack:component",
-    "//src/storage/testing:storage_driver_test_realm",
   ]
 
   test_specs = {
