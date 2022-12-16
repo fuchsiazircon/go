@@ -204,6 +204,22 @@ pkg syscall/zx, const ObjectTypeVmar = 18
 pkg syscall/zx, const ObjectTypeVmar ObjectType
 pkg syscall/zx, const ObjectTypeVmo = 3
 pkg syscall/zx, const ObjectTypeVmo ObjectType
+pkg syscall/zx, const PortPacketTypeGuestBell = 3
+pkg syscall/zx, const PortPacketTypeGuestBell PortPacketType
+pkg syscall/zx, const PortPacketTypeGuestIo = 5
+pkg syscall/zx, const PortPacketTypeGuestIo PortPacketType
+pkg syscall/zx, const PortPacketTypeGuestMem = 4
+pkg syscall/zx, const PortPacketTypeGuestMem PortPacketType
+pkg syscall/zx, const PortPacketTypeGuestVcpu = 6
+pkg syscall/zx, const PortPacketTypeGuestVcpu PortPacketType
+pkg syscall/zx, const PortPacketTypeInterrupt = 7
+pkg syscall/zx, const PortPacketTypeInterrupt PortPacketType
+pkg syscall/zx, const PortPacketTypePageRequest = 9
+pkg syscall/zx, const PortPacketTypePageRequest PortPacketType
+pkg syscall/zx, const PortPacketTypeSignal = 1
+pkg syscall/zx, const PortPacketTypeSignal PortPacketType
+pkg syscall/zx, const PortPacketTypeUser = 0
+pkg syscall/zx, const PortPacketTypeUser PortPacketType
 pkg syscall/zx, const ProcessInfoFlagDebuggerAttached = 4
 pkg syscall/zx, const ProcessInfoFlagDebuggerAttached ideal-int
 pkg syscall/zx, const ProcessInfoFlagExited = 2
@@ -432,26 +448,10 @@ pkg syscall/zx, const SocketStream = 0
 pkg syscall/zx, const SocketStream ideal-int
 pkg syscall/zx, const TimensecInfinite = 9223372036854775807
 pkg syscall/zx, const TimensecInfinite Time
-pkg syscall/zx, const VMFlagCanMapExecute = 512
-pkg syscall/zx, const VMFlagCanMapExecute VMFlag
-pkg syscall/zx, const VMFlagCanMapRead = 128
-pkg syscall/zx, const VMFlagCanMapRead VMFlag
-pkg syscall/zx, const VMFlagCanMapSpecific = 64
-pkg syscall/zx, const VMFlagCanMapSpecific VMFlag
-pkg syscall/zx, const VMFlagCanMapWrite = 256
-pkg syscall/zx, const VMFlagCanMapWrite VMFlag
-pkg syscall/zx, const VMFlagCompact = 8
-pkg syscall/zx, const VMFlagCompact VMFlag
-pkg syscall/zx, const VMFlagPermExecute = 4
-pkg syscall/zx, const VMFlagPermExecute VMFlag
 pkg syscall/zx, const VMFlagPermRead = 1
-pkg syscall/zx, const VMFlagPermRead VMFlag
+pkg syscall/zx, const VMFlagPermRead VmOption
 pkg syscall/zx, const VMFlagPermWrite = 2
-pkg syscall/zx, const VMFlagPermWrite VMFlag
-pkg syscall/zx, const VMFlagSpecific = 16
-pkg syscall/zx, const VMFlagSpecific VMFlag
-pkg syscall/zx, const VMFlagSpecificOverwrite = 32
-pkg syscall/zx, const VMFlagSpecificOverwrite VMFlag
+pkg syscall/zx, const VMFlagPermWrite VmOption
 pkg syscall/zx, const VMOChildOptionNoWrite = 32
 pkg syscall/zx, const VMOChildOptionNoWrite ideal-int
 pkg syscall/zx, const VMOChildOptionResizable = 4
@@ -464,6 +464,32 @@ pkg syscall/zx, const VMOChildOptionSnapshotAtLeastOnWrite = 16
 pkg syscall/zx, const VMOChildOptionSnapshotAtLeastOnWrite ideal-int
 pkg syscall/zx, const VMOOptionResizable = 2
 pkg syscall/zx, const VMOOptionResizable VMOOption
+pkg syscall/zx, const VmOptionCanMapExecute = 512
+pkg syscall/zx, const VmOptionCanMapExecute VmOption
+pkg syscall/zx, const VmOptionCanMapRead = 128
+pkg syscall/zx, const VmOptionCanMapRead VmOption
+pkg syscall/zx, const VmOptionCanMapSpecific = 64
+pkg syscall/zx, const VmOptionCanMapSpecific VmOption
+pkg syscall/zx, const VmOptionCanMapWrite = 256
+pkg syscall/zx, const VmOptionCanMapWrite VmOption
+pkg syscall/zx, const VmOptionCompact = 8
+pkg syscall/zx, const VmOptionCompact VmOption
+pkg syscall/zx, const VmOptionPermExecute = 4
+pkg syscall/zx, const VmOptionPermExecute VmOption
+pkg syscall/zx, const VmOptionPermRead = 1
+pkg syscall/zx, const VmOptionPermRead VmOption
+pkg syscall/zx, const VmOptionPermWrite = 2
+pkg syscall/zx, const VmOptionPermWrite VmOption
+pkg syscall/zx, const VmOptionSpecific = 16
+pkg syscall/zx, const VmOptionSpecific VmOption
+pkg syscall/zx, const VmOptionSpecificOverwrite = 32
+pkg syscall/zx, const VmOptionSpecificOverwrite VmOption
+pkg syscall/zx, const WaitAsyncEdge = 2
+pkg syscall/zx, const WaitAsyncEdge uint32
+pkg syscall/zx, const WaitAsyncOnce = 0
+pkg syscall/zx, const WaitAsyncOnce uint32
+pkg syscall/zx, const WaitAsyncTimestamp = 1
+pkg syscall/zx, const WaitAsyncTimestamp uint32
 pkg syscall/zx, const ZX_CACHE_POLICY_CACHED = 0
 pkg syscall/zx, const ZX_CACHE_POLICY_CACHED ideal-int
 pkg syscall/zx, const ZX_CACHE_POLICY_MASK = 3
@@ -524,6 +550,7 @@ pkg syscall/zx, method (*Handle) IsValid() bool
 pkg syscall/zx, method (*Handle) Load() Handle
 pkg syscall/zx, method (*Log) Handle() *Handle
 pkg syscall/zx, method (*Port) Handle() *Handle
+pkg syscall/zx, method (*PortPacketBody) AsSignal() *PortPacketSignal
 pkg syscall/zx, method (*Rrec) Box() RrecValue
 pkg syscall/zx, method (*Socket) Handle() *Handle
 pkg syscall/zx, method (*VMO) Handle() *Handle
@@ -559,6 +586,7 @@ pkg syscall/zx, type Error struct, Status Status
 pkg syscall/zx, type Error struct, Text string
 pkg syscall/zx, type Event uint32
 pkg syscall/zx, type FIFOState struct
+pkg syscall/zx, type Futex int32
 pkg syscall/zx, type Handle uint32
 pkg syscall/zx, type HandleDisposition struct
 pkg syscall/zx, type HandleDisposition struct, Handle Handle
@@ -599,10 +627,30 @@ pkg syscall/zx, type InfoVmo struct, NumMappings uint
 pkg syscall/zx, type InfoVmo struct, ParentKoid uint64
 pkg syscall/zx, type InfoVmo struct, ShareCount uint
 pkg syscall/zx, type InfoVmo struct, SizeBytes uint64
+pkg syscall/zx, type Iovec struct
+pkg syscall/zx, type Koid uint64
 pkg syscall/zx, type Log uint32
 pkg syscall/zx, type ObjectType uint32
+pkg syscall/zx, type Off uint64
 pkg syscall/zx, type Paddr uintptr
+pkg syscall/zx, type PciBar struct
+pkg syscall/zx, type PciInitArg struct
+pkg syscall/zx, type PcieDeviceInfo struct
 pkg syscall/zx, type Port uint32
+pkg syscall/zx, type PortPacket struct
+pkg syscall/zx, type PortPacket struct, Body PortPacketBody
+pkg syscall/zx, type PortPacket struct, Key uint64
+pkg syscall/zx, type PortPacket struct, Status Status
+pkg syscall/zx, type PortPacket struct, Type PortPacketType
+pkg syscall/zx, type PortPacketBody struct
+pkg syscall/zx, type PortPacketSignal struct
+pkg syscall/zx, type PortPacketSignal struct, Count uint64
+pkg syscall/zx, type PortPacketSignal struct, Observed Signals
+pkg syscall/zx, type PortPacketSignal struct, Reserved1 uint64
+pkg syscall/zx, type PortPacketSignal struct, Timestamp uint64
+pkg syscall/zx, type PortPacketSignal struct, Trigger Signals
+pkg syscall/zx, type PortPacketType uint32
+pkg syscall/zx, type ProfileInfo struct
 pkg syscall/zx, type Rights uint32
 pkg syscall/zx, type Rrec struct
 pkg syscall/zx, type RrecData struct
@@ -637,18 +685,23 @@ pkg syscall/zx, type RrecSelf struct, RecordCount uint32
 pkg syscall/zx, type RrecSelf struct, Subtype uint16
 pkg syscall/zx, type RrecSelf struct, Type uint16
 pkg syscall/zx, type RrecValue interface, unexported methods
-pkg syscall/zx, type SMCParameters struct
-pkg syscall/zx, type SMCResult struct
 pkg syscall/zx, type Signals uint32
+pkg syscall/zx, type SmcParameters struct
+pkg syscall/zx, type SmcResult struct
 pkg syscall/zx, type Socket uint32
 pkg syscall/zx, type Status int32
+pkg syscall/zx, type StreamSeekOrigin uint32
+pkg syscall/zx, type StringView struct
+pkg syscall/zx, type SystemPowerctlArg struct
+pkg syscall/zx, type Ticks int64
 pkg syscall/zx, type Time int64
 pkg syscall/zx, type VMAR uint32
-pkg syscall/zx, type VMFlag uint32
+pkg syscall/zx, type VMFlag = VmOption
 pkg syscall/zx, type VMO uint32
 pkg syscall/zx, type VMOChildOption uint32
 pkg syscall/zx, type VMOOption int
 pkg syscall/zx, type Vaddr uintptr
+pkg syscall/zx, type VmOption uint32
 pkg syscall/zx, type WaitItem struct
 pkg syscall/zx, type WaitItem struct, Handle Handle
 pkg syscall/zx, type WaitItem struct, Pending Signals
