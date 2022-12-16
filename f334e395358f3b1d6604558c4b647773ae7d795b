@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcf3e23_651a1be2",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2022-12-16T20:17:28Z",
+      "side": 1,
+      "message": "It\u0027s better to use `mktemp` for this kind of thing.",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61efb83a_126308bd",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2022-12-16T20:17:28Z",
+      "side": 1,
+      "message": "Just `rm -f \"$ZX_IR\"` (always quote, and `rm -f` ignores missing files).\nBut with `mktemp` use, it will always exist anyway.",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
