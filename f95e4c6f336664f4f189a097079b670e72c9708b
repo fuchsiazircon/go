@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b6fadf_715b9f1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T21:37:02Z",
+      "side": 1,
+      "message": "this is also going to need regen-api",
+      "revId": "f95e4c6f336664f4f189a097079b670e72c9708b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5dea34a_0e863e18",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T21:37:02Z",
+      "side": 1,
+      "message": "did you already migrate all the usages in this repo?",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 672,
+        "endChar": 19
+      },
+      "revId": "f95e4c6f336664f4f189a097079b670e72c9708b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
