@@ -272,6 +272,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "349b42be_80cfa07d",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:40:27Z",
+      "side": 1,
+      "message": "TIL! Very good, carry on.",
+      "parentUuid": "b1266142_c2a83211",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d19136c_0bd18b53",
