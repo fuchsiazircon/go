@@ -69,6 +69,24 @@
       "parentUuid": "3a10c11c_6f0fa32f",
       "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84329c1e_c409a8dc",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T20:30:20Z",
+      "side": 1,
+      "message": "In general I prefer using shellcheck, rather than relying on my (faulty) knowledge of bash. IIRC shellcheck is smart enough to not require quoting in the case I described.",
+      "parentUuid": "90c78230_48154c8f",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
