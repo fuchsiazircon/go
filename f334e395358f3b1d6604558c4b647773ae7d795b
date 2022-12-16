@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eae77075_5a318da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T21:24:32Z",
+      "side": 1,
+      "message": "Looks like you need to run regen-api.",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bcf3e23_651a1be2",
