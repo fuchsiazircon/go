@@ -22,6 +22,30 @@
       },
       "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4448d5_c5c8b7e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 21195
+      },
+      "writtenOn": "2022-12-16T18:54:54Z",
+      "side": 1,
+      "message": "I\u0027m inclined not to worry about it, personally.",
+      "parentUuid": "fd42c1c0_b8b137f7",
+      "range": {
+        "startLine": 29,
+        "startChar": 59,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
