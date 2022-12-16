@@ -10,26 +10,29 @@ if [ ! -x "$FUCHSIA_BUILD_DIR" ]; then
   exit 1
 fi
 
-FIDLC=$(fx list-build-artifacts --expect-one --name fidlc tools)
-KAZOO=$(fx list-build-artifacts --expect-one --name kazoo tools)
+ZX_IR=/tmp/syscall.json
+function cleanup {
+  if [[ -f $ZX_IR ]]; then
+    rm $ZX_IR
+  fi
+}
+trap cleanup EXIT
 
-fx ninja -C "$FUCHSIA_BUILD_DIR" "$FIDLC" "$KAZOO"
+FIDLC=$(fx list-build-artifacts --expect-one --name fidlc tools)
+GOFMT=$(fx list-build-artifacts --expect-one --name gofmt tools)
+ZITHER=$(fx list-build-artifacts --expect-one --name zither tools)
+
+fx ninja -C "$FUCHSIA_BUILD_DIR" "$FIDLC" "$ZITHER"
 
 "$FUCHSIA_BUILD_DIR/$FIDLC" \
-      --experimental zx_c_types \
-      --json /tmp/syscalls.json \
-      --files ../../zircon/vdso/*.fidl
+  --experimental zx_c_types \
+  --json "$ZX_IR" \
+  --files "$FUCHSIA_DIR/zircon/vdso/*.fidl"
 
-readonly syscall_stubs=src/syscall/zx/syscalls_fuchsia.go
-readonly vdso_keys=src/runtime/vdso_keys_fuchsia.go
+"$FUCHSIA_BUILD_DIR/$ZITHER" \
+  -backend go_runtime \
+  -ir $ZX_IR \
+  -source-dir "$FUCHSIA_DIR" \
+  -output-dir . \
+  -formatter "$FUCHSIA_BUILD_DIR/$GOFMT"
 
-"$FUCHSIA_BUILD_DIR/$KAZOO" \
-      --go-syscall-arm64-asm=src/syscall/zx/syscalls_fuchsia_arm64.s \
-      --go-syscall-stubs=$syscall_stubs \
-      --go-syscall-x86-asm=src/syscall/zx/syscalls_fuchsia_amd64.s \
-      --go-vdso-arm64-calls=src/runtime/vdsocalls_fuchsia_arm64.s \
-      --go-vdso-keys=$vdso_keys \
-      --go-vdso-x86-calls=src/runtime/vdsocalls_fuchsia_amd64.s \
-      /tmp/syscalls.json
-
-fx format-code --files="$syscall_stubs $vdso_keys"
