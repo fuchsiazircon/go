@@ -33,6 +33,24 @@
       "message": "Just `rm -f \"$ZX_IR\"` (always quote, and `rm -f` ignores missing files).\nBut with `mktemp` use, it will always exist anyway.",
       "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a10c11c_6f0fa32f",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T20:27:36Z",
+      "side": 1,
+      "message": "(quoting is not necessary when the name is statically known to not contain spaces, but +1 to using mktemp and quoting then)",
+      "parentUuid": "61efb83a_126308bd",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
