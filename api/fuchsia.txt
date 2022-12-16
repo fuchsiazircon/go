@@ -102,6 +102,56 @@ pkg syscall/zx, const HandleOpMove = 0
 pkg syscall/zx, const HandleOpMove HandleOp
 pkg syscall/zx, const HandleSize = 4
 pkg syscall/zx, const HandleSize uint64
+pkg syscall/zx, const ObjTypeBti = 24
+pkg syscall/zx, const ObjTypeBti ObjType
+pkg syscall/zx, const ObjTypeChannel = 4
+pkg syscall/zx, const ObjTypeChannel ObjType
+pkg syscall/zx, const ObjTypeEvent = 5
+pkg syscall/zx, const ObjTypeEvent ObjType
+pkg syscall/zx, const ObjTypeEventPair = 16
+pkg syscall/zx, const ObjTypeEventPair ObjType
+pkg syscall/zx, const ObjTypeFifo = 19
+pkg syscall/zx, const ObjTypeFifo ObjType
+pkg syscall/zx, const ObjTypeGuest = 20
+pkg syscall/zx, const ObjTypeGuest ObjType
+pkg syscall/zx, const ObjTypeInterrupt = 9
+pkg syscall/zx, const ObjTypeInterrupt ObjType
+pkg syscall/zx, const ObjTypeIommu = 23
+pkg syscall/zx, const ObjTypeIommu ObjType
+pkg syscall/zx, const ObjTypeJob = 17
+pkg syscall/zx, const ObjTypeJob ObjType
+pkg syscall/zx, const ObjTypeLog = 12
+pkg syscall/zx, const ObjTypeLog ObjType
+pkg syscall/zx, const ObjTypeNone = 0
+pkg syscall/zx, const ObjTypeNone ObjType
+pkg syscall/zx, const ObjTypePager = 28
+pkg syscall/zx, const ObjTypePager ObjType
+pkg syscall/zx, const ObjTypePciDevice = 11
+pkg syscall/zx, const ObjTypePciDevice ObjType
+pkg syscall/zx, const ObjTypePmt = 26
+pkg syscall/zx, const ObjTypePmt ObjType
+pkg syscall/zx, const ObjTypePort = 6
+pkg syscall/zx, const ObjTypePort ObjType
+pkg syscall/zx, const ObjTypeProcess = 1
+pkg syscall/zx, const ObjTypeProcess ObjType
+pkg syscall/zx, const ObjTypeProfile = 25
+pkg syscall/zx, const ObjTypeProfile ObjType
+pkg syscall/zx, const ObjTypeResource = 15
+pkg syscall/zx, const ObjTypeResource ObjType
+pkg syscall/zx, const ObjTypeSocket = 14
+pkg syscall/zx, const ObjTypeSocket ObjType
+pkg syscall/zx, const ObjTypeSuspendToken = 27
+pkg syscall/zx, const ObjTypeSuspendToken ObjType
+pkg syscall/zx, const ObjTypeThread = 2
+pkg syscall/zx, const ObjTypeThread ObjType
+pkg syscall/zx, const ObjTypeTimer = 22
+pkg syscall/zx, const ObjTypeTimer ObjType
+pkg syscall/zx, const ObjTypeVcpu = 21
+pkg syscall/zx, const ObjTypeVcpu ObjType
+pkg syscall/zx, const ObjTypeVmar = 18
+pkg syscall/zx, const ObjTypeVmar ObjType
+pkg syscall/zx, const ObjTypeVmo = 3
+pkg syscall/zx, const ObjTypeVmo ObjType
 pkg syscall/zx, const ObjectInfoBTI = 20
 pkg syscall/zx, const ObjectInfoBTI ideal-int
 pkg syscall/zx, const ObjectInfoCpUStats = 16
@@ -154,56 +204,12 @@ pkg syscall/zx, const ObjectInfoVMO = 268435479
 pkg syscall/zx, const ObjectInfoVMO ideal-int
 pkg syscall/zx, const ObjectInfoVMO_V1 = 23
 pkg syscall/zx, const ObjectInfoVMO_V1 ideal-int
-pkg syscall/zx, const ObjectTypeBti = 24
-pkg syscall/zx, const ObjectTypeBti ObjectType
 pkg syscall/zx, const ObjectTypeChannel = 4
-pkg syscall/zx, const ObjectTypeChannel ObjectType
+pkg syscall/zx, const ObjectTypeChannel ObjType
 pkg syscall/zx, const ObjectTypeEvent = 5
-pkg syscall/zx, const ObjectTypeEvent ObjectType
-pkg syscall/zx, const ObjectTypeEventPair = 16
-pkg syscall/zx, const ObjectTypeEventPair ObjectType
-pkg syscall/zx, const ObjectTypeFifo = 19
-pkg syscall/zx, const ObjectTypeFifo ObjectType
-pkg syscall/zx, const ObjectTypeGuest = 20
-pkg syscall/zx, const ObjectTypeGuest ObjectType
-pkg syscall/zx, const ObjectTypeInterrupt = 9
-pkg syscall/zx, const ObjectTypeInterrupt ObjectType
-pkg syscall/zx, const ObjectTypeIommu = 23
-pkg syscall/zx, const ObjectTypeIommu ObjectType
-pkg syscall/zx, const ObjectTypeJob = 17
-pkg syscall/zx, const ObjectTypeJob ObjectType
-pkg syscall/zx, const ObjectTypeLog = 12
-pkg syscall/zx, const ObjectTypeLog ObjectType
+pkg syscall/zx, const ObjectTypeEvent ObjType
 pkg syscall/zx, const ObjectTypeNone = 0
-pkg syscall/zx, const ObjectTypeNone ObjectType
-pkg syscall/zx, const ObjectTypePager = 28
-pkg syscall/zx, const ObjectTypePager ObjectType
-pkg syscall/zx, const ObjectTypePciDevice = 11
-pkg syscall/zx, const ObjectTypePciDevice ObjectType
-pkg syscall/zx, const ObjectTypePmt = 26
-pkg syscall/zx, const ObjectTypePmt ObjectType
-pkg syscall/zx, const ObjectTypePort = 6
-pkg syscall/zx, const ObjectTypePort ObjectType
-pkg syscall/zx, const ObjectTypeProcess = 1
-pkg syscall/zx, const ObjectTypeProcess ObjectType
-pkg syscall/zx, const ObjectTypeProfile = 25
-pkg syscall/zx, const ObjectTypeProfile ObjectType
-pkg syscall/zx, const ObjectTypeResource = 15
-pkg syscall/zx, const ObjectTypeResource ObjectType
-pkg syscall/zx, const ObjectTypeSocket = 14
-pkg syscall/zx, const ObjectTypeSocket ObjectType
-pkg syscall/zx, const ObjectTypeSuspendToken = 27
-pkg syscall/zx, const ObjectTypeSuspendToken ObjectType
-pkg syscall/zx, const ObjectTypeThread = 2
-pkg syscall/zx, const ObjectTypeThread ObjectType
-pkg syscall/zx, const ObjectTypeTimer = 22
-pkg syscall/zx, const ObjectTypeTimer ObjectType
-pkg syscall/zx, const ObjectTypeVcpu = 21
-pkg syscall/zx, const ObjectTypeVcpu ObjectType
-pkg syscall/zx, const ObjectTypeVmar = 18
-pkg syscall/zx, const ObjectTypeVmar ObjectType
-pkg syscall/zx, const ObjectTypeVmo = 3
-pkg syscall/zx, const ObjectTypeVmo ObjectType
+pkg syscall/zx, const ObjectTypeNone ObjType
 pkg syscall/zx, const PortPacketTypeGuestBell = 3
 pkg syscall/zx, const PortPacketTypeGuestBell PortPacketType
 pkg syscall/zx, const PortPacketTypeGuestIo = 5
@@ -593,11 +599,11 @@ pkg syscall/zx, type HandleDisposition struct, Handle Handle
 pkg syscall/zx, type HandleDisposition struct, Operation HandleOp
 pkg syscall/zx, type HandleDisposition struct, Result Status
 pkg syscall/zx, type HandleDisposition struct, Rights Rights
-pkg syscall/zx, type HandleDisposition struct, Type ObjectType
+pkg syscall/zx, type HandleDisposition struct, Type ObjType
 pkg syscall/zx, type HandleInfo struct
 pkg syscall/zx, type HandleInfo struct, Handle Handle
 pkg syscall/zx, type HandleInfo struct, Rights Rights
-pkg syscall/zx, type HandleInfo struct, Type ObjectType
+pkg syscall/zx, type HandleInfo struct, Type ObjType
 pkg syscall/zx, type HandleInfo struct, Unused uint32
 pkg syscall/zx, type HandleOp uint32
 pkg syscall/zx, type InfoHandleBasic struct
@@ -605,7 +611,7 @@ pkg syscall/zx, type InfoHandleBasic struct, Koid uint64
 pkg syscall/zx, type InfoHandleBasic struct, Props uint32
 pkg syscall/zx, type InfoHandleBasic struct, RelatedKoid uint64
 pkg syscall/zx, type InfoHandleBasic struct, Rights Rights
-pkg syscall/zx, type InfoHandleBasic struct, Type ObjectType
+pkg syscall/zx, type InfoHandleBasic struct, Type ObjType
 pkg syscall/zx, type InfoSocket struct
 pkg syscall/zx, type InfoSocket struct, Options uint32
 pkg syscall/zx, type InfoSocket struct, RXBufAvailable int
@@ -630,7 +636,8 @@ pkg syscall/zx, type InfoVmo struct, SizeBytes uint64
 pkg syscall/zx, type Iovec struct
 pkg syscall/zx, type Koid uint64
 pkg syscall/zx, type Log uint32
-pkg syscall/zx, type ObjectType uint32
+pkg syscall/zx, type ObjType uint32
+pkg syscall/zx, type ObjectType = ObjType
 pkg syscall/zx, type Off uint64
 pkg syscall/zx, type Paddr uintptr
 pkg syscall/zx, type PciBar struct
