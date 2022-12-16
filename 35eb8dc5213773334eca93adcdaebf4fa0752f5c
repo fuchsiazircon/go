@@ -89,6 +89,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4423ba_c90b09a3",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3998008e_e68bed03",
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba6aab5d_468ca50d",
@@ -102,6 +120,24 @@
       "writtenOn": "2022-12-16T19:05:40Z",
       "side": 1,
       "message": "quotes here are not necessary",
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae917326_54e1243b",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba6aab5d_468ca50d",
       "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
@@ -123,6 +159,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd04900_fa0f3b57",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:27:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443195f8_44750751",
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17902ed5_49ffbf28",
@@ -136,6 +190,30 @@
       "writtenOn": "2022-12-16T19:05:40Z",
       "side": 1,
       "message": "why not put the closing quote at the end? why leave the glob outside?",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8905516d_92fcfd26",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:27:50Z",
+      "side": 1,
+      "message": "Because then it would not be interpreted as a glob, but rather as a single file with \"*\" in the name. Maybe I\u0027m missing some bash nuance though, in which case please feel free to suggest alternate spellings and I will try those out.",
+      "parentUuid": "17902ed5_49ffbf28",
       "range": {
         "startLine": 28,
         "startChar": 40,
@@ -169,6 +247,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2893181_f4f216b8",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:27:50Z",
+      "side": 1,
+      "message": "Just a typo. Removed and done.",
+      "parentUuid": "3d19136c_0bd18b53",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06968a7e_ca7409cf",
@@ -182,6 +284,30 @@
       "writtenOn": "2022-12-16T19:05:40Z",
       "side": 1,
       "message": "should this be ObjType? if the pattern is to drop zx_ and _t and camelcase the reset, the answer seems to be yes.\n\nif not, then `Off` below should be `Offset`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1dce787_7227747c",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:27:50Z",
+      "side": 1,
+      "message": "Indeed this ought to be `ObjType`. However, I do not introduce `ObjectType` in this change, so any further name changes were intended to be out of scope. Do you object at having moved this definition in this CL? I can revert the moves of existing definitions if you prefer, but I thought this minor reorganization to be preferable to adding to the previous, unordered/ungrouped jumble.",
+      "parentUuid": "06968a7e_ca7409cf",
       "range": {
         "startLine": 14,
         "startChar": 5,
