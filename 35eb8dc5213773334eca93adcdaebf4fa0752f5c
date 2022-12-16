@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bcee3af_a3ca33ca",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:31:26Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s not correct. It *will* be interpreted as a glob for the same reason that $FUCHSIA_DIR isn\u0027t being interpreted as literally a dollar sign followed by FUCHSIA_DIR.\n\nThe behavior you describe would occur if these quotes were single quotes, but they are double quotes. Do you observe something different?",
+      "parentUuid": "8905516d_92fcfd26",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d19136c_0bd18b53",
         "filename": "regen-syscalls",
         "patchSetId": 7
@@ -308,6 +332,30 @@
       "side": 1,
       "message": "Indeed this ought to be `ObjType`. However, I do not introduce `ObjectType` in this change, so any further name changes were intended to be out of scope. Do you object at having moved this definition in this CL? I can revert the moves of existing definitions if you prefer, but I thought this minor reorganization to be preferable to adding to the previous, unordered/ungrouped jumble.",
       "parentUuid": "06968a7e_ca7409cf",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4e3907_caa9ce60",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:31:26Z",
+      "side": 1,
+      "message": "Ah, I did not realize this moved. Can we rename it, or is it used outside the repo? If it is, let\u0027s add a TODO as you did on line 660 and rename all in-repo uses in this CL.",
+      "parentUuid": "e1dce787_7227747c",
       "range": {
         "startLine": 14,
         "startChar": 5,
