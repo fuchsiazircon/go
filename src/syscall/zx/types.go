@@ -8,17 +8,27 @@ package zx
 
 import "unsafe"
 
-type Status int32      // zx_status_t
 type Handle uint32     // zx_handle_t
-type Clock uint32      // zx_clock_t,
-type Time int64        // zx_time_t, nanoseconds
-type Duration int64    // zx_duration_t, nanoseconds
-type Signals uint32    // zx_signals_t
-type Rights uint32     // zx_rights_t
-type Paddr uintptr     // zx_paddr_t
-type Vaddr uintptr     // zx_vaddr_t
-type ObjectType uint32 // zx_obj_type_t
 type HandleOp uint32   // zx_handle_op_t;
+type Koid uint64       // zx_koid_t
+type ObjectType uint32 // zx_obj_type_t
+type Signals uint32    // zx_signals_t
+type Status int32      // zx_status_t
+
+type Clock uint32   // zx_clock_t,
+type Duration int64 // zx_duration_t, nanoseconds
+type Ticks int64    // zx_ticks_t
+type Time int64     // zx_time_t, nanoseconds
+
+type Paddr uintptr // zx_paddr_t
+type Vaddr uintptr // zx_vaddr_t
+
+type Futex int32 // zx_futex_t
+
+type Off uint64              // zx_off_t
+type StreamSeekOrigin uint32 // zx_stream_seek_origin_t
+
+type Rights uint32 // zx_rights_t
 
 func (r Rights) Subtract(targetRights Rights) Rights {
 	if r == RightSameRights || targetRights == RightSameRights {
@@ -237,13 +247,13 @@ type FIFOState struct {
 	head, tail uint64
 }
 
-type SMCParameters struct {
+type SmcParameters struct {
 	funcID                             uint32
 	arg1, arg2, arg3, arg4, arg5, arg6 uint64
 	clientId, secureOSID               uint16
 }
 
-type SMCResult struct {
+type SmcResult struct {
 	arg0, arg1, arg2, arg3 uint64
 }
 
@@ -632,17 +642,80 @@ const (
 	VMOChildOptionNoWrite   = 1 << 5 // ZX_VMO_CHILD_NO_WRITE
 )
 
-type VMFlag uint32
+type VmOption uint32
 
 const (
-	VMFlagPermRead          VMFlag = 1 << 0 // ZX_VM_PERM_READ
-	VMFlagPermWrite         VMFlag = 1 << 1 // ZX_VM_PERM_WRITE
-	VMFlagPermExecute       VMFlag = 1 << 2 // ZX_VM_PERM_EXECUTE
-	VMFlagCompact           VMFlag = 1 << 3 // ZX_VM_COMPACT
-	VMFlagSpecific          VMFlag = 1 << 4 // ZX_VM_SPECIFIC
-	VMFlagSpecificOverwrite VMFlag = 1 << 5 // ZX_VM_SPECIFIC_OVERWRITE
-	VMFlagCanMapSpecific    VMFlag = 1 << 6 // ZX_VM_CAN_MAP_SPECIFIC
-	VMFlagCanMapRead        VMFlag = 1 << 7 // ZX_VM_CAN_MAP_READ
-	VMFlagCanMapWrite       VMFlag = 1 << 8 // ZX_VM_CAN_MAP_WRITE
-	VMFlagCanMapExecute     VMFlag = 1 << 9 // ZX_VM_CAN_MAP_EXECUTE
+	VmOptionPermRead          VmOption = 1 << 0 // ZX_VM_PERM_READ
+	VmOptionPermWrite         VmOption = 1 << 1 // ZX_VM_PERM_WRITE
+	VmOptionPermExecute       VmOption = 1 << 2 // ZX_VM_PERM_EXECUTE
+	VmOptionCompact           VmOption = 1 << 3 // ZX_VM_COMPACT
+	VmOptionSpecific          VmOption = 1 << 4 // ZX_VM_SPECIFIC
+	VmOptionSpecificOverwrite VmOption = 1 << 5 // ZX_VM_SPECIFIC_OVERWRITE
+	VmOptionCanMapSpecific    VmOption = 1 << 6 // ZX_VM_CAN_MAP_SPECIFIC
+	VmOptionCanMapRead        VmOption = 1 << 7 // ZX_VM_CAN_MAP_READ
+	VmOptionCanMapWrite       VmOption = 1 << 8 // ZX_VM_CAN_MAP_WRITE
+	VmOptionCanMapExecute     VmOption = 1 << 9 // ZX_VM_CAN_MAP_EXECUTE
 )
+
+// TODO(fxbug.dev/110295): Older spellings. Migrate usage outside of this repo
+// to the new ones.
+const (
+	VMFlagPermRead  = VmOptionPermRead
+	VMFlagPermWrite = VmOptionPermWrite
+)
+
+const (
+	WaitAsyncOnce      uint32 = 0
+	WaitAsyncTimestamp uint32 = 1
+	WaitAsyncEdge      uint32 = 2
+)
+
+// zx_packet_type_t
+type PortPacketType uint32
+
+const (
+	PortPacketTypeUser        PortPacketType = 0
+	PortPacketTypeSignal      PortPacketType = 1
+	PortPacketTypeGuestBell   PortPacketType = 3
+	PortPacketTypeGuestMem    PortPacketType = 4
+	PortPacketTypeGuestIo     PortPacketType = 5
+	PortPacketTypeGuestVcpu   PortPacketType = 6
+	PortPacketTypeInterrupt   PortPacketType = 7
+	PortPacketTypePageRequest PortPacketType = 9
+)
+
+// zx_port_packet_t
+type PortPacket struct {
+	Key    uint64
+	Type   PortPacketType
+	Status Status
+	Body   PortPacketBody
+}
+
+type PortPacketBody struct {
+	forAlignment   uint64
+	remainingBytes [24]uint8
+}
+
+func (p *PortPacketBody) AsSignal() *PortPacketSignal {
+	return (*PortPacketSignal)(unsafe.Pointer(p))
+}
+
+// zx_port_packet_signal_t
+type PortPacketSignal struct {
+	Trigger   Signals
+	Observed  Signals
+	Count     uint64
+	Timestamp uint64
+	Reserved1 uint64
+}
+
+// TODO(fxbug.dev/110021): Stubbed for now. Properly generate from FIDL library
+// zx once properly modeled.
+type Iovec struct{}
+type PciBar struct{}
+type PcieDeviceInfo struct{}
+type PciInitArg struct{}
+type ProfileInfo struct{}
+type StringView struct{}
+type SystemPowerctlArg struct{}
