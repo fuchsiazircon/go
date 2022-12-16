@@ -553,16 +553,6 @@ const (
 	ObjTypePager
 )
 
-// TODO(fxbug.dev/117766): Older spellings. Migrate usage outside of this repo
-// to the new ones.
-type ObjectType = ObjType
-
-const (
-	ObjectTypeNone    = ObjTypeNone
-	ObjectTypeChannel = ObjTypeChannel
-	ObjectTypeEvent   = ObjTypeEvent
-)
-
 const (
 	HandleOpMove      HandleOp = iota // ZX_HANDLE_OP_MOVE
 	HandleOpDuplicate                 // ZX_HANDLE_OP_DUPLICATE
@@ -666,15 +656,6 @@ const (
 	VmOptionCanMapRead        VmOption = 1 << 7 // ZX_VM_CAN_MAP_READ
 	VmOptionCanMapWrite       VmOption = 1 << 8 // ZX_VM_CAN_MAP_WRITE
 	VmOptionCanMapExecute     VmOption = 1 << 9 // ZX_VM_CAN_MAP_EXECUTE
-)
-
-// TODO(fxbug.dev/117766): Older spellings. Migrate usage outside of this repo
-// to the new ones.
-type VMFlag = VmOption
-
-const (
-	VMFlagPermRead  = VmOptionPermRead
-	VMFlagPermWrite = VmOptionPermWrite
 )
 
 const (

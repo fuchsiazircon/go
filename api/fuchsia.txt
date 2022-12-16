@@ -204,12 +204,6 @@ pkg syscall/zx, const ObjectInfoVMO = 268435479
 pkg syscall/zx, const ObjectInfoVMO ideal-int
 pkg syscall/zx, const ObjectInfoVMO_V1 = 23
 pkg syscall/zx, const ObjectInfoVMO_V1 ideal-int
-pkg syscall/zx, const ObjectTypeChannel = 4
-pkg syscall/zx, const ObjectTypeChannel ObjType
-pkg syscall/zx, const ObjectTypeEvent = 5
-pkg syscall/zx, const ObjectTypeEvent ObjType
-pkg syscall/zx, const ObjectTypeNone = 0
-pkg syscall/zx, const ObjectTypeNone ObjType
 pkg syscall/zx, const PortPacketTypeGuestBell = 3
 pkg syscall/zx, const PortPacketTypeGuestBell PortPacketType
 pkg syscall/zx, const PortPacketTypeGuestIo = 5
@@ -454,10 +448,6 @@ pkg syscall/zx, const SocketStream = 0
 pkg syscall/zx, const SocketStream ideal-int
 pkg syscall/zx, const TimensecInfinite = 9223372036854775807
 pkg syscall/zx, const TimensecInfinite Time
-pkg syscall/zx, const VMFlagPermRead = 1
-pkg syscall/zx, const VMFlagPermRead VmOption
-pkg syscall/zx, const VMFlagPermWrite = 2
-pkg syscall/zx, const VMFlagPermWrite VmOption
 pkg syscall/zx, const VMOChildOptionNoWrite = 32
 pkg syscall/zx, const VMOChildOptionNoWrite ideal-int
 pkg syscall/zx, const VMOChildOptionResizable = 4
@@ -637,7 +627,6 @@ pkg syscall/zx, type Iovec struct
 pkg syscall/zx, type Koid uint64
 pkg syscall/zx, type Log uint32
 pkg syscall/zx, type ObjType uint32
-pkg syscall/zx, type ObjectType = ObjType
 pkg syscall/zx, type Off uint64
 pkg syscall/zx, type Paddr uintptr
 pkg syscall/zx, type PciBar struct
@@ -703,7 +692,6 @@ pkg syscall/zx, type SystemPowerctlArg struct
 pkg syscall/zx, type Ticks int64
 pkg syscall/zx, type Time int64
 pkg syscall/zx, type VMAR uint32
-pkg syscall/zx, type VMFlag = VmOption
 pkg syscall/zx, type VMO uint32
 pkg syscall/zx, type VMOChildOption uint32
 pkg syscall/zx, type VMOOption int
