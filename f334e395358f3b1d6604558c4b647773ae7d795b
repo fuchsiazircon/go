@@ -51,6 +51,24 @@
       "parentUuid": "61efb83a_126308bd",
       "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c78230_48154c8f",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2022-12-16T20:29:15Z",
+      "side": 1,
+      "message": "Uniformity in always quoting variables that should be single arguments is just good practice, even when you happen to know it\u0027s superfluous.",
+      "parentUuid": "3a10c11c_6f0fa32f",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
