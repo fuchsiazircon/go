@@ -35,6 +35,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "746a3ff8_a3d38c76",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T21:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bcf3e23_651a1be2",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61efb83a_126308bd",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "As an expert often asked to review sh code, I prefer sticking to well-known and well-proven coding standards uniformly.",
       "parentUuid": "84329c1e_c409a8dc",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68374246_2db1ef66",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T21:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09e4784_df462339",
       "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
