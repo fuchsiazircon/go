@@ -314,76 +314,22 @@ func NewChannel(flags uint32) (Channel, Channel, error) {
 	return Channel(h0), Channel(h1), nil
 }
 
-const (
-	PortWaitAsyncOnce = iota
-	PortWaitAsyncTimestamp
-)
-
-const (
-	PortPacketTypeUser = iota
-	PortPacketTypeSignalOne
-	PortPacketTypeSignalRepeating
-)
-
-const (
-	PacketHeaderSize = uint(unsafe.Sizeof(PacketHeader{}))
-	PacketMaxSize    = uint(unsafe.Sizeof(Packet{}))
-)
-
-type PortPacket interface {
-	Header() *PacketHeader
-}
-
-type PacketHeader struct {
-	Key    uint64
-	Type   uint32
-	Status Status
-}
-
-// Packet describes packets read from (*Port).Wait.
-type Packet struct {
-	Hdr   PacketHeader
-	Bytes [32]uint8
-}
-
-func (p *Packet) Header() *PacketHeader {
-	return &p.Hdr
-}
-
-func (p *Packet) Signal() *PacketSignal {
-	return (*PacketSignal)(unsafe.Pointer(p))
-}
-
-// PacketSignal describes packets of type PortPacketTypeSignal.
-type PacketSignal struct {
-	Hdr       PacketHeader
-	Trigger   Signals
-	Observed  Signals
-	Count     uint64
-	Timestamp uint64
-	Reserved1 uint64
-}
-
-func (s *PacketSignal) Header() *PacketHeader {
-	return &s.Hdr
-}
-
 func (p *Port) Close() error {
 	return p.Handle().Close()
 }
 
 // Queue a PortPacket, which may have a varying size.
 func (p *Port) Queue(packet PortPacket) error {
-	if status := Sys_port_queue(p.Handle().Load(), (*int)(unsafe.Pointer(packet.Header()))); status != ErrOk {
+	if status := Sys_port_queue(p.Handle().Load(), &packet); status != ErrOk {
 		return &Error{Status: status, Text: "zx.Port.Queue"}
 	}
 	return nil
 }
 
-// Wait for a Packet, which must be as large as the largest
+// Wait for a PortPacket, which must be as large as the largest
 // possible packet that may be received.
-func (p *Port) Wait(packet *Packet, deadline Time) error {
-	if status := Sys_port_wait(p.Handle().Load(), deadline, (*int)(unsafe.Pointer(packet))); status != ErrOk {
+func (p *Port) Wait(packet *PortPacket, deadline Time) error {
+	if status := Sys_port_wait(p.Handle().Load(), deadline, packet); status != ErrOk {
 		return &Error{Status: status, Text: "zx.Port.Wait"}
 	}
 	return nil
@@ -474,7 +420,7 @@ func (v VMAR) Destroy() error {
 	return nil
 }
 
-func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VMFlag) (Vaddr, error) {
+func (v VMAR) Map(vmarOffset uint64, vmo VMO, vmoOffset, len uint64, flags VmOption) (Vaddr, error) {
 	var addr Vaddr
 	if status := Sys_vmar_map(Handle(v), flags, uint(vmarOffset), Handle(vmo), vmoOffset, uint(len), &addr); status != ErrOk {
 		return 0, &Error{Status: status, Text: "zx.VMAR.Map"}
@@ -489,14 +435,14 @@ func (v VMAR) Unmap(addr Vaddr, len uint64) error {
 	return nil
 }
 
-func (v VMAR) Protect(addr Vaddr, len uint64, flags VMFlag) error {
+func (v VMAR) Protect(addr Vaddr, len uint64, flags VmOption) error {
 	if status := Sys_vmar_protect(Handle(v), flags, addr, uint(len)); status != ErrOk {
 		return &Error{Status: status, Text: "zx.VMAR.Protect"}
 	}
 	return nil
 }
 
-func NewVMAR(parent VMAR, offset, size uint64, flags VMFlag) (VMAR, Vaddr, error) {
+func NewVMAR(parent VMAR, offset, size uint64, flags VmOption) (VMAR, Vaddr, error) {
 	var childHandle Handle
 	var addr Vaddr
 	if status := Sys_vmar_allocate(Handle(parent), flags, uint(offset), uint(size), &childHandle, &addr); status != ErrOk {
