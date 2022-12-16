@@ -46,6 +46,150 @@
       },
       "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33734641_62478d1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:05:40Z",
+      "side": 1,
+      "message": "The probability that this ever goes upstream is approximately 0.",
+      "parentUuid": "7f4448d5_c5c8b7e2",
+      "range": {
+        "startLine": 29,
+        "startChar": 59,
+        "endLine": 30,
+        "endChar": 40
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3998008e_e68bed03",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:05:40Z",
+      "side": 1,
+      "message": "can you please check that this script passes shellcheck?",
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6aab5d_468ca50d",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:05:40Z",
+      "side": 1,
+      "message": "quotes here are not necessary",
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443195f8_44750751",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:05:40Z",
+      "side": 1,
+      "message": "here too, becuase ZX_IR is statically known to not contain spaces",
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17902ed5_49ffbf28",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:05:40Z",
+      "side": 1,
+      "message": "why not put the closing quote at the end? why leave the glob outside?",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d19136c_0bd18b53",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:05:40Z",
+      "side": 1,
+      "message": "what\u0027s this slash? also unnecessary quotes",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06968a7e_ca7409cf",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2022-12-16T19:05:40Z",
+      "side": 1,
+      "message": "should this be ObjType? if the pattern is to drop zx_ and _t and camelcase the reset, the answer seems to be yes.\n\nif not, then `Off` below should be `Offset`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
