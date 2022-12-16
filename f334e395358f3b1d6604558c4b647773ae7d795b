@@ -87,6 +87,24 @@
       "parentUuid": "90c78230_48154c8f",
       "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09e4784_df462339",
+        "filename": "regen-syscalls",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 5235
+      },
+      "writtenOn": "2022-12-16T20:31:44Z",
+      "side": 1,
+      "message": "As an expert often asked to review sh code, I prefer sticking to well-known and well-proven coding standards uniformly.",
+      "parentUuid": "84329c1e_c409a8dc",
+      "revId": "f334e395358f3b1d6604558c4b647773ae7d795b",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
