@@ -392,11 +392,11 @@ func init() {
 				return nil, EINVAL
 			}
 			switch info.Type {
-			case zx.ObjectTypeChannel:
+			case zx.ObjTypeChannel:
 				return fdio.NewFileWithCtx(&fidlIo.FileWithCtxInterface{Channel: zx.Channel(zx.StdioHandles[i])}, 0), nil
-			case zx.ObjectTypeSocket:
+			case zx.ObjTypeSocket:
 				return fdio.NewPipe(zx.Socket(zx.StdioHandles[i])), nil
-			case zx.ObjectTypeLog:
+			case zx.ObjTypeLog:
 				return fdio.NewLogger(zx.Log(zx.StdioHandles[i])), nil
 			default:
 				println("syscall: unknown object type for stdio: ", info.Type)
