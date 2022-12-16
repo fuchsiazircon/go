@@ -16,6 +16,24 @@
       "message": "This is a surprising amount of movement. Do we know why it happened? Can we put it in the commit message?",
       "revId": "e160d09e99b00c7d37a7e598967dbb5ed24dc598",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6927e932_40a20b9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a186934f_031af2b8",
+      "revId": "e160d09e99b00c7d37a7e598967dbb5ed24dc598",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
