@@ -250,6 +250,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1266142_c2a83211",
+        "filename": "regen-syscalls",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:38:41Z",
+      "side": 1,
+      "message": "```\ndiff --git a/regen-syscalls b/regen-syscalls\nindex 55b3d4e2b3..cfc55f042f 100755\n--- a/regen-syscalls\n+++ b/regen-syscalls\n@@ -25,7 +25,7 @@ fx ninja -C \"$FUCHSIA_BUILD_DIR\" \"$FIDLC\" \"$ZITHER\"\n \"$FUCHSIA_BUILD_DIR/$FIDLC\" \\\n       --experimental zx_c_types \\\n       --json \"$ZX_IR\" \\\n-      --files \"$FUCHSIA_DIR/zircon/vdso/\"*.fidl\n+      --files \"$FUCHSIA_DIR/zircon/vdso/*.fidl\"\n```\ngives\n```\n+ /usr/local/google/home/joshuaseaton/fuchsia/out/bringup.x64/host_x64/fidlc --experimental zx_c_types --json /tmp/syscall.json --files \u0027/usr/local/google/home/joshuaseaton/fuchsia/zircon/vdso/*.fidl\u0027\nCouldn\u0027t read in source data from /usr/local/google/home/joshuaseaton/fuchsia/zircon/vdso/*.fidl\n```",
+      "parentUuid": "1bcee3af_a3ca33ca",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d19136c_0bd18b53",
         "filename": "regen-syscalls",
         "patchSetId": 7
@@ -356,6 +380,30 @@
       "side": 1,
       "message": "Ah, I did not realize this moved. Can we rename it, or is it used outside the repo? If it is, let\u0027s add a TODO as you did on line 660 and rename all in-repo uses in this CL.",
       "parentUuid": "e1dce787_7227747c",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "35eb8dc5213773334eca93adcdaebf4fa0752f5c",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b0996d_823799ee",
+        "filename": "src/syscall/zx/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 23653
+      },
+      "writtenOn": "2022-12-16T19:38:41Z",
+      "side": 1,
+      "message": "Done. Added a TODO for now, and will follow up with CLs for a soft transition. (Current usage outside of go.git: https://cs.opensource.google/search?q\u003dlang:go%20zx.ObjectType%20-f:third_party\u0026sq\u003d\u0026ss\u003dfuchsia)",
+      "parentUuid": "cd4e3907_caa9ce60",
       "range": {
         "startLine": 14,
         "startChar": 5,
