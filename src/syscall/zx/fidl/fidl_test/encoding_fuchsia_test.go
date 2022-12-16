@@ -126,7 +126,7 @@ func TestConformanceClientEnd(t *testing.T) {
 			{
 				Handle: zx.Handle(0x44332211),
 				Rights: fidl.ProtocolRights,
-				Type:   zx.ObjectTypeChannel,
+				Type:   zx.ObjTypeChannel,
 			},
 		},
 		checkRights: true,
@@ -151,7 +151,7 @@ func TestConformanceServerEnd(t *testing.T) {
 			{
 				Handle: zx.Handle(0x44332211),
 				Rights: fidl.ProtocolRights,
-				Type:   zx.ObjectTypeChannel,
+				Type:   zx.ObjTypeChannel,
 			},
 		},
 		checkRights: true,
