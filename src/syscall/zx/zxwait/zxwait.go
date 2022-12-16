@@ -121,7 +121,7 @@ func init() {
 
 // dequeue is a dedicated goroutine to waiting on the waiter's port.
 func (w *waiter) dequeue() {
-	var pkt zx.Packet
+	var pkt zx.PortPacket
 	for {
 		if err := w.port.Wait(&pkt, zx.TimensecInfinite); err != nil {
 			panic(err)
@@ -129,16 +129,16 @@ func (w *waiter) dequeue() {
 
 		w.mu.Lock()
 		var waiting *waitingG
-		if key := pkt.Hdr.Key; key < uint64(len(w.mu.all)) {
+		if key := pkt.Key; key < uint64(len(w.mu.all)) {
 			waiting = w.mu.all[key]
 		}
 		w.mu.Unlock()
 
-		switch pkt.Hdr.Type {
+		switch pkt.Type {
 		case zx.PortPacketTypeUser:
 			waiting.obs = zx.SignalHandleClosed
 		default:
-			waiting.obs = pkt.Signal().Observed
+			waiting.obs = pkt.Body.AsSignal().Observed
 		}
 
 		if done := waiting.done; done != nil {
@@ -159,11 +159,9 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	for waiting := range w.mu.allByHandle[handle] {
 		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
 		case zx.ErrOk:
-			if err := w.port.Queue(&zx.Packet{
-				Hdr: zx.PacketHeader{
-					Key:  waiting.key,
-					Type: zx.PortPacketTypeUser,
-				},
+			if err := w.port.Queue(zx.PortPacket{
+				Key:  waiting.key,
+				Type: zx.PortPacketTypeUser,
 			}); err != nil {
 				return err
 			}
@@ -227,7 +225,7 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 	m[waiting] = struct{}{}
 	// waiting must be fully initialized before a wakeup in dequeue is possible -
 	// after the call to wait_async and when the mutex is not held.
-	err := w.port.WaitAsync(handle, waiting.key, signals, zx.PortWaitAsyncOnce)
+	err := w.port.WaitAsync(handle, waiting.key, signals, zx.WaitAsyncOnce)
 	w.mu.Unlock()
 
 	defer func() {
