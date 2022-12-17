@@ -217,26 +217,26 @@ func (ex decodeFailureCase) check(t *testing.T) {
 }
 
 type handleDef struct {
-	subtype zx.ObjType
+	subtype zx.ObjectType
 	rights  zx.Rights
 }
 
 // createHandlesFromHandleDef returns a list handles where subtype of result[i] == subtypes[i]
 func createHandlesFromHandleDef(defs []handleDef) []zx.Handle {
 	// calculate the number of handles of each subtype that is needed
-	handleCounts := make(map[zx.ObjType]int)
+	handleCounts := make(map[zx.ObjectType]int)
 	for _, def := range defs {
 		handleCounts[def.subtype]++
 	}
 
 	// batch create the handles for each subtype. this makes it possible to
 	// use both handles of a pair whenever possible
-	handles := make(map[zx.ObjType][]zx.Handle)
+	handles := make(map[zx.ObjectType][]zx.Handle)
 	for subtype, count := range handleCounts {
 		switch subtype {
-		case zx.ObjTypeChannel:
+		case zx.ObjectTypeChannel:
 			handles[subtype] = makeChannels(count)
-		case zx.ObjTypeEvent:
+		case zx.ObjectTypeEvent:
 			handles[subtype] = makeEvents(count)
 		default:
 			panic(fmt.Sprintf("Unsupported handle subtype %d", subtype))

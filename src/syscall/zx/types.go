@@ -11,8 +11,11 @@ import "unsafe"
 type Handle uint32   // zx_handle_t
 type HandleOp uint32 // zx_handle_op_t;
 type Koid uint64     // zx_koid_t
-type Signals uint32  // zx_signals_t
-type Status int32    // zx_status_t
+
+// TODO(fxbug.dev/110295): Rename as ObjTyp to match canonical spelling.
+type ObjectType uint32 // zx_obj_type_t
+type Signals uint32    // zx_signals_t
+type Status int32      // zx_status_t
 
 type Clock uint32   // zx_clock_t,
 type Duration int64 // zx_duration_t, nanoseconds
@@ -110,7 +113,7 @@ const (
 type InfoHandleBasic struct {
 	Koid        uint64
 	Rights      Rights
-	Type        ObjType
+	Type        ObjectType
 	RelatedKoid uint64
 	Props       uint32
 } // zx_info_handle_basic_t
@@ -259,14 +262,14 @@ type SmcResult struct {
 type HandleDisposition struct {
 	Operation HandleOp
 	Handle    Handle
-	Type      ObjType
+	Type      ObjectType
 	Rights    Rights
 	Result    Status
 }
 
 type HandleInfo struct {
 	Handle Handle
-	Type   ObjType
+	Type   ObjectType
 	Rights Rights
 	Unused uint32
 }
@@ -519,48 +522,36 @@ const (
 	ProcessInfoFlagDebuggerAttached        = 1 << 2 // ZX_INFO_PROCESS_FLAG_DEBUGGER_ATTACHED
 )
 
-type ObjType uint32 // zx_obj_type_t
-
 const (
-	ObjTypeNone ObjType = iota
-	ObjTypeProcess
-	ObjTypeThread
-	ObjTypeVmo
-	ObjTypeChannel
-	ObjTypeEvent
-	ObjTypePort
+	ObjectTypeNone ObjectType = iota
+	ObjectTypeProcess
+	ObjectTypeThread
+	ObjectTypeVmo
+	ObjectTypeChannel
+	ObjectTypeEvent
+	ObjectTypePort
 	_ // 7
 	_ // 8
-	ObjTypeInterrupt
+	ObjectTypeInterrupt
 	_ // 10
-	ObjTypePciDevice
-	ObjTypeLog
+	ObjectTypePciDevice
+	ObjectTypeLog
 	_ // 13
-	ObjTypeSocket
-	ObjTypeResource
-	ObjTypeEventPair
-	ObjTypeJob
-	ObjTypeVmar
-	ObjTypeFifo
-	ObjTypeGuest
-	ObjTypeVcpu
-	ObjTypeTimer
-	ObjTypeIommu
-	ObjTypeBti
-	ObjTypeProfile
-	ObjTypePmt
-	ObjTypeSuspendToken
-	ObjTypePager
-)
-
-// TODO(fxbug.dev/117766): Older spellings. Migrate usage outside of this repo
-// to the new ones.
-type ObjectType = ObjType
-
-const (
-	ObjectTypeNone    = ObjTypeNone
-	ObjectTypeChannel = ObjTypeChannel
-	ObjectTypeEvent   = ObjTypeEvent
+	ObjectTypeSocket
+	ObjectTypeResource
+	ObjectTypeEventPair
+	ObjectTypeJob
+	ObjectTypeVmar
+	ObjectTypeFifo
+	ObjectTypeGuest
+	ObjectTypeVcpu
+	ObjectTypeTimer
+	ObjectTypeIommu
+	ObjectTypeBti
+	ObjectTypeProfile
+	ObjectTypePmt
+	ObjectTypeSuspendToken
+	ObjectTypePager
 )
 
 const (
