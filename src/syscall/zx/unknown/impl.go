@@ -191,7 +191,7 @@ func (p *CloseableWithCtxInterface) Close(ctx_ _bindings.Context) (CloseableClos
 	return (*resp_).Result, err_
 }
 
-// Provides a means of synchrnously closing a connection.
+// Provides a means of synchronously closing a connection.
 type CloseableWithCtx interface {
 	// Terminates the connection.
 	//

@@ -92,7 +92,6 @@ generate_file sdk/fidl/fuchsia.posix posix
 generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
   --files sdk/fidl/fuchsia.unknown/*.fidl \
-  --files sdk/fidl/fuchsia.io/*.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl \
   --files sdk/fidl/fuchsia.hardware.network/*.fidl \
   --files sdk/fidl/fuchsia.net.interfaces/*.fidl \
