@@ -174,12 +174,12 @@ type LogMessage struct {
 	_   struct{} `fidl:"s" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	Pid uint64   `fidl_offset_v2:"0"`
 	Tid uint64   `fidl_offset_v2:"8"`
-	// https://fuchsia.dev/fuchsia-src/reference/syscalls/clock_get_monotonic.md
+	// [zx_clock_get_monotonic](https://fuchsia.dev/fuchsia-src/reference/syscalls/clock_get_monotonic.md)
 	Time     int64 `fidl_offset_v2:"16"`
 	Severity int32 `fidl_offset_v2:"24"`
-	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h. As messages
-	// can be served out of order, this should only be logged if more than last
-	// count.
+	// See [wire_format.h](https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/ulib/syslog/include/lib/syslog/wire_format.h).
+	// As messages can be served out of order, this should only be logged if more than
+	// last count.
 	DroppedLogs uint32   `fidl_offset_v2:"28"`
 	Tags        []string `fidl_offset_v2:"32" fidl_bounds:"5,63"`
 	Msg         string   `fidl_offset_v2:"48" fidl_bounds:"32768"`
@@ -580,8 +580,8 @@ type LogSinkWithCtxInterface _bindings.ChannelProxy
 
 // Send this socket to be drained.
 //
-// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
-// received over the socket.
+// See [wire_format.h](https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/ulib/syslog/include/lib/syslog/wire_format.h)
+// for what is expected to be received over the socket.
 func (p *LogSinkWithCtxInterface) Connect(ctx_ _bindings.Context, socket _zx.Socket) error {
 	req_ := &logSinkWithCtxConnectRequest{Socket: socket}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectOrdinal, req_)
@@ -604,8 +604,8 @@ func (p *LogSinkWithCtxInterface) WaitForInterestChange(ctx_ _bindings.Context) 
 
 // Send this socket to be drained, using the structured logs format.
 //
-// See //docs/reference/platform-spec/diagnostics/logs-encoding.md for what is expected to be
-// received over the socket.
+// See [Encoding structured records](https://fuchsia.dev/fuchsia-src/reference/platform-spec/diagnostics/logs-encoding)
+// for what is expected to be received over the socket.
 func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error {
 	req_ := &logSinkWithCtxConnectStructuredRequest{Socket: socket}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectStructuredOrdinal, req_)
@@ -616,8 +616,8 @@ func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, sock
 type LogSinkWithCtx interface {
 	// Send this socket to be drained.
 	//
-	// See //zircon/system/ulib/syslog/include/lib/syslog/wire_format.h for what is expected to be
-	// received over the socket.
+	// See [wire_format.h](https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/ulib/syslog/include/lib/syslog/wire_format.h)
+	// for what is expected to be received over the socket.
 	Connect(ctx_ _bindings.Context, socket _zx.Socket) error
 	// LogSink implementers will return to this hanging-get whenever the scope of
 	// their interest changes. Clients are expected to emit messages based on
@@ -629,8 +629,8 @@ type LogSinkWithCtx interface {
 	WaitForInterestChange(ctx_ _bindings.Context) (LogSinkWaitForInterestChangeResult, error)
 	// Send this socket to be drained, using the structured logs format.
 	//
-	// See //docs/reference/platform-spec/diagnostics/logs-encoding.md for what is expected to be
-	// received over the socket.
+	// See [Encoding structured records](https://fuchsia.dev/fuchsia-src/reference/platform-spec/diagnostics/logs-encoding)
+	// for what is expected to be received over the socket.
 	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
 }
 

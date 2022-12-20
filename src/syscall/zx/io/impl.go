@@ -363,43 +363,6 @@ func (x SeekOrigin) String() string {
 	return "Unknown"
 }
 
-var _ _bindings.Enum = UdpMetadataEncodingProtocolVersion(0)
-
-type UdpMetadataEncodingProtocolVersion uint16
-
-const (
-	UdpMetadataEncodingProtocolVersionZero UdpMetadataEncodingProtocolVersion = 0
-
-	// UdpMetadataEncodingProtocolVersion_Unknown is the default unknown placeholder.
-	UdpMetadataEncodingProtocolVersion_Unknown UdpMetadataEncodingProtocolVersion = 0xffff
-)
-
-func (_ UdpMetadataEncodingProtocolVersion) I_EnumValues() []UdpMetadataEncodingProtocolVersion {
-	return []UdpMetadataEncodingProtocolVersion{
-		UdpMetadataEncodingProtocolVersionZero,
-	}
-}
-
-func (_ UdpMetadataEncodingProtocolVersion) I_EnumIsStrict() bool {
-	return false
-}
-
-func (x UdpMetadataEncodingProtocolVersion) IsUnknown() bool {
-	switch x {
-	case 0:
-		return false
-	}
-	return true
-}
-
-func (x UdpMetadataEncodingProtocolVersion) String() string {
-	switch x {
-	case 0:
-		return "Zero"
-	}
-	return "Unknown"
-}
-
 var _ _bindings.Enum = WatchEvent(0)
 
 type WatchEvent uint8
@@ -1645,25 +1608,6 @@ func (msg *AdvisoryLockingAdvisoryLockResponse) Marshaler() _bindings.Marshaler 
 	return _mAdvisoryLockingAdvisoryLockResponse
 }
 
-type DatagramSocket struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	// See [`fuchsia.posix.socket.DatagramSocket`] for details.
-	Socket _zx.Socket `fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"49166" fidl_bounds:"0"`
-	// Size of the buffer used to receive Tx metadata.
-	TxMetaBufSize uint64 `fidl_offset_v2:"8"`
-	// Size of the buffer used to receive Rx metadata.
-	RxMetaBufSize uint64 `fidl_offset_v2:"16"`
-	// Identifies the version of the protocol used to encode and decode
-	// metadata sent alongside payloads over the socket.
-	MetadataEncodingProtocolVersion UdpMetadataEncodingProtocolVersion `fidl_offset_v2:"24"`
-}
-
-var _mDatagramSocket = _bindings.CreateLazyMarshaler(DatagramSocket{})
-
-func (msg *DatagramSocket) Marshaler() _bindings.Marshaler {
-	return _mDatagramSocket
-}
-
 type Directory2RenameResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -1904,30 +1848,6 @@ func (msg *NodeAttributes2) Marshaler() _bindings.Marshaler {
 	return _mNodeAttributes2
 }
 
-type PacketSocket struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	// See [`fuchsia.posix.socket.packet.Socket`] for details.
-	Event _zx.Handle `fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"16386" fidl_bounds:"0"`
-}
-
-var _mPacketSocket = _bindings.CreateLazyMarshaler(PacketSocket{})
-
-func (msg *PacketSocket) Marshaler() _bindings.Marshaler {
-	return _mPacketSocket
-}
-
-type RawSocket struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	// See [`fuchsia.posix.socket.raw.Socket`] for details.
-	Event _zx.Handle `fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"16386" fidl_bounds:"0"`
-}
-
-var _mRawSocket = _bindings.CreateLazyMarshaler(RawSocket{})
-
-func (msg *RawSocket) Marshaler() _bindings.Marshaler {
-	return _mRawSocket
-}
-
 type ReadableReadResponse struct {
 	_    struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Data []uint8  `fidl_offset_v2:"0" fidl_bounds:"8192"`
@@ -2068,40 +1988,6 @@ func (msg *Service) Marshaler() _bindings.Marshaler {
 	return _mService
 }
 
-type StreamSocket struct {
-	_      struct{}   `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Socket _zx.Socket `fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"49166" fidl_bounds:"0"`
-}
-
-var _mStreamSocket = _bindings.CreateLazyMarshaler(StreamSocket{})
-
-func (msg *StreamSocket) Marshaler() _bindings.Marshaler {
-	return _mStreamSocket
-}
-
-type SynchronousDatagramSocket struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	// See [`fuchsia.posix.socket.SynchronousDatagramSocket`] for details.
-	Event _zx.Handle `fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"16386" fidl_bounds:"0"`
-}
-
-var _mSynchronousDatagramSocket = _bindings.CreateLazyMarshaler(SynchronousDatagramSocket{})
-
-func (msg *SynchronousDatagramSocket) Marshaler() _bindings.Marshaler {
-	return _mSynchronousDatagramSocket
-}
-
-type Tty struct {
-	_     struct{}   `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Event _zx.Handle `fidl_offset_v2:"0" fidl_handle_subtype:"16" fidl_handle_rights:"2147483648" fidl_bounds:"1"`
-}
-
-var _mTty = _bindings.CreateLazyMarshaler(Tty{})
-
-func (msg *Tty) Marshaler() _bindings.Marshaler {
-	return _mTty
-}
-
 type WritableWriteResponse struct {
 	_           struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
 	ActualCount uint64   `fidl_offset_v2:"0"`
@@ -2145,17 +2031,6 @@ var _mdirectoryWithCtxCloneRequest = _bindings.CreateLazyMarshaler(directoryWith
 
 func (msg *directoryWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectoryWithCtxCloneRequest
-}
-
-type directoryWithCtxDescribeDeprecatedResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info NodeInfoDeprecated `fidl_offset_v2:"0"`
-}
-
-var _mdirectoryWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(directoryWithCtxDescribeDeprecatedResponse{})
-
-func (msg *directoryWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectoryWithCtxDescribeDeprecatedResponse
 }
 
 type directoryWithCtxOnOpenResponse struct {
@@ -2584,17 +2459,6 @@ var _mdirectory1WithCtxCloneRequest = _bindings.CreateLazyMarshaler(directory1Wi
 
 func (msg *directory1WithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mdirectory1WithCtxCloneRequest
-}
-
-type directory1WithCtxDescribeDeprecatedResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info NodeInfoDeprecated `fidl_offset_v2:"0"`
-}
-
-var _mdirectory1WithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(directory1WithCtxDescribeDeprecatedResponse{})
-
-func (msg *directory1WithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mdirectory1WithCtxDescribeDeprecatedResponse
 }
 
 type directory1WithCtxOnOpenResponse struct {
@@ -3058,17 +2922,6 @@ func (msg *fileWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mfileWithCtxCloneRequest
 }
 
-type fileWithCtxDescribeDeprecatedResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info NodeInfoDeprecated `fidl_offset_v2:"0"`
-}
-
-var _mfileWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(fileWithCtxDescribeDeprecatedResponse{})
-
-func (msg *fileWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mfileWithCtxDescribeDeprecatedResponse
-}
-
 type fileWithCtxOnOpenResponse struct {
 	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32               `fidl_offset_v2:"0"`
@@ -3428,17 +3281,6 @@ func (msg *nodeWithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mnodeWithCtxCloneRequest
 }
 
-type nodeWithCtxDescribeDeprecatedResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info NodeInfoDeprecated `fidl_offset_v2:"0"`
-}
-
-var _mnodeWithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(nodeWithCtxDescribeDeprecatedResponse{})
-
-func (msg *nodeWithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mnodeWithCtxDescribeDeprecatedResponse
-}
-
 type nodeWithCtxOnOpenResponse struct {
 	_    struct{}            `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	S    int32               `fidl_offset_v2:"0"`
@@ -3639,17 +3481,6 @@ var _mnode1WithCtxCloneRequest = _bindings.CreateLazyMarshaler(node1WithCtxClone
 
 func (msg *node1WithCtxCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mnode1WithCtxCloneRequest
-}
-
-type node1WithCtxDescribeDeprecatedResponse struct {
-	_    struct{}           `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Info NodeInfoDeprecated `fidl_offset_v2:"0"`
-}
-
-var _mnode1WithCtxDescribeDeprecatedResponse = _bindings.CreateLazyMarshaler(node1WithCtxDescribeDeprecatedResponse{})
-
-func (msg *node1WithCtxDescribeDeprecatedResponse) Marshaler() _bindings.Marshaler {
-	return _mnode1WithCtxDescribeDeprecatedResponse
 }
 
 type node1WithCtxOnOpenResponse struct {
@@ -4728,20 +4559,11 @@ func Node2UpdateAttributesResultWithErr(err int32) Node2UpdateAttributesResult {
 type I_nodeInfoDeprecatedTag uint64
 
 const (
-	NodeInfoDeprecatedService                   = 1  // 0x00000001
-	NodeInfoDeprecatedFile                      = 2  // 0x00000002
-	NodeInfoDeprecatedDirectory                 = 3  // 0x00000003
-	NodeInfoDeprecatedTty                       = 7  // 0x00000007
-	NodeInfoDeprecatedSynchronousDatagramSocket = 9  // 0x00000009
-	NodeInfoDeprecatedStreamSocket              = 10 // 0x0000000a
-	NodeInfoDeprecatedRawSocket                 = 11 // 0x0000000b
-	NodeInfoDeprecatedPacketSocket              = 12 // 0x0000000c
-	NodeInfoDeprecatedDatagramSocket            = 13 // 0x0000000d
+	NodeInfoDeprecatedService   = 1 // 0x00000001
+	NodeInfoDeprecatedFile      = 2 // 0x00000002
+	NodeInfoDeprecatedDirectory = 3 // 0x00000003
 )
 
-// Connection information.
-//
-// Refer to [`Node.Describe`] and [`Node.OnOpen`] for usage.
 type NodeInfoDeprecated struct {
 	I_nodeInfoDeprecatedTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	// No protocol information was supplied by the connection.
@@ -4750,18 +4572,6 @@ type NodeInfoDeprecated struct {
 	File FileObject `fidl_ordinal:"2"`
 	// The connection composes [`Directory`].
 	Directory DirectoryObject `fidl_ordinal:"3"`
-	// The connection composes [`fuchsia.hardware.pty/Device`].
-	Tty Tty `fidl_ordinal:"7"`
-	// The connection composes [`fuchsia.posix.socket/SynchronousDatagramSocket`].
-	SynchronousDatagramSocket SynchronousDatagramSocket `fidl_ordinal:"9"`
-	// The connection composes [`fuchsia.posix.socket/StreamSocket`].
-	StreamSocket StreamSocket `fidl_ordinal:"10"`
-	// The connection composes [`fuchsia.posix.socket.raw/Socket`].
-	RawSocket RawSocket `fidl_ordinal:"11"`
-	// The connection composes [`fuchsia.posix.socket.packet/Socket`].
-	PacketSocket PacketSocket `fidl_ordinal:"12"`
-	// The connection composes  [`fuchsia.posix.socket/DatagramSocket`].
-	DatagramSocket DatagramSocket `fidl_ordinal:"13"`
 }
 
 var _mNodeInfoDeprecated = _bindings.CreateLazyMarshaler(NodeInfoDeprecated{})
@@ -4781,24 +4591,6 @@ func (_m *NodeInfoDeprecated) reset() {
 	case 3:
 		var _zeroed DirectoryObject
 		_m.Directory = _zeroed
-	case 7:
-		var _zeroed Tty
-		_m.Tty = _zeroed
-	case 9:
-		var _zeroed SynchronousDatagramSocket
-		_m.SynchronousDatagramSocket = _zeroed
-	case 10:
-		var _zeroed StreamSocket
-		_m.StreamSocket = _zeroed
-	case 11:
-		var _zeroed RawSocket
-		_m.RawSocket = _zeroed
-	case 12:
-		var _zeroed PacketSocket
-		_m.PacketSocket = _zeroed
-	case 13:
-		var _zeroed DatagramSocket
-		_m.DatagramSocket = _zeroed
 	}
 }
 
@@ -4843,78 +4635,6 @@ func (_m *NodeInfoDeprecated) SetDirectory(directory DirectoryObject) {
 func NodeInfoDeprecatedWithDirectory(directory DirectoryObject) NodeInfoDeprecated {
 	var _u NodeInfoDeprecated
 	_u.SetDirectory(directory)
-	return _u
-}
-
-func (_m *NodeInfoDeprecated) SetTty(tty Tty) {
-	_m.reset()
-	_m.I_nodeInfoDeprecatedTag = NodeInfoDeprecatedTty
-	_m.Tty = tty
-}
-
-func NodeInfoDeprecatedWithTty(tty Tty) NodeInfoDeprecated {
-	var _u NodeInfoDeprecated
-	_u.SetTty(tty)
-	return _u
-}
-
-func (_m *NodeInfoDeprecated) SetSynchronousDatagramSocket(synchronousDatagramSocket SynchronousDatagramSocket) {
-	_m.reset()
-	_m.I_nodeInfoDeprecatedTag = NodeInfoDeprecatedSynchronousDatagramSocket
-	_m.SynchronousDatagramSocket = synchronousDatagramSocket
-}
-
-func NodeInfoDeprecatedWithSynchronousDatagramSocket(synchronousDatagramSocket SynchronousDatagramSocket) NodeInfoDeprecated {
-	var _u NodeInfoDeprecated
-	_u.SetSynchronousDatagramSocket(synchronousDatagramSocket)
-	return _u
-}
-
-func (_m *NodeInfoDeprecated) SetStreamSocket(streamSocket StreamSocket) {
-	_m.reset()
-	_m.I_nodeInfoDeprecatedTag = NodeInfoDeprecatedStreamSocket
-	_m.StreamSocket = streamSocket
-}
-
-func NodeInfoDeprecatedWithStreamSocket(streamSocket StreamSocket) NodeInfoDeprecated {
-	var _u NodeInfoDeprecated
-	_u.SetStreamSocket(streamSocket)
-	return _u
-}
-
-func (_m *NodeInfoDeprecated) SetRawSocket(rawSocket RawSocket) {
-	_m.reset()
-	_m.I_nodeInfoDeprecatedTag = NodeInfoDeprecatedRawSocket
-	_m.RawSocket = rawSocket
-}
-
-func NodeInfoDeprecatedWithRawSocket(rawSocket RawSocket) NodeInfoDeprecated {
-	var _u NodeInfoDeprecated
-	_u.SetRawSocket(rawSocket)
-	return _u
-}
-
-func (_m *NodeInfoDeprecated) SetPacketSocket(packetSocket PacketSocket) {
-	_m.reset()
-	_m.I_nodeInfoDeprecatedTag = NodeInfoDeprecatedPacketSocket
-	_m.PacketSocket = packetSocket
-}
-
-func NodeInfoDeprecatedWithPacketSocket(packetSocket PacketSocket) NodeInfoDeprecated {
-	var _u NodeInfoDeprecated
-	_u.SetPacketSocket(packetSocket)
-	return _u
-}
-
-func (_m *NodeInfoDeprecated) SetDatagramSocket(datagramSocket DatagramSocket) {
-	_m.reset()
-	_m.I_nodeInfoDeprecatedTag = NodeInfoDeprecatedDatagramSocket
-	_m.DatagramSocket = datagramSocket
-}
-
-func NodeInfoDeprecatedWithDatagramSocket(datagramSocket DatagramSocket) NodeInfoDeprecated {
-	var _u NodeInfoDeprecated
-	_u.SetDatagramSocket(datagramSocket)
 	return _u
 }
 
@@ -6262,34 +5982,33 @@ func (s_ *AdvisoryLockingWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_b
 type AdvisoryLockingEventProxy _bindings.ChannelProxy
 
 const (
-	DirectoryCloneOrdinal              uint64 = 0x5a61678f293ce16f
-	DirectoryDescribeDeprecatedOrdinal uint64 = 0xffcec215078dea0
-	DirectoryOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	DirectoryGetAttrOrdinal            uint64 = 0x78985e216314dafd
-	DirectorySetAttrOrdinal            uint64 = 0x4186c0f40d938f46
-	DirectoryGetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
-	DirectorySetFlagsOrdinal           uint64 = 0x5295b76c71fde733
-	DirectoryQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
-	DirectoryOpenOrdinal               uint64 = 0x2c5044561d685ec0
-	DirectoryReadDirentsOrdinal        uint64 = 0x3582806bf27faa0a
-	DirectoryRewindOrdinal             uint64 = 0x16b1202af0f34c71
-	DirectoryGetTokenOrdinal           uint64 = 0x26ae9d18763c8655
-	DirectoryLinkOrdinal               uint64 = 0x740604c0c7c930e7
-	DirectoryWatchOrdinal              uint64 = 0x5717193a59d66d91
-	DirectoryCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
-	DirectoryQueryOrdinal              uint64 = 0x2658edee9decfc06
-	DirectoryReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	DirectoryOnRepresentationOrdinal   uint64 = 0x5cb40567d80a510c
-	DirectoryGetConnectionInfoOrdinal  uint64 = 0x584c377c7c0a6d0b
-	DirectoryGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
-	DirectoryUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	DirectorySyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
-	DirectoryAdvisoryLockOrdinal       uint64 = 0x6ee9c0ad53ec87aa
-	DirectoryOpen2Ordinal              uint64 = 0x2fbc4fbbff7c54d6
-	DirectoryAddInotifyFilterOrdinal   uint64 = 0x1fcddfeabd4b932a
-	DirectoryUnlinkOrdinal             uint64 = 0x750a0326a78d7bed
-	DirectoryEnumerateOrdinal          uint64 = 0x36a4ca72c332c37d
-	DirectoryRenameOrdinal             uint64 = 0x7060e7723b9928de
+	DirectoryCloneOrdinal             uint64 = 0x5a61678f293ce16f
+	DirectoryOnOpenOrdinal            uint64 = 0x7fc7bbb1dbfd1972
+	DirectoryGetAttrOrdinal           uint64 = 0x78985e216314dafd
+	DirectorySetAttrOrdinal           uint64 = 0x4186c0f40d938f46
+	DirectoryGetFlagsOrdinal          uint64 = 0x5b88fffb8eda3aa1
+	DirectorySetFlagsOrdinal          uint64 = 0x5295b76c71fde733
+	DirectoryQueryFilesystemOrdinal   uint64 = 0x6f344a1c6b0a0610
+	DirectoryOpenOrdinal              uint64 = 0x2c5044561d685ec0
+	DirectoryReadDirentsOrdinal       uint64 = 0x3582806bf27faa0a
+	DirectoryRewindOrdinal            uint64 = 0x16b1202af0f34c71
+	DirectoryGetTokenOrdinal          uint64 = 0x26ae9d18763c8655
+	DirectoryLinkOrdinal              uint64 = 0x740604c0c7c930e7
+	DirectoryWatchOrdinal             uint64 = 0x5717193a59d66d91
+	DirectoryCloseOrdinal             uint64 = 0x5ac5d459ad7f657e
+	DirectoryQueryOrdinal             uint64 = 0x2658edee9decfc06
+	DirectoryReopenOrdinal            uint64 = 0x6a849ef281d2baa1
+	DirectoryOnRepresentationOrdinal  uint64 = 0x5cb40567d80a510c
+	DirectoryGetConnectionInfoOrdinal uint64 = 0x584c377c7c0a6d0b
+	DirectoryGetAttributesOrdinal     uint64 = 0x3d4396a638ea053b
+	DirectoryUpdateAttributesOrdinal  uint64 = 0x3308c1da5a89bf08
+	DirectorySyncOrdinal              uint64 = 0x2c5c27ca0ab5dc49
+	DirectoryAdvisoryLockOrdinal      uint64 = 0x6ee9c0ad53ec87aa
+	DirectoryOpen2Ordinal             uint64 = 0x2fbc4fbbff7c54d6
+	DirectoryAddInotifyFilterOrdinal  uint64 = 0x1fcddfeabd4b932a
+	DirectoryUnlinkOrdinal            uint64 = 0x750a0326a78d7bed
+	DirectoryEnumerateOrdinal         uint64 = 0x36a4ca72c332c37d
+	DirectoryRenameOrdinal            uint64 = 0x7060e7723b9928de
 )
 
 type DirectoryWithCtxInterface _bindings.ChannelProxy
@@ -6316,17 +6035,6 @@ func (p *DirectoryWithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlag
 	req_ := &directoryWithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryCloneOrdinal, req_)
 	return err_
-}
-
-// Returns extra information about the type of the object.
-// If the `Describe` operation fails, the connection is closed.
-//
-// This method does not require any rights.
-func (p *DirectoryWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error) {
-	var req_ _bindings.Message
-	resp_ := &directoryWithCtxDescribeDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDescribeDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
@@ -6783,11 +6491,6 @@ type DirectoryWithCtx interface {
 	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
 	// `OpenFlags.CLONE_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
-	// Returns extra information about the type of the object.
-	// If the `Describe` operation fails, the connection is closed.
-	//
-	// This method does not require any rights.
-	DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -7111,10 +6814,6 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case DirectoryDescribeDeprecatedOrdinal:
-		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
-		out_ := &directoryWithCtxDescribeDeprecatedResponse{Info: info}
-		return out_, true, err_
 	case DirectoryGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
 		out_ := &directoryWithCtxGetAttrResponse{S: s, Attributes: attributes}
@@ -7342,20 +7041,19 @@ func (p *DirectoryEventProxy) OnRepresentation(payload Representation) error {
 }
 
 const (
-	Directory1CloneOrdinal              uint64 = 0x5a61678f293ce16f
-	Directory1DescribeDeprecatedOrdinal uint64 = 0xffcec215078dea0
-	Directory1OnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	Directory1GetAttrOrdinal            uint64 = 0x78985e216314dafd
-	Directory1SetAttrOrdinal            uint64 = 0x4186c0f40d938f46
-	Directory1GetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
-	Directory1SetFlagsOrdinal           uint64 = 0x5295b76c71fde733
-	Directory1QueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
-	Directory1OpenOrdinal               uint64 = 0x2c5044561d685ec0
-	Directory1ReadDirentsOrdinal        uint64 = 0x3582806bf27faa0a
-	Directory1RewindOrdinal             uint64 = 0x16b1202af0f34c71
-	Directory1GetTokenOrdinal           uint64 = 0x26ae9d18763c8655
-	Directory1LinkOrdinal               uint64 = 0x740604c0c7c930e7
-	Directory1WatchOrdinal              uint64 = 0x5717193a59d66d91
+	Directory1CloneOrdinal           uint64 = 0x5a61678f293ce16f
+	Directory1OnOpenOrdinal          uint64 = 0x7fc7bbb1dbfd1972
+	Directory1GetAttrOrdinal         uint64 = 0x78985e216314dafd
+	Directory1SetAttrOrdinal         uint64 = 0x4186c0f40d938f46
+	Directory1GetFlagsOrdinal        uint64 = 0x5b88fffb8eda3aa1
+	Directory1SetFlagsOrdinal        uint64 = 0x5295b76c71fde733
+	Directory1QueryFilesystemOrdinal uint64 = 0x6f344a1c6b0a0610
+	Directory1OpenOrdinal            uint64 = 0x2c5044561d685ec0
+	Directory1ReadDirentsOrdinal     uint64 = 0x3582806bf27faa0a
+	Directory1RewindOrdinal          uint64 = 0x16b1202af0f34c71
+	Directory1GetTokenOrdinal        uint64 = 0x26ae9d18763c8655
+	Directory1LinkOrdinal            uint64 = 0x740604c0c7c930e7
+	Directory1WatchOrdinal           uint64 = 0x5717193a59d66d91
 )
 
 type Directory1WithCtxInterface _bindings.ChannelProxy
@@ -7382,17 +7080,6 @@ func (p *Directory1WithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFla
 	req_ := &directory1WithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(Directory1CloneOrdinal, req_)
 	return err_
-}
-
-// Returns extra information about the type of the object.
-// If the `Describe` operation fails, the connection is closed.
-//
-// This method does not require any rights.
-func (p *Directory1WithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error) {
-	var req_ _bindings.Message
-	resp_ := &directory1WithCtxDescribeDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Directory1DescribeDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
@@ -7596,11 +7283,6 @@ type Directory1WithCtx interface {
 	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
 	// `OpenFlags.CLONE_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
-	// Returns extra information about the type of the object.
-	// If the `Describe` operation fails, the connection is closed.
-	//
-	// This method does not require any rights.
-	DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -7736,10 +7418,6 @@ func (s_ *Directory1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case Directory1DescribeDeprecatedOrdinal:
-		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
-		out_ := &directory1WithCtxDescribeDeprecatedResponse{Info: info}
-		return out_, true, err_
 	case Directory1GetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
 		out_ := &directory1WithCtxGetAttrResponse{S: s, Attributes: attributes}
@@ -8567,31 +8245,30 @@ func (s_ *DirectoryWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_
 type DirectoryWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	FileAdvisoryLockOrdinal       uint64 = 0x6ee9c0ad53ec87aa
-	FileCloneOrdinal              uint64 = 0x5a61678f293ce16f
-	FileDescribeDeprecatedOrdinal uint64 = 0xffcec215078dea0
-	FileOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	FileGetAttrOrdinal            uint64 = 0x78985e216314dafd
-	FileSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
-	FileGetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
-	FileSetFlagsOrdinal           uint64 = 0x5295b76c71fde733
-	FileQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
-	FileCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
-	FileQueryOrdinal              uint64 = 0x2658edee9decfc06
-	FileReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	FileOnRepresentationOrdinal   uint64 = 0x5cb40567d80a510c
-	FileGetConnectionInfoOrdinal  uint64 = 0x584c377c7c0a6d0b
-	FileGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
-	FileUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	FileSyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
-	FileReadOrdinal               uint64 = 0x57e419a298c8ede
-	FileWriteOrdinal              uint64 = 0x6a31437832469f82
-	FileDescribeOrdinal           uint64 = 0x68b5ac00c62906bc
-	FileSeekOrdinal               uint64 = 0x78079168162c5207
-	FileReadAtOrdinal             uint64 = 0x1607a293a60d723e
-	FileWriteAtOrdinal            uint64 = 0x793eefc0045e792b
-	FileResizeOrdinal             uint64 = 0x2b80825f0535743a
-	FileGetBackingMemoryOrdinal   uint64 = 0xa6a9e654cbf62b
+	FileAdvisoryLockOrdinal      uint64 = 0x6ee9c0ad53ec87aa
+	FileCloneOrdinal             uint64 = 0x5a61678f293ce16f
+	FileOnOpenOrdinal            uint64 = 0x7fc7bbb1dbfd1972
+	FileGetAttrOrdinal           uint64 = 0x78985e216314dafd
+	FileSetAttrOrdinal           uint64 = 0x4186c0f40d938f46
+	FileGetFlagsOrdinal          uint64 = 0x5b88fffb8eda3aa1
+	FileSetFlagsOrdinal          uint64 = 0x5295b76c71fde733
+	FileQueryFilesystemOrdinal   uint64 = 0x6f344a1c6b0a0610
+	FileCloseOrdinal             uint64 = 0x5ac5d459ad7f657e
+	FileQueryOrdinal             uint64 = 0x2658edee9decfc06
+	FileReopenOrdinal            uint64 = 0x6a849ef281d2baa1
+	FileOnRepresentationOrdinal  uint64 = 0x5cb40567d80a510c
+	FileGetConnectionInfoOrdinal uint64 = 0x584c377c7c0a6d0b
+	FileGetAttributesOrdinal     uint64 = 0x3d4396a638ea053b
+	FileUpdateAttributesOrdinal  uint64 = 0x3308c1da5a89bf08
+	FileSyncOrdinal              uint64 = 0x2c5c27ca0ab5dc49
+	FileReadOrdinal              uint64 = 0x57e419a298c8ede
+	FileWriteOrdinal             uint64 = 0x6a31437832469f82
+	FileDescribeOrdinal          uint64 = 0x68b5ac00c62906bc
+	FileSeekOrdinal              uint64 = 0x78079168162c5207
+	FileReadAtOrdinal            uint64 = 0x1607a293a60d723e
+	FileWriteAtOrdinal           uint64 = 0x793eefc0045e792b
+	FileResizeOrdinal            uint64 = 0x2b80825f0535743a
+	FileGetBackingMemoryOrdinal  uint64 = 0xa6a9e654cbf62b
 )
 
 type FileWithCtxInterface _bindings.ChannelProxy
@@ -8648,17 +8325,6 @@ func (p *FileWithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, ob
 	req_ := &fileWithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(FileCloneOrdinal, req_)
 	return err_
-}
-
-// Returns extra information about the type of the object.
-// If the `Describe` operation fails, the connection is closed.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error) {
-	var req_ _bindings.Message
-	resp_ := &fileWithCtxDescribeDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileDescribeDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
@@ -9061,11 +8727,6 @@ type FileWithCtx interface {
 	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
 	// `OpenFlags.CLONE_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
-	// Returns extra information about the type of the object.
-	// If the `Describe` operation fails, the connection is closed.
-	//
-	// This method does not require any rights.
-	DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -9337,10 +8998,6 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case FileDescribeDeprecatedOrdinal:
-		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
-		out_ := &fileWithCtxDescribeDeprecatedResponse{Info: info}
-		return out_, true, err_
 	case FileGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
 		out_ := &fileWithCtxGetAttrResponse{S: s, Attributes: attributes}
@@ -9564,22 +9221,21 @@ func (s_ *InotifierWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 type InotifierEventProxy _bindings.ChannelProxy
 
 const (
-	NodeCloneOrdinal              uint64 = 0x5a61678f293ce16f
-	NodeDescribeDeprecatedOrdinal uint64 = 0xffcec215078dea0
-	NodeOnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	NodeGetAttrOrdinal            uint64 = 0x78985e216314dafd
-	NodeSetAttrOrdinal            uint64 = 0x4186c0f40d938f46
-	NodeGetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
-	NodeSetFlagsOrdinal           uint64 = 0x5295b76c71fde733
-	NodeQueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
-	NodeCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
-	NodeQueryOrdinal              uint64 = 0x2658edee9decfc06
-	NodeReopenOrdinal             uint64 = 0x6a849ef281d2baa1
-	NodeOnRepresentationOrdinal   uint64 = 0x5cb40567d80a510c
-	NodeGetConnectionInfoOrdinal  uint64 = 0x584c377c7c0a6d0b
-	NodeGetAttributesOrdinal      uint64 = 0x3d4396a638ea053b
-	NodeUpdateAttributesOrdinal   uint64 = 0x3308c1da5a89bf08
-	NodeSyncOrdinal               uint64 = 0x2c5c27ca0ab5dc49
+	NodeCloneOrdinal             uint64 = 0x5a61678f293ce16f
+	NodeOnOpenOrdinal            uint64 = 0x7fc7bbb1dbfd1972
+	NodeGetAttrOrdinal           uint64 = 0x78985e216314dafd
+	NodeSetAttrOrdinal           uint64 = 0x4186c0f40d938f46
+	NodeGetFlagsOrdinal          uint64 = 0x5b88fffb8eda3aa1
+	NodeSetFlagsOrdinal          uint64 = 0x5295b76c71fde733
+	NodeQueryFilesystemOrdinal   uint64 = 0x6f344a1c6b0a0610
+	NodeCloseOrdinal             uint64 = 0x5ac5d459ad7f657e
+	NodeQueryOrdinal             uint64 = 0x2658edee9decfc06
+	NodeReopenOrdinal            uint64 = 0x6a849ef281d2baa1
+	NodeOnRepresentationOrdinal  uint64 = 0x5cb40567d80a510c
+	NodeGetConnectionInfoOrdinal uint64 = 0x584c377c7c0a6d0b
+	NodeGetAttributesOrdinal     uint64 = 0x3d4396a638ea053b
+	NodeUpdateAttributesOrdinal  uint64 = 0x3308c1da5a89bf08
+	NodeSyncOrdinal              uint64 = 0x2c5c27ca0ab5dc49
 )
 
 type NodeWithCtxInterface _bindings.ChannelProxy
@@ -9606,17 +9262,6 @@ func (p *NodeWithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, ob
 	req_ := &nodeWithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(NodeCloneOrdinal, req_)
 	return err_
-}
-
-// Returns extra information about the type of the object.
-// If the `Describe` operation fails, the connection is closed.
-//
-// This method does not require any rights.
-func (p *NodeWithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error) {
-	var req_ _bindings.Message
-	resp_ := &nodeWithCtxDescribeDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeDescribeDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
@@ -9819,11 +9464,6 @@ type NodeWithCtx interface {
 	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
 	// `OpenFlags.CLONE_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
-	// Returns extra information about the type of the object.
-	// If the `Describe` operation fails, the connection is closed.
-	//
-	// This method does not require any rights.
-	DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -9959,10 +9599,6 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case NodeDescribeDeprecatedOrdinal:
-		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
-		out_ := &nodeWithCtxDescribeDeprecatedResponse{Info: info}
-		return out_, true, err_
 	case NodeGetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
 		out_ := &nodeWithCtxGetAttrResponse{S: s, Attributes: attributes}
@@ -10066,14 +9702,13 @@ func (p *NodeEventProxy) OnRepresentation(payload Representation) error {
 }
 
 const (
-	Node1CloneOrdinal              uint64 = 0x5a61678f293ce16f
-	Node1DescribeDeprecatedOrdinal uint64 = 0xffcec215078dea0
-	Node1OnOpenOrdinal             uint64 = 0x7fc7bbb1dbfd1972
-	Node1GetAttrOrdinal            uint64 = 0x78985e216314dafd
-	Node1SetAttrOrdinal            uint64 = 0x4186c0f40d938f46
-	Node1GetFlagsOrdinal           uint64 = 0x5b88fffb8eda3aa1
-	Node1SetFlagsOrdinal           uint64 = 0x5295b76c71fde733
-	Node1QueryFilesystemOrdinal    uint64 = 0x6f344a1c6b0a0610
+	Node1CloneOrdinal           uint64 = 0x5a61678f293ce16f
+	Node1OnOpenOrdinal          uint64 = 0x7fc7bbb1dbfd1972
+	Node1GetAttrOrdinal         uint64 = 0x78985e216314dafd
+	Node1SetAttrOrdinal         uint64 = 0x4186c0f40d938f46
+	Node1GetFlagsOrdinal        uint64 = 0x5b88fffb8eda3aa1
+	Node1SetFlagsOrdinal        uint64 = 0x5295b76c71fde733
+	Node1QueryFilesystemOrdinal uint64 = 0x6f344a1c6b0a0610
 )
 
 type Node1WithCtxInterface _bindings.ChannelProxy
@@ -10100,17 +9735,6 @@ func (p *Node1WithCtxInterface) Clone(ctx_ _bindings.Context, flags OpenFlags, o
 	req_ := &node1WithCtxCloneRequest{Flags: flags, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(Node1CloneOrdinal, req_)
 	return err_
-}
-
-// Returns extra information about the type of the object.
-// If the `Describe` operation fails, the connection is closed.
-//
-// This method does not require any rights.
-func (p *Node1WithCtxInterface) DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error) {
-	var req_ _bindings.Message
-	resp_ := &node1WithCtxDescribeDeprecatedResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(Node1DescribeDeprecatedOrdinal, req_, resp_)
-	return (*resp_).Info, err_
 }
 
 // An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
@@ -10196,11 +9820,6 @@ type Node1WithCtx interface {
 	// It is invalid to pass any of the `OpenFlags.RIGHT_*` flags together with
 	// `OpenFlags.CLONE_SAME_RIGHTS`.
 	Clone(ctx_ _bindings.Context, flags OpenFlags, object NodeWithCtxInterfaceRequest) error
-	// Returns extra information about the type of the object.
-	// If the `Describe` operation fails, the connection is closed.
-	//
-	// This method does not require any rights.
-	DescribeDeprecated(ctx_ _bindings.Context) (NodeInfoDeprecated, error)
 	// An event produced eagerly by a FIDL server if requested by `OpenFlags.DESCRIBE`.
 	//
 	// Indicates the success or failure of the open operation, and optionally describes the
@@ -10255,10 +9874,6 @@ func (s_ *Node1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Me
 		}
 		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case Node1DescribeDeprecatedOrdinal:
-		info, err_ := s_.Impl.DescribeDeprecated(args_.Ctx)
-		out_ := &node1WithCtxDescribeDeprecatedResponse{Info: info}
-		return out_, true, err_
 	case Node1GetAttrOrdinal:
 		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
 		out_ := &node1WithCtxGetAttrResponse{S: s, Attributes: attributes}
