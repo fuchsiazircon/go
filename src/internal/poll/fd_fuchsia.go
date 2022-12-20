@@ -15,9 +15,12 @@ import (
 	"syscall"
 	"syscall/zx"
 	"syscall/zx/net"
+	"syscall/zx/posix/socket"
 	"syscall/zx/zxsocket"
 	"unsafe"
 )
+
+const signalStreamIncoming = zx.Signals(socket.SignalStreamIncoming)
 
 // FD is a file descriptor. The net and os packages embed this type in
 // a larger type representing a network connection or OS file.
@@ -230,7 +233,7 @@ func (fd *FD) Accept() (zxsocket.Socket, net.SocketAddress, error) {
 		}
 
 		// TODO: non-blocking support, pass this to the poller
-		obs, err := s.Wait(context.Background(), zxsocket.SignalStreamIncoming|zx.SignalSocketPeerClosed)
+		obs, err := s.Wait(context.Background(), signalStreamIncoming|zx.SignalSocketPeerClosed)
 		if err != nil {
 			if err, ok := err.(*zx.Error); ok {
 				switch err.Status {
@@ -243,7 +246,7 @@ func (fd *FD) Accept() (zxsocket.Socket, net.SocketAddress, error) {
 		if obs&zx.SignalSocketPeerClosed != 0 {
 			return nil, net.SocketAddress{}, errClosing(fd.isFile)
 		}
-		if obs&zxsocket.SignalStreamIncoming != 0 {
+		if obs&signalStreamIncoming != 0 {
 			continue
 		}
 		panic("unreachable")
