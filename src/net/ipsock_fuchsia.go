@@ -20,6 +20,8 @@ import (
 	"syscall/zx/zxsocket"
 )
 
+const signalStreamConnected = zx.Signals(socket.SignalStreamConnected)
+
 func (p *ipStackCapabilities) probe() {
 	p.ipv4Enabled = true
 	p.ipv6Enabled = true
@@ -170,14 +172,14 @@ func dialFuchsia(_ context.Context, netName string, laddr, raddr sockaddr) (*net
 		for i := 0; i < 2; i++ {
 			err = fd.sock.Connect(addr)
 			if sock, ok := fd.sock.(*zxsocket.StreamSocket); ok && err == syscall.EINPROGRESS {
-				obs, err := sock.Wait(context.Background(), zxsocket.SignalStreamConnected|zx.SignalSocketPeerClosed)
+				obs, err := sock.Wait(context.Background(), signalStreamConnected|zx.SignalSocketPeerClosed)
 				if err != nil {
 					return nil, err
 				}
 				switch {
 				case obs&zx.SignalSocketPeerClosed != 0:
 					return nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket"}
-				case obs&(zxsocket.SignalStreamConnected) != 0:
+				case obs&(signalStreamConnected) != 0:
 					// Call connect again to learn the result.
 					continue
 				default:

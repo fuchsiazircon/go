@@ -22,17 +22,9 @@ import (
 	"syscall/zx/zxwait"
 )
 
-// These constants mirror those defined in
-// https://cs.opensource.google/fuchsia/fuchsia/+/main:sdk/lib/zxio/socket.cc
 const (
-	SignalStreamIncoming  = zx.SignalUser0
-	SignalStreamConnected = zx.SignalUser3
-
-	SignalDatagramIncoming      = zx.SignalUser0
-	SignalDatagramOutgoing      = zx.SignalUser1
-	SignalDatagramError         = zx.SignalUser2
-	SignalDatagramShutdownRead  = zx.SignalUser4
-	SignalDatagramShutdownWrite = zx.SignalUser5
+	signalDatagramIncoming     = zx.Signals(socket.SignalDatagramIncoming)
+	signalDatagramShutdownRead = zx.Signals(socket.SignalDatagramShutdownRead)
 )
 
 var _ Socket = (*DatagramSocket)(nil)
@@ -322,14 +314,14 @@ func (s *DatagramSocket) recvMsg(dataLen uint32) (net.SocketAddress, []byte, err
 				return net.SocketAddress{}, nil, err
 			}
 
-			obs, err := zxwait.WaitContext(context.Background(), s.event, SignalDatagramIncoming|SignalDatagramShutdownRead|zx.SignalEpairPeerClosed)
+			obs, err := zxwait.WaitContext(context.Background(), s.event, signalDatagramIncoming|signalDatagramShutdownRead|zx.SignalEpairPeerClosed)
 			if err != nil {
 				return net.SocketAddress{}, nil, err
 			}
-			if obs&SignalDatagramIncoming != 0 {
+			if obs&signalDatagramIncoming != 0 {
 				continue
 			}
-			if obs&(SignalDatagramShutdownRead|zx.SignalEpairPeerClosed) != 0 {
+			if obs&(signalDatagramShutdownRead|zx.SignalEpairPeerClosed) != 0 {
 				return net.SocketAddress{}, nil, &zx.Error{Status: zx.ErrPeerClosed, Text: "zxsocket.SynchronousDatagramSocket.RecvMsg"}
 			}
 			panic("unreachable")
