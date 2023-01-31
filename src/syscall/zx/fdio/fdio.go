@@ -28,7 +28,7 @@ type FDIO interface {
 	Seek(offset int64, whence int) (int64, error)
 	Resize(length uint64) error
 
-	Open(path string, flags uint32, mode uint32) (FDIO, error)
+	Open(path string, flags io.OpenFlags) (FDIO, error)
 	Link(oldpath, newpath string) error
 	Rename(oldpath, newpath string) error
 	Unlink(path string) error
