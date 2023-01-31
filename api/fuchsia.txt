@@ -1,3 +1,4 @@
+
 pkg syscall/zx, const ChannelMaxMessageBytes = 65536
 pkg syscall/zx, const ChannelMaxMessageBytes ideal-int
 pkg syscall/zx, const ChannelMaxMessageHandles = 64
@@ -1561,75 +1562,85 @@ pkg syscall/zx/hardware/network, func SessionAttachResultWithErr(int32) SessionA
 pkg syscall/zx/hardware/network, func SessionAttachResultWithResponse(SessionAttachResponse) SessionAttachResult
 pkg syscall/zx/hardware/network, func SessionDetachResultWithErr(int32) SessionDetachResult
 pkg syscall/zx/hardware/network, func SessionDetachResultWithResponse(SessionDetachResponse) SessionDetachResult
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearBufferAlignment()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearMaxBufferLength()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearMaxBufferParts()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearMinRxBufferLength()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearMinTxBufferHead()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearMinTxBufferLength()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearMinTxBufferTail()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearRxAccel()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearRxDepth()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearTxAccel()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) ClearTxDepth()
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetBufferAlignment() uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetBufferAlignmentWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMaxBufferLength() uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMaxBufferLengthWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMaxBufferParts() uint8
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMaxBufferPartsWithDefault(uint8) uint8
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinRxBufferLength() uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinRxBufferLengthWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinTxBufferHead() uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinTxBufferHeadWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinTxBufferLength() uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinTxBufferLengthWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinTxBufferTail() uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetMinTxBufferTailWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetRxAccel() []RxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetRxAccelWithDefault([]RxAcceleration) []RxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetRxDepth() uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetRxDepthWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetTxAccel() []TxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetTxAccelWithDefault([]TxAcceleration) []TxAcceleration
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetTxDepth() uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetTxDepthWithDefault(uint16) uint16
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasBufferAlignment() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasMaxBufferLength() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasMaxBufferParts() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasMinRxBufferLength() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasMinTxBufferHead() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasMinTxBufferLength() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasMinTxBufferTail() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasRxAccel() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasRxDepth() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasTxAccel() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasTxDepth() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) HasUnknownData() bool
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) Marshaler() fidl.Marshaler
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetBufferAlignment(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetMaxBufferLength(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetMaxBufferParts(uint8)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetMinRxBufferLength(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetMinTxBufferHead(uint16)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetMinTxBufferLength(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetMinTxBufferTail(uint16)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetRxAccel([]RxAcceleration)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetRxDepth(uint16)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetTxAccel([]TxAcceleration)
+pkg syscall/zx/hardware/network, method (*DeviceBaseInfo) SetTxDepth(uint16)
 pkg syscall/zx/hardware/network, method (*DeviceEventProxy) Handle() *zx.Handle
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearBufferAlignment()
+pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearBaseInfo()
 pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearDescriptorVersion()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMaxBufferLength()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMaxBufferParts()
 pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinDescriptorLength()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinRxBufferLength()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinTxBufferHead()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinTxBufferLength()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearMinTxBufferTail()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearRxAccel()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearRxDepth()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearTxAccel()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) ClearTxDepth()
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetBufferAlignment() uint32
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetBufferAlignmentWithDefault(uint32) uint32
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetBaseInfo() DeviceBaseInfo
+pkg syscall/zx/hardware/network, method (*DeviceInfo) GetBaseInfoWithDefault(DeviceBaseInfo) DeviceBaseInfo
 pkg syscall/zx/hardware/network, method (*DeviceInfo) GetDescriptorVersion() uint8
 pkg syscall/zx/hardware/network, method (*DeviceInfo) GetDescriptorVersionWithDefault(uint8) uint8
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferLength() uint32
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferLengthWithDefault(uint32) uint32
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferParts() uint8
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMaxBufferPartsWithDefault(uint8) uint8
 pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinDescriptorLength() uint8
 pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinDescriptorLengthWithDefault(uint8) uint8
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinRxBufferLength() uint32
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinRxBufferLengthWithDefault(uint32) uint32
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferHead() uint16
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferHeadWithDefault(uint16) uint16
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferLength() uint32
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferLengthWithDefault(uint32) uint32
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferTail() uint16
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetMinTxBufferTailWithDefault(uint16) uint16
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxAccel() []RxAcceleration
 pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxAccelWithDefault([]RxAcceleration) []RxAcceleration
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxDepth() uint16
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetRxDepthWithDefault(uint16) uint16
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxAccel() []TxAcceleration
 pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxAccelWithDefault([]TxAcceleration) []TxAcceleration
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxDepth() uint16
-pkg syscall/zx/hardware/network, method (*DeviceInfo) GetTxDepthWithDefault(uint16) uint16
 pkg syscall/zx/hardware/network, method (*DeviceInfo) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasBufferAlignment() bool
+pkg syscall/zx/hardware/network, method (*DeviceInfo) HasBaseInfo() bool
 pkg syscall/zx/hardware/network, method (*DeviceInfo) HasDescriptorVersion() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMaxBufferLength() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMaxBufferParts() bool
 pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinDescriptorLength() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinRxBufferLength() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinTxBufferHead() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinTxBufferLength() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasMinTxBufferTail() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasRxAccel() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasRxDepth() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasTxAccel() bool
-pkg syscall/zx/hardware/network, method (*DeviceInfo) HasTxDepth() bool
 pkg syscall/zx/hardware/network, method (*DeviceInfo) HasUnknownData() bool
 pkg syscall/zx/hardware/network, method (*DeviceInfo) Marshaler() fidl.Marshaler
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetBufferAlignment(uint32)
+pkg syscall/zx/hardware/network, method (*DeviceInfo) SetBaseInfo(DeviceBaseInfo)
 pkg syscall/zx/hardware/network, method (*DeviceInfo) SetDescriptorVersion(uint8)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMaxBufferLength(uint32)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMaxBufferParts(uint8)
 pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinDescriptorLength(uint8)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinRxBufferLength(uint32)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinTxBufferHead(uint16)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinTxBufferLength(uint32)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetMinTxBufferTail(uint16)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetRxAccel([]RxAcceleration)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetRxDepth(uint16)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetTxAccel([]TxAcceleration)
-pkg syscall/zx/hardware/network, method (*DeviceInfo) SetTxDepth(uint16)
 pkg syscall/zx/hardware/network, method (*DeviceInstanceEventProxy) Handle() *zx.Handle
 pkg syscall/zx/hardware/network, method (*DeviceInstanceWithCtxInterface) GetDevice(context.Context, DeviceWithCtxInterfaceRequest) error
 pkg syscall/zx/hardware/network, method (*DeviceInstanceWithCtxInterface) Handle() *zx.Handle
@@ -1878,37 +1889,41 @@ pkg syscall/zx/hardware/network, method (TxReturnFlags) I_BitsIsStrict() bool
 pkg syscall/zx/hardware/network, method (TxReturnFlags) I_BitsMask() TxReturnFlags
 pkg syscall/zx/hardware/network, method (TxReturnFlags) InvertBits() TxReturnFlags
 pkg syscall/zx/hardware/network, method (TxReturnFlags) String() string
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, BufferAlignment uint32
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, BufferAlignmentPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, I_unknownData interface{}
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MaxBufferLength uint32
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MaxBufferLengthPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MaxBufferParts uint8
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MaxBufferPartsPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinRxBufferLength uint32
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinRxBufferLengthPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinTxBufferHead uint16
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinTxBufferHeadPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinTxBufferLength uint32
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinTxBufferLengthPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinTxBufferTail uint16
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, MinTxBufferTailPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, RxAccel []RxAcceleration
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, RxAccelPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, RxDepth uint16
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, RxDepthPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, TxAccel []TxAcceleration
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, TxAccelPresent bool
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, TxDepth uint16
+pkg syscall/zx/hardware/network, type DeviceBaseInfo struct, TxDepthPresent bool
 pkg syscall/zx/hardware/network, type DeviceClass uint16
 pkg syscall/zx/hardware/network, type DeviceEventProxy struct
 pkg syscall/zx/hardware/network, type DeviceEventProxy struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type DeviceInfo struct
-pkg syscall/zx/hardware/network, type DeviceInfo struct, BufferAlignment uint32
-pkg syscall/zx/hardware/network, type DeviceInfo struct, BufferAlignmentPresent bool
+pkg syscall/zx/hardware/network, type DeviceInfo struct, BaseInfo DeviceBaseInfo
+pkg syscall/zx/hardware/network, type DeviceInfo struct, BaseInfoPresent bool
 pkg syscall/zx/hardware/network, type DeviceInfo struct, DescriptorVersion uint8
 pkg syscall/zx/hardware/network, type DeviceInfo struct, DescriptorVersionPresent bool
 pkg syscall/zx/hardware/network, type DeviceInfo struct, I_unknownData interface{}
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferLength uint32
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferLengthPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferParts uint8
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MaxBufferPartsPresent bool
 pkg syscall/zx/hardware/network, type DeviceInfo struct, MinDescriptorLength uint8
 pkg syscall/zx/hardware/network, type DeviceInfo struct, MinDescriptorLengthPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinRxBufferLength uint32
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinRxBufferLengthPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferHead uint16
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferHeadPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferLength uint32
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferLengthPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferTail uint16
-pkg syscall/zx/hardware/network, type DeviceInfo struct, MinTxBufferTailPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, RxAccel []RxAcceleration
-pkg syscall/zx/hardware/network, type DeviceInfo struct, RxAccelPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, RxDepth uint16
-pkg syscall/zx/hardware/network, type DeviceInfo struct, RxDepthPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, TxAccel []TxAcceleration
-pkg syscall/zx/hardware/network, type DeviceInfo struct, TxAccelPresent bool
-pkg syscall/zx/hardware/network, type DeviceInfo struct, TxDepth uint16
-pkg syscall/zx/hardware/network, type DeviceInfo struct, TxDepthPresent bool
 pkg syscall/zx/hardware/network, type DeviceInstanceEventProxy struct
 pkg syscall/zx/hardware/network, type DeviceInstanceEventProxy struct, embedded zx.Channel
 pkg syscall/zx/hardware/network, type DeviceInstanceWithCtx interface { GetDevice }
@@ -2404,7 +2419,7 @@ pkg syscall/zx/io, const MaxTransferSize = 8192
 pkg syscall/zx/io, const MaxTransferSize uint64
 pkg syscall/zx/io, const ModeProtectionMask = 4095
 pkg syscall/zx/io, const ModeProtectionMask uint32
-pkg syscall/zx/io, const ModeTypeBlockDevice = 8192
+pkg syscall/zx/io, const ModeTypeBlockDevice = 24576
 pkg syscall/zx/io, const ModeTypeBlockDevice uint32
 pkg syscall/zx/io, const ModeTypeDirectory = 16384
 pkg syscall/zx/io, const ModeTypeDirectory uint32
@@ -2414,6 +2429,8 @@ pkg syscall/zx/io, const ModeTypeMask = 1044480
 pkg syscall/zx/io, const ModeTypeMask uint32
 pkg syscall/zx/io, const ModeTypeService = 65536
 pkg syscall/zx/io, const ModeTypeService uint32
+pkg syscall/zx/io, const ModeType_Mask = 0
+pkg syscall/zx/io, const ModeType_Mask ModeType
 pkg syscall/zx/io, const Move = 192
 pkg syscall/zx/io, const Move InotifyWatchMask
 pkg syscall/zx/io, const Node1CloneOrdinal = 6512600400724287855
@@ -2536,6 +2553,8 @@ pkg syscall/zx/io, const OpenFlagsAllowedWithNodeReference = 46661632
 pkg syscall/zx/io, const OpenFlagsAllowedWithNodeReference OpenFlags
 pkg syscall/zx/io, const OpenFlagsAppend = 1048576
 pkg syscall/zx/io, const OpenFlagsAppend OpenFlags
+pkg syscall/zx/io, const OpenFlagsBlockDevice = 16777216
+pkg syscall/zx/io, const OpenFlagsBlockDevice OpenFlags
 pkg syscall/zx/io, const OpenFlagsCloneSameRights = 67108864
 pkg syscall/zx/io, const OpenFlagsCloneSameRights OpenFlags
 pkg syscall/zx/io, const OpenFlagsCreate = 65536
@@ -2562,7 +2581,7 @@ pkg syscall/zx/io, const OpenFlagsRightWritable = 2
 pkg syscall/zx/io, const OpenFlagsRightWritable OpenFlags
 pkg syscall/zx/io, const OpenFlagsTruncate = 262144
 pkg syscall/zx/io, const OpenFlagsTruncate OpenFlags
-pkg syscall/zx/io, const OpenFlags_Mask = 517931019
+pkg syscall/zx/io, const OpenFlags_Mask = 534708235
 pkg syscall/zx/io, const OpenFlags_Mask OpenFlags
 pkg syscall/zx/io, const OpenModeAlwaysCreate = 3
 pkg syscall/zx/io, const OpenModeAlwaysCreate OpenMode
@@ -2778,7 +2797,7 @@ pkg syscall/zx/io, method (*Directory1WithCtxInterface) GetFlags(context.Context
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, method (*Directory1WithCtxInterface) Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, method (*Directory1WithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) Rewind(context.Context) (int32, error)
@@ -2818,11 +2837,6 @@ pkg syscall/zx/io, method (*Directory2WithCtxInterface) Unlink(context.Context, 
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Directory2WithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) Reopen(context.Context, *RightsRequest, NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*DirectoryEntry) ClearAbilities()
 pkg syscall/zx/io, method (*DirectoryEntry) ClearId()
 pkg syscall/zx/io, method (*DirectoryEntry) ClearName()
@@ -2885,7 +2899,7 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) GetFlags(context.Context)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
@@ -2901,11 +2915,6 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) UpdateAttributes(context.
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Watch(context.Context, WatchMask, uint32, DirectoryWatcherWithCtxInterfaceRequest) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) Reopen(context.Context, *RightsRequest, NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*FileEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*FileEventProxy) OnOpen(int32, *NodeInfoDeprecated) error
 pkg syscall/zx/io, method (*FileEventProxy) OnRepresentation(Representation) error
@@ -2979,9 +2988,6 @@ pkg syscall/zx/io, method (*FileWithCtxInterface) Write(context.Context, []uint8
 pkg syscall/zx/io, method (*FileWithCtxInterface) WriteAt(context.Context, []uint8, uint64) (FileWriteAtResult, error)
 pkg syscall/zx/io, method (*FileWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*FileWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
-pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) Reopen(context.Context, *RightsRequest, NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*FileWriteAtResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*FileWriteAtResult) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*FileWriteAtResult) Ordinal() uint64
@@ -3082,9 +3088,6 @@ pkg syscall/zx/io, method (*Node2WithCtxInterface) Sync(context.Context) (Node2S
 pkg syscall/zx/io, method (*Node2WithCtxInterface) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*Node2WithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Node2WithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*Node2WithCtxTransitionalBase) GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
-pkg syscall/zx/io, method (*Node2WithCtxTransitionalBase) Reopen(context.Context, *RightsRequest, NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*Node2WithCtxTransitionalBase) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*NodeAttributes) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*NodeAttributes2) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*NodeEventProxy) Handle() *zx.Handle
@@ -3150,12 +3153,9 @@ pkg syscall/zx/io, method (*NodeWithCtxInterface) Sync(context.Context) (Node2Sy
 pkg syscall/zx/io, method (*NodeWithCtxInterface) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*NodeWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*NodeWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
-pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) Reopen(context.Context, *RightsRequest, NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*OpenableEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*OpenableWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/io, method (*OpenableWithCtxInterface) Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, method (*OpenableWithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*OpenableWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*OpenableWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/io, method (*ReadableEventProxy) Handle() *zx.Handle
@@ -3245,6 +3245,14 @@ pkg syscall/zx/io, method (InotifyWatchMask) I_BitsIsStrict() bool
 pkg syscall/zx/io, method (InotifyWatchMask) I_BitsMask() InotifyWatchMask
 pkg syscall/zx/io, method (InotifyWatchMask) InvertBits() InotifyWatchMask
 pkg syscall/zx/io, method (InotifyWatchMask) String() string
+pkg syscall/zx/io, method (ModeType) ClearBits(ModeType) ModeType
+pkg syscall/zx/io, method (ModeType) GetUnknownBits() uint64
+pkg syscall/zx/io, method (ModeType) HasBits(ModeType) bool
+pkg syscall/zx/io, method (ModeType) HasUnknownBits() bool
+pkg syscall/zx/io, method (ModeType) I_BitsIsStrict() bool
+pkg syscall/zx/io, method (ModeType) I_BitsMask() ModeType
+pkg syscall/zx/io, method (ModeType) InvertBits() ModeType
+pkg syscall/zx/io, method (ModeType) String() string
 pkg syscall/zx/io, method (NodeAttributeFlags) ClearBits(NodeAttributeFlags) NodeAttributeFlags
 pkg syscall/zx/io, method (NodeAttributeFlags) GetUnknownBits() uint64
 pkg syscall/zx/io, method (NodeAttributeFlags) HasBits(NodeAttributeFlags) bool
@@ -3382,7 +3390,7 @@ pkg syscall/zx/io, type Directory1WithCtx interface, GetAttr(context.Context) (i
 pkg syscall/zx/io, type Directory1WithCtx interface, GetFlags(context.Context) (int32, OpenFlags, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, type Directory1WithCtx interface, Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, type Directory1WithCtx interface, Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type Directory1WithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, Rewind(context.Context) (int32, error)
@@ -3486,7 +3494,7 @@ pkg syscall/zx/io, type DirectoryWithCtx interface, GetConnectionInfo(context.Co
 pkg syscall/zx/io, type DirectoryWithCtx interface, GetFlags(context.Context) (int32, OpenFlags, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, type DirectoryWithCtx interface, Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, type DirectoryWithCtx interface, Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
@@ -3642,6 +3650,7 @@ pkg syscall/zx/io, type InotifyEvent struct, Len uint32
 pkg syscall/zx/io, type InotifyEvent struct, Mask InotifyWatchMask
 pkg syscall/zx/io, type InotifyEvent struct, WatchDescriptor uint32
 pkg syscall/zx/io, type InotifyWatchMask uint32
+pkg syscall/zx/io, type ModeType uint32
 pkg syscall/zx/io, type MutableNodeAttributes struct
 pkg syscall/zx/io, type MutableNodeAttributes struct, CreationTime uint64
 pkg syscall/zx/io, type MutableNodeAttributes struct, CreationTimePresent bool
@@ -3759,7 +3768,7 @@ pkg syscall/zx/io, type OpenMode uint32
 pkg syscall/zx/io, type OpenableEventProxy struct
 pkg syscall/zx/io, type OpenableEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type OpenableWithCtx interface { Open }
-pkg syscall/zx/io, type OpenableWithCtx interface, Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, type OpenableWithCtx interface, Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type OpenableWithCtxInterface struct
 pkg syscall/zx/io, type OpenableWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/io, type OpenableWithCtxInterfaceRequest struct

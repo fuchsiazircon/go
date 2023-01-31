@@ -32,7 +32,7 @@ func ServiceConnectAt(dir zx.Handle, path string, h zx.Handle) error {
 	// Open the path on the remote.
 	iface := (*io.DirectoryWithCtxInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})
 	req := io.NodeWithCtxInterfaceRequest(fidl.InterfaceRequest{Channel: zx.Channel(h)})
-	if err := iface.Open(context.Background(), io.OpenFlags(0), 0, path, req); err != nil {
+	if err := iface.Open(context.Background(), io.OpenFlags(0), io.ModeType(0), path, req); err != nil {
 		h.Close()
 		return err
 	}
