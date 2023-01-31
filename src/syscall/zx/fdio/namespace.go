@@ -267,13 +267,13 @@ func (d *dir) getVnode(path string) (vn *vnode, rpath string, isRemote bool, err
 }
 
 // Open implements FDIO for dir.
-func (d *dir) Open(pathname string, flags uint32, mode uint32) (FDIO, error) {
+func (d *dir) Open(pathname string, flags io.OpenFlags) (FDIO, error) {
 	vn, relp, isRemote, err := d.getVnode(pathname)
 	if err != nil {
 		return nil, err
 	}
 	if isRemote {
-		return vn.remote.Open(relp, flags, mode)
+		return vn.remote.Open(relp, flags)
 	}
 	return &dir{vn}, nil
 }
@@ -282,8 +282,7 @@ func (d *dir) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := pathSplit(pathname)
 	parent, err := d.Open(
 		pathDir(dirpath),
-		uint32(io.OpenFlagsRightReadable|io.OpenFlagsDirectory|io.OpenFlagsPosixWritable|io.OpenFlagsPosixExecutable),
-		S_IFDIR,
+		io.OpenFlagsRightReadable|io.OpenFlagsDirectory|io.OpenFlagsPosixWritable|io.OpenFlagsPosixExecutable,
 	)
 	if err != nil {
 		return nil, "", err
