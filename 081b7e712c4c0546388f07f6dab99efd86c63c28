@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278f0814_510d2af8",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 60144
+      },
+      "writtenOn": "2023-01-31T23:08:32Z",
+      "side": 1,
+      "message": "Seems like this might now be lacking some description of how `mode` influences the returned flags?",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "081b7e712c4c0546388f07f6dab99efd86c63c28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d003bef_5c2604cb",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 60144
+      },
+      "writtenOn": "2023-01-31T23:08:32Z",
+      "side": 1,
+      "message": "We could just pass S_IFDIR here, right?",
+      "range": {
+        "startLine": 520,
+        "startChar": 58,
+        "endLine": 520,
+        "endChar": 75
+      },
+      "revId": "081b7e712c4c0546388f07f6dab99efd86c63c28",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
