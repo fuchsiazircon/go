@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef56b268_657c9ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-01-31T22:58:59Z",
+      "side": 1,
+      "message": "Looks like this depends on fxrev.dev/795322.",
+      "revId": "0f5ddf8c2b97454584e9142169f3a12b468c3f41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
