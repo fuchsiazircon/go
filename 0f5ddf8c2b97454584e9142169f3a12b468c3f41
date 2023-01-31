@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e6652b_c005302a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2023-01-31T23:09:55Z",
+      "side": 1,
+      "message": "can we describe why this is okay/preferred",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "0f5ddf8c2b97454584e9142169f3a12b468c3f41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ef56b268_657c9ccd",
