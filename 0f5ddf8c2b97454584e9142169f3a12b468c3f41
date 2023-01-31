@@ -48,6 +48,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5a35e9_17142682",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 36079
+      },
+      "writtenOn": "2023-01-31T23:21:44Z",
+      "side": 1,
+      "message": "Yea i looked at the bug but it is quite long with discussions/commits.\n\nIt\u0027d be great to not force folks looking at commit messages in the future to extract \"why this change?\" from such a long bug if we can summarize here with a few words",
+      "parentUuid": "64a5216c_1bc1d8a0",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "0f5ddf8c2b97454584e9142169f3a12b468c3f41",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ef56b268_657c9ccd",
