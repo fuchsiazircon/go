@@ -52,7 +52,7 @@ func (d *Directory) Open(pathname string, flags io.OpenFlags) (FDIO, error) {
 		return nil, err
 	}
 	fdio, err := func() (FDIO, error) {
-		if err := d.directoryInterface().Open(context.Background(), flags|io.OpenFlagsDescribe, 0, pathname, req); err != nil {
+		if err := d.directoryInterface().Open(context.Background(), flags|io.OpenFlagsDescribe, io.ModeType(0), pathname, req); err != nil {
 			return nil, err
 		}
 		status, info, err := obj.ExpectOnOpen(context.Background())
