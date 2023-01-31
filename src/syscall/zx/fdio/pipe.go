@@ -141,7 +141,7 @@ func (f *Pipe) Resize(length uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) Open(path string, flags uint32, mode uint32) (FDIO, error) {
+func (f *Pipe) Open(string, io.OpenFlags) (FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 

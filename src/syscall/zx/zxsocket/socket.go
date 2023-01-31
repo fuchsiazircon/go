@@ -70,7 +70,7 @@ func (*stub) Resize(uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Resize"}
 }
 
-func (*stub) Open(string, uint32, uint32) (fdio.FDIO, error) {
+func (*stub) Open(string, io.OpenFlags) (fdio.FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Open"}
 }
 

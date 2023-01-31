@@ -217,7 +217,7 @@ func (n *Node) Resize(length uint64) error {
 }
 
 // Open implements FDIO for Node.
-func (n *Node) Open(path string, flags uint32, mode uint32) (FDIO, error) {
+func (n *Node) Open(string, io.OpenFlags) (FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
