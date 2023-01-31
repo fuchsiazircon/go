@@ -123,7 +123,7 @@ func (f *Logger) Resize(length uint64) error {
 }
 
 // Open implements FDIO for Logger.
-func (f *Logger) Open(path string, flags uint32, mode uint32) (FDIO, error) {
+func (f *Logger) Open(string, io.OpenFlags) (FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
