@@ -2414,6 +2414,8 @@ pkg syscall/zx/io, const ModeTypeMask = 1044480
 pkg syscall/zx/io, const ModeTypeMask uint32
 pkg syscall/zx/io, const ModeTypeService = 65536
 pkg syscall/zx/io, const ModeTypeService uint32
+pkg syscall/zx/io, const ModeType_Mask = 0
+pkg syscall/zx/io, const ModeType_Mask ModeType
 pkg syscall/zx/io, const Move = 192
 pkg syscall/zx/io, const Move InotifyWatchMask
 pkg syscall/zx/io, const Node1CloneOrdinal = 6512600400724287855
@@ -2536,6 +2538,8 @@ pkg syscall/zx/io, const OpenFlagsAllowedWithNodeReference = 46661632
 pkg syscall/zx/io, const OpenFlagsAllowedWithNodeReference OpenFlags
 pkg syscall/zx/io, const OpenFlagsAppend = 1048576
 pkg syscall/zx/io, const OpenFlagsAppend OpenFlags
+pkg syscall/zx/io, const OpenFlagsBlockDevice = 16777216
+pkg syscall/zx/io, const OpenFlagsBlockDevice OpenFlags
 pkg syscall/zx/io, const OpenFlagsCloneSameRights = 67108864
 pkg syscall/zx/io, const OpenFlagsCloneSameRights OpenFlags
 pkg syscall/zx/io, const OpenFlagsCreate = 65536
@@ -2562,7 +2566,7 @@ pkg syscall/zx/io, const OpenFlagsRightWritable = 2
 pkg syscall/zx/io, const OpenFlagsRightWritable OpenFlags
 pkg syscall/zx/io, const OpenFlagsTruncate = 262144
 pkg syscall/zx/io, const OpenFlagsTruncate OpenFlags
-pkg syscall/zx/io, const OpenFlags_Mask = 517931019
+pkg syscall/zx/io, const OpenFlags_Mask = 534708235
 pkg syscall/zx/io, const OpenFlags_Mask OpenFlags
 pkg syscall/zx/io, const OpenModeAlwaysCreate = 3
 pkg syscall/zx/io, const OpenModeAlwaysCreate OpenMode
@@ -2778,7 +2782,7 @@ pkg syscall/zx/io, method (*Directory1WithCtxInterface) GetFlags(context.Context
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, method (*Directory1WithCtxInterface) Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, method (*Directory1WithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, method (*Directory1WithCtxInterface) Rewind(context.Context) (int32, error)
@@ -2885,7 +2889,7 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) GetFlags(context.Context)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
@@ -3155,7 +3159,7 @@ pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) Reopen(context.Context,
 pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*OpenableEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*OpenableWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/io, method (*OpenableWithCtxInterface) Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, method (*OpenableWithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*OpenableWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*OpenableWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/io, method (*ReadableEventProxy) Handle() *zx.Handle
@@ -3245,6 +3249,14 @@ pkg syscall/zx/io, method (InotifyWatchMask) I_BitsIsStrict() bool
 pkg syscall/zx/io, method (InotifyWatchMask) I_BitsMask() InotifyWatchMask
 pkg syscall/zx/io, method (InotifyWatchMask) InvertBits() InotifyWatchMask
 pkg syscall/zx/io, method (InotifyWatchMask) String() string
+pkg syscall/zx/io, method (ModeType) ClearBits(ModeType) ModeType
+pkg syscall/zx/io, method (ModeType) GetUnknownBits() uint64
+pkg syscall/zx/io, method (ModeType) HasBits(ModeType) bool
+pkg syscall/zx/io, method (ModeType) HasUnknownBits() bool
+pkg syscall/zx/io, method (ModeType) I_BitsIsStrict() bool
+pkg syscall/zx/io, method (ModeType) I_BitsMask() ModeType
+pkg syscall/zx/io, method (ModeType) InvertBits() ModeType
+pkg syscall/zx/io, method (ModeType) String() string
 pkg syscall/zx/io, method (NodeAttributeFlags) ClearBits(NodeAttributeFlags) NodeAttributeFlags
 pkg syscall/zx/io, method (NodeAttributeFlags) GetUnknownBits() uint64
 pkg syscall/zx/io, method (NodeAttributeFlags) HasBits(NodeAttributeFlags) bool
@@ -3382,7 +3394,7 @@ pkg syscall/zx/io, type Directory1WithCtx interface, GetAttr(context.Context) (i
 pkg syscall/zx/io, type Directory1WithCtx interface, GetFlags(context.Context) (int32, OpenFlags, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, type Directory1WithCtx interface, Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, type Directory1WithCtx interface, Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type Directory1WithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, ReadDirents(context.Context, uint64) (int32, []uint8, error)
 pkg syscall/zx/io, type Directory1WithCtx interface, Rewind(context.Context) (int32, error)
@@ -3486,7 +3498,7 @@ pkg syscall/zx/io, type DirectoryWithCtx interface, GetConnectionInfo(context.Co
 pkg syscall/zx/io, type DirectoryWithCtx interface, GetFlags(context.Context) (int32, OpenFlags, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, GetToken(context.Context) (int32, zx.Handle, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Link(context.Context, string, zx.Handle, string) (int32, error)
-pkg syscall/zx/io, type DirectoryWithCtx interface, Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, type DirectoryWithCtx interface, Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
@@ -3642,6 +3654,7 @@ pkg syscall/zx/io, type InotifyEvent struct, Len uint32
 pkg syscall/zx/io, type InotifyEvent struct, Mask InotifyWatchMask
 pkg syscall/zx/io, type InotifyEvent struct, WatchDescriptor uint32
 pkg syscall/zx/io, type InotifyWatchMask uint32
+pkg syscall/zx/io, type ModeType uint32
 pkg syscall/zx/io, type MutableNodeAttributes struct
 pkg syscall/zx/io, type MutableNodeAttributes struct, CreationTime uint64
 pkg syscall/zx/io, type MutableNodeAttributes struct, CreationTimePresent bool
@@ -3759,7 +3772,7 @@ pkg syscall/zx/io, type OpenMode uint32
 pkg syscall/zx/io, type OpenableEventProxy struct
 pkg syscall/zx/io, type OpenableEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type OpenableWithCtx interface { Open }
-pkg syscall/zx/io, type OpenableWithCtx interface, Open(context.Context, OpenFlags, uint32, string, NodeWithCtxInterfaceRequest) error
+pkg syscall/zx/io, type OpenableWithCtx interface, Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type OpenableWithCtxInterface struct
 pkg syscall/zx/io, type OpenableWithCtxInterface struct, embedded zx.Channel
 pkg syscall/zx/io, type OpenableWithCtxInterfaceRequest struct
