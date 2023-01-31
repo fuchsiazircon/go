@@ -44,7 +44,7 @@ const (
 	// but filesystems that wish to do so may refer to sys/stat.h for their
 	// definitions.
 	ModeProtectionMask  uint32 = 4095
-	ModeTypeBlockDevice uint32 = 8192
+	ModeTypeBlockDevice uint32 = 24576
 	ModeTypeDirectory   uint32 = 16384
 	ModeTypeFile        uint32 = 32768
 	// Bits indicating node type. The canonical mechanism to check
@@ -852,6 +852,52 @@ func (x InotifyWatchMask) String() string {
 	return buf.String()
 }
 
+var _ _bindings.Bits = ModeType(0)
+
+type ModeType uint32
+
+const (
+	ModeType_Mask ModeType = 0
+)
+
+func (_ ModeType) I_BitsMask() ModeType {
+	return ModeType_Mask
+}
+
+func (_ ModeType) I_BitsIsStrict() bool {
+	return false
+}
+
+func (x ModeType) HasUnknownBits() bool {
+	return x.GetUnknownBits() != 0
+}
+
+func (x ModeType) GetUnknownBits() uint64 {
+	return uint64(^ModeType_Mask & x)
+}
+
+func (x ModeType) InvertBits() ModeType {
+	return ModeType_Mask & ^x
+}
+
+// HasBits validates that all flipped bits in the mask are set.
+func (x ModeType) HasBits(mask ModeType) bool {
+	return mask|x == x
+}
+
+// ClearBits ensures all flipped bits in the mask are unset.
+func (x ModeType) ClearBits(mask ModeType) ModeType {
+	return ^mask & x
+}
+
+func (x ModeType) String() string {
+	var buf _strings.Builder
+	if buf.Len() == 0 {
+		buf.WriteString("<empty bits>")
+	}
+	return buf.String()
+}
+
 var _ _bindings.Bits = NodeAttributeFlags(0)
 
 // The fields of 'attributes' which are used to update the Node are indicated
@@ -1171,7 +1217,8 @@ const (
 	OpenFlagsPosixExecutable OpenFlags = 268435456
 	OpenFlagsNotDirectory    OpenFlags = 33554432
 	OpenFlagsCloneSameRights OpenFlags = 67108864
-	OpenFlags_Mask           OpenFlags = 517931019
+	OpenFlagsBlockDevice     OpenFlags = 16777216
+	OpenFlags_Mask           OpenFlags = 534708235
 )
 
 func (_ OpenFlags) I_BitsMask() OpenFlags {
@@ -1289,6 +1336,12 @@ func (x OpenFlags) String() string {
 			buf.WriteRune('|')
 		}
 		buf.WriteString("CloneSameRights")
+	}
+	if 16777216&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("BlockDevice")
 	}
 	if buf.Len() == 0 {
 		buf.WriteString("<empty bits>")
@@ -2169,7 +2222,7 @@ func (msg *directoryWithCtxQueryFilesystemResponse) Marshaler() _bindings.Marsha
 type directoryWithCtxOpenRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
 	Flags  OpenFlags                   `fidl_offset_v2:"0"`
-	Mode   uint32                      `fidl_offset_v2:"4"`
+	Mode   ModeType                    `fidl_offset_v2:"4"`
 	Path   string                      `fidl_offset_v2:"8" fidl_bounds:"4096"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v2:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -2597,7 +2650,7 @@ func (msg *directory1WithCtxQueryFilesystemResponse) Marshaler() _bindings.Marsh
 type directory1WithCtxOpenRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
 	Flags  OpenFlags                   `fidl_offset_v2:"0"`
-	Mode   uint32                      `fidl_offset_v2:"4"`
+	Mode   ModeType                    `fidl_offset_v2:"4"`
 	Path   string                      `fidl_offset_v2:"8" fidl_bounds:"4096"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v2:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -3716,7 +3769,7 @@ func (msg *node2WithCtxSyncResponse) Marshaler() _bindings.Marshaler {
 type openableWithCtxOpenRequest struct {
 	_      struct{}                    `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
 	Flags  OpenFlags                   `fidl_offset_v2:"0"`
-	Mode   uint32                      `fidl_offset_v2:"4"`
+	Mode   ModeType                    `fidl_offset_v2:"4"`
 	Path   string                      `fidl_offset_v2:"8" fidl_bounds:"4096"`
 	Object NodeWithCtxInterfaceRequest `fidl_offset_v2:"24" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
@@ -6157,14 +6210,8 @@ func (p *DirectoryWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int
 // Exceeding those rights causes an access denied error to be transmitted in the
 // `OnOpen` event if applicable, and the `object` connection closed.
 //
-// `mode` is only used if an object is created and indicates the type of object to be
-// created. An unsupported mode will cause the connection to be closed.
-// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
-// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-// being created, `mode` is otherwise ignored. If an object is being created and the mode
-// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
-// implicitly), or otherwise a server chosen object type.
-func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
+// `mode` is ignored.
+func (p *DirectoryWithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directoryWithCtxOpenRequest{Flags: flags, Mode: mode, Path: path, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryOpenOrdinal, req_)
 	return err_
@@ -6576,14 +6623,8 @@ type DirectoryWithCtx interface {
 	// Exceeding those rights causes an access denied error to be transmitted in the
 	// `OnOpen` event if applicable, and the `object` connection closed.
 	//
-	// `mode` is only used if an object is created and indicates the type of object to be
-	// created. An unsupported mode will cause the connection to be closed.
-	// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
-	// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-	// being created, `mode` is otherwise ignored. If an object is being created and the mode
-	// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
-	// implicitly), or otherwise a server chosen object type.
-	Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	// `mode` is ignored.
+	Open(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
 	// calling read multiple times on a file, directories have a seek
@@ -6815,22 +6856,6 @@ type DirectoryWithCtx interface {
 }
 
 type DirectoryWithCtxTransitionalBase struct{}
-
-func (_ *DirectoryWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *RightsRequest, objectRequest NodeWithCtxInterfaceRequest) error {
-	panic("Not Implemented")
-}
-func (_ *DirectoryWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (Node2GetAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *DirectoryWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, payload MutableNodeAttributes) (Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *DirectoryWithCtxTransitionalBase) Open2(ctx_ _bindings.Context, path string, protocols ConnectionProtocols, objectRequest _zx.Channel) error {
-	panic("Not Implemented")
-}
-func (_ *DirectoryWithCtxTransitionalBase) Enumerate(ctx_ _bindings.Context, options DirectoryEnumerateOptions, iterator DirectoryIteratorWithCtxInterfaceRequest) error {
-	panic("Not Implemented")
-}
 
 type DirectoryWithCtxInterfaceRequest _bindings.InterfaceRequest
 
@@ -7204,14 +7229,8 @@ func (p *Directory1WithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (in
 // Exceeding those rights causes an access denied error to be transmitted in the
 // `OnOpen` event if applicable, and the `object` connection closed.
 //
-// `mode` is only used if an object is created and indicates the type of object to be
-// created. An unsupported mode will cause the connection to be closed.
-// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
-// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-// being created, `mode` is otherwise ignored. If an object is being created and the mode
-// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
-// implicitly), or otherwise a server chosen object type.
-func (p *Directory1WithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
+// `mode` is ignored.
+func (p *Directory1WithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &directory1WithCtxOpenRequest{Flags: flags, Mode: mode, Path: path, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(Directory1OpenOrdinal, req_)
 	return err_
@@ -7370,14 +7389,8 @@ type Directory1WithCtx interface {
 	// Exceeding those rights causes an access denied error to be transmitted in the
 	// `OnOpen` event if applicable, and the `object` connection closed.
 	//
-	// `mode` is only used if an object is created and indicates the type of object to be
-	// created. An unsupported mode will cause the connection to be closed.
-	// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
-	// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-	// being created, `mode` is otherwise ignored. If an object is being created and the mode
-	// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
-	// implicitly), or otherwise a server chosen object type.
-	Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	// `mode` is ignored.
+	Open(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error
 	// Reads a collection of variably sized dirents into a buffer.
 	// The number of dirents in a directory may be very large: akin to
 	// calling read multiple times on a file, directories have a seek
@@ -8014,22 +8027,6 @@ type Directory2WithCtx interface {
 }
 
 type Directory2WithCtxTransitionalBase struct{}
-
-func (_ *Directory2WithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *RightsRequest, objectRequest NodeWithCtxInterfaceRequest) error {
-	panic("Not Implemented")
-}
-func (_ *Directory2WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (Node2GetAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *Directory2WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, payload MutableNodeAttributes) (Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *Directory2WithCtxTransitionalBase) Open2(ctx_ _bindings.Context, path string, protocols ConnectionProtocols, objectRequest _zx.Channel) error {
-	panic("Not Implemented")
-}
-func (_ *Directory2WithCtxTransitionalBase) Enumerate(ctx_ _bindings.Context, options DirectoryEnumerateOptions, iterator DirectoryIteratorWithCtxInterfaceRequest) error {
-	panic("Not Implemented")
-}
 
 type Directory2WithCtxInterfaceRequest _bindings.InterfaceRequest
 
@@ -8996,16 +8993,6 @@ type FileWithCtx interface {
 
 type FileWithCtxTransitionalBase struct{}
 
-func (_ *FileWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *RightsRequest, objectRequest NodeWithCtxInterfaceRequest) error {
-	panic("Not Implemented")
-}
-func (_ *FileWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (Node2GetAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *FileWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, payload MutableNodeAttributes) (Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-
 type FileWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewFileWithCtxInterfaceRequest() (FileWithCtxInterfaceRequest, *FileWithCtxInterface, error) {
@@ -9609,16 +9596,6 @@ type NodeWithCtx interface {
 
 type NodeWithCtxTransitionalBase struct{}
 
-func (_ *NodeWithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *RightsRequest, objectRequest NodeWithCtxInterfaceRequest) error {
-	panic("Not Implemented")
-}
-func (_ *NodeWithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (Node2GetAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *NodeWithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, payload MutableNodeAttributes) (Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-
 type NodeWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewNodeWithCtxInterfaceRequest() (NodeWithCtxInterfaceRequest, *NodeWithCtxInterface, error) {
@@ -10174,16 +10151,6 @@ type Node2WithCtx interface {
 
 type Node2WithCtxTransitionalBase struct{}
 
-func (_ *Node2WithCtxTransitionalBase) Reopen(ctx_ _bindings.Context, rightsRequest *RightsRequest, objectRequest NodeWithCtxInterfaceRequest) error {
-	panic("Not Implemented")
-}
-func (_ *Node2WithCtxTransitionalBase) GetAttributes(ctx_ _bindings.Context, query NodeAttributesQuery) (Node2GetAttributesResult, error) {
-	panic("Not Implemented")
-}
-func (_ *Node2WithCtxTransitionalBase) UpdateAttributes(ctx_ _bindings.Context, payload MutableNodeAttributes) (Node2UpdateAttributesResult, error) {
-	panic("Not Implemented")
-}
-
 type Node2WithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewNode2WithCtxInterfaceRequest() (Node2WithCtxInterfaceRequest, *Node2WithCtxInterface, error) {
@@ -10283,14 +10250,8 @@ type OpenableWithCtxInterface _bindings.ChannelProxy
 // Exceeding those rights causes an access denied error to be transmitted in the
 // `OnOpen` event if applicable, and the `object` connection closed.
 //
-// `mode` is only used if an object is created and indicates the type of object to be
-// created. An unsupported mode will cause the connection to be closed.
-// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
-// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-// being created, `mode` is otherwise ignored. If an object is being created and the mode
-// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
-// implicitly), or otherwise a server chosen object type.
-func (p *OpenableWithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error {
+// `mode` is ignored.
+func (p *OpenableWithCtxInterface) Open(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &openableWithCtxOpenRequest{Flags: flags, Mode: mode, Path: path, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(OpenableOpenOrdinal, req_)
 	return err_
@@ -10315,14 +10276,8 @@ type OpenableWithCtx interface {
 	// Exceeding those rights causes an access denied error to be transmitted in the
 	// `OnOpen` event if applicable, and the `object` connection closed.
 	//
-	// `mode` is only used if an object is created and indicates the type of object to be
-	// created. An unsupported mode will cause the connection to be closed.
-	// The mode type, if set, must always be consistent with the OpenFlags.DIRECTORY and
-	// OpenFlags.NOT_DIRECTORY flags, even if an object is not being created. If an object is not
-	// being created, `mode` is otherwise ignored. If an object is being created and the mode
-	// type is not set, a directory will be created if OpenFlags.DIRECTORY is set (explicitly or
-	// implicitly), or otherwise a server chosen object type.
-	Open(ctx_ _bindings.Context, flags OpenFlags, mode uint32, path string, object NodeWithCtxInterfaceRequest) error
+	// `mode` is ignored.
+	Open(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error
 }
 
 type OpenableWithCtxTransitionalBase struct{}

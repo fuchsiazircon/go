@@ -1707,6 +1707,355 @@ func SessionDetachResultWithErr(err int32) SessionDetachResult {
 	return _u
 }
 
+// Network device base info.
+type DeviceBaseInfo struct {
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// Maximum number of items in rx FIFO (per session). Required.
+	//
+	// `rx_depth` is calculated based on the size of the actual backing
+	// hardware rx queue.
+	RxDepth        uint16 `fidl_ordinal:"1"`
+	RxDepthPresent bool
+	// Maximum number of items in tx FIFO (per session). Required.
+	//
+	// `tx_depth` is calculated based on the size of the actual backing
+	// hardware tx queue.
+	TxDepth        uint16 `fidl_ordinal:"2"`
+	TxDepthPresent bool
+	// Alignment requirement for buffers in the data VMO.
+	//
+	// All buffers in the data VMO *must* be aligned to `buffer_alignment`
+	// relative to the start of the VMO. `buffer_alignment == 0` is never
+	// reported. Required.
+	BufferAlignment        uint32 `fidl_ordinal:"3"`
+	BufferAlignmentPresent bool
+	// Maximum supported length of buffers in the data VMO, in bytes.
+	//
+	// Absent if no maximum buffer length is defined. Must be nonzero.
+	MaxBufferLength        uint32 `fidl_ordinal:"4"`
+	MaxBufferLengthPresent bool
+	// The minimum rx buffer length required for device. Required.
+	MinRxBufferLength        uint32 `fidl_ordinal:"5"`
+	MinRxBufferLengthPresent bool
+	// The minimum tx buffer length required for the device. Required.
+	//
+	// This value accounts only for tx payload length, `min_tx_buffer_head` and
+	// `min_tx_buffer_tail` are not part of this value.
+	//
+	// Clients must zero pad outgoing frames to meet the required minimum
+	// length.
+	MinTxBufferLength        uint32 `fidl_ordinal:"6"`
+	MinTxBufferLengthPresent bool
+	// The number of bytes the device requests be free as `head` space in a tx
+	// buffer. Required.
+	MinTxBufferHead        uint16 `fidl_ordinal:"7"`
+	MinTxBufferHeadPresent bool
+	// The amount of bytes the device requests be free as `tail` space in a tx
+	// buffer. Required.
+	MinTxBufferTail        uint16 `fidl_ordinal:"8"`
+	MinTxBufferTailPresent bool
+	// Maximum descriptor chain length accepted by the device. Required.
+	MaxBufferParts        uint8 `fidl_ordinal:"9"`
+	MaxBufferPartsPresent bool
+	// Available rx acceleration flags for this device.
+	//
+	// `rx_accel` maps the `RX_ACCEL_*` flags in the frame descriptors with
+	// semantic acceleration features described by [`RxAcceleration`]. Position
+	// `n` of `rx_accel` conveys the meaning of the `RX_ACCEL_n` flag.
+	//
+	// Interpreted as empty if not provided.
+	RxAccel        []RxAcceleration `fidl_bounds:"16" fidl_ordinal:"10"`
+	RxAccelPresent bool
+	// Available tx acceleration flags for this device.
+	//
+	// `tx_accel` maps the `TX_ACCEL_*` flags in the frame descriptors with
+	// semantic acceleration features described by [`TxAcceleration`]. Position
+	// `n` of `tx_accel` conveys the meaning of the `TX_ACCEL_n` flag.
+	//
+	// Interpreted as empty if not provided.
+	TxAccel        []TxAcceleration `fidl_bounds:"16" fidl_ordinal:"11"`
+	TxAccelPresent bool
+}
+
+var _mDeviceBaseInfo = _bindings.CreateLazyMarshaler(DeviceBaseInfo{})
+
+func (msg *DeviceBaseInfo) Marshaler() _bindings.Marshaler {
+	return _mDeviceBaseInfo
+}
+
+func (u *DeviceBaseInfo) SetRxDepth(rxDepth uint16) {
+	u.RxDepth = rxDepth
+	u.RxDepthPresent = true
+}
+
+func (u *DeviceBaseInfo) GetRxDepth() uint16 {
+	return u.RxDepth
+}
+
+func (u *DeviceBaseInfo) GetRxDepthWithDefault(_default uint16) uint16 {
+	if !u.HasRxDepth() {
+		return _default
+	}
+	return u.RxDepth
+}
+
+func (u *DeviceBaseInfo) HasRxDepth() bool {
+	return u.RxDepthPresent
+}
+
+func (u *DeviceBaseInfo) ClearRxDepth() {
+	u.RxDepthPresent = false
+}
+
+func (u *DeviceBaseInfo) SetTxDepth(txDepth uint16) {
+	u.TxDepth = txDepth
+	u.TxDepthPresent = true
+}
+
+func (u *DeviceBaseInfo) GetTxDepth() uint16 {
+	return u.TxDepth
+}
+
+func (u *DeviceBaseInfo) GetTxDepthWithDefault(_default uint16) uint16 {
+	if !u.HasTxDepth() {
+		return _default
+	}
+	return u.TxDepth
+}
+
+func (u *DeviceBaseInfo) HasTxDepth() bool {
+	return u.TxDepthPresent
+}
+
+func (u *DeviceBaseInfo) ClearTxDepth() {
+	u.TxDepthPresent = false
+}
+
+func (u *DeviceBaseInfo) SetBufferAlignment(bufferAlignment uint32) {
+	u.BufferAlignment = bufferAlignment
+	u.BufferAlignmentPresent = true
+}
+
+func (u *DeviceBaseInfo) GetBufferAlignment() uint32 {
+	return u.BufferAlignment
+}
+
+func (u *DeviceBaseInfo) GetBufferAlignmentWithDefault(_default uint32) uint32 {
+	if !u.HasBufferAlignment() {
+		return _default
+	}
+	return u.BufferAlignment
+}
+
+func (u *DeviceBaseInfo) HasBufferAlignment() bool {
+	return u.BufferAlignmentPresent
+}
+
+func (u *DeviceBaseInfo) ClearBufferAlignment() {
+	u.BufferAlignmentPresent = false
+}
+
+func (u *DeviceBaseInfo) SetMaxBufferLength(maxBufferLength uint32) {
+	u.MaxBufferLength = maxBufferLength
+	u.MaxBufferLengthPresent = true
+}
+
+func (u *DeviceBaseInfo) GetMaxBufferLength() uint32 {
+	return u.MaxBufferLength
+}
+
+func (u *DeviceBaseInfo) GetMaxBufferLengthWithDefault(_default uint32) uint32 {
+	if !u.HasMaxBufferLength() {
+		return _default
+	}
+	return u.MaxBufferLength
+}
+
+func (u *DeviceBaseInfo) HasMaxBufferLength() bool {
+	return u.MaxBufferLengthPresent
+}
+
+func (u *DeviceBaseInfo) ClearMaxBufferLength() {
+	u.MaxBufferLengthPresent = false
+}
+
+func (u *DeviceBaseInfo) SetMinRxBufferLength(minRxBufferLength uint32) {
+	u.MinRxBufferLength = minRxBufferLength
+	u.MinRxBufferLengthPresent = true
+}
+
+func (u *DeviceBaseInfo) GetMinRxBufferLength() uint32 {
+	return u.MinRxBufferLength
+}
+
+func (u *DeviceBaseInfo) GetMinRxBufferLengthWithDefault(_default uint32) uint32 {
+	if !u.HasMinRxBufferLength() {
+		return _default
+	}
+	return u.MinRxBufferLength
+}
+
+func (u *DeviceBaseInfo) HasMinRxBufferLength() bool {
+	return u.MinRxBufferLengthPresent
+}
+
+func (u *DeviceBaseInfo) ClearMinRxBufferLength() {
+	u.MinRxBufferLengthPresent = false
+}
+
+func (u *DeviceBaseInfo) SetMinTxBufferLength(minTxBufferLength uint32) {
+	u.MinTxBufferLength = minTxBufferLength
+	u.MinTxBufferLengthPresent = true
+}
+
+func (u *DeviceBaseInfo) GetMinTxBufferLength() uint32 {
+	return u.MinTxBufferLength
+}
+
+func (u *DeviceBaseInfo) GetMinTxBufferLengthWithDefault(_default uint32) uint32 {
+	if !u.HasMinTxBufferLength() {
+		return _default
+	}
+	return u.MinTxBufferLength
+}
+
+func (u *DeviceBaseInfo) HasMinTxBufferLength() bool {
+	return u.MinTxBufferLengthPresent
+}
+
+func (u *DeviceBaseInfo) ClearMinTxBufferLength() {
+	u.MinTxBufferLengthPresent = false
+}
+
+func (u *DeviceBaseInfo) SetMinTxBufferHead(minTxBufferHead uint16) {
+	u.MinTxBufferHead = minTxBufferHead
+	u.MinTxBufferHeadPresent = true
+}
+
+func (u *DeviceBaseInfo) GetMinTxBufferHead() uint16 {
+	return u.MinTxBufferHead
+}
+
+func (u *DeviceBaseInfo) GetMinTxBufferHeadWithDefault(_default uint16) uint16 {
+	if !u.HasMinTxBufferHead() {
+		return _default
+	}
+	return u.MinTxBufferHead
+}
+
+func (u *DeviceBaseInfo) HasMinTxBufferHead() bool {
+	return u.MinTxBufferHeadPresent
+}
+
+func (u *DeviceBaseInfo) ClearMinTxBufferHead() {
+	u.MinTxBufferHeadPresent = false
+}
+
+func (u *DeviceBaseInfo) SetMinTxBufferTail(minTxBufferTail uint16) {
+	u.MinTxBufferTail = minTxBufferTail
+	u.MinTxBufferTailPresent = true
+}
+
+func (u *DeviceBaseInfo) GetMinTxBufferTail() uint16 {
+	return u.MinTxBufferTail
+}
+
+func (u *DeviceBaseInfo) GetMinTxBufferTailWithDefault(_default uint16) uint16 {
+	if !u.HasMinTxBufferTail() {
+		return _default
+	}
+	return u.MinTxBufferTail
+}
+
+func (u *DeviceBaseInfo) HasMinTxBufferTail() bool {
+	return u.MinTxBufferTailPresent
+}
+
+func (u *DeviceBaseInfo) ClearMinTxBufferTail() {
+	u.MinTxBufferTailPresent = false
+}
+
+func (u *DeviceBaseInfo) SetMaxBufferParts(maxBufferParts uint8) {
+	u.MaxBufferParts = maxBufferParts
+	u.MaxBufferPartsPresent = true
+}
+
+func (u *DeviceBaseInfo) GetMaxBufferParts() uint8 {
+	return u.MaxBufferParts
+}
+
+func (u *DeviceBaseInfo) GetMaxBufferPartsWithDefault(_default uint8) uint8 {
+	if !u.HasMaxBufferParts() {
+		return _default
+	}
+	return u.MaxBufferParts
+}
+
+func (u *DeviceBaseInfo) HasMaxBufferParts() bool {
+	return u.MaxBufferPartsPresent
+}
+
+func (u *DeviceBaseInfo) ClearMaxBufferParts() {
+	u.MaxBufferPartsPresent = false
+}
+
+func (u *DeviceBaseInfo) SetRxAccel(rxAccel []RxAcceleration) {
+	u.RxAccel = rxAccel
+	u.RxAccelPresent = true
+}
+
+func (u *DeviceBaseInfo) GetRxAccel() []RxAcceleration {
+	return u.RxAccel
+}
+
+func (u *DeviceBaseInfo) GetRxAccelWithDefault(_default []RxAcceleration) []RxAcceleration {
+	if !u.HasRxAccel() {
+		return _default
+	}
+	return u.RxAccel
+}
+
+func (u *DeviceBaseInfo) HasRxAccel() bool {
+	return u.RxAccelPresent
+}
+
+func (u *DeviceBaseInfo) ClearRxAccel() {
+	u.RxAccelPresent = false
+}
+
+func (u *DeviceBaseInfo) SetTxAccel(txAccel []TxAcceleration) {
+	u.TxAccel = txAccel
+	u.TxAccelPresent = true
+}
+
+func (u *DeviceBaseInfo) GetTxAccel() []TxAcceleration {
+	return u.TxAccel
+}
+
+func (u *DeviceBaseInfo) GetTxAccelWithDefault(_default []TxAcceleration) []TxAcceleration {
+	if !u.HasTxAccel() {
+		return _default
+	}
+	return u.TxAccel
+}
+
+func (u *DeviceBaseInfo) HasTxAccel() bool {
+	return u.TxAccelPresent
+}
+
+func (u *DeviceBaseInfo) ClearTxAccel() {
+	u.TxAccelPresent = false
+}
+
+func (u *DeviceBaseInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DeviceBaseInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Network device information.
 type DeviceInfo struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
@@ -1722,71 +2071,9 @@ type DeviceInfo struct {
 	// Accepted descriptor version. Required.
 	DescriptorVersion        uint8 `fidl_ordinal:"2"`
 	DescriptorVersionPresent bool
-	// Maximum number of items in rx FIFO (per session). Required.
-	//
-	// `rx_depth` is calculated based on the size of the actual backing
-	// hardware rx queue.
-	RxDepth        uint16 `fidl_ordinal:"3"`
-	RxDepthPresent bool
-	// Maximum number of items in tx FIFO (per session). Required.
-	//
-	// `tx_depth` is calculated based on the size of the actual backing
-	// hardware tx queue.
-	TxDepth        uint16 `fidl_ordinal:"4"`
-	TxDepthPresent bool
-	// Alignment requirement for buffers in the data VMO.
-	//
-	// All buffers in the data VMO *must* be aligned to `buffer_alignment`
-	// relative to the start of the VMO. `buffer_alignment == 0` is never
-	// reported. Required.
-	BufferAlignment        uint32 `fidl_ordinal:"5"`
-	BufferAlignmentPresent bool
-	// Maximum supported length of buffers in the data VMO, in bytes.
-	//
-	// Absent if no maximum buffer length is defined. Must be nonzero.
-	MaxBufferLength        uint32 `fidl_ordinal:"6"`
-	MaxBufferLengthPresent bool
-	// The minimum rx buffer length required for device. Required.
-	MinRxBufferLength        uint32 `fidl_ordinal:"7"`
-	MinRxBufferLengthPresent bool
-	// The minimum tx buffer length required for the device. Required.
-	//
-	// This value accounts only for tx payload length, `min_tx_buffer_head` and
-	// `min_tx_buffer_tail` are not part of this value.
-	//
-	// Clients must zero pad outgoing frames to meet the required minimum
-	// length.
-	MinTxBufferLength        uint32 `fidl_ordinal:"8"`
-	MinTxBufferLengthPresent bool
-	// The number of bytes the device requests be free as `head` space in a tx
-	// buffer. Required.
-	MinTxBufferHead        uint16 `fidl_ordinal:"9"`
-	MinTxBufferHeadPresent bool
-	// The amount of bytes the device requests be free as `tail` space in a tx
-	// buffer. Required.
-	MinTxBufferTail        uint16 `fidl_ordinal:"10"`
-	MinTxBufferTailPresent bool
-	// Maximum descriptor chain length accepted by the device. Required.
-	MaxBufferParts        uint8 `fidl_ordinal:"11"`
-	MaxBufferPartsPresent bool
-	// Available rx acceleration flags for this device.
-	//
-	// `rx_accel` maps the `RX_ACCEL_*` flags in the frame descriptors with
-	// semantic acceleration features described by [`RxAcceleration`]. Position
-	// `n` of `rx_accel` conveys the meaning of the `RX_ACCEL_n` flag.
-	//
-	// Interpreted as empty if not provided.
-	RxAccel        []RxAcceleration `fidl_bounds:"16" fidl_ordinal:"12"`
-	RxAccelPresent bool
-	// Available tx acceleration flags for this device.
-	//
-	// `tx_accel` maps the `TX_ACCEL_*` flags in the frame descriptors with
-	// semantic acceleration features described by [`TxAcceleration`]. Position
-	// `n` of `tx_accel` conveys the meaning of the `TX_ACCEL_n` flag.
-	//
-	// Interpreted as empty if not provided.
-	TxAccel        []TxAcceleration `fidl_bounds:"16" fidl_ordinal:"13"`
-	TxAccelPresent bool
+	// Device base info. Required.
+	BaseInfo        DeviceBaseInfo `fidl_ordinal:"3"`
+	BaseInfoPresent bool
 }
 
 var _mDeviceInfo = _bindings.CreateLazyMarshaler(DeviceInfo{})
@@ -1843,268 +2130,28 @@ func (u *DeviceInfo) ClearDescriptorVersion() {
 	u.DescriptorVersionPresent = false
 }
 
-func (u *DeviceInfo) SetRxDepth(rxDepth uint16) {
-	u.RxDepth = rxDepth
-	u.RxDepthPresent = true
+func (u *DeviceInfo) SetBaseInfo(baseInfo DeviceBaseInfo) {
+	u.BaseInfo = baseInfo
+	u.BaseInfoPresent = true
 }
 
-func (u *DeviceInfo) GetRxDepth() uint16 {
-	return u.RxDepth
+func (u *DeviceInfo) GetBaseInfo() DeviceBaseInfo {
+	return u.BaseInfo
 }
 
-func (u *DeviceInfo) GetRxDepthWithDefault(_default uint16) uint16 {
-	if !u.HasRxDepth() {
+func (u *DeviceInfo) GetBaseInfoWithDefault(_default DeviceBaseInfo) DeviceBaseInfo {
+	if !u.HasBaseInfo() {
 		return _default
 	}
-	return u.RxDepth
+	return u.BaseInfo
 }
 
-func (u *DeviceInfo) HasRxDepth() bool {
-	return u.RxDepthPresent
+func (u *DeviceInfo) HasBaseInfo() bool {
+	return u.BaseInfoPresent
 }
 
-func (u *DeviceInfo) ClearRxDepth() {
-	u.RxDepthPresent = false
-}
-
-func (u *DeviceInfo) SetTxDepth(txDepth uint16) {
-	u.TxDepth = txDepth
-	u.TxDepthPresent = true
-}
-
-func (u *DeviceInfo) GetTxDepth() uint16 {
-	return u.TxDepth
-}
-
-func (u *DeviceInfo) GetTxDepthWithDefault(_default uint16) uint16 {
-	if !u.HasTxDepth() {
-		return _default
-	}
-	return u.TxDepth
-}
-
-func (u *DeviceInfo) HasTxDepth() bool {
-	return u.TxDepthPresent
-}
-
-func (u *DeviceInfo) ClearTxDepth() {
-	u.TxDepthPresent = false
-}
-
-func (u *DeviceInfo) SetBufferAlignment(bufferAlignment uint32) {
-	u.BufferAlignment = bufferAlignment
-	u.BufferAlignmentPresent = true
-}
-
-func (u *DeviceInfo) GetBufferAlignment() uint32 {
-	return u.BufferAlignment
-}
-
-func (u *DeviceInfo) GetBufferAlignmentWithDefault(_default uint32) uint32 {
-	if !u.HasBufferAlignment() {
-		return _default
-	}
-	return u.BufferAlignment
-}
-
-func (u *DeviceInfo) HasBufferAlignment() bool {
-	return u.BufferAlignmentPresent
-}
-
-func (u *DeviceInfo) ClearBufferAlignment() {
-	u.BufferAlignmentPresent = false
-}
-
-func (u *DeviceInfo) SetMaxBufferLength(maxBufferLength uint32) {
-	u.MaxBufferLength = maxBufferLength
-	u.MaxBufferLengthPresent = true
-}
-
-func (u *DeviceInfo) GetMaxBufferLength() uint32 {
-	return u.MaxBufferLength
-}
-
-func (u *DeviceInfo) GetMaxBufferLengthWithDefault(_default uint32) uint32 {
-	if !u.HasMaxBufferLength() {
-		return _default
-	}
-	return u.MaxBufferLength
-}
-
-func (u *DeviceInfo) HasMaxBufferLength() bool {
-	return u.MaxBufferLengthPresent
-}
-
-func (u *DeviceInfo) ClearMaxBufferLength() {
-	u.MaxBufferLengthPresent = false
-}
-
-func (u *DeviceInfo) SetMinRxBufferLength(minRxBufferLength uint32) {
-	u.MinRxBufferLength = minRxBufferLength
-	u.MinRxBufferLengthPresent = true
-}
-
-func (u *DeviceInfo) GetMinRxBufferLength() uint32 {
-	return u.MinRxBufferLength
-}
-
-func (u *DeviceInfo) GetMinRxBufferLengthWithDefault(_default uint32) uint32 {
-	if !u.HasMinRxBufferLength() {
-		return _default
-	}
-	return u.MinRxBufferLength
-}
-
-func (u *DeviceInfo) HasMinRxBufferLength() bool {
-	return u.MinRxBufferLengthPresent
-}
-
-func (u *DeviceInfo) ClearMinRxBufferLength() {
-	u.MinRxBufferLengthPresent = false
-}
-
-func (u *DeviceInfo) SetMinTxBufferLength(minTxBufferLength uint32) {
-	u.MinTxBufferLength = minTxBufferLength
-	u.MinTxBufferLengthPresent = true
-}
-
-func (u *DeviceInfo) GetMinTxBufferLength() uint32 {
-	return u.MinTxBufferLength
-}
-
-func (u *DeviceInfo) GetMinTxBufferLengthWithDefault(_default uint32) uint32 {
-	if !u.HasMinTxBufferLength() {
-		return _default
-	}
-	return u.MinTxBufferLength
-}
-
-func (u *DeviceInfo) HasMinTxBufferLength() bool {
-	return u.MinTxBufferLengthPresent
-}
-
-func (u *DeviceInfo) ClearMinTxBufferLength() {
-	u.MinTxBufferLengthPresent = false
-}
-
-func (u *DeviceInfo) SetMinTxBufferHead(minTxBufferHead uint16) {
-	u.MinTxBufferHead = minTxBufferHead
-	u.MinTxBufferHeadPresent = true
-}
-
-func (u *DeviceInfo) GetMinTxBufferHead() uint16 {
-	return u.MinTxBufferHead
-}
-
-func (u *DeviceInfo) GetMinTxBufferHeadWithDefault(_default uint16) uint16 {
-	if !u.HasMinTxBufferHead() {
-		return _default
-	}
-	return u.MinTxBufferHead
-}
-
-func (u *DeviceInfo) HasMinTxBufferHead() bool {
-	return u.MinTxBufferHeadPresent
-}
-
-func (u *DeviceInfo) ClearMinTxBufferHead() {
-	u.MinTxBufferHeadPresent = false
-}
-
-func (u *DeviceInfo) SetMinTxBufferTail(minTxBufferTail uint16) {
-	u.MinTxBufferTail = minTxBufferTail
-	u.MinTxBufferTailPresent = true
-}
-
-func (u *DeviceInfo) GetMinTxBufferTail() uint16 {
-	return u.MinTxBufferTail
-}
-
-func (u *DeviceInfo) GetMinTxBufferTailWithDefault(_default uint16) uint16 {
-	if !u.HasMinTxBufferTail() {
-		return _default
-	}
-	return u.MinTxBufferTail
-}
-
-func (u *DeviceInfo) HasMinTxBufferTail() bool {
-	return u.MinTxBufferTailPresent
-}
-
-func (u *DeviceInfo) ClearMinTxBufferTail() {
-	u.MinTxBufferTailPresent = false
-}
-
-func (u *DeviceInfo) SetMaxBufferParts(maxBufferParts uint8) {
-	u.MaxBufferParts = maxBufferParts
-	u.MaxBufferPartsPresent = true
-}
-
-func (u *DeviceInfo) GetMaxBufferParts() uint8 {
-	return u.MaxBufferParts
-}
-
-func (u *DeviceInfo) GetMaxBufferPartsWithDefault(_default uint8) uint8 {
-	if !u.HasMaxBufferParts() {
-		return _default
-	}
-	return u.MaxBufferParts
-}
-
-func (u *DeviceInfo) HasMaxBufferParts() bool {
-	return u.MaxBufferPartsPresent
-}
-
-func (u *DeviceInfo) ClearMaxBufferParts() {
-	u.MaxBufferPartsPresent = false
-}
-
-func (u *DeviceInfo) SetRxAccel(rxAccel []RxAcceleration) {
-	u.RxAccel = rxAccel
-	u.RxAccelPresent = true
-}
-
-func (u *DeviceInfo) GetRxAccel() []RxAcceleration {
-	return u.RxAccel
-}
-
-func (u *DeviceInfo) GetRxAccelWithDefault(_default []RxAcceleration) []RxAcceleration {
-	if !u.HasRxAccel() {
-		return _default
-	}
-	return u.RxAccel
-}
-
-func (u *DeviceInfo) HasRxAccel() bool {
-	return u.RxAccelPresent
-}
-
-func (u *DeviceInfo) ClearRxAccel() {
-	u.RxAccelPresent = false
-}
-
-func (u *DeviceInfo) SetTxAccel(txAccel []TxAcceleration) {
-	u.TxAccel = txAccel
-	u.TxAccelPresent = true
-}
-
-func (u *DeviceInfo) GetTxAccel() []TxAcceleration {
-	return u.TxAccel
-}
-
-func (u *DeviceInfo) GetTxAccelWithDefault(_default []TxAcceleration) []TxAcceleration {
-	if !u.HasTxAccel() {
-		return _default
-	}
-	return u.TxAccel
-}
-
-func (u *DeviceInfo) HasTxAccel() bool {
-	return u.TxAccelPresent
-}
-
-func (u *DeviceInfo) ClearTxAccel() {
-	u.TxAccelPresent = false
+func (u *DeviceInfo) ClearBaseInfo() {
+	u.BaseInfoPresent = false
 }
 
 func (u *DeviceInfo) HasUnknownData() bool {
