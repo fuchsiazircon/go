@@ -87,7 +87,8 @@ const (
 
 // This function must translate the flags exactly as the function fdio_flags_to_zxio
 // in unistd.cc (sdk/lib/fdio/unistd.cc) does.
-func FdioFlagsToZxio(flags uint32) (zflags uint32) {
+func FdioFlagsToZxio(flags uint32, mode uint32) uint32 {
+	var zflags uint32
 	perms := uint32(O_RDONLY | O_WRONLY | O_RDWR)
 	switch flags & perms {
 	case O_RDONLY:
@@ -106,6 +107,9 @@ func FdioFlagsToZxio(flags uint32) (zflags uint32) {
 		zflags |= FsFlagPosixWritable | FsFlagPosixExecutable
 	} else {
 		zflags &= FsFlagsAllowedWithPath
+	}
+	if mode&S_IFDIR != 0 {
+		zflags |= FsFlagDirectory
 	}
 	return zflags
 }
@@ -502,8 +506,8 @@ func OpenPath(p string, flags int, mode uint32) (fdio.FDIO, error) {
 		return nil, EINVAL
 	}
 	dir, relp := fdioPath(path.Clean(p))
-	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags)))
-	return dir.Open(relp, zflags, mode)
+	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags), mode))
+	return dir.Open(relp, fidlIo.OpenFlags(zflags))
 }
 
 // Mkdir is implemented as an Open call on Fuchsia. The difference from the regular OpenPath call
@@ -513,8 +517,8 @@ func Mkdir(p string, mode uint32) error {
 		return EINVAL
 	}
 	dir, relp := fdioPath(path.Clean(p))
-	zflags := FdioFlagsToZxio(uint32(O_CREAT | O_EXCL | O_RDWR))
-	f, err := dir.Open(relp, zflags, mode&0777|S_IFDIR)
+	zflags := FdioFlagsToZxio(uint32(O_CREAT|O_EXCL|O_RDWR), mode&0777|S_IFDIR)
+	f, err := dir.Open(relp, fidlIo.OpenFlags(zflags))
 	if err != nil {
 		return err
 	}
@@ -538,8 +542,8 @@ func OpenAt(fdParent int, path string, flags int, mode uint32) (fd int, err erro
 	if parent == nil {
 		return -1, EBADF
 	}
-	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags)))
-	f, err := parent.Open(path, zflags, mode)
+	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags), mode))
+	f, err := parent.Open(path, fidlIo.OpenFlags(zflags))
 	if err != nil {
 		return -1, err
 	}
