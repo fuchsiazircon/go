@@ -3,7 +3,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-set -euxo pipefail
+set -euo pipefail
 
 if [ ! -x "$FUCHSIA_BUILD_DIR" ]; then
   echo "error: did you fx exec? missing \$FUCHSIA_BUILD_DIR" 1>&2
@@ -12,5 +12,35 @@ fi
 
 fx ninja -C "$FUCHSIA_BUILD_DIR" host_x64/gen/third_party/go/makefuchsia.stamp
 
-"$FUCHSIA_BUILD_DIR"/host-tools/goroot/bin/go tool api | \
-  grep -e '^pkg syscall/zx' > "$FUCHSIA_DIR"/third_party/go/api/fuchsia.txt
+readonly API_FILE="$FUCHSIA_DIR"/third_party/go/api/fuchsia.txt
+API=$(cat "$API_FILE")
+readonly API
+set +e
+DIFF=$("$FUCHSIA_BUILD_DIR"/host-tools/goroot/bin/go test cmd/api -check | \
+  grep -e '^[\+-]pkg syscall/zx')
+set -e
+readonly DIFF
+
+echo "$DIFF"
+
+lines=()
+while IFS='' read -r line; do lines+=("$line"); done < <(printf '%s\n' "$API")
+while IFS='' read -r change; do
+  if [[ $change =~ ^\+ ]]; then
+    # Add the change.
+    lines+=("${change:1}")
+  elif [[ $change =~ ^- ]]; then
+    # Remove the change.
+    to_remove="${change:1}"
+    lines=( "${lines[@]/$to_remove}" )
+  elif [[ -z "$change" ]]; then
+    true
+  else
+    printf 'unexpected input: %s' "$change"
+    printf 'changes:\n%s' "$DIFF"
+    exit 1
+  fi
+done < <(printf '%s\n' "$DIFF")
+
+# Write the updated lines back to the file.
+printf '%s\n' "${lines[@]}" | LC_ALL=C sort | uniq > "$API_FILE"
