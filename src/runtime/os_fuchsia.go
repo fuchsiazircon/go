@@ -355,8 +355,7 @@ func (c *sigctxt) traceback() {
 }
 
 func sigpanic() {
-	g := getg()
-	if !canpanic(g) {
+	if !canpanic() {
 		throw("encountered OS exception")
 	}
 	panicCheck2(exceptionError.Error())
@@ -437,7 +436,7 @@ func newosproc(mp *m) {
 func newosproc0(stacksize uintptr, fn unsafe.Pointer) {
 	stack := sysAlloc(stacksize, &memstats.stacks_sys)
 	if stack == nil {
-		write(2, unsafe.Pointer(&failallocatestack[0]), int32(len(failallocatestack)))
+		writeErrStr(failallocatestack)
 		exit(1)
 	}
 
@@ -445,21 +444,19 @@ func newosproc0(stacksize uintptr, fn unsafe.Pointer) {
 	var h uint32
 	status := sys_thread_create(p, &gothreadname[0], uint(len(gothreadname)), 0, &h)
 	if status < 0 {
-		write(2, unsafe.Pointer(&failthreadcreate[0]), int32(len(failthreadcreate)))
+		writeErrStr(failthreadcreate)
 		exit(1)
 
 	}
 
 	status = sys_thread_start(h, fn, unsafe.Pointer(uintptr(stack)+stacksize), 0, 0)
 	if status < 0 {
-		write(2, unsafe.Pointer(&failthreadstart[0]), int32(len(failthreadstart)))
+		writeErrStr(failthreadstart)
 		exit(1)
 	}
 }
 
-var failallocatestack = []byte("runtime: failed to allocate stack for the new OS thread\n")
-var failthreadcreate = []byte("runtime: failed to create new OS thread\n")
-var failthreadstart = []byte("runtime: failed to start new OS thread\n")
+const failthreadstart = "runtime: failed to start new OS thread\n"
 
 type zx_proc_args struct {
 	protocol        uint32

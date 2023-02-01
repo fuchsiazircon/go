@@ -137,6 +137,7 @@ const (
 	ESPIPE        = Errno(0x1d)
 	ERANGE        = Errno(0x22)
 	ENAMETOOLONG  = Errno(0x24)
+	ENOSYS        = Errno(0x26)
 	ENOTEMPTY     = Errno(0x27)
 	ENOPROTOOPT   = Errno(0x5c)
 	EOPNOTSUPP    = Errno(0x5f)
