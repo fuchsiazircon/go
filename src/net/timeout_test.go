@@ -944,19 +944,11 @@ func TestVariousDeadlines4Proc(t *testing.T) {
 	testVariousDeadlines(t)
 }
 
-type neverEnding byte
-
-func (b neverEnding) Read(p []byte) (int, error) {
-	for i := range p {
-		p[i] = byte(b)
-	}
-	return len(p), nil
-}
-
 func testVariousDeadlines(t *testing.T) {
 	if runtime.GOOS == "plan9" {
 		t.Skip("skipping test on plan9; see golang.org/issue/26945")
 	}
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("zxsocket does not implement deadlines")
 	}
@@ -965,6 +957,8 @@ func testVariousDeadlines(t *testing.T) {
 		err error
 		d   time.Duration
 	}
+=======
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)
 
 	handler := func(ls *localServer, ln Listener) {
 		for {
