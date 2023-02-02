@@ -250,6 +250,10 @@ func sigaltstack_trampoline()
 
 // Not used on OpenBSD, but must be defined.
 func exitThread(wait *atomic.Uint32) {
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
+=======
+	throw("exitThread")
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)
 }
 
 //go:nosplit
