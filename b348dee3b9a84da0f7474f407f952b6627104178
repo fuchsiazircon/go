@@ -24,6 +24,30 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b018f41_1e76b5ee",
+        "filename": "src/net/dial_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-02-02T18:13:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d1b60d_b0ad1322",
+      "range": {
+        "startLine": 954,
+        "startChar": 37,
+        "endLine": 954,
+        "endChar": 49
+      },
+      "revId": "b348dee3b9a84da0f7474f407f952b6627104178",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60de5b81_00ac16be",
@@ -70,6 +94,54 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b148d7e2_c45ef68c",
+        "filename": "src/os/exec/exec_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-02-02T18:13:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60de5b81_00ac16be",
+      "range": {
+        "startLine": 1321,
+        "startChar": 11,
+        "endLine": 1321,
+        "endChar": 19
+      },
+      "revId": "b348dee3b9a84da0f7474f407f952b6627104178",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d7f2dd_08aa5ff0",
+        "filename": "src/os/exec/exec_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-02-02T18:13:29Z",
+      "side": 1,
+      "message": "done, was following the example of other skips here (see line 1353 for instance)",
+      "parentUuid": "32f756ec_a0039d8a",
+      "range": {
+        "startLine": 1321,
+        "startChar": 4,
+        "endLine": 1321,
+        "endChar": 9
+      },
+      "revId": "b348dee3b9a84da0f7474f407f952b6627104178",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3354006d_5d32f476",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-02-02T18:03:38Z",
       "side": 1,
       "message": "Should we have a tracking bug for this one? What kind of exception are we talking about here? Is it a panic or a runtime exception?",
+      "revId": "b348dee3b9a84da0f7474f407f952b6627104178",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe4647dd_b3ec63cc",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2985,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-02-02T18:13:29Z",
+      "side": 1,
+      "message": "it\u0027s a panic of the type \"OS exception\". I didn\u0027t dig into it.\n\nDo you want a tracking bug? Is anyone going to work on it?",
+      "parentUuid": "3354006d_5d32f476",
       "revId": "b348dee3b9a84da0f7474f407f952b6627104178",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
