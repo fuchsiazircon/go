@@ -1317,6 +1317,9 @@ func startHang(t *testing.T, ctx context.Context, hangTime time.Duration, interr
 }
 
 func TestWaitInterrupt(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("os.Signal is not implemented on Fuchsia")
+	}
 	t.Parallel()
 
 	// tooLong is an arbitrary duration that is expected to be much longer than
