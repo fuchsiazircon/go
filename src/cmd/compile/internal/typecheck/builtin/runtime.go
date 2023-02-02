@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
 // Copyright 2009 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -276,3 +277,5 @@ var x86HasSSE41 bool
 var x86HasFMA bool
 var armHasVFPv4 bool
 var arm64HasATOMICS bool
+=======
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)
