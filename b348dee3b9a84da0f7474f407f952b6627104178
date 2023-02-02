@@ -175,6 +175,24 @@
       "parentUuid": "3354006d_5d32f476",
       "revId": "b348dee3b9a84da0f7474f407f952b6627104178",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8642b212_fb88b6c1",
+        "filename": "src/os/os_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2985,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2023-02-02T18:18:52Z",
+      "side": 1,
+      "message": "Let\u0027s file a tracking bug in the Go component, nobody needs to get to it immediately, but at least we\u0027re documenting the weirdness in a searchable way if this gets real staffing",
+      "parentUuid": "fe4647dd_b3ec63cc",
+      "revId": "b348dee3b9a84da0f7474f407f952b6627104178",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
