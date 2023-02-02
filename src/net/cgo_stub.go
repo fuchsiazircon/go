@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
 //go:build !cgo || netgo || fuchsia
+=======
+//go:build (!cgo && !darwin) || netgo
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)
 
 package net
 
