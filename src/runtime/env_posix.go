@@ -2,8 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
 //go:build unix || fuchsia || (js && wasm) || windows || plan9
 
+=======
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)
 package runtime
 
 import "unsafe"
@@ -48,10 +51,7 @@ var _cgo_setenv unsafe.Pointer   // pointer to C function
 var _cgo_unsetenv unsafe.Pointer // pointer to C function
 
 // Update the C environment if cgo is loaded.
-// Called from syscall.Setenv.
-//
-//go:linkname syscall_setenv_c syscall.setenv_c
-func syscall_setenv_c(k string, v string) {
+func setenv_c(k string, v string) {
 	if _cgo_setenv == nil {
 		return
 	}
@@ -60,10 +60,7 @@ func syscall_setenv_c(k string, v string) {
 }
 
 // Update the C environment if cgo is loaded.
-// Called from syscall.unsetenv.
-//
-//go:linkname syscall_unsetenv_c syscall.unsetenv_c
-func syscall_unsetenv_c(k string) {
+func unsetenv_c(k string) {
 	if _cgo_unsetenv == nil {
 		return
 	}

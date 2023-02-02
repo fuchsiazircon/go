@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
 // Copyright 2015 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -661,3 +662,5 @@ func init() {
 		generic: true,
 	})
 }
+=======
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)

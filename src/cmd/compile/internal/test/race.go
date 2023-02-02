@@ -3,7 +3,10 @@
 // license that can be found in the LICENSE file.
 
 //go:build !compiler_bootstrap
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
 // +build !compiler_bootstrap
+=======
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)
 
 package test
 
