@@ -205,6 +205,9 @@ var lookupStaticHostAliasesTest = []struct {
 }
 
 func TestLookupStaticHostAliases(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("no /etc/hosts on Fuchsia")
+	}
 	defer func(orig string) { testHookHostsPath = orig }(testHookHostsPath)
 
 	testHookHostsPath = "testdata/aliases"

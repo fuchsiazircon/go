@@ -950,6 +950,8 @@ func TestDialerControl(t *testing.T) {
 
 func TestDialerControlContext(t *testing.T) {
 	switch runtime.GOOS {
+	case "fuchsia":
+		t.Skipf("Dialer.ControlContext not implemnented on %s", runtime.GOOS)
 	case "plan9":
 		t.Skipf("%s does not have full support of socktest", runtime.GOOS)
 	}
