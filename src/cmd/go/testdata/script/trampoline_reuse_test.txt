@@ -3,8 +3,13 @@
 # be ignored when computing the distance from the direct call to the
 # already placed trampoline
 [short] skip
+<<<<<<< HEAD   (989adf Merge tag 'go1.19.5' into HEAD)
 [!ppc64] [!ppc64le] skip
 [aix] skip
+=======
+[!GOARCH:ppc64] [!GOARCH:ppc64le] skip
+[GOOS:aix] skip
+>>>>>>> BRANCH (de4748 [release-branch.go1.20] go1.20)
 
 # Note, this program does not run. Presumably, 'DWORD $0' is simpler to
 # assembly 2^26 or so times.
