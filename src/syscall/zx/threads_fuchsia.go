@@ -4,6 +4,8 @@
 
 package zx
 
+import "unsafe"
+
 var threadQueue struct {
 	writer, reader Channel
 }
@@ -25,8 +27,11 @@ func init_threads_channel() {
 // this because minit is a very restricted environment where we can't allocate
 // or do much else.
 //
+// h is the thread handle. w is a constant exported from the runtime package
+// saying which thread type this is.
+//
 //go:nosplit
-func notify_new_thread(h int32) {
+func notify_new_thread(h uint32, w byte) {
 	var dup Handle
 	// Duplicate the handle with the minimum set of rights to accomplish
 	// exposing the threads to applications and installing thread profiles.
@@ -34,14 +39,17 @@ func notify_new_thread(h int32) {
 		// NB: Can't allocate here to provide status in panic.
 		panic("failed to duplicate thread handle")
 	}
-	if status := Sys_channel_write(threadQueue.writer.Handle().Load(), 0, nil, 0, &dup, 1); status != ErrOk {
+
+	if status := Sys_channel_write(threadQueue.writer.Handle().Load(), 0, unsafe.Pointer(&w), 1, &dup, 1); status != ErrOk {
 		// NB: Can't allocate here to provide status in panic.
 		panic("failed to write thread to channel")
 	}
 }
 
 // GetThreadsChannel returns a reference to a channel that will be enqueued with
-// a zero-byte single-handle message for every thread that the runtime creates.
+// a single-byte single-handle message for every thread that the runtime
+// creates. The single byte encodes the thread type. See runtime.ThreadType.
+//
 // Applications may read from this channel to retrieve handles to the runtime
 // threads.
 //
