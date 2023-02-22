@@ -73,7 +73,7 @@ func zx_set_vmar_root(h uint32)
 func zx_set_namespace(m map[string]uint32)
 
 //go:linkname zx_notify_new_thread syscall/zx.notify_new_thread
-func zx_notify_new_thread(h uint32)
+func zx_notify_new_thread(h uint32, w byte)
 
 //go:linkname zx_init_threads_channel syscall/zx.init_threads_channel
 func zx_init_threads_channel()
@@ -279,6 +279,17 @@ var (
 	_cgo_write1                 unsafe.Pointer
 )
 
+type ThreadType byte
+
+const (
+	WorkerThread ThreadType = iota
+	UnknownRuntimeThread
+	SysmonThread
+	WatchExceptionsThread
+	ProfileLoopThread
+	TemplateThread
+)
+
 //go:nosplit
 func minit() {
 	_g_ := getg()
@@ -291,8 +302,11 @@ func minit() {
 
 	mp.thread = h
 
+	// NB: Write barrier restrictions in this function disallow a nicer pattern
+	// to assign these variables.
 	isWorker := mp.p != 0 || mp.nextp != 0
 	threadName := []byte("go-worker")
+	threadType := WorkerThread
 	if !isWorker {
 		// There are some known functions that we can compare against,
 		// unfortunately we can't use FuncForPC here because of the write
@@ -300,14 +314,19 @@ func minit() {
 		switch abi.FuncPCABIInternal(mp.mstartfn) {
 		case abi.FuncPCABIInternal(sysmon):
 			threadName = []byte("sysmon")
+			threadType = SysmonThread
 		case abi.FuncPCABIInternal(watchexceptions):
 			threadName = []byte("watchexceptions")
+			threadType = WatchExceptionsThread
 		case abi.FuncPCABIInternal(profileLoop):
 			threadName = []byte("profileLoop")
+			threadType = ProfileLoopThread
 		case abi.FuncPCABIInternal(templateThread):
 			threadName = []byte("templateThread")
+			threadType = TemplateThread
 		default:
 			threadName = []byte("unknown-runtime-thread")
+			threadType = UnknownRuntimeThread
 		}
 	}
 
@@ -325,10 +344,7 @@ func minit() {
 		mp.threadKoid = info.koid
 	}
 
-	if isWorker {
-		// Don't notifiy users of runtime threads.
-		zx_notify_new_thread(h)
-	}
+	zx_notify_new_thread(h, byte(threadType))
 	unlock(&mp.threadLock)
 }
 
