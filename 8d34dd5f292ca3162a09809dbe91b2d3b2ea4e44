@@ -16,6 +16,23 @@
       "message": "fuchsia stack for soft transition is fxrev.dev/809107",
       "revId": "8d34dd5f292ca3162a09809dbe91b2d3b2ea4e44",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a10afc_4c1fbb09",
+        "filename": "src/runtime/os_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-02-23T18:46:03Z",
+      "side": 1,
+      "message": "do you want to use `_ ThreadType \u003d iota` so the zer ovalue is not valid?",
+      "revId": "8d34dd5f292ca3162a09809dbe91b2d3b2ea4e44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
