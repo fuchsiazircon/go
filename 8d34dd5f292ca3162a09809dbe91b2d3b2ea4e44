@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bec3d7_bd53fa1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2023-02-23T18:43:12Z",
+      "side": 1,
+      "message": "fuchsia stack for soft transition is fxrev.dev/809107",
+      "revId": "8d34dd5f292ca3162a09809dbe91b2d3b2ea4e44",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
