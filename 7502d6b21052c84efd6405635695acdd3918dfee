@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd6530c_4ed7ed26",
+        "filename": "UPGRADE.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2023-02-24T21:41:04Z",
+      "side": 1,
+      "message": "$OLD",
+      "range": {
+        "startLine": 3,
+        "startChar": 63,
+        "endLine": 3,
+        "endChar": 67
+      },
+      "revId": "7502d6b21052c84efd6405635695acdd3918dfee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6e0968_e74404ed",
+        "filename": "UPGRADE.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2023-02-24T21:41:04Z",
+      "side": 1,
+      "message": "is this all from this repository? Is go upstream a remote?",
+      "revId": "7502d6b21052c84efd6405635695acdd3918dfee",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
