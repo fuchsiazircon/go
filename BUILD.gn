@@ -2,11 +2,23 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//build/checkout.gni")
 import("//build/components.gni")
 import("//build/config/clang/clang.gni")
 import("//build/config/sysroot.gni")
 import("//build/go/go_test.gni")
 import("//build/host.gni")
+
+go_git_dir = ""
+if (submodules) {
+  go_git_link_path_list =
+        read_file(".git", "list lines")
+  go_git_link_path = go_git_link_path_list[0]
+  go_git_dir_split = string_split(go_git_link_path)
+  go_git_dir = go_git_dir_split[1]
+} else {
+  go_git_dir = ".git"
+}
 
 if (is_host && current_toolchain == toolchain_variant.base) {
   _go_root = "$host_tools_dir/goroot"
@@ -16,8 +28,8 @@ if (is_host && current_toolchain == toolchain_variant.base) {
 
     depfile = "$target_gen_dir/$target_name.d"
     inputs = [
-      ".git/HEAD",
-      ".git/index",
+      "${go_git_dir}/HEAD",
+      "${go_git_dir}/index",
       ".gitignore",
     ]
     _output = "$target_gen_dir/$target_name.stamp"
