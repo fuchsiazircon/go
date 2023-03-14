@@ -638,6 +638,7 @@ func TestTCPStress(t *testing.T) {
 	<-done
 }
 
+<<<<<<< HEAD   (82766f .git location changes when submodules are enabled)
 func TestTCPSelfConnect(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		// TODO(brainman): do not know why it hangs.
@@ -682,6 +683,8 @@ func TestTCPSelfConnect(t *testing.T) {
 	}
 }
 
+=======
+>>>>>>> BRANCH (aee9a1 [release-branch.go1.20] go1.20.2)
 // Test that >32-bit reads work on 64-bit systems.
 // On 32-bit systems this tests that maxint reads work.
 func TestTCPBig(t *testing.T) {
