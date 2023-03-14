@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef166ea_50e25fd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-03-14T23:17:41Z",
+      "side": 1,
+      "message": "@mpratt@google.com any idea why going from 1.20 to 1.20.2 would increase binary size by 5%?",
+      "revId": "99d498514cf8fe007dab6f4413f391a60651ab0a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
