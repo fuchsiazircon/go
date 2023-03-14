@@ -16,6 +16,24 @@
       "message": "It looks like the test failures are related to these lines:\n```\n [00147.749672][695963][695965][exception_handler_001] ERROR: [third_party/crashpad/src/snapshot/fuchsia/process_reader_fuchsia.cc(91)] clamping unexpectedly large stack capture of 3977592\n [00147.749947][695963][695965][exception_handler_001] ERROR: [third_party/crashpad/src/snapshot/fuchsia/process_reader_fuchsia.cc(91)] clamping unexpectedly large stack capture of 3963312\n```\n\nThere is something pathological about calling recover() 800 times in a row that is unrelated to this CL and is only being surfaced here because of how affected tests work, please file a bug and feel free to submit.",
       "revId": "e25e742013ffd18705792d555810a4251bbf30aa",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ace1ae_9405d4d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30935
+      },
+      "writtenOn": "2023-03-14T18:24:04Z",
+      "side": 1,
+      "message": "How come this isn\u0027t failing in CI? Aren\u0027t *all* tests run there?\n\nhttps://ci.chromium.org/p/fuchsia/builders/global.ci/core.x64-asan",
+      "parentUuid": "28e26c38_71592de6",
+      "revId": "e25e742013ffd18705792d555810a4251bbf30aa",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
