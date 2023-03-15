@@ -14,6 +14,6 @@ go_library("makeroot_lib") {
 
 go_binary("makeroot") {
   gopackage = "makeroot"
-
   deps = [ ":makeroot_lib" ]
+  use_prebuilt_go = true
 }
