@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cffe7a8_9537b643",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 33101
+      },
+      "writtenOn": "2023-03-22T18:58:49Z",
+      "side": 1,
+      "message": "No longer true! Please update to say that this uses dev-builtin",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "08ffe710618130af4ab36a08d467a5fa4ee75d85",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
