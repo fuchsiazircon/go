@@ -16,9 +16,11 @@
         ],
     },
     use: [
+        // This uses /dev/null.
         {
-            protocol: "dev-null",
-            path: "/dev/null",
+            directory: "dev-builtin",
+            path: "/dev",
+            rights: [ "rw*" ],
         },
         { protocol: "fuchsia.process.Launcher" },
     ],
