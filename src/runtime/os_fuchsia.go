@@ -508,7 +508,7 @@ func resetcpuprofiler(hz int32) {
 	// TODO
 }
 
-// fdio_init matches a Go struct of the same name in gcc_fdio.c.
+// fdio_init matches a Go struct of the same name in gcc_fuchsia.c.
 type fdio_init struct {
 	stdioClones          [3]uint32
 	stdioCloneNumHandles [3]uint32
