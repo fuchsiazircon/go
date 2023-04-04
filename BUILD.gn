@@ -11,8 +11,7 @@ import("//build/host.gni")
 
 go_git_dir = ""
 if (submodules) {
-  go_git_link_path_list =
-        read_file(".git", "list lines")
+  go_git_link_path_list = read_file(".git", "list lines")
   go_git_link_path = go_git_link_path_list[0]
   go_git_dir_split = string_split(go_git_link_path)
   go_git_dir = go_git_dir_split[1]
@@ -51,7 +50,10 @@ if (is_host && current_toolchain == toolchain_variant.base) {
 
   compiled_action("makefuchsia") {
     visibility = [ ":go_runtime" ]
-    deps = [ ":makeroot" ]
+    deps = [
+      ":makeroot",
+      "//sdk/lib/fdio",
+    ]
 
     depfile = "$target_gen_dir/$target_name.d"
     _output = "$target_gen_dir/$target_name.stamp"
@@ -192,9 +194,7 @@ fuchsia_test_package("go-stdlib-tests") {
     ":go-zxwait-test",
   ]
 
-  deps = [
-    "//src/connectivity/network/netstack:component",
-  ]
+  deps = [ "//src/connectivity/network/netstack:component" ]
 
   test_specs = {
     environments = [ emu_env ]
