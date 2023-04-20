@@ -17,7 +17,7 @@ protocol Test1 {
         foo string;
     });
     EchoHandleRights(resource struct {
-        h zx.handle:<PORT, zx.rights.READ | zx.rights.TRANSFER | zx.rights.DUPLICATE>;
+        h zx.Handle:<PORT, zx.Rights.READ | zx.Rights.TRANSFER | zx.Rights.DUPLICATE>;
     }) -> (struct {
         rights uint32;
     });
