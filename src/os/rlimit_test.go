@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (b9b392 [zx] Use camel-cased names for zx declarations)
 // Copyright 2022 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -41,3 +42,5 @@ func TestOpenFileLimit(t *testing.T) {
 		f.Close()
 	}
 }
+=======
+>>>>>>> BRANCH (324c3a [release-branch.go1.20] go1.20.4)
