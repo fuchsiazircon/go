@@ -34,6 +34,24 @@
       "parentUuid": "a3740faa_12eecc39",
       "revId": "88e7f2caef9f243f0c30d6bbe47caa6db8f04cc2",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2c415d_7d53c508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14161
+      },
+      "writtenOn": "2023-07-13T17:18:25Z",
+      "side": 1,
+      "message": "The only remaining team using Go in Fuchsia is netstack, so I\u0027d like someone on this team. Failing that, someone in toolchain.",
+      "parentUuid": "e0f5c109_2cc644cc",
+      "revId": "88e7f2caef9f243f0c30d6bbe47caa6db8f04cc2",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ],
   "submitRequirementResults": [
