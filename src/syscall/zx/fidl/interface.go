@@ -133,17 +133,20 @@ const EpitaphOrdinal = 0xFFFFFFFFFFFFFFFF
 
 // Send sends the request over the channel with the specified ordinal
 // without a response.
-//
-// Unlike Recv and Call, the channel is not closed if an error occurs. This
-// allows callers to read any remaining messages in the channel before closing
-// the channel.
 func (p *ChannelProxy) Send(ordinal uint64, req Message) error {
-	// Messages that do not require a response should be written with transaction id 0.
-	// (See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format#transactional-messages).
-	err := p.send(0, ordinal, req)
-	if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrPeerClosed {
-		// There may still be data on the channel (perhaps an epitaph); try to read it.
-		return p.recv(0, EpitaphOrdinal, nil)
+	err := func() error {
+		// Messages that do not require a response should be written with transaction id 0.
+		// (See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format#transactional-messages).
+		err := p.send(0, ordinal, req)
+		if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrPeerClosed {
+			// There may still be data on the channel (perhaps an epitaph); try to read it.
+			return p.recv(0, EpitaphOrdinal, nil)
+		}
+		return err
+	}()
+	if err != nil {
+		// TODO: do something with this error?
+		_ = channelClose(&p.Channel)
 	}
 	return err
 }
@@ -172,8 +175,6 @@ func (p *ChannelProxy) send(txid uint32, ordinal uint64, req Message) error {
 }
 
 // Recv waits for an event and writes the response into the response.
-//
-// The channel is closed if an error occurs.
 func (p *ChannelProxy) Recv(ordinal uint64, resp Message) error {
 	// Messages that do not require a response should be written with transaction id 0.
 	// (See https://fuchsia.dev/fuchsia-src/reference/fidl/language/wire-format#transactional-messages).
@@ -330,8 +331,6 @@ func (p *ChannelProxy) recv(txid uint32, ordinal uint64, resp Message) error {
 // Call sends the request over the channel with the specified ordinal
 // and synchronously waits for a response. It then writes the response into the
 // response.
-//
-// The channel is closed if an error occurs.
 func (p *ChannelProxy) Call(ordinal uint64, req Message, resp Message) error {
 	p.initOnce.Do(p.init)
 
