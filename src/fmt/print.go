@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"sync"
 	"unicode/utf8"
+	_ "unsafe" // for go:linkname
 )
 
 // Strings for use with buffer.WriteString.
@@ -310,6 +311,8 @@ func Fprintln(w io.Writer, a ...any) (n int, err error) {
 // Println formats using the default formats for its operands and writes to standard output.
 // Spaces are always added between operands and a newline is appended.
 // It returns the number of bytes written and any write error encountered.
+//
+//go:linkname Println syscall/zx/zxwait.Println
 func Println(a ...any) (n int, err error) {
 	return Fprintln(os.Stdout, a...)
 }

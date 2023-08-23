@@ -21,6 +21,9 @@ import (
 	_ "unsafe" // for go:linkname
 )
 
+func Sleep(d int64)
+func Println(a ...any) (n int, err error)
+
 func getWaiter(handle zx.Handle) *waiter {
 	// Ignore the fixed bits of the handle to avoid clustering.
 	//
@@ -121,10 +124,20 @@ func init() {
 
 // dequeue is a dedicated goroutine to waiting on the waiter's port.
 func (w *waiter) dequeue() {
+	seenKeys := make(map[uint64]uint64)
 	var pkt zx.PortPacket
 	for {
 		if err := w.port.Wait(&pkt, zx.TimensecInfinite); err != nil {
 			panic(err)
+		}
+		Println("DEQUEUE: Got Packet with key", pkt.Key)
+		if _, ok := seenKeys[pkt.Key]; !ok {
+			seenKeys[pkt.Key] = 0
+		}
+		if seenKeys[pkt.Key] < 5 {
+			Println("DEQUEUE: Sleeping for first five occurences of key ", pkt.Key)
+			Sleep(1000000000)
+			seenKeys[pkt.Key] = seenKeys[pkt.Key] + 1
 		}
 
 		w.mu.Lock()
@@ -142,6 +155,7 @@ func (w *waiter) dequeue() {
 		}
 
 		if done := waiting.done; done != nil {
+			Println("DEQUEUE: Closing for key", pkt.Key)
 			close(done)
 		} else {
 			switch g := atomic.SwapUintptr(&waiting.g, 0); g {
@@ -168,7 +182,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 		case zx.ErrNotFound:
 			// Nobody is waiting, no need to notify.
 		default:
-			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+			return &zx.Error{Status: status, Text: "zx.Port.Cancel from close"}
 		}
 	}
 	return cb(handle)
@@ -178,6 +192,10 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 //
 // See the package function Wait for more commentary.
 func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
+	return w.WaitInner(ctx, handle, signals, true)
+}
+
+func (w *waiter) WaitInner(ctx context.Context, handle zx.Handle, signals zx.Signals, append_event bool) (zx.Signals, error) {
 	var waiting *waitingG
 
 	w.mu.Lock()
@@ -189,6 +207,9 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 	} else {
 		waiting = w.mu.free[len(w.mu.free)-1]
 		w.mu.free = w.mu.free[:len(w.mu.free)-1]
+	}
+	if !append_event {
+		Println("Event using key", waiting.key)
 	}
 	waiting.g = preparingG
 	m, ok := w.mu.allByHandle[handle]
@@ -215,7 +236,9 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 					<-ch
 					return waiting.obs, nil
 				default:
-					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+					//<-ch
+					Println("Canceled With key ", waiting.key)
+					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel from wait"}
 				}
 			}
 		}
@@ -229,6 +252,7 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 	w.mu.Unlock()
 
 	defer func() {
+		key := waiting.key
 		w.mu.Lock()
 		delete(m, waiting)
 		if len(m) == 0 {
@@ -236,6 +260,19 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 		}
 		w.mu.free = append(w.mu.free, waiting)
 		w.mu.Unlock()
+
+		// Immediately wait on a new event, exactly once.
+		if append_event {
+			var event zx.Handle
+			if status := zx.Sys_event_create(0, &event); status != zx.ErrOk {
+				panic("failed to create event")
+			}
+			event.Close()
+			// use a new empty context rather than background, so that we're not
+			// "canceled"
+			Println("Artificial Wait on Event... old key ", key)
+			w.WaitInner(context.TODO(), event, zx.SignalHandleClosed, false)
+		}
 	}()
 
 	if err != nil {
