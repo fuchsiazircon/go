@@ -143,6 +143,8 @@ func (w *waiter) dequeue() {
 
 		if done := waiting.done; done != nil {
 			close(done)
+			// Prevent the channel from being closed multiple times.
+			waiting.done = nil
 		} else {
 			switch g := atomic.SwapUintptr(&waiting.g, 0); g {
 			case 0, preparingG:
