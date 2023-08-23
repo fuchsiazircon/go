@@ -167,6 +167,11 @@ const maxWhen = 1<<63 - 1
 // timer heaps are valid.
 const verifyTimers = false
 
+//go:linkname mySleep syscall/zx/zxwait.Sleep
+func mySleep(ns int64) {
+	timeSleep(ns)
+}
+
 // Package time APIs.
 // Godoc uses the comments in package time, not these.
 

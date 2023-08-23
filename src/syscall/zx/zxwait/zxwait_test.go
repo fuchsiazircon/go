@@ -16,6 +16,7 @@ import (
 	"syscall/zx"
 	"syscall/zx/zxwait"
 	"testing"
+	"time"
 )
 
 func TestWaitContextPreexisting(t *testing.T) {
@@ -127,6 +128,29 @@ func TestWaitContext_Cancel(t *testing.T) {
 			t.Errorf("%d: got zxwait.WaitContext(<closed handle>) = (_, %s), want = (_, %s)", i, got, want)
 		}
 	}
+}
+
+func TestWaitContext_MyCancel(t *testing.T) {
+	event, err := zx.NewEvent(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+
+	if err := event.Close(); err != nil {
+		t.Fatal(err)
+	}
+
+	go func() {
+		zxwait.WaitContext(ctx, *event.Handle(), zx.SignalHandleClosed)
+	}()
+	// 1/2 the delay in zxwait.Dequeue
+	// This gives us enough time to start waiting on event without actually
+	// handling the packet yet.
+	time.Sleep(50000000)
+	cancel()
+	time.Sleep(100000000)
 }
 
 func TestWaitContext_LocalClose(t *testing.T) {
