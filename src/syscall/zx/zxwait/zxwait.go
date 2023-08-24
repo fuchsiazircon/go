@@ -168,7 +168,10 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 		case zx.ErrNotFound:
 			// Nobody is waiting, no need to notify.
 		default:
-			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+			return &zx.Error{
+				Status: status,
+				Text:   "while calling zx.Port.Cancel from waiter.close",
+			}
 		}
 	}
 	return cb(handle)
@@ -215,7 +218,10 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 					<-ch
 					return waiting.obs, nil
 				default:
-					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+					return 0, &zx.Error{
+						Status: status,
+						Text:   "while calling zx.Port.Cancel from waiter.Wait",
+					}
 				}
 			}
 		}

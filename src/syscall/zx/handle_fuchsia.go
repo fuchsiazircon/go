@@ -337,7 +337,10 @@ func (p *Port) Wait(packet *PortPacket, deadline Time) error {
 
 func (p *Port) Cancel(source Handle, key uint64) error {
 	if status := Sys_port_cancel(p.Handle().Load(), source, key); status != ErrOk {
-		return &Error{Status: status, Text: "zx.Port.Cancel"}
+		return &Error{
+			Status: status,
+			Text:   "while calling zx.Port.Cancel from Port.Cancel",
+		}
 	}
 	return nil
 }
