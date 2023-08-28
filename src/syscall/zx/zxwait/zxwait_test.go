@@ -207,10 +207,13 @@ func TestWaitContext_LocalClose(t *testing.T) {
 func TestWaitContext_LocalCloseRace(t *testing.T) {
 	var wg sync.WaitGroup
 
-	for i := 0; i < 100; i++ {
-		// Start a wait, assert the signal, and close the handle. This is a
-		// regression test for an issue where internal state was reused without
-		// cancelling pending waits, causing future waits to catch stale wakeups.
+	for i := 0; i < 1000; i++ {
+		// Start a wait, assert the signal, close the handle, and cancel the
+		// context. This is a regression test for two issues:
+		//  1) internal state was reused without canceling pending waits, and
+		//  2) internal state was not flagged as defunct after failing to
+		//     cleanly cancel a pending wait,
+		// Both of which caused future waits to catch stale wakeups.
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
@@ -224,14 +227,17 @@ func TestWaitContext_LocalCloseRace(t *testing.T) {
 					_ = event.Close()
 				}()
 
+				ctx, cancel := context.WithCancel(context.Background())
+				defer cancel()
+
 				// Buffer the channel to avoid leaking a goroutine in case of error
 				// below.
 				ch := make(chan error, 1)
 				// Capture the event by value to avoid racing against the Close call,
 				// which resets its receiver.
-				go func(event zx.Handle) {
+				go func(event zx.Handle, ctx context.Context) {
 					ch <- func() error {
-						obs, err := zxwait.WaitContext(context.Background(), event, zx.SignalUser0)
+						obs, err := zxwait.WaitContext(ctx, event, zx.SignalUser0)
 						if err != nil {
 							if err, ok := err.(*zx.Error); ok {
 								switch err.Status {
@@ -252,7 +258,7 @@ func TestWaitContext_LocalCloseRace(t *testing.T) {
 						}
 						return nil
 					}()
-				}(event)
+				}(event, ctx)
 
 				// Yield to allow the goroutine to be scheduled, beginning the wait.
 				runtime.Gosched()
@@ -263,6 +269,7 @@ func TestWaitContext_LocalCloseRace(t *testing.T) {
 				if err := event.Close(); err != nil {
 					return fmt.Errorf("failed to close event: %w", err)
 				}
+				cancel()
 
 				return <-ch
 			}(); err != nil {
