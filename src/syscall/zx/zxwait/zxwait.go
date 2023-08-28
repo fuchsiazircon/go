@@ -180,6 +180,14 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals) (zx.Signals, error) {
 	var waiting *waitingG
 
+	// If we observe `zx.SignalHandleClosed`, generate a `zx.ErrCanceled` error.
+	errorFromSignals := func(obs zx.Signals) error {
+		if obs == zx.SignalHandleClosed {
+			return &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
+		}
+		return nil
+	}
+
 	w.mu.Lock()
 	if len(w.mu.free) == 0 {
 		waiting = &waitingG{
@@ -204,7 +212,8 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 			select {
 			case <-ch:
 				// Wait complete.
-				return waiting.obs, nil
+				obs := waiting.obs
+				return obs, errorFromSignals(obs)
 			case <-done:
 				// Context canceled.
 				switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
@@ -213,7 +222,8 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 				case zx.ErrNotFound:
 					// We lost the race.
 					<-ch
-					return waiting.obs, nil
+					obs := waiting.obs
+					return obs, errorFromSignals(obs)
 				default:
 					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 				}
@@ -251,13 +261,7 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 	gopark(w.unlockf, waiting, waitReasonIOWait, traceEvGoBlockSelect, 0)
 
 	obs := waiting.obs
-
-	return obs, func() error {
-		if obs == zx.SignalHandleClosed {
-			return &zx.Error{Status: zx.ErrCanceled, Text: "zxwait.Wait"}
-		}
-		return nil
-	}()
+	return obs, errorFromSignals(obs)
 }
 
 // unlockf is passed as a callback to gopark.
