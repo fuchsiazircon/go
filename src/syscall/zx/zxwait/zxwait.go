@@ -78,6 +78,16 @@ type waitingG struct {
 
 	g uintptr
 
+	// True if this waiter is defunct. Defunct waiters cannot be reused, and any
+	// packets arriving for a defunct waiter should be ignored.
+	//
+	// Waiters become defunct when they fail to cancel cleanly (e.g.
+	// `Sys_port_cancel` exits with an unexpected error such as `ErrBadHandle`).
+	// In this state, the port may or may not have queued packets associated
+	// with the waiter. The `Dequeue` goroutine transitions defunct waiters back
+	// to free each time it fully drains the port's queue.
+	defunct bool
+
 	done chan<- struct{}
 	obs  zx.Signals
 }
@@ -88,8 +98,9 @@ type waiter struct {
 
 	mu struct {
 		sync.Mutex
-		free []*waitingG
-		all  []*waitingG
+		free    []*waitingG
+		defunct []*waitingG
+		all     []*waitingG
 
 		allByHandle map[zx.Handle]map[*waitingG]struct{}
 	}
@@ -128,27 +139,58 @@ func (w *waiter) dequeue() {
 		}
 
 		w.mu.Lock()
-		var waiting *waitingG
-		if key := pkt.Key; key < uint64(len(w.mu.all)) {
-			waiting = w.mu.all[key]
+		w.handlePacketLocked(pkt)
+
+		// Drain the queue of all other available packets.
+		for {
+			err := w.port.Wait(&pkt, 0)
+			if err != nil {
+				if err, ok := err.(*zx.Error); ok && err.Status == zx.ErrTimedOut {
+					break
+				} else {
+					panic(err)
+				}
+			}
+			w.handlePacketLocked(pkt)
+		}
+
+		// Because the queue is empty, it's now safe to reuse any defunct
+		// waiters.
+		for l := len(w.mu.defunct); l > 0; l = len(w.mu.defunct) {
+			waiting := w.mu.defunct[l-1]
+			waiting.defunct = false
+			w.mu.free = append(w.mu.free, waiting)
+			w.mu.defunct = w.mu.defunct[:l-1]
 		}
 		w.mu.Unlock()
+	}
+}
 
-		switch pkt.Type {
-		case zx.PortPacketTypeUser:
-			waiting.obs = zx.SignalHandleClosed
+func (w *waiter) handlePacketLocked(pkt zx.PortPacket) {
+	var waiting *waitingG
+	if key := pkt.Key; key < uint64(len(w.mu.all)) {
+		waiting = w.mu.all[key]
+	}
+
+	switch pkt.Type {
+	case zx.PortPacketTypeUser:
+		waiting.obs = zx.SignalHandleClosed
+	default:
+		waiting.obs = pkt.Body.AsSignal().Observed
+	}
+
+	// Ignore all packets for defunct waiters
+	if waiting.defunct {
+		return
+	}
+
+	if done := waiting.done; done != nil {
+		close(done)
+	} else {
+		switch g := atomic.SwapUintptr(&waiting.g, 0); g {
+		case 0, preparingG:
 		default:
-			waiting.obs = pkt.Body.AsSignal().Observed
-		}
-
-		if done := waiting.done; done != nil {
-			close(done)
-		} else {
-			switch g := atomic.SwapUintptr(&waiting.g, 0); g {
-			case 0, preparingG:
-			default:
-				goready(g, 0)
-			}
+			goready(g, 0)
 		}
 	}
 }
@@ -215,6 +257,11 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 					<-ch
 					return waiting.obs, nil
 				default:
+					// It's unknown whether the waiter has queued packets;
+					// Mark the waiter as defunct to prevent reuse until the
+					// `Dequeue` routine has the opportunity to clear out any
+					// lingering packets for this waiter.
+					waiting.defunct = true
 					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 				}
 			}
@@ -234,7 +281,13 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 		if len(m) == 0 {
 			delete(w.mu.allByHandle, handle)
 		}
-		w.mu.free = append(w.mu.free, waiting)
+		// If this waiter is defunct, queue it for cleanup; otherwise, queue it
+		// for reuse.
+		if waiting.defunct {
+			w.mu.defunct = append(w.mu.defunct)
+		} else {
+			w.mu.free = append(w.mu.free, waiting)
+		}
 		w.mu.Unlock()
 	}()
 
