@@ -79,7 +79,15 @@ type waitingG struct {
 	g uintptr
 
 	done chan<- struct{}
-	obs  zx.Signals
+	mu   struct {
+		sync.Mutex
+		// A defunct `waitingG` is waiting for a signal on a closed handle.
+		// `defunct` is protected by a mutex because it's value is kept in sync
+		// with the cancelation of pending waiters (i.e. true means waiters have
+		// been cancled, while false means waiters have not been cancled).
+		defunct bool
+	}
+	obs zx.Signals
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -157,6 +165,8 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
+		waiting.mu.Lock()
+		waiting.mu.defunct = true
 		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
 		case zx.ErrOk:
 			if err := w.port.Queue(zx.PortPacket{
@@ -170,6 +180,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 		default:
 			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
+		waiting.mu.Unlock()
 	}
 	return cb(handle)
 }
@@ -208,6 +219,9 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 	if done := ctx.Done(); done != nil {
 		ch := make(chan struct{})
 		waiting.done = ch
+		waiting.mu.Lock()
+		waiting.mu.defunct = false
+		waiting.mu.Unlock()
 		wait = func() (zx.Signals, error) {
 			select {
 			case <-ch:
@@ -216,17 +230,26 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 				return obs, errorFromSignals(obs)
 			case <-done:
 				// Context canceled.
-				switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
-				case zx.ErrOk:
-					return 0, ctx.Err()
-				case zx.ErrNotFound:
-					// We lost the race.
-					<-ch
-					obs := waiting.obs
-					return obs, errorFromSignals(obs)
-				default:
-					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+				waiting.mu.Lock()
+				if !waiting.mu.defunct {
+					// Only cancel pending waiters for non-defunct `waitingG`s:
+					// the pending waiters were already canceled when the handle
+					// was closed.
+					switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
+					case zx.ErrOk:
+						waiting.mu.Unlock()
+						return 0, ctx.Err()
+					case zx.ErrNotFound:
+						// We lost the race.
+					default:
+						waiting.mu.Unlock()
+						return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+					}
 				}
+				waiting.mu.Unlock()
+				<-ch
+				obs := waiting.obs
+				return obs, errorFromSignals(obs)
 			}
 		}
 	} else {
