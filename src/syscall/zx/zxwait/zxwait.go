@@ -79,7 +79,36 @@ type waitingG struct {
 	g uintptr
 
 	done chan<- struct{}
-	obs  zx.Signals
+	mu   struct {
+		sync.Mutex
+		// A canceled waitingG has had its pending waiters canceled. This
+		// prevents duplicate calls to `zx.Port.Cancel` when there is a race
+		// between handle closure, and context cancelation (which can lead to
+		// the port's packet queue being in an unknown state).
+		canceled bool
+	}
+	obs zx.Signals
+}
+
+// cancelPendingWait cancels any pending waiters associated with this waitingG.
+//
+// The returned boolean is true if a pending waiter was cancled and false if
+// there were no waiters to cancel.
+func (w *waitingG) cancelPendingWait(port zx.Port, handle zx.Handle) (bool, error) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if !w.mu.canceled {
+		w.mu.canceled = true
+		switch status := zx.Sys_port_cancel(zx.Handle(port), handle, w.key); status {
+		case zx.ErrOk:
+			return true, nil
+		case zx.ErrNotFound:
+			return false, nil
+		default:
+			return false, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+		}
+	}
+	return false, nil
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -157,18 +186,19 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
-		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
-		case zx.ErrOk:
+		canceled, err := waiting.cancelPendingWait(w.port, handle)
+		if err != nil {
+			return err
+		}
+		if canceled {
+			// The waiter was canceled. Artificially notify it to wake the
+			// `Dequeue` routine.
 			if err := w.port.Queue(zx.PortPacket{
 				Key:  waiting.key,
 				Type: zx.PortPacketTypeUser,
 			}); err != nil {
 				return err
 			}
-		case zx.ErrNotFound:
-			// Nobody is waiting, no need to notify.
-		default:
-			return &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 		}
 	}
 	return cb(handle)
@@ -216,16 +246,19 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 				return obs, errorFromSignals(obs)
 			case <-done:
 				// Context canceled.
-				switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
-				case zx.ErrOk:
+				canceled, err := waiting.cancelPendingWait(w.port, handle)
+				if err != nil {
+					return 0, err
+				}
+				if canceled {
 					return 0, ctx.Err()
-				case zx.ErrNotFound:
-					// We lost the race.
+				} else {
+					// We lost the race and didn't cancel the waiter in time.
+					// Observe channel closure to keep the `Dequeue` routine in
+					// sync.
 					<-ch
 					obs := waiting.obs
 					return obs, errorFromSignals(obs)
-				default:
-					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
 				}
 			}
 		}
@@ -245,6 +278,11 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 			delete(w.mu.allByHandle, handle)
 		}
 		w.mu.free = append(w.mu.free, waiting)
+
+		waiting.mu.Lock()
+		waiting.mu.canceled = false
+		waiting.mu.Unlock()
+
 		w.mu.Unlock()
 	}()
 
