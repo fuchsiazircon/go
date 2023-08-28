@@ -79,7 +79,9 @@ type waitingG struct {
 	g uintptr
 
 	done chan<- struct{}
-	obs  zx.Signals
+	// A defunct `waitingG` is waiting for a signal on a closed handle.
+	defunct bool
+	obs     zx.Signals
 }
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
@@ -157,6 +159,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
+		waiting.defunct = true
 		switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
 		case zx.ErrOk:
 			if err := w.port.Queue(zx.PortPacket{
@@ -208,6 +211,7 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 	if done := ctx.Done(); done != nil {
 		ch := make(chan struct{})
 		waiting.done = ch
+		waiting.defunct = false
 		wait = func() (zx.Signals, error) {
 			select {
 			case <-ch:
@@ -215,17 +219,26 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 				obs := waiting.obs
 				return obs, errorFromSignals(obs)
 			case <-done:
-				// Context canceled.
-				switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
-				case zx.ErrOk:
-					return 0, ctx.Err()
-				case zx.ErrNotFound:
-					// We lost the race.
+				// Don't try to cancel pending waiters for defunct `waitingG`s:
+				// The pending waiters were already canceled when the handle was
+				// closed.
+				if waiting.defunct {
 					<-ch
 					obs := waiting.obs
 					return obs, errorFromSignals(obs)
-				default:
-					return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+				} else {
+					// Context canceled.
+					switch status := zx.Sys_port_cancel(zx.Handle(w.port), handle, waiting.key); status {
+					case zx.ErrOk:
+						return 0, ctx.Err()
+					case zx.ErrNotFound:
+						// We lost the race.
+						<-ch
+						obs := waiting.obs
+						return obs, errorFromSignals(obs)
+					default:
+						return 0, &zx.Error{Status: status, Text: "zx.Port.Cancel"}
+					}
 				}
 			}
 		}
