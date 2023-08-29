@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfdb69f_c99ff52b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62799
+      },
+      "writtenOn": "2023-08-29T15:20:50Z",
+      "side": 1,
+      "message": "I\u0027m going to bypass CQ on this CL. The failure in bringup.x64-asan-submodule is an infra bug (https://issues.fuchsia.dev/298025288)",
+      "revId": "e17ef38bb3239b45f7b75708cd7b668f8d2f0fbf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
