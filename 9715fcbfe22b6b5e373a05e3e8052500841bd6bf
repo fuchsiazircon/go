@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2cb9ab6_8518a66c",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 62799
+      },
+      "writtenOn": "2023-08-29T13:51:56Z",
+      "side": 1,
+      "message": "Ahh, good catch! done.",
+      "parentUuid": "16410a81_c717e997",
+      "revId": "9715fcbfe22b6b5e373a05e3e8052500841bd6bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "548be8ab_89b82ffc",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-28T22:30:37Z",
       "side": 1,
       "message": "I think this comment needs to be under `\u003c-done` above",
+      "revId": "9715fcbfe22b6b5e373a05e3e8052500841bd6bf",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ad64b2_6ba00e11",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 62799
+      },
+      "writtenOn": "2023-08-29T13:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "548be8ab_89b82ffc",
       "revId": "9715fcbfe22b6b5e373a05e3e8052500841bd6bf",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
