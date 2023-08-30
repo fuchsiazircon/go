@@ -18,6 +18,24 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b10238_2b612b50",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 62799
+      },
+      "writtenOn": "2023-08-30T15:44:45Z",
+      "side": 1,
+      "message": "Good idea! done.",
+      "parentUuid": "d98a2060_1c8849f4",
+      "revId": "fd4af823d4e944f8018d979c2529ae57d1d16d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8996e63b_4f9199d1",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-08-29T20:28:29Z",
       "side": 1,
       "message": "I\u0027d add some explicit comentary that if the wait was already canceled when we check then we lost the race as well and should wait on the signaling channel",
+      "revId": "fd4af823d4e944f8018d979c2529ae57d1d16d66",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e30482_bf42d3be",
+        "filename": "src/syscall/zx/zxwait/zxwait.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 62799
+      },
+      "writtenOn": "2023-08-30T15:44:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8996e63b_4f9199d1",
       "revId": "fd4af823d4e944f8018d979c2529ae57d1d16d66",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
