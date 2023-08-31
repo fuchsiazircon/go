@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2824f782_e1e09003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 62799
+      },
+      "writtenOn": "2023-08-31T21:47:50Z",
+      "side": 1,
+      "message": "Skipped CQ because the `minimal.riscv64-release` builder was experiencing infra failures (similar to b/298025288).",
+      "revId": "ae86e92e4a96a51b1de243443c4fbe744f8c7740",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
