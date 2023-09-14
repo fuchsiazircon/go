@@ -260,6 +260,10 @@ func (e valueError) Error() string {
 	return e.ErrorCode.Error() + ": " + toString(e.value)
 }
 
+func (e valueError) Unwrap() error {
+	return e.ErrorCode
+}
+
 // expectError represents an error that refers to the expectation of a
 // certain value, and displays a comparison between the actual value and
 // the expected value.
@@ -279,4 +283,8 @@ func newExpectError(code ErrorCode, expect, actual interface{}) expectError {
 
 func (e expectError) Error() string {
 	return e.ErrorCode.Error() + ": expected " + toString(e.expect) + ", got " + toString(e.actual)
+}
+
+func (e expectError) Unwrap() error {
+	return e.ErrorCode
 }
