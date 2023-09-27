@@ -57,6 +57,7 @@ const (
 	ErrInvalidNumHandlesInEnvelope
 	ErrStringNotUTF8
 	ErrUnknownMagic
+	ErrUnsupportedWireFormatVersion
 	ErrMissingRequiredHandleRights
 	ErrUnableToReduceHandleRights
 	ErrUnspecifiedHandleRights
@@ -99,6 +100,7 @@ var errorCodeNames = []string{
 	ErrInvalidNumHandlesInEnvelope:     "ErrInvalidNumHandlesInEnvelope",
 	ErrStringNotUTF8:                   "ErrStringNotUTF8",
 	ErrUnknownMagic:                    "ErrUnknownMagic",
+	ErrUnsupportedWireFormatVersion:    "ErrUnsupportedWireFormatVersion",
 	ErrMissingRequiredHandleRights:     "ErrMissingRequiredHandleRights",
 	ErrUnableToReduceHandleRights:      "ErrUnableToReduceHandleRights",
 	ErrUnspecifiedHandleRights:         "ErrUnspecifiedHandleRights",
@@ -173,6 +175,8 @@ func (e ErrorCode) Error() string {
 		return "string is not valid UTF8"
 	case ErrUnknownMagic:
 		return "header magic number is not supported"
+	case ErrUnsupportedWireFormatVersion:
+		return "wire format version is not supported"
 	case ErrMissingRequiredHandleRights:
 		return "missing required handle rights"
 	case ErrUnableToReduceHandleRights:
