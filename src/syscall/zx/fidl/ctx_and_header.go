@@ -13,17 +13,14 @@ const FidlV2WireFormatFlagMask = 0x02
 // This is currently empty. We keep it around to ease the implementation of
 // context-dependent behavior for future migrations.
 type MarshalerContext struct {
+	// TODO(fxbug.dev/79584): This is now unused. Remove.
 	UseV2WireFormat bool
-}
-
-func (ctx MarshalerContext) isV2WireFormatDecodingEnabled() bool {
-	return ctx.UseV2WireFormat
 }
 
 // NewCtx returns the default context.
 // During migrations, this controls the default write path.
 func NewCtx() MarshalerContext {
-	return MarshalerContext{UseV2WireFormat: true}
+	return MarshalerContext{}
 }
 
 // MessageHeader represents a transactional message header.
@@ -35,14 +32,25 @@ type MessageHeader struct {
 	Ordinal uint64   `fidl:"8" fidl_offset_v2:"8" fidl_bounds:""`
 }
 
+// TODO(fxbug.dev/79584): Remove in favor of ValidateWireFormat.
 func (msg *MessageHeader) IsSupportedVersion() bool {
 	return msg.Magic == FidlWireFormatMagicNumberInitial
+}
+
+func (msg *MessageHeader) ValidateWireFormat() error {
+	if msg.Magic != FidlWireFormatMagicNumberInitial {
+		return ErrUnknownMagic
+	}
+	if msg.Flags[0]&FidlV2WireFormatFlagMask == 0 {
+		return ErrUnsupportedWireFormatVersion
+	}
+	return nil
 }
 
 // NewCtx creates a new MarshalerContext for unmarshaling based on msg.Flags.
 // During migrations, this controls dynamic behavior in the read path.
 func (msg *MessageHeader) NewCtx() MarshalerContext {
-	return MarshalerContext{UseV2WireFormat: true}
+	return MarshalerContext{}
 }
 
 var mMessageHeader = MustCreateMarshaler(MessageHeader{})
@@ -57,12 +65,8 @@ func (msg *MessageHeader) Marshaler() Marshaler {
 // set based on the MarshalerContext. It is the caller's responsibilty to set
 // the transaction ID and method ordinal
 func (ctx MarshalerContext) NewHeader() MessageHeader {
-	var flagByte0 uint8
-	if ctx.UseV2WireFormat {
-		flagByte0 = FidlV2WireFormatFlagMask
-	}
 	return MessageHeader{
-		Flags: [3]uint8{flagByte0, 0, 0},
+		Flags: [3]uint8{FidlV2WireFormatFlagMask, 0, 0},
 		Magic: FidlWireFormatMagicNumberInitial,
 	}
 }

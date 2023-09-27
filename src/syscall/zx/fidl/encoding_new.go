@@ -1224,10 +1224,7 @@ func (m *mTable) getUnmarshalSize(ctx MarshalerContext) int {
 }
 
 func envelopeSize(ctx MarshalerContext) int {
-	if ctx.UseV2WireFormat {
-		return 8
-	}
-	return 16
+	return 8
 }
 
 type envelopeState int
@@ -1252,7 +1249,7 @@ func (h envelopeHeader) isPresent(ctx MarshalerContext) bool {
 func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Value, out *encoder, offset int, depth int) error {
 	numHandleDispositions := len(out.handleDispositions)
 
-	if ctx.UseV2WireFormat && m.getMarshalSize(ctx) <= 4 {
+	if m.getMarshalSize(ctx) <= 4 {
 		if err := m.marshal(ctx, v, out, offset, depth+1); err != nil {
 			return err
 		}
@@ -1275,26 +1272,14 @@ func marshalEnvelopePresent(ctx MarshalerContext, m Marshaler, v unsafevalue.Val
 	numHandleDispositions = len(out.handleDispositions) - numHandleDispositions
 	numBytes = len(out.buffer) - numBytes
 
-	if ctx.UseV2WireFormat {
-		out.writeUint32(offset, uint32(numBytes))
-		out.writeUint16(offset+4, uint16(numHandleDispositions))
-		out.writeUint16(offset+6, 0)
-		return nil
-	}
-
 	out.writeUint32(offset, uint32(numBytes))
-	out.writeUint32(offset+4, uint32(numHandleDispositions))
-	out.writeUint64(offset+8, allocPresent)
+	out.writeUint16(offset+4, uint16(numHandleDispositions))
+	out.writeUint16(offset+6, 0)
 	return nil
 }
 
 func marshalEnvelopeAbsent(ctx MarshalerContext, out *encoder, offset int) {
-	if ctx.UseV2WireFormat {
-		out.writeUint64(offset, 0) // zero envelope
-	} else {
-		out.writeUint64(offset, 0) // both numBytes, and numHandleDispositions
-		out.writeUint64(offset+8, noAlloc)
-	}
+	out.writeUint64(offset, 0) // zero envelope
 }
 
 func marshalEnvelopeUnknown(ctx MarshalerContext, out *encoder, offset int, depth int, unknownData UnknownData) error {
@@ -1308,7 +1293,7 @@ func marshalEnvelopeUnknown(ctx MarshalerContext, out *encoder, offset int, dept
 		})
 	}
 
-	if ctx.UseV2WireFormat && len(unknownData.Bytes) <= 4 {
+	if len(unknownData.Bytes) <= 4 {
 		copy(out.buffer[offset:], unknownData.Bytes)
 		out.writeUint16(offset+4, uint16(len(unknownData.Handles)))
 		out.writeUint16(offset+6, 1)
@@ -1322,16 +1307,9 @@ func marshalEnvelopeUnknown(ctx MarshalerContext, out *encoder, offset int, dept
 
 	copy(out.buffer[outOfLineOffset:], unknownData.Bytes)
 
-	if ctx.UseV2WireFormat {
-		out.writeUint32(offset, uint32(len(unknownData.Bytes)))
-		out.writeUint16(offset+4, uint16(len(unknownData.Handles)))
-		out.writeUint16(offset+6, 0)
-		return nil
-	}
-
 	out.writeUint32(offset, uint32(len(unknownData.Bytes)))
-	out.writeUint32(offset+4, uint32(len(unknownData.Handles)))
-	out.writeUint64(offset+8, allocPresent)
+	out.writeUint16(offset+4, uint16(len(unknownData.Handles)))
+	out.writeUint16(offset+6, 0)
 	return nil
 }
 
@@ -1353,63 +1331,30 @@ const (
 
 func unmarshalEnvelopeHeader(ctx MarshalerContext, in *decoder, offset int) (envelopeHeader, error) {
 	var h envelopeHeader
-	if ctx.isV2WireFormatDecodingEnabled() {
-		inlineIndicator := in.readUint16(offset + 6)
-		switch inlineIndicator {
-		case 1:
-			h = envelopeHeader{
-				byteValue:   in.buffer[offset : offset+4],
-				handleCount: uint32(in.readUint16(offset + 4)),
-				state:       inlineEnvelope,
-			}
-		case 0:
-			h = envelopeHeader{
-				byteCount:   in.readUint32(offset),
-				handleCount: uint32(in.readUint16(offset + 4)),
-			}
-			if h.byteCount == 0 && h.handleCount == 0 {
-				h.state = emptyEnvelope
-			} else {
-				h.state = outOfLineEnvelope
-			}
-			if h.byteCount%8 != 0 {
-				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
-			}
-		default:
-			return h, newValueError(ErrBadInlineIndicatorEncoding, h)
+	inlineIndicator := in.readUint16(offset + 6)
+	switch inlineIndicator {
+	case 1:
+		h = envelopeHeader{
+			byteValue:   in.buffer[offset : offset+4],
+			handleCount: uint32(in.readUint16(offset + 4)),
+			state:       inlineEnvelope,
 		}
-
-	} else {
+	case 0:
 		h = envelopeHeader{
 			byteCount:   in.readUint32(offset),
-			handleCount: in.readUint32(offset + 4),
+			handleCount: uint32(in.readUint16(offset + 4)),
 		}
-		presence := in.readUint64(offset + 8)
-		switch presence {
-		case allocPresent:
-			h.state = outOfLineEnvelope
-			if h.byteCount == 0 {
-				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
-			}
-			if h.byteCount%8 != 0 {
-				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
-			}
-		case noAlloc:
+		if h.byteCount == 0 && h.handleCount == 0 {
 			h.state = emptyEnvelope
-			if h.byteCount != 0 {
-				return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
-			}
-			if h.handleCount != 0 {
-				return h, newValueError(ErrInvalidNumHandlesInEnvelope, h.handleCount)
-			}
-		default:
-			return h, newValueError(ErrBadRefEncoding, h)
+		} else {
+			h.state = outOfLineEnvelope
 		}
+		if h.byteCount%8 != 0 {
+			return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
+		}
+	default:
+		return h, newValueError(ErrBadInlineIndicatorEncoding, h)
 	}
-	if h.byteCount%8 != 0 {
-		return h, newValueError(ErrInvalidNumBytesInEnvelope, h.byteCount)
-	}
-
 	return h, nil
 }
 
@@ -1453,7 +1398,7 @@ func unmarshalEnvelopeUnknown(ctx MarshalerContext, in *decoder, offset int, dep
 }
 
 func unmarshalEnvelopeContent(ctx MarshalerContext, header envelopeHeader, m Marshaler, in *decoder, depth int, v unsafevalue.Value, mode unmarshalEnvelopeMode) (bool, error) {
-	if ctx.isV2WireFormatDecodingEnabled() && header.state == inlineEnvelope {
+	if header.state == inlineEnvelope {
 		// Inline envelope.
 		var innerDecoderHandleInfos []zx.HandleInfo
 		if header.handleCount != 0 {
@@ -1500,13 +1445,11 @@ func unmarshalEnvelope(ctx MarshalerContext, m Marshaler, in *decoder, offset in
 		return false, err
 	}
 
-	if ctx.UseV2WireFormat {
-		if m.getUnmarshalSize(ctx) > 4 && header.state == inlineEnvelope {
-			return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.state, outOfLineEnvelope)
-		}
-		if m.getUnmarshalSize(ctx) <= 4 && header.state == outOfLineEnvelope {
-			return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.state, inlineEnvelope)
-		}
+	if m.getUnmarshalSize(ctx) > 4 && header.state == inlineEnvelope {
+		return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.state, outOfLineEnvelope)
+	}
+	if m.getUnmarshalSize(ctx) <= 4 && header.state == outOfLineEnvelope {
+		return false, newExpectError(ErrInvalidInlineBitValueInEnvelope, header.state, inlineEnvelope)
 	}
 
 	if !header.isPresent(ctx) {
@@ -1632,11 +1575,7 @@ func (m *mTable) marshal(ctx MarshalerContext, v unsafevalue.Value, out *encoder
 		}
 
 		ordinal++
-		if ctx.UseV2WireFormat {
-			envelopeOffset += 8
-		} else {
-			envelopeOffset += 16
-		}
+		envelopeOffset += 8
 		if fieldKnown {
 			index++
 		}
