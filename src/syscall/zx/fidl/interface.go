@@ -218,8 +218,8 @@ func (p *ChannelProxy) read(header *MessageHeader, poolBytes []byte, poolHandleI
 	if err != nil {
 		return nil, nil, err
 	}
-	if !header.IsSupportedVersion() {
-		return nil, nil, ErrUnknownMagic
+	if err := header.ValidateWireFormat(); err != nil {
+		return nil, nil, err
 	}
 	return objBytes[MessageHeaderSize:], handleInfos, nil
 }

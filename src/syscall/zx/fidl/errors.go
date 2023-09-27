@@ -69,6 +69,7 @@ const (
 	ErrValueTypeHandles
 	ErrExceededMaxOutOfLineDepth
 	ErrInvalidInlineBitValueInEnvelope
+	ErrUnsupportedWireFormatVersion
 )
 
 var errorCodeNames = []string{
@@ -111,6 +112,7 @@ var errorCodeNames = []string{
 	ErrValueTypeHandles:                "ErrValueTypeHandles",
 	ErrExceededMaxOutOfLineDepth:       "ErrExceededMaxOutOfLineDepth",
 	ErrInvalidInlineBitValueInEnvelope: "ErrInvalidInlineBitValueInEnvelope",
+	ErrUnsupportedWireFormatVersion:    "ErrUnsupportedWireFormatVersion",
 }
 
 func (c ErrorCode) String() string {
@@ -197,6 +199,8 @@ func (e ErrorCode) Error() string {
 		return "exceeded maxOutOfLineDepth"
 	case ErrInvalidInlineBitValueInEnvelope:
 		return "invalid inline bit value in envelope"
+	case ErrUnsupportedWireFormatVersion:
+		return "wire format version is not supported"
 	default:
 		return e.String()
 	}

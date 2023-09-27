@@ -1229,6 +1229,8 @@ pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights = 29
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleRights ErrorCode
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleType = 35
 pkg syscall/zx/fidl, const ErrUnspecifiedHandleType ErrorCode
+pkg syscall/zx/fidl, const ErrUnsupportedWireFormatVersion = 39
+pkg syscall/zx/fidl, const ErrUnsupportedWireFormatVersion ErrorCode
 pkg syscall/zx/fidl, const ErrValueTypeHandles = 36
 pkg syscall/zx/fidl, const ErrValueTypeHandles ErrorCode
 pkg syscall/zx/fidl, const ErrVectorTooLong = 4
@@ -1263,6 +1265,7 @@ pkg syscall/zx/fidl, method (*InterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/fidl, method (*MessageHeader) IsSupportedVersion() bool
 pkg syscall/zx/fidl, method (*MessageHeader) Marshaler() Marshaler
 pkg syscall/zx/fidl, method (*MessageHeader) NewCtx() MarshalerContext
+pkg syscall/zx/fidl, method (*MessageHeader) ValidateWireFormat() error
 pkg syscall/zx/fidl, method (ErrorCode) Code() ErrorCode
 pkg syscall/zx/fidl, method (ErrorCode) Error() string
 pkg syscall/zx/fidl, method (ErrorCode) String() string
