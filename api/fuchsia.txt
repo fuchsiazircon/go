@@ -1262,7 +1262,6 @@ pkg syscall/zx/fidl, method (*ChannelProxy) Recv(uint64, Message) error
 pkg syscall/zx/fidl, method (*ChannelProxy) Send(uint64, Message) error
 pkg syscall/zx/fidl, method (*EpitaphBody) Marshaler() Marshaler
 pkg syscall/zx/fidl, method (*InterfaceRequest) Handle() *zx.Handle
-pkg syscall/zx/fidl, method (*MessageHeader) IsSupportedVersion() bool
 pkg syscall/zx/fidl, method (*MessageHeader) Marshaler() Marshaler
 pkg syscall/zx/fidl, method (*MessageHeader) NewCtx() MarshalerContext
 pkg syscall/zx/fidl, method (*MessageHeader) ValidateWireFormat() error
@@ -1290,7 +1289,6 @@ pkg syscall/zx/fidl, type InterfaceRequest struct
 pkg syscall/zx/fidl, type InterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/fidl, type Marshaler interface, unexported methods
 pkg syscall/zx/fidl, type MarshalerContext struct
-pkg syscall/zx/fidl, type MarshalerContext struct, UseV2WireFormat bool
 pkg syscall/zx/fidl, type Message interface { Marshaler }
 pkg syscall/zx/fidl, type Message interface, Marshaler() Marshaler
 pkg syscall/zx/fidl, type MessageHeader struct
