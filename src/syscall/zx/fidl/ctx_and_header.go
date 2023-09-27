@@ -12,10 +12,7 @@ const FidlV2WireFormatFlagMask = 0x02
 //
 // This is currently empty. We keep it around to ease the implementation of
 // context-dependent behavior for future migrations.
-type MarshalerContext struct {
-	// TODO(fxbug.dev/79584): This is now unused. Remove.
-	UseV2WireFormat bool
-}
+type MarshalerContext struct{}
 
 // NewCtx returns the default context.
 // During migrations, this controls the default write path.
@@ -30,11 +27,6 @@ type MessageHeader struct {
 	Flags   [3]uint8 `fidl:"4" fidl_offset_v2:"4" fidl_bounds:""`
 	Magic   uint8    `fidl:"7" fidl_offset_v2:"7" fidl_bounds:""`
 	Ordinal uint64   `fidl:"8" fidl_offset_v2:"8" fidl_bounds:""`
-}
-
-// TODO(fxbug.dev/79584): Remove in favor of ValidateWireFormat.
-func (msg *MessageHeader) IsSupportedVersion() bool {
-	return msg.Magic == FidlWireFormatMagicNumberInitial
 }
 
 func (msg *MessageHeader) ValidateWireFormat() error {
