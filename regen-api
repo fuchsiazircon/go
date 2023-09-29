@@ -11,6 +11,6 @@ source ../../tools/devshell/lib/vars.sh
 
 fx ninja -C "$FUCHSIA_BUILD_DIR" host_x64/gen/third_party/go/makefuchsia.stamp
 
-"${PREBUILT_PYTHON3_DIR}/bin/python3.8" regen-api.py \
+"${PREBUILT_PYTHON3_DIR}/bin/python3" regen-api.py \
   --api-file=api/fuchsia.txt \
   --go-root="$FUCHSIA_BUILD_DIR"/host-tools/goroot
