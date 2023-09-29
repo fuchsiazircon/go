@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f837d94_9419e465",
+        "filename": "regen-api",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 5345
+      },
+      "writtenOn": "2023-09-29T23:03:10Z",
+      "side": 1,
+      "message": "It looks like there\u0027s a `${PREBUILT_PYTHON3}` variable defined the same place the `${PREBUILT_PYTHON3_DIR}` is - maybe use that?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 36
+      },
+      "revId": "89229f978f123d4173f910019ee8dec2c81921be",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
