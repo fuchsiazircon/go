@@ -123,8 +123,8 @@ fuchsia_component("go-exec-test") {
   manifest = "meta/go_exec_test.cml"
   deps = [
     ":go_exec_test",
-    "//third_party/sbase:cat",
-    "//third_party/sbase:echo",
+    "//third_party/sbase:cat_pkg",
+    "//third_party/sbase:echo_pkg",
   ]
 }
 
