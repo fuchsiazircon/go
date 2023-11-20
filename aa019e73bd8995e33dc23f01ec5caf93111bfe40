@@ -16,6 +16,24 @@
       "message": "I think we want to keep the component line in here",
       "revId": "aa019e73bd8995e33dc23f01ec5caf93111bfe40",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6820903_a747ca67",
+        "filename": "OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 19930
+      },
+      "writtenOn": "2023-11-20T22:17:00Z",
+      "side": 0,
+      "message": "ok. I checked the netstack code and didn\u0027t find it there.",
+      "parentUuid": "5c62c2ec_417eb07d",
+      "revId": "aa019e73bd8995e33dc23f01ec5caf93111bfe40",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
