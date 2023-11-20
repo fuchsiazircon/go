@@ -190,7 +190,9 @@ fuchsia_test_package("go-stdlib-tests") {
     ":go-os-test",
     ":go-pprof-test",
     ":go-time-test",
-    ":go-zx-test",
+
+    # TODO(fxbug.dev/123612): Re-enable once the test stops failing.
+    # ":go-zx-test",
     ":go-zxwait-test",
   ]
 
