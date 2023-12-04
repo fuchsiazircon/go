@@ -33,4 +33,3 @@ fx ninja -C "$FUCHSIA_BUILD_DIR" "$FIDLC" "$ZITHER"
   -source-dir "$FUCHSIA_DIR" \
   -output-dir . \
   -formatter "$FUCHSIA_BUILD_DIR/$GOFMT"
-

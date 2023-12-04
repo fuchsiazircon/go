@@ -795,4 +795,3 @@ TEXT ·Sys_vmo_set_size(SB),NOSPLIT,$0
 // func Sys_vmo_write(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 TEXT ·Sys_vmo_write(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_write(SB)
-

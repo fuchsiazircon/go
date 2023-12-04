@@ -31,6 +31,7 @@ var (
 const (
 	FsRightReadable       = 0x00000001
 	FsRightWritable       = 0x00000002
+	FsRightsReadWrite      = FsRightReadable | FsRightWritable
 	FsRightAdmin          = 0x00000004
 	FsRightExecutable     = 0x00000008
 	FsRights              = FsRightReadable | FsRightWritable | FsRightAdmin | FsRightExecutable
@@ -112,6 +113,22 @@ func FdioFlagsToZxio(flags uint32, mode uint32) uint32 {
 		zflags |= FsFlagDirectory
 	}
 	return zflags
+}
+
+// This function must translate the flags exactly as the function zxio_flags_to_fdio
+// in unistd.cc (sdk/lib/fdio/unistd.cc) does.
+func ZXIOFlagsToFDIO(flags uint32) uint32 {
+	var readWriteFlag uint32
+	switch flags & FsRightsReadWrite {
+	case FsRightsReadWrite:
+		readWriteFlag = O_RDWR
+	case FsRightWritable:
+		readWriteFlag = O_WRONLY
+	default:
+		readWriteFlag = O_RDONLY
+	}
+
+	return readWriteFlag | (flags & FdioAlignedFlags)
 }
 
 const (
@@ -723,11 +740,17 @@ func Symlink(oldpath string, newpath string) (err error) {
 }
 
 func UtimesNano(path string, ts []Timespec) (err error) {
-	f, err := OpenPath(path, 0, 0)
+	f, err := OpenPath(path, O_WRONLY, 0)
 	if err != nil {
 		return err
 	}
 	defer f.Close()
+
+	// Must match the value in src/internal/syscall/unix/at_fuchsia.go.
+	const UTIME_OMIT = -0x1
+	if ts[1].Sec == UTIME_OMIT {
+		return nil
+	}
 	return f.SetAttr(uint32(fidlIo.NodeAttributeFlagsModificationTime), fidlIo.NodeAttributes{
 		ModificationTime: uint64(TimespecToNsec(ts[1])),
 	})

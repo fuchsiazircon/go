@@ -1135,10 +1135,11 @@ pkg syscall/zx/fdio, const VtypePipe = 4096
 pkg syscall/zx/fdio, const VtypePipe Vtype
 pkg syscall/zx/fdio, const VtypeSock = 49152
 pkg syscall/zx/fdio, const VtypeSock Vtype
-pkg syscall/zx/fdio, type FDIO interface { Clone, Close, GetAttr, Handles, Link, Open, Read, ReadAt, ReadDirents, Rename, Resize, Rewind, Seek, SetAttr, Sync, Unlink, Write, WriteAt }
+pkg syscall/zx/fdio, type FDIO interface { Clone, Close, GetAttr, GetFlags, Handles, Link, Open, Read, ReadAt, ReadDirents, Rename, Resize, Rewind, Seek, SetAttr, Sync, Unlink, Write, WriteAt }
 pkg syscall/zx/fdio, type FDIO interface, Clone() (FDIO, error)
 pkg syscall/zx/fdio, type FDIO interface, Close() error
 pkg syscall/zx/fdio, type FDIO interface, GetAttr() (io.NodeAttributes, error)
+pkg syscall/zx/fdio, type FDIO interface, GetFlags() (io.OpenFlags, error)
 pkg syscall/zx/fdio, type FDIO interface, Handles() []zx.Handle
 pkg syscall/zx/fdio, type FDIO interface, Link(string, string) error
 pkg syscall/zx/fdio, type FDIO interface, Open(string, io.OpenFlags) (FDIO, error)

@@ -186,6 +186,15 @@ func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	}
 }
 
+// GetFlags returns the rights and flags used to access this Node.
+func (n *Node) GetFlags() (io.OpenFlags, error) {
+	status, flags, err := n.NodeWithCtxInterface.GetFlags(context.Background())
+	if err := zxStatusToError(status, err, "io.node.GetFlags"); err != nil {
+		return 0, err
+	}
+	return flags, nil
+}
+
 // Read implements FDIO for Node.
 func (n *Node) Read(data []byte) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}

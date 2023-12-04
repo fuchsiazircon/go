@@ -54,6 +54,10 @@ func (*stub) SetAttr(uint32, io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.SetAttr"}
 }
 
+func (*stub) GetFlags() (io.OpenFlags, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetFlags"}
+}
+
 func (*stub) ReadAt([]byte, int64) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.ReadAt"}
 }
