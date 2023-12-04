@@ -77,6 +77,12 @@ func sysUsedOS(v unsafe.Pointer, n uintptr) {
 func sysHugePageOS(v unsafe.Pointer, n uintptr) {
 }
 
+func sysNoHugePageOS(v unsafe.Pointer, n uintptr) {
+}
+
+func sysHugePageCollapseOS(v unsafe.Pointer, n uintptr) {
+}
+
 //go:nosplit
 func sysFreeOS(v unsafe.Pointer, n uintptr) {
 	if status := sys_vmar_unmap(fdioHandles.vmarRootSelf, v, uint64(n)); status != 0 {

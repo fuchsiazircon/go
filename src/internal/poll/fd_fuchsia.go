@@ -22,6 +22,8 @@ import (
 
 const signalStreamIncoming = zx.Signals(socket.SignalStreamIncoming)
 
+type SysFile struct {}
+
 // FD is a file descriptor. The net and os packages embed this type in
 // a larger type representing a network connection or OS file.
 type FD struct {
@@ -30,6 +32,9 @@ type FD struct {
 
 	// System file descriptor. Immutable until Close.
 	Sysfd int
+
+	// Unused.
+	SysFile
 
 	// I/O poller.
 	pd pollDesc
