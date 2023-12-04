@@ -55,7 +55,11 @@ func ReadMessage(r io.Reader) (msg *Message, err error) {
 	tp := textproto.NewReader(bufio.NewReader(r))
 
 	hdr, err := readHeader(tp)
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
 	if err != nil {
+=======
+	if err != nil && (err != io.EOF || len(hdr) == 0) {
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 		return nil, err
 	}
 

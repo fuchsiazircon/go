@@ -215,6 +215,7 @@ const (
 	//   disallowed. Avoid using "html" and "urlquery" entirely in new templates.
 	ErrPredefinedEscaper
 
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
 	// errJSTmplLit: "... appears in a JS template literal"
 	// Example:
 	//     <script>var tmpl = `{{.Interp}`</script>
@@ -227,6 +228,15 @@ const (
 	// releases. As such we need to leave it unexported, and then we'll add it
 	// in the next major release.
 	errJSTmplLit
+=======
+	// ErrJSTemplate: "... appears in a JS template literal"
+	// Example:
+	//     <script>var tmpl = `{{.Interp}}`</script>
+	// Discussion:
+	//   Package html/template does not support actions inside of JS template
+	//   literals.
+	ErrJSTemplate
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 )
 
 func (e *Error) Error() string {

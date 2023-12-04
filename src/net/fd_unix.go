@@ -191,7 +191,11 @@ func (fd *netFD) accept() (netfd *netFD, err error) {
 }
 
 // Defined in os package.
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
 func newUnixFile(fd uintptr, name string) *os.File
+=======
+func newUnixFile(fd int, name string) *os.File
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 
 func (fd *netFD) dup() (f *os.File, err error) {
 	ns, call, err := fd.pfd.Dup()
@@ -202,5 +206,9 @@ func (fd *netFD) dup() (f *os.File, err error) {
 		return nil, err
 	}
 
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
 	return newUnixFile(uintptr(ns), fd.name()), nil
+=======
+	return newUnixFile(ns, fd.name()), nil
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 }
