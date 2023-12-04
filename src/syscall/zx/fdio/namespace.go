@@ -164,6 +164,11 @@ func (d *dir) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 
+// GetFlags implements FDIO for dir.
+func (*dir) GetFlags() (io.OpenFlags, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+}
+
 func (d *dir) Read(data []byte) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.dir"}
 }

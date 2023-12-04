@@ -2,8 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// +build cgo
-// +build aix darwin dragonfly freebsd fuchsia linux netbsd openbsd solaris windows
+//go:build unix || windows || fuchsia
 
 #include "libcgo.h"
 

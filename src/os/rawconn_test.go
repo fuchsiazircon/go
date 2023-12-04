@@ -4,7 +4,7 @@
 
 // Test use of raw connections.
 //
-//go:build !fuchsia
+//go:build !wasip1 && !fuchsia
 
 package os_test
 

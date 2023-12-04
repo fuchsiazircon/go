@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build unix || fuchsia
+//go:build unix || wasm || fuchsia
 
 // Package fdtest provides test helpers for working with file descriptors across exec.
 package fdtest

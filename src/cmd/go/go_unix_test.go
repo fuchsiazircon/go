@@ -13,6 +13,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"slices"
 	"strings"
 	"syscall"
 	"testing"
@@ -62,7 +63,7 @@ func TestTestInterrupt(t *testing.T) {
 	// Override $TMPDIR when running the tests: since we're terminating the tests
 	// with a signal they might fail to clean up some temp files, and we don't
 	// want that to cause an "unexpected files" failure at the end of the run.
-	cmd.Env = append(tg.env[:len(tg.env):len(tg.env)], tempEnvName()+"="+t.TempDir())
+	cmd.Env = append(slices.Clip(tg.env), tempEnvName()+"="+t.TempDir())
 
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		Setpgid: true,
