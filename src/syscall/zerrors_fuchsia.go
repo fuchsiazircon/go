@@ -85,3 +85,11 @@ const (
 	DT_LNK  = 10
 	DT_SOCK = 12
 )
+
+const (
+	F_DUPFD = 0x0
+	F_GETFD = 0x1
+	F_GETFL = 0x3
+	F_SETFD = 0x2
+	F_SETFL = 0x4
+)

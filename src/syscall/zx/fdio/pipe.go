@@ -67,6 +67,11 @@ func (f *Pipe) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
+// GetFlags implements FDIO for Pipe.
+func (*Pipe) GetFlags() (io.OpenFlags, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+}
+
 func (f *Pipe) Read(data []byte) (int, error) {
 	for {
 		n, err := f.s.Read(data, 0)
