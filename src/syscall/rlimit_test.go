@@ -11,9 +11,6 @@ import (
 )
 
 func TestOpenFileLimit(t *testing.T) {
-	if runtime.GOOS == "fuchsia" {
-		t.Skip("rlimit can't be raised on fuchsia; opening source files in tests doesn't work either")
-	}
 	// For open file count,
 	// macOS sets the default soft limit to 256 and no hard limit.
 	// CentOS and Fedora set the default soft limit to 1024,
