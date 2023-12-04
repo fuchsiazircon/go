@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-//go:build fuchsia || (js && wasm) || plan9
+//go:build (js && wasm) || plan9 || wasip1 || fuchsia
 
 package net
 
