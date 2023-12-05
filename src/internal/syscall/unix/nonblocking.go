@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
 // Copyright 2018 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -23,3 +24,5 @@ func IsNonblock(fd int) (nonblocking bool, err error) {
 func HasNonblockFlag(flag int) bool {
 	return flag&syscall.O_NONBLOCK != 0
 }
+=======
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)

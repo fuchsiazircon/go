@@ -4,7 +4,11 @@
 
 // Test use of raw connections.
 //
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
 //go:build !fuchsia
+=======
+//go:build !plan9 && !js && !wasip1
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 
 package os_test
 
