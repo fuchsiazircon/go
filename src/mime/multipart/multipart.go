@@ -355,6 +355,10 @@ var multipartMaxHeaders = godebug.New("multipartmaxheaders")
 func maxMIMEHeaders() int64 {
 	if s := multipartMaxHeaders.Value(); s != "" {
 		if v, err := strconv.ParseInt(s, 10, 64); err == nil && v >= 0 {
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
+=======
+			multipartMaxHeaders.IncNonDefault()
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 			return v
 		}
 	}

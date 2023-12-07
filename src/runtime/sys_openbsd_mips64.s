@@ -370,6 +370,7 @@ TEXT runtime·fcntl(SB),NOSPLIT,$0
 	MOVW	cmd+4(FP), R5	// cmd
 	MOVW	arg+8(FP), R6	// arg
 	MOVV	$92, R2		// sys_fcntl
+<<<<<<< HEAD   (171737 [go] Make netstack team owners)
 	SYSCALL
 	MOVV	$0, R4
 	BEQ	R7, noerr
@@ -386,7 +387,23 @@ TEXT runtime·closeonexec(SB),NOSPLIT,$0
 	MOVV	$2, R5			// arg 2 - cmd (F_SETFD)
 	MOVV	$1, R6			// arg 3 - arg (FD_CLOEXEC)
 	MOVV	$92, R2			// sys_fcntl
+=======
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 	SYSCALL
+	MOVV	$0, R4
+	BEQ	R7, noerr
+	MOVV	R2, R4
+	MOVW	$-1, R2
+noerr:
+	MOVW	R2, ret+16(FP)
+	MOVW	R4, errno+20(FP)
+	RET
+
+// func issetugid() int32
+TEXT runtime·issetugid(SB),NOSPLIT,$0
+	MOVV	$253, R2	// sys_issetugid
+	SYSCALL
+	MOVW	R2, ret+0(FP)
 	RET
 
 // func issetugid() int32
