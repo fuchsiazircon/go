@@ -11,6 +11,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"flag"
 	"io"
@@ -28,6 +29,74 @@ var (
 	stampPath    = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
+// Returns true if `file` exists as a file.
+func fileExists(file string) bool {
+	info, err := os.Stat(file)
+	if os.IsNotExist(err) {
+		return false
+	}
+	return !info.IsDir()
+}
+
+// Compares two files line-by-line and returns false as soon as a mismatch is found, otherwise returns true.
+func filesMatchByLine(file1 string, file2 string) bool {
+	f1, err := os.Open(file1)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f1.Close()
+
+	f2, err := os.Open(file2)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f2.Close()
+
+	scan1 := bufio.NewScanner(f1)
+	scan2 := bufio.NewScanner(f2)
+	// Scan line by line, return false on first difference.
+	for scan1.Scan() {
+		if !scan2.Scan() {
+			// scan1 has content, but scan2 already ended.
+			return false
+		}
+		if !bytes.Equal(scan1.Bytes(), scan2.Bytes()) {
+			return false
+		}
+	}
+	if scan2.Scan() {
+		// scan2 has more content, but scan1 already ended.
+		return false
+	}
+
+	return true
+}
+
+// Copy a file with its permissions.
+func copyFileWithMode(dst string, src string) error {
+	srcFile, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer srcFile.Close()
+
+	info, err := srcFile.Stat()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Preserve the mode of the src in the dst file.
+	dstFile, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, info.Mode())
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer dstFile.Close()
+
+	_, err = io.Copy(dstFile, srcFile)
+
+	return err
+}
+
 func main() {
 	log.SetFlags(log.Lshortfile)
 	flag.Parse()
@@ -36,7 +105,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	var buf bytes.Buffer
+	var buf bytes.Buffer  // depfile contents
 	buf.WriteString(*stampPath)
 	buf.WriteByte(':')
 
@@ -56,16 +125,8 @@ func main() {
 		path := string(path)
 		src := filepath.Join(*sourceGoroot, path)
 		dst := filepath.Join(*targetGoroot, path)
-		srcFile, err := os.Open(src)
-		if err != nil {
-			// Renaming or deleting files will cause git ls-files to return the old (or deleted)
-			// paths unless the change is staged, so ignore these errors.
-			if os.IsNotExist(err) {
-				log.Print("could not open file: ", src)
-				continue
-			}
-			log.Fatal(err)
-		}
+
+		// mkdir with parents
 		dstDir := filepath.Dir(dst)
 		if _, err := os.Stat(dstDir); os.IsNotExist(err) {
 			info, err := os.Stat(filepath.Dir(src))
@@ -78,32 +139,32 @@ func main() {
 		} else if err != nil {
 			log.Fatal(err)
 		}
-		info, err := srcFile.Stat()
-		if err != nil {
-			log.Fatal(err)
-		}
-		dstFile, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, info.Mode())
-		if err != nil {
-			log.Fatal(err)
-		}
-		if _, err := io.Copy(dstFile, srcFile); err != nil {
-			log.Fatal(err)
-		}
-		if err := dstFile.Close(); err != nil {
-			log.Fatal(err)
-		}
-		if err := srcFile.Close(); err != nil {
-			log.Fatal(err)
+
+		// Avoid touching timestamp if contents did not change to allow
+		// ninja to prune downstream actions (restat).
+		if !fileExists(dst) || !filesMatchByLine(dst, src) {
+			if err := copyFileWithMode(dst, src); err != nil {
+				// Renaming or deleting files will cause git ls-files to return the old (or deleted)
+				// paths unless the change is staged, so ignore these errors.
+				if os.IsNotExist(err) {
+					log.Print("could not open file: ", src)
+					continue
+				}
+				log.Fatal(err)
+			}
 		}
 		buf.WriteByte(' ')
 		buf.WriteString(src)
 	}
 	buf.WriteByte('\n')
 
+	// Write the depfile.
 	if err := os.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
 		log.Fatal(err)
 	}
 
+	// Touch the stampfile.
+	// TODO: can we avoid touching the timestamp under certain conditions?
 	f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)
 	if err != nil {
 		log.Fatal(err)
