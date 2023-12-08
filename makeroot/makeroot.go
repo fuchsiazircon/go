@@ -11,9 +11,12 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"flag"
+	"fmt"
 	"io"
+	"io/fs"
 	"log"
 	"os"
 	"os/exec"
@@ -28,15 +31,150 @@ var (
 	stampPath    = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
+// Returns true if `file` exists as a file.
+func fileExists(file string) bool {
+	info, err := os.Stat(file)
+	if os.IsNotExist(err) {
+		return false
+	}
+	return !info.IsDir()
+}
+
+// Compares two files line-by-line and returns false as soon as a mismatch is found, otherwise returns true.
+func filesMatchByLine(file1 string, file2 string) bool {
+	f1, err := os.Open(file1)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f1.Close()
+
+	f2, err := os.Open(file2)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer f2.Close()
+
+	scan1 := bufio.NewScanner(f1)
+	scan2 := bufio.NewScanner(f2)
+	// Scan line by line, return false on first difference.
+	for scan1.Scan() {
+		if !scan2.Scan() {
+			// scan1 has content, but scan2 already ended.
+			return false
+		}
+		if !bytes.Equal(scan1.Bytes(), scan2.Bytes()) {
+			return false
+		}
+	}
+	if scan2.Scan() {
+		// scan2 has more content, but scan1 already ended.
+		return false
+	}
+
+	return true
+}
+
+// Copy a file with its permissions.
+func copyFileWithMode(dst string, src string) error {
+	srcFile, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer srcFile.Close()
+
+	info, err := srcFile.Stat()
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Preserve the mode of the src in the dst file.
+	if fileExists(dst) {
+		if err := os.Remove(dst); err != nil {
+			return err
+		}
+	}
+	dstFile, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, info.Mode())
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer dstFile.Close()
+
+	_, err = io.Copy(dstFile, srcFile)
+
+	return err
+}
+
+// Returns a map of path -> IsDir.  Paths are relative to `root`.
+func listFilesDirsRecursively(root string) map[string]bool {
+	entries := map[string]bool{}
+	err := filepath.WalkDir(root, func(path string, info fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if path != root {
+			relpath, err := filepath.Rel(root, path)
+			if err != nil {
+				return err
+			}
+			entries[relpath] = info.IsDir()
+			fmt.Printf("listing: %s\n", relpath)
+		}
+		return nil
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	return entries
+}
+
+// From a root directory, remove all files that are not in the set of `keepers`.
+func removeIfAbsent(root string, keepers map[string]bool) error {
+	fmt.Printf("removeIfAbsent(%s)\n", root)
+	if _, err := os.Stat(root); os.IsNotExist(err) {
+		fmt.Printf("root dir %s does not exist, nothing to remove\n", root)
+		return nil
+	}
+	err := filepath.WalkDir(root, func(path string, info fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		fmt.Printf("walking: %s", path)
+		if path != root {
+			fmt.Printf("computing relpath: %s", path)
+			relpath, err := filepath.Rel(root, path)
+			if err != nil {
+				return err
+			}
+			fmt.Printf("checking: %s\n", relpath)
+			// Only remove files, leave dirs alone.
+			if _, ok := keepers[relpath]; !ok {
+				fmt.Printf("  not in keepers\n")
+				if !info.IsDir() {
+					fmt.Printf("  not a dir, removing it\n")
+					if err := os.Remove(path); err != nil {
+						return err
+					}
+				}
+			}
+		}
+		return nil
+	})
+	return err
+}
+
+// Essentially "rsync" from sourceGoroot to targetGoroot.
 func main() {
 	log.SetFlags(log.Lshortfile)
 	flag.Parse()
 
-	if err := os.RemoveAll(*targetGoroot); err != nil {
+	// Remove all files from the targetGoroot that are not in the sourceGoroot.
+	// Keep the rest for now so they can be compared before copied-over.
+	err := removeIfAbsent(*targetGoroot, listFilesDirsRecursively(*sourceGoroot))
+	if err != nil {
 		log.Fatal(err)
 	}
 
-	var buf bytes.Buffer
+	var buf bytes.Buffer  // depfile contents
 	buf.WriteString(*stampPath)
 	buf.WriteByte(':')
 
@@ -56,16 +194,8 @@ func main() {
 		path := string(path)
 		src := filepath.Join(*sourceGoroot, path)
 		dst := filepath.Join(*targetGoroot, path)
-		srcFile, err := os.Open(src)
-		if err != nil {
-			// Renaming or deleting files will cause git ls-files to return the old (or deleted)
-			// paths unless the change is staged, so ignore these errors.
-			if os.IsNotExist(err) {
-				log.Print("could not open file: ", src)
-				continue
-			}
-			log.Fatal(err)
-		}
+
+		// mkdir with parents
 		dstDir := filepath.Dir(dst)
 		if _, err := os.Stat(dstDir); os.IsNotExist(err) {
 			info, err := os.Stat(filepath.Dir(src))
@@ -78,32 +208,32 @@ func main() {
 		} else if err != nil {
 			log.Fatal(err)
 		}
-		info, err := srcFile.Stat()
-		if err != nil {
-			log.Fatal(err)
-		}
-		dstFile, err := os.OpenFile(dst, os.O_WRONLY|os.O_CREATE|os.O_EXCL, info.Mode())
-		if err != nil {
-			log.Fatal(err)
-		}
-		if _, err := io.Copy(dstFile, srcFile); err != nil {
-			log.Fatal(err)
-		}
-		if err := dstFile.Close(); err != nil {
-			log.Fatal(err)
-		}
-		if err := srcFile.Close(); err != nil {
-			log.Fatal(err)
+
+		// Avoid touching timestamp if contents did not change to allow
+		// ninja to prune downstream actions (restat).
+		if !fileExists(dst) || !filesMatchByLine(dst, src) {
+			if err := copyFileWithMode(dst, src); err != nil {
+				// Renaming or deleting files will cause git ls-files to return the old (or deleted)
+				// paths unless the change is staged, so ignore these errors.
+				if os.IsNotExist(err) {
+					log.Print("could not open file: ", src)
+					continue
+				}
+				log.Fatal(err)
+			}
 		}
 		buf.WriteByte(' ')
 		buf.WriteString(src)
 	}
 	buf.WriteByte('\n')
 
+	// Write the depfile.
 	if err := os.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
 		log.Fatal(err)
 	}
 
+	// Touch the stampfile.
+	// TODO: can we avoid touching the timestamp under certain conditions?
 	f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)
 	if err != nil {
 		log.Fatal(err)
