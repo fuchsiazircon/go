@@ -4,11 +4,13 @@
 
 import("//build/go/go_binary.gni")
 import("//build/go/go_library.gni")
+import("//build/go/go_test.gni")
 
 go_library("makeroot_lib") {
   name = "makeroot"
   sources = [
     "makeroot.go",
+    "makeroot_test.go",
   ]
 }
 
@@ -16,4 +18,14 @@ go_binary("makeroot") {
   gopackage = "makeroot"
   deps = [ ":makeroot_lib" ]
   use_prebuilt_go = true
+}
+
+go_test("makeroot_test") {
+  library = ":makeroot_lib"
+  output_name = "makeroot_test"
+}
+
+group("tests") {
+  testonly = true
+  deps = [ ":makeroot_test($host_toolchain)" ]
 }

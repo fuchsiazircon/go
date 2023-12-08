@@ -275,5 +275,6 @@ group("tests") {
   deps = [
     ":fidl-tests",
     ":go-stdlib-tests",
+    "makeroot:tests",
   ]
 }
