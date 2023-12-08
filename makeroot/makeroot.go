@@ -28,6 +28,22 @@ var (
 	stampPath    = flag.String("stamp-file", "", "Path of a file to create upon completion")
 )
 
+func fileExists(file str) bool {
+	 info, err := os.Stat(filename)
+	if os.IsNotExist(err) {
+		return false
+	}
+	return !info.IsDir()
+}
+
+func copyFileIfDifferent(dstFile str, srcFile str) error {
+	if !fileExists(dstFile) || !filecmp.cmp(dstFile, srcFile) {
+		_, err := io.Copy(dstFile, srcFile); err != nil {
+		return err
+	}
+	return nil
+}
+
 func main() {
 	log.SetFlags(log.Lshortfile)
 	flag.Parse()
@@ -86,7 +102,9 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-		if _, err := io.Copy(dstFile, srcFile); err != nil {
+		// Avoid touching timestamp if contents did not change to allow
+		// ninja to prune downstream actions (restat).
+		if err := copyFileIfDifferent(dstFile, srcFile); err != nil {
 			log.Fatal(err)
 		}
 		if err := dstFile.Close(); err != nil {
