@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e438ba6_3b9097d4",
+        "filename": "src/net/dial_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2023-12-08T23:23:58Z",
+      "side": 1,
+      "message": "Pointing out the fact that I just disabled this test because my cursory reading of the situation is that `s/localhost/127.0.0.1` doesn\u0027t solve the problem here because it changes the nature of the test. I could be wrong though.",
+      "range": {
+        "startLine": 947,
+        "startChar": 4,
+        "endLine": 947,
+        "endChar": 9
+      },
+      "revId": "a56128206c240ef75d1d919887d9cd1c2768eb65",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
