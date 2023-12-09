@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb86252_eba9b3bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2023-12-09T03:10:26Z",
+      "side": 1,
+      "message": "Clean up `fmt.Printf` debug comments before submitting, of course.",
+      "revId": "028c47c005a7dc764aa5f8a55981a452b9704e25",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
