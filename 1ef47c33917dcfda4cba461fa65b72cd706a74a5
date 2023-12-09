@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdcdc12_a0394b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2023-12-09T02:00:13Z",
+      "side": 1,
+      "message": "And now with unit tests.\n\nPlan to submit on Monday.",
+      "revId": "1ef47c33917dcfda4cba461fa65b72cd706a74a5",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
