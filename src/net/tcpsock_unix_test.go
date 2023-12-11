@@ -2,7 +2,11 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 //go:build !fuchsia && !js && !plan9 && !windows
+=======
+//go:build !js && !plan9 && !wasip1 && !windows
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 
 package net
 

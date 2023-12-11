@@ -255,7 +255,12 @@ func (s *Scanner) updateLineInfo(next, offs int, text []byte) {
 
 	// Put a cap on the maximum size of line and column numbers.
 	// 30 bits allows for some additional space before wrapping an int32.
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	const maxLineCol = 1<<30 - 1
+=======
+	// Keep this consistent with cmd/compile/internal/syntax.PosMax.
+	const maxLineCol = 1 << 30
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 	var line, col int
 	i2, n2, ok2 := trailingDigits(text[:i-1])
 	if ok2 {

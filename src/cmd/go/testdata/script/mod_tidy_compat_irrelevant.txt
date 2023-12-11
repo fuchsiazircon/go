@@ -47,8 +47,12 @@ cmp stdout out-117.txt
 
 go mod edit -go=1.16
 ! go list -deps -test -f $MODFMT all
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	# TODO(#46160): -count=1 instead of -count=2.
 stderr -count=2 '^go: example.net/lazy@v0.1.0 requires\n\texample.com/retract/incompatible@v1.0.0: missing go.sum entry for go.mod file; to add it:\n\tgo mod download example.com/retract/incompatible$'
+=======
+stderr -count=1 '^go: example.net/lazy@v0.1.0 requires\n\texample.com/retract/incompatible@v1.0.0: missing go.sum entry for go.mod file; to add it:\n\tgo mod download example.com/retract/incompatible$'
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 
 
 -- go.mod --

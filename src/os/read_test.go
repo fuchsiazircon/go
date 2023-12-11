@@ -23,9 +23,14 @@ func checkNamedSize(t *testing.T, path string, size int64) {
 }
 
 func TestReadFile(t *testing.T) {
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("TODO(dhobsd): fix")
 	}
+=======
+	t.Parallel()
+
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 	filename := "rumpelstilzchen"
 	contents, err := ReadFile(filename)
 	if err == nil {
@@ -42,6 +47,8 @@ func TestReadFile(t *testing.T) {
 }
 
 func TestWriteFile(t *testing.T) {
+	t.Parallel()
+
 	f, err := CreateTemp("", "ioutil-test")
 	if err != nil {
 		t.Fatal(err)
@@ -71,6 +78,10 @@ func TestReadOnlyWriteFile(t *testing.T) {
 	if Getuid() == 0 {
 		t.Skipf("Root can write to read-only files anyway, so skip the read-only test.")
 	}
+	if runtime.GOOS == "wasip1" {
+		t.Skip("no support for file permissions on " + runtime.GOOS)
+	}
+	t.Parallel()
 
 	// We don't want to use CreateTemp directly, since that opens a file for us as 0600.
 	tempDir, err := MkdirTemp("", t.Name())
@@ -100,9 +111,14 @@ func TestReadOnlyWriteFile(t *testing.T) {
 }
 
 func TestReadDir(t *testing.T) {
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	if runtime.GOOS == "fuchsia" {
 		t.Skip("TODO(dhobsd): fix")
 	}
+=======
+	t.Parallel()
+
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 	dirname := "rumpelstilzchen"
 	_, err := ReadDir(dirname)
 	if err == nil {

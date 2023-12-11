@@ -96,7 +96,10 @@ func nanotime1() int64
 func sigaltstack(new, old *stackt)
 
 func fcntl(fd, cmd, arg int32) (ret int32, errno int32)
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 func closeonexec(fd int32)
+=======
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 
 func walltime() (sec int64, nsec int32)
 

@@ -34,7 +34,11 @@ func (r *Reader) ReadForm(maxMemory int64) (*Form, error) {
 }
 
 var (
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	multipartFiles    = godebug.New("multipartfiles")
+=======
+	multipartFiles    = godebug.New("#multipartfiles") // TODO: document and remove #
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 	multipartMaxParts = godebug.New("multipartmaxparts")
 )
 
@@ -48,11 +52,21 @@ func (r *Reader) readForm(maxMemory int64) (_ *Form, err error) {
 	combineFiles := true
 	if multipartFiles.Value() == "distinct" {
 		combineFiles = false
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	}
 	maxParts := 1000
 	if s := multipartMaxParts.Value(); s != "" {
 		if v, err := strconv.Atoi(s); err == nil && v >= 0 {
 			maxParts = v
+=======
+		// multipartFiles.IncNonDefault() // TODO: uncomment after documenting
+	}
+	maxParts := 1000
+	if s := multipartMaxParts.Value(); s != "" {
+		if v, err := strconv.Atoi(s); err == nil && v >= 0 {
+			maxParts = v
+			multipartMaxParts.IncNonDefault()
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 		}
 	}
 	maxHeaders := maxMIMEHeaders()
@@ -84,6 +98,7 @@ func (r *Reader) readForm(maxMemory int64) (_ *Form, err error) {
 	// since metadata is always stored in memory, not disk.
 	//
 	// maxMemoryBytes is the maximum bytes we will store in memory, including file content,
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	// non-file part values, metdata, and map entry overhead.
 	//
 	// We reserve an additional 10 MB in maxMemoryBytes for non-file data.
@@ -92,6 +107,19 @@ func (r *Reader) readForm(maxMemory int64) (_ *Form, err error) {
 	// unconfigurable 10 MB added on to maxMemory, is unfortunate but difficult to change
 	// within the constraints of the API as documented.
 	maxFileMemoryBytes := maxMemory
+=======
+	// non-file part values, metadata, and map entry overhead.
+	//
+	// We reserve an additional 10 MB in maxMemoryBytes for non-file data.
+	//
+	// The relationship between these parameters, as well as the overly-large and
+	// unconfigurable 10 MB added on to maxMemory, is unfortunate but difficult to change
+	// within the constraints of the API as documented.
+	maxFileMemoryBytes := maxMemory
+	if maxFileMemoryBytes == math.MaxInt64 {
+		maxFileMemoryBytes--
+	}
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 	maxMemoryBytes := maxMemory + int64(10<<20)
 	if maxMemoryBytes <= 0 {
 		if maxMemory < 0 {

@@ -10,6 +10,10 @@ import "unsafe"
 
 var NonblockingPipe = nonblockingPipe
 var Fcntl = fcntl
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
+=======
+var Closeonexec = closeonexec
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 
 func sigismember(mask *sigset, i int) bool {
 	clear := *mask

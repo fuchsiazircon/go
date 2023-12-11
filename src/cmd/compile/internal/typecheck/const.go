@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"go/constant"
 	"go/token"
+	"internal/types/errors"
 	"math"
 	"math/big"
-	"strings"
 	"unicode"
 
 	"cmd/compile/internal/base"
@@ -348,6 +348,7 @@ var tokenForOp = [...]token.Token{
 	ir.ORSH: token.SHR,
 }
 
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 // EvalConst returns a constant-evaluated expression equivalent to n.
 // If n is not a constant, EvalConst returns n.
 // Otherwise, EvalConst returns a new OLITERAL with the same value as n,
@@ -490,6 +491,8 @@ func EvalConst(n ir.Node) ir.Node {
 	return n
 }
 
+=======
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 func makeFloat64(f float64) constant.Value {
 	if math.IsInf(f, 0) {
 		base.Fatalf("infinity is not a valid constant")
@@ -499,10 +502,6 @@ func makeFloat64(f float64) constant.Value {
 
 func makeComplex(real, imag constant.Value) constant.Value {
 	return constant.BinaryOp(constant.ToFloat(real), token.ADD, constant.MakeImag(constant.ToFloat(imag)))
-}
-
-func square(x constant.Value) constant.Value {
-	return constant.BinaryOp(x, token.MUL, x)
 }
 
 // For matching historical "constant OP overflow" error messages.
@@ -533,7 +532,7 @@ func OrigConst(n ir.Node, v constant.Value) ir.Node {
 		if what == "" {
 			base.Fatalf("unexpected overflow: %v", n.Op())
 		}
-		base.ErrorfAt(n.Pos(), "constant %v overflow", what)
+		base.ErrorfAt(n.Pos(), errors.NumericOverflow, "constant %v overflow", what)
 		n.SetType(nil)
 		return n
 	}
@@ -677,6 +676,7 @@ func callOrChan(n ir.Node) bool {
 		ir.OCALLINTER,
 		ir.OCALLMETH,
 		ir.OCAP,
+		ir.OCLEAR,
 		ir.OCLOSE,
 		ir.OCOMPLEX,
 		ir.OCOPY,
@@ -684,6 +684,8 @@ func callOrChan(n ir.Node) bool {
 		ir.OIMAG,
 		ir.OLEN,
 		ir.OMAKE,
+		ir.OMAX,
+		ir.OMIN,
 		ir.ONEW,
 		ir.OPANIC,
 		ir.OPRINT,
@@ -699,13 +701,6 @@ func callOrChan(n ir.Node) bool {
 		return true
 	}
 	return false
-}
-
-// anyCallOrChan reports whether n contains any calls or channel operations.
-func anyCallOrChan(n ir.Node) bool {
-	return ir.Any(n, func(n ir.Node) bool {
-		return callOrChan(n)
-	})
 }
 
 // evalunsafe evaluates a package unsafe operation and returns the result.

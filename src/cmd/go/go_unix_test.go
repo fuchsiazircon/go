@@ -13,6 +13,10 @@ import (
 	"io"
 	"os"
 	"os/exec"
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
+=======
+	"slices"
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 	"strings"
 	"syscall"
 	"testing"
@@ -62,7 +66,11 @@ func TestTestInterrupt(t *testing.T) {
 	// Override $TMPDIR when running the tests: since we're terminating the tests
 	// with a signal they might fail to clean up some temp files, and we don't
 	// want that to cause an "unexpected files" failure at the end of the run.
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	cmd.Env = append(tg.env[:len(tg.env):len(tg.env)], tempEnvName()+"="+t.TempDir())
+=======
+	cmd.Env = append(slices.Clip(tg.env), tempEnvName()+"="+t.TempDir())
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		Setpgid: true,

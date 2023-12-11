@@ -537,17 +537,26 @@ func exitThread(wait *atomic.Uint32) {
 }
 
 //go:nosplit
-func closeonexec(fd int32) {
-	fcntl(fd, _F_SETFD, _FD_CLOEXEC)
-}
-
-//go:nosplit
 func setNonblock(fd int32) {
 	flags, _ := fcntl(fd, _F_GETFL, 0)
 	if flags != -1 {
 		fcntl(fd, _F_SETFL, flags|_O_NONBLOCK)
 	}
 }
+
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
+//go:nosplit
+func setNonblock(fd int32) {
+	flags, _ := fcntl(fd, _F_GETFL, 0)
+	if flags != -1 {
+		fcntl(fd, _F_SETFL, flags|_O_NONBLOCK)
+	}
+=======
+func issetugid() int32 {
+	return libcCall(unsafe.Pointer(abi.FuncPCABI0(issetugid_trampoline)), nil)
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
+}
+func issetugid_trampoline()
 
 func issetugid() int32 {
 	return libcCall(unsafe.Pointer(abi.FuncPCABI0(issetugid_trampoline)), nil)

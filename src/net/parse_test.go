@@ -12,9 +12,14 @@ import (
 )
 
 func TestReadLine(t *testing.T) {
-	// /etc/services file does not exist on android, plan9, windows.
+	// /etc/services file does not exist on android, plan9, windows, or wasip1
+	// where it would be required to be mounted from the host file system.
 	switch runtime.GOOS {
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 	case "android", "plan9", "windows", "fuchsia":
+=======
+	case "android", "plan9", "windows", "wasip1":
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 		t.Skipf("not supported on %s", runtime.GOOS)
 	}
 	filename := "/etc/services" // a nice big file

@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 // Copyright 2015 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -1122,3 +1123,5 @@ func TestStd(t *testing.T) {
 	runWithEnv(t, "testing issue #58966", []string{"GOROOT=" + oldGOROOT},
 		filepath.Join(oldGOROOT, "bin", "go"), "run", "-linkshared", "-pkgdir="+tmpDir, "./issue58966/main.go")
 }
+=======
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)

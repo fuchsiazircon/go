@@ -40,6 +40,22 @@ So, "Hello".
 		body: "This is a message just to say hello.\nSo, \"Hello\".\n",
 	},
 	{
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
+=======
+		// RFC 5965, Appendix B.1, a part of the multipart message (a header-only sub message)
+		in: `Feedback-Type: abuse
+User-Agent: SomeGenerator/1.0
+Version: 1
+`,
+		header: Header{
+			"Feedback-Type": []string{"abuse"},
+			"User-Agent":    []string{"SomeGenerator/1.0"},
+			"Version":       []string{"1"},
+		},
+		body: "",
+	},
+	{
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 		// RFC 5322 permits any printable ASCII character,
 		// except colon, in a header key. Issue #58862.
 		in: `From: iant@golang.org

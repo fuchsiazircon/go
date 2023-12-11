@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 // Copyright 2018 The Go Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
@@ -27,3 +28,5 @@ func HasNonblockFlag(flag int) bool {
 //
 //go:linkname fcntl syscall.fcntl
 func fcntl(fd int, cmd int, arg int) (int, error)
+=======
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)

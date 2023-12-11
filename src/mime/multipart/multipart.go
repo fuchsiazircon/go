@@ -355,6 +355,10 @@ var multipartMaxHeaders = godebug.New("multipartmaxheaders")
 func maxMIMEHeaders() int64 {
 	if s := multipartMaxHeaders.Value(); s != "" {
 		if v, err := strconv.ParseInt(s, 10, 64); err == nil && v >= 0 {
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
+=======
+			multipartMaxHeaders.IncNonDefault()
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 			return v
 		}
 	}

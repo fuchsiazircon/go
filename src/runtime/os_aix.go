@@ -355,11 +355,14 @@ func walltime() (sec int64, nsec int32) {
 func fcntl(fd, cmd, arg int32) (int32, int32) {
 	r, errno := syscall3(&libc_fcntl, uintptr(fd), uintptr(cmd), uintptr(arg))
 	return int32(r), int32(errno)
+<<<<<<< HEAD   (84d157 [build] Copy over only if contents have changed)
 }
 
 //go:nosplit
 func closeonexec(fd int32) {
 	fcntl(fd, _F_SETFD, _FD_CLOEXEC)
+=======
+>>>>>>> BRANCH (ed817f [release-branch.go1.21] go1.21.4)
 }
 
 //go:nosplit
