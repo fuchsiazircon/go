@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541f2a97_1ed54e1c",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-12-11T20:34:43Z",
+      "side": 1,
+      "message": "This file being touched is why I think this CL didn\u0027t have the expected effect.  I think you\u0027ll need to track a \"we did something\" bool, which if set is used to update this file, otherwise this step needs to be skipped.",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 71
+      },
+      "revId": "84d157557b5f07d05226ff9425afcea8014cb96a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
