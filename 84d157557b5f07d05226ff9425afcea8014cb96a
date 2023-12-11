@@ -46,6 +46,30 @@
       },
       "revId": "84d157557b5f07d05226ff9425afcea8014cb96a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5483927_0482d322",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 31627
+      },
+      "writtenOn": "2023-12-11T21:36:34Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s in addition to what\u0027s in this CL, a follow-on CL is fine.",
+      "parentUuid": "bb5aa127_4da8e820",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 71
+      },
+      "revId": "84d157557b5f07d05226ff9425afcea8014cb96a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
