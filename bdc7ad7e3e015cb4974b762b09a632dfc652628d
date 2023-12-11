@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3613257_45f1df9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 44071
+      },
+      "writtenOn": "2023-12-11T19:41:42Z",
+      "side": 1,
+      "message": "I added a null pointer dereference to NS2 and got the following goroutine dump. Looks fine to me?\n\n```\n[00004.062] 01102:01189\u003e [netstack] WARN: panic: runtime error: OS exception\n[00004.062] 01102:01189\u003e [netstack] WARN: goroutine 126 [running]:\n[00004.062] 01102:01189\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/connectivity/network/netstack.(*interfacesAdminDeviceControlImpl).CreateInterface.func1(0x1027810cd80, {{}, 0x1, 0x26}, 0x10278777940)\n[00004.062] 01102:01189\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/connectivity/network/netstack/fuchsia_net_interfaces_admin.go:1079 +0x199\n[00004.072] 01102:01189\u003e [component_manager] WARN: process terminated with abnormal return code url\u003dfuchsia-pkg://fuchsia.com/netstack#meta/netstack.cm return_code\u003d2\n[00004.062] 01102:01189\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/connectivity/network/netstack.(*interfacesAdminDeviceControlImpl).CreateInterface(0xe23080a428?, {0x10278076480?, 0x1027812b901?}, {{}, 0xc8?, 0xb9?}, {0x9859bf2b}, {{}, {0x0, 0x0}, ...}\n[00004.072] 01102:01189\u003e [component_manager] WARN: Component with on_terminate\u003dREBOOT terminated: core/network/netstack. Rebooting the system\n[00004.062] 01102:01189\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/connectivity/network/netstack/fuchsia_net_interfaces_admin.go:1104 +0x67\n[00004.068] 01102:01195\u003e [netstack] WARN: fidl/fuchsia/net/interfaces/admin.(*DeviceControlWithCtxStub).Dispatch(0x10278214ac0, {{0xe230813470, 0x102780190e0}, 0x4ff8be7351d12f86, {0x10278300010, 0x40, 0xfff0}, {0x1027807e400, 0x1, 0x40}})\n[00004.068] 01102:01195\u003e [netstack] WARN:       fidl/fuchsia/net/interfaces/admin/impl.go:2391 +0x1b1\n[00004.068] 01102:01195\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/lib/component.serveOne.func4()\n[00004.068] 01102:01195\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/lib/component/serve.go:134 +0x1ff\n[00004.068] 01102:01195\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/lib/component.serveOne(0x0, {0xe230813860?, 0x102781fb360}, {0xe230809268?, 0x10278214ac0}, 0x98d9bedb, 0x1027810cdb0)\n[00004.068] 01102:01195\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/lib/component/serve.go:194 +0x67a\n[00004.068] 01102:01195\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/lib/component.serve(0xe230813860?, {0xe230813860?, 0x102781fb360}, {0xe230809268, 0x10278214ac0}, 0x98d9bedb, 0x1027802c5a0?)\n[00004.068] 01102:01195\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/lib/component/serve.go:209 +0xb8\n[00004.068] 01102:01195\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/lib/component.serveExclusive(0xe230808dc8?, {0xe230813860, 0x102781fb2c0}, {0xe230809268, 0x10278214ac0}, 0x98d9bedb, {0x0, 0x0, 0xe230806430})\n[00004.068] 01102:01195\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/lib/component/serve.go:237 +0x22e\n[00004.068] 01102:01195\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/lib/component.Serve({0xe230813860?, 0x102781fb2c0?}, {0xe230809268?, 0x10278214ac0?}, 0x712bfd0?, {0x0, 0x0, 0xe230806430})\n[00004.068] 01102:01195\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/lib/component/serve.go:52 +0x105\n[00004.068] 01102:01195\u003e [netstack] WARN: go.fuchsia.dev/fuchsia/src/connectivity/network/netstack.(*interfacesAdminInstallerImpl).InstallDevice.func2()\n[00004.068] 01102:01195\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/connectivity/network/netstack/fuchsia_net_interfaces_admin.go:1006 +0xb5\n[00004.068] 01102:01195\u003e [netstack] WARN: created by go.fuchsia.dev/fuchsia/src/connectivity/network/netstack.(*interfacesAdminInstallerImpl).InstallDevice in goroutine 26\n[00004.068] 01102:01195\u003e [netstack] WARN:       go.fuchsia.dev/fuchsia/src/connectivity/network/netstack/fuchsia_net_interfaces_admin.go:1005 +0x2f2\n```",
+      "revId": "bdc7ad7e3e015cb4974b762b09a632dfc652628d",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
