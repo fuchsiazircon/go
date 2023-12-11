@@ -61,6 +61,11 @@ func (f *Logger) SetAttr(flags uint32, attr io.NodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
+// GetFlags implements FDIO for Logger.
+func (*Logger) GetFlags() (io.OpenFlags, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
 // Read implements FDIO for Logger.
 func (f *Logger) Read(data []byte) (int, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}

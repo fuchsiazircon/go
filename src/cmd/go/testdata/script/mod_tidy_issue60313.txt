@@ -9,7 +9,7 @@ cmp go.mod go.mod.orig
 -- go.mod --
 module example
 
-go 1.20
+go 1.21
 
 require (
 	example.net/a v0.1.0
@@ -34,7 +34,7 @@ import (
 -- a/go.mod --
 module example.net/a
 
-go 1.20
+go 1.21
 
 require example.net/outer/inner v0.1.0
 -- a/a.go --
@@ -46,7 +46,7 @@ import _ "example.net/outer/inner"
 -- b/go.mod --
 module example.net/b
 
-go 1.20
+go 1.21
 
 require example.net/outer v0.1.0
 -- b/b.go --
@@ -58,12 +58,12 @@ import _ "example.net/outer/inner"
 -- inner/go.mod --
 module example.net/outer/inner
 
-go 1.20
+go 1.21
 -- inner/inner.go --
 package inner
 -- outer/go.mod --
 module example.net/outer
 
-go 1.20
+go 1.21
 -- outer/inner/inner.go --
 package inner
