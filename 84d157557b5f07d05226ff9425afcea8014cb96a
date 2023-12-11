@@ -22,6 +22,30 @@
       },
       "revId": "84d157557b5f07d05226ff9425afcea8014cb96a",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5aa127_4da8e820",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 55804
+      },
+      "writtenOn": "2023-12-11T20:38:15Z",
+      "side": 1,
+      "message": "Ok, I suspected as such, but we still need the changes in this CL.  Can apply this to the stampfile in a follow-up.  (I\u0027m out today, so earliest is tomorrow from me.)",
+      "parentUuid": "541f2a97_1ed54e1c",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 71
+      },
+      "revId": "84d157557b5f07d05226ff9425afcea8014cb96a",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
