@@ -126,9 +126,11 @@ func listFilesDirsRecursively(root string) map[string]bool {
 }
 
 // From a root directory, remove all files that are not in the set of `keepers`.
-func removeIfAbsent(root string, keepers map[string]bool) error {
+// Returns true if any file was actually removed.
+func removeIfAbsent(root string, keepers map[string]bool) (bool, error) {
+	somethingRemoved := false
 	if _, err := os.Stat(root); os.IsNotExist(err) {
-		return nil
+		return somethingRemoved, nil
 	}
 	err := filepath.WalkDir(root, func(path string, info fs.DirEntry, err error) error {
 		if err != nil {
@@ -142,6 +144,7 @@ func removeIfAbsent(root string, keepers map[string]bool) error {
 			// Only remove files, leave dirs alone.
 			if _, ok := keepers[relpath]; !ok {
 				if !info.IsDir() {
+					somethingRemoved = true
 					if err := os.Remove(path); err != nil {
 						return err
 					}
@@ -150,7 +153,7 @@ func removeIfAbsent(root string, keepers map[string]bool) error {
 		}
 		return nil
 	})
-	return err
+	return somethingRemoved, err
 }
 
 // Essentially "rsync" from sourceGoroot to targetGoroot.
@@ -160,14 +163,14 @@ func main() {
 
 	// Remove all files from the targetGoroot that are not in the sourceGoroot.
 	// Keep the rest for now so they can be compared before copied-over.
-	err := removeIfAbsent(*targetGoroot, listFilesDirsRecursively(*sourceGoroot))
+	somethingRemoved, err := removeIfAbsent(*targetGoroot, listFilesDirsRecursively(*sourceGoroot))
 	if err != nil {
 		log.Fatal(err)
 	}
 
-	var buf bytes.Buffer  // depfile contents
-	buf.WriteString(*stampPath)
-	buf.WriteByte(':')
+	var depfileBuf bytes.Buffer  // depfile contents
+	depfileBuf.WriteString(*stampPath)
+	depfileBuf.WriteByte(':')
 
 	git, err := exec.LookPath("git")
 	if err != nil {
@@ -178,6 +181,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+	targetUpdated := somethingRemoved
 	for _, path := range bytes.Split(out, []byte{0}) {
 		if len(path) == 0 {
 			continue
@@ -212,28 +216,30 @@ func main() {
 				}
 				log.Fatal(err)
 			}
+			targetUpdated = true
 		}
-		buf.WriteByte(' ')
-		buf.WriteString(src)
+		depfileBuf.WriteByte(' ')
+		depfileBuf.WriteString(src)
 	}
-	buf.WriteByte('\n')
+	depfileBuf.WriteByte('\n')
 
 	// Write the depfile.
-	if err := os.WriteFile(*depfilePath, buf.Bytes(), os.ModePerm); err != nil {
+	if err := os.WriteFile(*depfilePath, depfileBuf.Bytes(), os.ModePerm); err != nil {
 		log.Fatal(err)
 	}
 
-	// Touch the stampfile.
-	// TODO: can we avoid touching the timestamp under certain conditions?
-	f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)
-	if err != nil {
-		log.Fatal(err)
-	}
-	if err := f.Close(); err != nil {
-		log.Fatal(err)
-	}
-	now := time.Now()
-	if err := os.Chtimes(*stampPath, now, now); err != nil {
-		log.Fatal(err)
+	// Touch the stampfile if any file was actually updated.
+	if !fileExists(*stampPath) || targetUpdated {
+		f, err := os.OpenFile(*stampPath, os.O_CREATE|os.O_TRUNC, os.ModePerm)
+		if err != nil {
+			log.Fatal(err)
+		}
+		if err := f.Close(); err != nil {
+			log.Fatal(err)
+		}
+		now := time.Now()
+		if err := os.Chtimes(*stampPath, now, now); err != nil {
+			log.Fatal(err)
+		}
 	}
 }
