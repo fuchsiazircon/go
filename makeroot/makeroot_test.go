@@ -168,9 +168,12 @@ func TestRemoveIfAbsentRootDoesNotExist(t *testing.T) {
 	ioutil.WriteFile(filepath.Join(tmpdDst, "c.txt"), []byte("w\n"), mode)
 
 	keepers := map[string]bool{}  // value doesn't matter
-	err := removeIfAbsent(filepath.Join(tmpdDst, "subdir_not_exist"), keepers)
+	removed, err := removeIfAbsent(filepath.Join(tmpdDst, "subdir_not_exist"), keepers)
 	if err != nil {
 		t.Errorf("Expected no error, but got: %v", err)
+	}
+	if removed {
+		t.Errorf("Expected that nothing was removed, but got: %v", removed)
 	}
 }
 
@@ -185,10 +188,16 @@ func TestRemoveIfAbsentPartialRemove(t *testing.T) {
 	ioutil.WriteFile(filepath.Join(tmpdDst, "c.txt"), []byte("w\n"), mode)
 
 	keepers := listFilesDirsRecursively(tmpdSrc)
-	removeIfAbsent(tmpdDst, keepers)
+	removed, err := removeIfAbsent(tmpdDst, keepers)
+	if err != nil {
+		t.Fatalf("Expected no error, but got: %v", err)
+	}
 	actualRemainder := listFilesDirsRecursively(tmpdDst)
 	expectedRemainder := map[string]bool{
 		"b.txt": false,
+	}
+	if !removed {
+		t.Errorf("Expected that something was removed, but got: %v", removed)
 	}
 
 	if !reflect.DeepEqual(actualRemainder, expectedRemainder) {
@@ -207,9 +216,15 @@ func TestRemoveIfAbsentRemoveNothing(t *testing.T) {
 		"j.txt": false,
 		"k.txt": false,
 	}
-	removeIfAbsent(tmpdDst, keepers)
+	removed, err := removeIfAbsent(tmpdDst, keepers)
+	if err != nil {
+		t.Fatalf("Expected no error, but got: %v", err)
+	}
 	actualRemainder := listFilesDirsRecursively(tmpdDst)
 
+	if removed {
+		t.Errorf("Expected that nothing was removed, but got: %v", removed)
+	}
 	if !reflect.DeepEqual(actualRemainder, keepers) {
 		t.Errorf("Expected dir contents %v, but got %v", keepers, actualRemainder)
 	}
@@ -223,9 +238,15 @@ func TestRemoveIfAbsentRemoveEverything(t *testing.T) {
 	ioutil.WriteFile(filepath.Join(tmpdDst, "q.txt"), []byte("w\n"), mode)
 
 	keepers := map[string]bool{}
-	removeIfAbsent(tmpdDst, keepers)
+	removed, err := removeIfAbsent(tmpdDst, keepers)
+	if err != nil {
+		t.Fatalf("Expected no error, but got: %v", err)
+	}
 	actualRemainder := listFilesDirsRecursively(tmpdDst)
 
+	if !removed {
+		t.Errorf("Expected that something was removed, but got: %v", removed)
+	}
 	if !reflect.DeepEqual(actualRemainder, keepers) {
 		t.Errorf("Expected dir contents %v, but got %v", keepers, actualRemainder)
 	}
@@ -250,13 +271,19 @@ func TestRemoveIfAbsentPartialRemoveInSubdirs(t *testing.T) {
 	ioutil.WriteFile(filepath.Join(tmpdDst, "sub", "c.txt"), []byte("w\n"), mode)
 
 	keepers := listFilesDirsRecursively(tmpdSrc)
-	removeIfAbsent(tmpdDst, keepers)
+	removed, err := removeIfAbsent(tmpdDst, keepers)
+	if err != nil {
+		t.Fatalf("Expected no error, but got: %v", err)
+	}
 	actualRemainder := listFilesDirsRecursively(tmpdDst)
 	expectedRemainder := map[string]bool{
 		"sub": true,
 		"sub/b.txt": false,
 	}
 
+	if !removed {
+		t.Errorf("Expected that something was removed, but got: %v", removed)
+	}
 	if !reflect.DeepEqual(actualRemainder, expectedRemainder) {
 		t.Errorf("Expected dir contents %v, but got %v", expectedRemainder, actualRemainder)
 	}
