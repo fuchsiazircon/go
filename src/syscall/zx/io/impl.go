@@ -1747,7 +1747,8 @@ func (msg *DirectoryIteratorGetNextResponse) Marshaler() _bindings.Marshaler {
 }
 
 type DirectoryObject struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+	_           struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+	SupportsIo2 bool     `fidl_offset_v2:"0"`
 }
 
 var _mDirectoryObject = _bindings.CreateLazyMarshaler(DirectoryObject{})

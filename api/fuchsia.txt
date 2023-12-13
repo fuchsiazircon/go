@@ -3470,6 +3470,7 @@ pkg syscall/zx/io, type DirectoryIteratorWithCtxStub struct
 pkg syscall/zx/io, type DirectoryIteratorWithCtxStub struct, Impl DirectoryIteratorWithCtx
 pkg syscall/zx/io, type DirectoryIteratorWithCtxTransitionalBase struct
 pkg syscall/zx/io, type DirectoryObject struct
+pkg syscall/zx/io, type DirectoryObject struct, SupportsIo2 bool
 pkg syscall/zx/io, type DirectoryProtocolFlags uint64
 pkg syscall/zx/io, type DirectoryWatcherEventProxy struct
 pkg syscall/zx/io, type DirectoryWatcherEventProxy struct, embedded zx.Channel
