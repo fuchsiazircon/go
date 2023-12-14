@@ -45,6 +45,7 @@ function generate_file {
   declare -r copyright_line=$(git -C ${repo} show HEAD:"${file}" | grep -E "^// Copyright [0-9]+" || \
     echo "// Copyright $(date +%Y) The Fuchsia Authors. All rights reserved.")
   "${FUCHSIA_BUILD_DIR}"/$FIDLC \
+    --available fuchsia:HEAD \
     --json "${ir_file}" \
     "$@" \
     --files "${source_dir}"/*.fidl
