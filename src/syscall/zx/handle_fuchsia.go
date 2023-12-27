@@ -335,6 +335,13 @@ func (p *Port) Wait(packet *PortPacket, deadline Time) error {
 	return nil
 }
 
+func (p *Port) WaitWithBuffer(packet *PortPacket, deadline Time, bufferMapping Vaddr) error {
+	if status := Sys_port_wait_with_buffer(p.Handle().Load(), deadline, unsafe.Pointer(bufferMapping), packet); status != ErrOk {
+		return &Error{Status: status, Text: "zx.Port.WaitWithBuffer"}
+	}
+	return nil
+}
+
 func (p *Port) Cancel(source Handle, key uint64) error {
 	if status := Sys_port_cancel(p.Handle().Load(), source, key); status != ErrOk {
 		return &Error{Status: status, Text: "zx.Port.Cancel"}
@@ -355,6 +362,15 @@ func NewPort(options uint32) (Port, error) {
 		return Port(HandleInvalid), &Error{Status: status, Text: "zx.Port"}
 	}
 	return Port(h), nil
+}
+
+func NewPortWithBuffer(options uint32) (Port, VMO, error) {
+	var port Handle
+	var vmo Handle
+	if status := Sys_port_create_with_buffer(options, &port, &vmo); status != ErrOk {
+		return Port(HandleInvalid), VMO(HandleInvalid), &Error{Status: status, Text: "zx.PortWithBuffer"}
+	}
+	return Port(port), VMO(vmo), nil
 }
 
 func (vmo *VMO) CreateChild(options VMOChildOption, offset, size uint64) (VMO, error) {

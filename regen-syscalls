@@ -25,6 +25,7 @@ fx ninja -C "$FUCHSIA_BUILD_DIR" "$FIDLC" "$ZITHER"
 "$FUCHSIA_BUILD_DIR/$FIDLC" \
   --experimental zx_c_types \
   --json "$ZX_IR" \
+  --available fuchsia:HEAD \
   --files "$FUCHSIA_DIR/zircon/vdso/"*.fidl
 
 "$FUCHSIA_BUILD_DIR/$ZITHER" \
