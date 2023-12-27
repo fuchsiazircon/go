@@ -180,7 +180,7 @@ TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0
 TEXT ·Sys_futex_requeue_single_owner(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_requeue_single_owner(SB)
 
-// func Sys_futex_wait(value_ptr *Futex, current_value Futex, new_futex_owner Handle, deadline Time) Status
+// func Sys_futex_wait(value_ptr *Futex, current_value int32, new_futex_owner Handle, deadline Time) Status
 TEXT ·Sys_futex_wait(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_wait(SB)
 
@@ -243,6 +243,10 @@ TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0
 // func Sys_interrupt_wait(handle Handle, out_timestamp *Time) Status
 TEXT ·Sys_interrupt_wait(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_interrupt_wait(SB)
+
+// func Sys_iob_create(options uint64, regions unsafe.Pointer, num_regions uint, ep0_out *Handle, ep1_out *Handle) Status
+TEXT ·Sys_iob_create(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_iob_create(SB)
 
 // func Sys_iommu_create(resource Handle, typ uint32, desc unsafe.Pointer, desc_size uint, out *Handle) Status
 TEXT ·Sys_iommu_create(SB),NOSPLIT,$0
@@ -428,6 +432,10 @@ TEXT ·Sys_port_cancel(SB),NOSPLIT,$0
 TEXT ·Sys_port_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_create(SB)
 
+// func Sys_port_create_with_buffer(options uint32, out_port *Handle, out_vmo *Handle) Status
+TEXT ·Sys_port_create_with_buffer(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_port_create_with_buffer(SB)
+
 // func Sys_port_queue(handle Handle, packet *PortPacket) Status
 TEXT ·Sys_port_queue(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_queue(SB)
@@ -435,6 +443,10 @@ TEXT ·Sys_port_queue(SB),NOSPLIT,$0
 // func Sys_port_wait(handle Handle, deadline Time, packet *PortPacket) Status
 TEXT ·Sys_port_wait(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_wait(SB)
+
+// func Sys_port_wait_with_buffer(handle Handle, deadline Time, buffer unsafe.Pointer, packet *PortPacket) Status
+TEXT ·Sys_port_wait_with_buffer(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_port_wait_with_buffer(SB)
 
 // func Sys_process_create(job Handle, name *byte, name_size uint, options uint32, proc_handle *Handle, vmar_handle *Handle) Status
 TEXT ·Sys_process_create(SB),NOSPLIT,$0
@@ -460,7 +472,7 @@ TEXT ·Sys_process_start(SB),NOSPLIT,$0
 TEXT ·Sys_process_write_memory(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_process_write_memory(SB)
 
-// func Sys_profile_create(root_job Handle, options uint32, profile *ProfileInfo, out *Handle) Status
+// func Sys_profile_create(profile_rsrc Handle, options uint32, profile *ProfileInfo, out *Handle) Status
 TEXT ·Sys_profile_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_profile_create(SB)
 
@@ -468,17 +480,21 @@ TEXT ·Sys_profile_create(SB),NOSPLIT,$0
 TEXT ·Sys_resource_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_resource_create(SB)
 
+// func Sys_restricted_bind_state(options uint32, out *Handle) Status
+TEXT ·Sys_restricted_bind_state(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_restricted_bind_state(SB)
+
 // func Sys_restricted_enter(options uint32, vector_table_ptr uintptr, context uintptr) Status
 TEXT ·Sys_restricted_enter(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_restricted_enter(SB)
 
-// func Sys_restricted_read_state(buffer unsafe.Pointer, buffer_size uint) Status
-TEXT ·Sys_restricted_read_state(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_restricted_read_state(SB)
+// func Sys_restricted_kick(thread Handle, options uint32) Status
+TEXT ·Sys_restricted_kick(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_restricted_kick(SB)
 
-// func Sys_restricted_write_state(buffer unsafe.Pointer, buffer_size uint) Status
-TEXT ·Sys_restricted_write_state(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_restricted_write_state(SB)
+// func Sys_restricted_unbind_state(options uint32) Status
+TEXT ·Sys_restricted_unbind_state(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_restricted_unbind_state(SB)
 
 // func Sys_smc_call(handle Handle, parameters *SmcParameters, out_smc_result *SmcResult) Status
 TEXT ·Sys_smc_call(SB),NOSPLIT,$0
@@ -636,6 +652,10 @@ TEXT ·Sys_system_powerctl(SB),NOSPLIT,$0
 TEXT ·Sys_system_set_performance_info(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_set_performance_info(SB)
 
+// func Sys_system_suspend_enter(resource Handle, resume_deadline Time) Status
+TEXT ·Sys_system_suspend_enter(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_suspend_enter(SB)
+
 // func Sys_task_create_exception_channel(handle Handle, options uint32, out *Handle) Status
 TEXT ·Sys_task_create_exception_channel(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_task_create_exception_channel(SB)
@@ -736,6 +756,10 @@ TEXT ·Sys_vmar_destroy(SB),NOSPLIT,$0
 TEXT ·Sys_vmar_map(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_map(SB)
 
+// func Sys_vmar_map_iob(handle Handle, options VmOption, vmar_offset uint, ep Handle, region_index uint32, region_offset uint64, region_length uint, mapped_addr *Vaddr) Status
+TEXT ·Sys_vmar_map_iob(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vmar_map_iob(SB)
+
 // func Sys_vmar_op_range(handle Handle, op uint32, address Vaddr, size uint, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_vmar_op_range(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmar_op_range(SB)
@@ -792,6 +816,11 @@ TEXT ·Sys_vmo_set_cache_policy(SB),NOSPLIT,$0
 TEXT ·Sys_vmo_set_size(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_set_size(SB)
 
+// func Sys_vmo_transfer_data(dst_vmo Handle, options uint32, offset uint64, length uint64, src_vmo Handle, src_offset uint64) Status
+TEXT ·Sys_vmo_transfer_data(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vmo_transfer_data(SB)
+
 // func Sys_vmo_write(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 TEXT ·Sys_vmo_write(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_write(SB)
+

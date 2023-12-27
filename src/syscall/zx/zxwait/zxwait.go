@@ -113,7 +113,8 @@ func (w *waitingG) cancelPendingWait(port zx.Port, handle zx.Handle) (bool, erro
 
 // A waiter is a zircon port that parks goroutines waiting on signals.
 type waiter struct {
-	port zx.Port
+	port          zx.Port
+	bufferMapping zx.Vaddr
 
 	mu struct {
 		sync.Mutex
@@ -131,10 +132,19 @@ var waiters = func() []waiter {
 	// https://github.com/golang/go/issues/54753#issuecomment-1230746579.
 	for i := range waiters {
 		w := &waiters[i]
-		port, err := zx.NewPort(0)
+		port, buffer, err := zx.NewPortWithBuffer(0)
 		if err != nil {
 			panic(err)
 		}
+		size, err := buffer.Size()
+		if err != nil {
+			panic(err)
+		}
+		addr, err := zx.VMARRoot.Map(0, buffer, 0, size, zx.VmOptionPermRead|zx.VmOptionPermWrite)
+		if err != nil {
+			panic(err)
+		}
+		w.bufferMapping = addr
 		w.port = port
 		w.mu.allByHandle = make(map[zx.Handle]map[*waitingG]struct{})
 		go w.dequeue()
@@ -152,7 +162,7 @@ func init() {
 func (w *waiter) dequeue() {
 	var pkt zx.PortPacket
 	for {
-		if err := w.port.Wait(&pkt, zx.TimensecInfinite); err != nil {
+		if err := w.port.WaitWithBuffer(&pkt, zx.TimensecInfinite, w.bufferMapping); err != nil {
 			panic(err)
 		}
 
