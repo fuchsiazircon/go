@@ -733,6 +733,7 @@ func gFromSP(mp *m, sp uintptr) *g {
 //go:nosplit
 //go:nowritebarrierrec
 func profileLoop() {
+	LockOSThread()
 	for {
 		var observed uint32
 		if status := fake_m_object_wait_one(profTimer, ZX_TIMER_SIGNALED, ZX_TIME_INFINITE, &observed); status != ZX_OK {
