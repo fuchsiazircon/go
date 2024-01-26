@@ -5610,7 +5610,7 @@ func sysmon() {
 				incidlelocked(1)
 			}
 		}
-		// TODO(https://fxbug.dev/108826): Debug and remove "fuchsia" below.
+		// TODO(https://fxbug.dev/42060227): Debug and remove "fuchsia" below.
 		//
 		// Something broke in go1.17beta1. We don't know what, but this seems to
 		// work around the problem. Probably netpoll_stub is broken. Without

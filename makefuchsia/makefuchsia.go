@@ -85,7 +85,7 @@ func main() {
 			// index on certain operations. Setting this environment variable
 			// suppresses the index refresh behavior, and should allow us to upgrade
 			// to go1.18 without breaking build convergence. See also
-			// https://fxbug.dev/93875 for this issue popping up elsewhere. While this
+			// https://fxbug.dev/42175708 for this issue popping up elsewhere. While this
 			// cmd does not directly invoke `go`, it runs a script that itself invokes
 			// `go` (see //third_party/go/src/make.bash).
 			"GIT_OPTIONAL_LOCKS=0",
