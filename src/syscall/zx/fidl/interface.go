@@ -114,7 +114,7 @@ func (p *ChannelProxy) IsValid() bool {
 
 // Definitions taken from https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/public/zircon/fidl.h;l=626-646;drc=5fa0d1e94a4f52e3e902692ff181f5df2d737f13
 //
-// TODO(https://fxbug.dev/105740): Reference the wire format documentation when
+// TODO(https://fxbug.dev/42057003): Reference the wire format documentation when
 // it is correct.
 type EpitaphBody struct {
 	_     struct{}  `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`

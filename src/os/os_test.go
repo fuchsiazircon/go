@@ -3290,7 +3290,7 @@ func TestWriteStringAlloc(t *testing.T) {
 // Test that it's OK to have parallel I/O and Close on a pipe.
 func TestPipeIOCloseRace(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("TODO(https://fxbug.dev/121220): missing syscall.Errno.String fidelity hides a crash on Fuchsia")
+		t.Skip("TODO(https://fxbug.dev/42072228): missing syscall.Errno.String fidelity hides a crash on Fuchsia")
 	}
 	// Skip on wasm, which doesn't have pipes.
 	if runtime.GOOS == "js" || runtime.GOOS == "wasip1" {

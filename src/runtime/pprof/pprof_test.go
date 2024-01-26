@@ -284,7 +284,7 @@ func findInlinedCall(f any, maxBytes int) (pc uint64, found bool) {
 
 func TestCPUProfileInlining(t *testing.T) {
 	if runtime.GOOS == "fuchsia" {
-		t.Skip("TODO(https://fxbug.dev/72646): flaking on Fuchsia")
+		t.Skip("TODO(https://fxbug.dev/42152130): flaking on Fuchsia")
 	}
 
 	if !containsInlinedCall(inlinedCaller, 4<<10) {

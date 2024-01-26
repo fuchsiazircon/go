@@ -704,7 +704,7 @@ type PortPacketSignal struct {
 	Reserved1 uint64
 }
 
-// TODO(fxbug.dev/110021): Stubbed for now. Properly generate from FIDL library
+// TODO(fxbug.dev/42061412): Stubbed for now. Properly generate from FIDL library
 // zx once properly modeled.
 type Iovec struct{}
 type PciBar struct{}

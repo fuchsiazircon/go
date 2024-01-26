@@ -16997,7 +16997,7 @@ func (p *ProviderWithCtxInterface) StreamSocket(ctx_ _bindings.Context, domain D
 }
 
 // Requests a datagram socket with the specified parameters.
-// TODO(https://fxbug.dev/85027): Remove this method once no more callers rely on it.
+// TODO(https://fxbug.dev/42165881): Remove this method once no more callers rely on it.
 func (p *ProviderWithCtxInterface) DatagramSocketDeprecated(ctx_ _bindings.Context, domain Domain, proto DatagramSocketProtocol) (ProviderDatagramSocketDeprecatedResult, error) {
 	req_ := &ProviderDatagramSocketDeprecatedRequest{Domain: domain, Proto: proto}
 	resp_ := &ProviderDatagramSocketDeprecatedResult{}
@@ -17059,7 +17059,7 @@ type ProviderWithCtx interface {
 	// Requests a stream socket with the specified parameters.
 	StreamSocket(ctx_ _bindings.Context, domain Domain, proto StreamSocketProtocol) (ProviderStreamSocketResult, error)
 	// Requests a datagram socket with the specified parameters.
-	// TODO(https://fxbug.dev/85027): Remove this method once no more callers rely on it.
+	// TODO(https://fxbug.dev/42165881): Remove this method once no more callers rely on it.
 	DatagramSocketDeprecated(ctx_ _bindings.Context, domain Domain, proto DatagramSocketProtocol) (ProviderDatagramSocketDeprecatedResult, error)
 	// Requests a datagram socket with the specified parameters.
 	DatagramSocket(ctx_ _bindings.Context, domain Domain, proto DatagramSocketProtocol) (ProviderDatagramSocketResult, error)

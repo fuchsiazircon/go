@@ -41,7 +41,7 @@ func general() []example {
 	}()
 
 	return []example{
-		// TODO(https://fxbug.dev/7832): Here we're checking the special logic adapting channels to
+		// TODO(https://fxbug.dev/42158433): Here we're checking the special logic adapting channels to
 		// `request<P>` or `P` representations. This is not supported by GIDL yet.
 		{"interface1", &bindingstest.TestInterface1{
 			A: bindingstest.Test1WithCtxInterface(fidl.ChannelProxy{Channel: h0}),
@@ -108,7 +108,7 @@ func TestFailureNullableTable(t *testing.T) {
 	}
 }
 
-// TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
+// TODO(https://fxbug.dev/42141063): Move to GIDL once we support protocol handles.
 func TestConformanceClientEnd(t *testing.T) {
 	successCase{
 		name:    "handles-clientend",
@@ -133,7 +133,7 @@ func TestConformanceClientEnd(t *testing.T) {
 	}.check(t)
 }
 
-// TODO(https://fxbug.dev/62647): Move to GIDL once we support protocol handles.
+// TODO(https://fxbug.dev/42141063): Move to GIDL once we support protocol handles.
 func TestConformanceServerEnd(t *testing.T) {
 	successCase{
 		name:    "handles-serverend",

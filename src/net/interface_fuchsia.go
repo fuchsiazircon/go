@@ -73,7 +73,7 @@ func interfaceTable(ifindex int) ([]Interface, error) {
 				HardwareAddr: nil,
 			}
 			if event.Existing.GetOnline() {
-				// TODO(https://fxbug.dev/44532): uncomment this; some tests are gated
+				// TODO(https://fxbug.dev/42120957): uncomment this; some tests are gated
 				// on this and will need to be updated.
 				// i.Flags |= FlagUp
 			}
@@ -81,7 +81,7 @@ func interfaceTable(ifindex int) ([]Interface, error) {
 			case interfaces.DeviceClassLoopback:
 				i.Flags |= FlagLoopback
 			case interfaces.DeviceClassDevice:
-				// TODO(https://fxbug.dev/44532): Set Flag{Broadcast,Multicast}.
+				// TODO(https://fxbug.dev/42120957): Set Flag{Broadcast,Multicast}.
 				switch class.Device {
 				case network.DeviceClassPpp:
 					i.Flags |= FlagPointToPoint
