@@ -713,3 +713,7 @@ type PciInitArg struct{}
 type ProfileInfo struct{}
 type StringView struct{}
 type SystemPowerctlArg struct{}
+type SamplerConfig struct{}
+type ProcessorPowerLevel struct{}
+type ProcessorPowerLevelTransition struct{}
+type CpuSet struct{}

@@ -172,11 +172,11 @@ TEXT ·Sys_framebuffer_set_range(SB),NOSPLIT,$0
 TEXT ·Sys_futex_get_owner(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_get_owner(SB)
 
-// func Sys_futex_requeue(value_ptr *Futex, wake_count uint32, current_value Futex, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
+// func Sys_futex_requeue(value_ptr *Futex, wake_count uint32, current_value int32, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
 TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_requeue(SB)
 
-// func Sys_futex_requeue_single_owner(value_ptr *Futex, current_value Futex, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
+// func Sys_futex_requeue_single_owner(value_ptr *Futex, current_value int32, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
 TEXT ·Sys_futex_requeue_single_owner(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_requeue_single_owner(SB)
 
@@ -464,7 +464,7 @@ TEXT ·Sys_process_start(SB),NOSPLIT,$0
 TEXT ·Sys_process_write_memory(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_process_write_memory(SB)
 
-// func Sys_profile_create(root_job Handle, options uint32, profile *ProfileInfo, out *Handle) Status
+// func Sys_profile_create(profile_rsrc Handle, options uint32, profile *ProfileInfo, out *Handle) Status
 TEXT ·Sys_profile_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_profile_create(SB)
 
@@ -487,6 +487,22 @@ TEXT ·Sys_restricted_kick(SB),NOSPLIT,$0
 // func Sys_restricted_unbind_state(options uint32) Status
 TEXT ·Sys_restricted_unbind_state(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_restricted_unbind_state(SB)
+
+// func Sys_sampler_attach(iobuffer Handle, thread Handle) Status
+TEXT ·Sys_sampler_attach(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_attach(SB)
+
+// func Sys_sampler_create(rsrc Handle, options uint64, config *SamplerConfig, per_cpu_buffers *Handle) Status
+TEXT ·Sys_sampler_create(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_create(SB)
+
+// func Sys_sampler_start(iobuffer Handle) Status
+TEXT ·Sys_sampler_start(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_start(SB)
+
+// func Sys_sampler_stop(iobuffer Handle) Status
+TEXT ·Sys_sampler_stop(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_stop(SB)
 
 // func Sys_smc_call(handle Handle, parameters *SmcParameters, out_smc_result *SmcResult) Status
 TEXT ·Sys_smc_call(SB),NOSPLIT,$0
@@ -643,6 +659,10 @@ TEXT ·Sys_system_powerctl(SB),NOSPLIT,$0
 // func Sys_system_set_performance_info(resource Handle, topic uint32, info unsafe.Pointer, count uint) Status
 TEXT ·Sys_system_set_performance_info(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_set_performance_info(SB)
+
+// func Sys_system_set_processor_power_level_domain(resource Handle, options uint64, cpus *CpuSet, power_levels *ProcessorPowerLevel, num_power_levels uint, transitions *ProcessorPowerLevelTransition, num_transitions uint) Status
+TEXT ·Sys_system_set_processor_power_level_domain(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_set_processor_power_level_domain(SB)
 
 // func Sys_system_suspend_enter(resource Handle, resume_deadline Time) Status
 TEXT ·Sys_system_suspend_enter(SB),NOSPLIT,$0
@@ -807,6 +827,10 @@ TEXT ·Sys_vmo_set_cache_policy(SB),NOSPLIT,$0
 // func Sys_vmo_set_size(handle Handle, size uint64) Status
 TEXT ·Sys_vmo_set_size(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_set_size(SB)
+
+// func Sys_vmo_transfer_data(dst_vmo Handle, options uint32, offset uint64, length uint64, src_vmo Handle, src_offset uint64) Status
+TEXT ·Sys_vmo_transfer_data(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vmo_transfer_data(SB)
 
 // func Sys_vmo_write(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 TEXT ·Sys_vmo_write(SB),NOSPLIT,$0
