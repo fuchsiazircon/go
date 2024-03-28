@@ -5880,6 +5880,8 @@ func schedtrace(detailed bool) {
 		print("\n")
 	})
 	unlock(&sched.lock)
+	dumpSema()
+	printDebugLog()
 }
 
 // schedEnableUser enables or disables the scheduling of user

@@ -39,8 +39,10 @@ import (
 // BenchmarkSemTable/OneAddrCollision/* for a benchmark that exercises this.
 type semaRoot struct {
 	lock  mutex
-	treap *sudog        // root of balanced tree of unique waiters.
+	treap *sudog // root of balanced tree of unique waiters.
+	pad1  int
 	nwait atomic.Uint32 // Number of waiters. Read w/o the lock.
+	pad2  int
 }
 
 var semtable semTable
@@ -119,6 +121,7 @@ func semacquire1(addr *uint32, lifo bool, profile semaProfileFlags, skipframes i
 
 	// Easy case.
 	if cansemacquire(addr) {
+		dlog().s("acquire-fast").hex(uint64(uintptr(unsafe.Pointer(addr)))).end()
 		return
 	}
 
@@ -130,6 +133,7 @@ func semacquire1(addr *uint32, lifo bool, profile semaProfileFlags, skipframes i
 	//	(waiter descriptor is dequeued by signaler)
 	s := acquireSudog()
 	root := semtable.rootFor(addr)
+	nwaitref := &root.nwait
 	t0 := int64(0)
 	s.releasetime = 0
 	s.acquiretime = 0
@@ -147,18 +151,26 @@ func semacquire1(addr *uint32, lifo bool, profile semaProfileFlags, skipframes i
 	for {
 		lockWithRank(&root.lock, lockRankRoot)
 		// Add ourselves to nwait to disable "easy case" in semrelease.
-		root.nwait.Add(1)
+		nwait := nwaitref.Add(1)
 		// Check cansemacquire to avoid missed wakeup.
 		if cansemacquire(addr) {
-			root.nwait.Add(-1)
+			nwait := nwaitref.Add(-1)
+			dlog().s("yielded1").hex(uint64(uintptr(unsafe.Pointer(addr)))).u32(nwait).hex(uint64(uintptr(unsafe.Pointer(root)))).end()
 			unlock(&root.lock)
 			break
 		}
 		// Any semrelease after the cansemacquire knows we're waiting
 		// (we set nwait above), so go to sleep.
+		l := dlog().s("willsleep").hex(uint64(uintptr(unsafe.Pointer(addr)))).u32(nwait).hex(uint64(uintptr(unsafe.Pointer(root)))).hex(uint64(uintptr(unsafe.Pointer(nwaitref))))
+		debuglogload(l, nwaitref)
+		l.s("/")
+		debuglogload2(l, addr)
+		l.end()
+
 		root.queue(addr, s, lifo)
 		goparkunlock(&root.lock, reason, traceBlockSync, 4+skipframes)
 		if s.ticket != 0 || cansemacquire(addr) {
+			dlog().s("yielded2").hex(uint64(uintptr(unsafe.Pointer(addr)))).u32(s.ticket).end()
 			break
 		}
 	}
@@ -172,14 +184,53 @@ func semrelease(addr *uint32) {
 	semrelease1(addr, false, 0)
 }
 
+func dumpSema() {
+	for i := 0; i < semTabSize; i++ {
+		root := &semtable[i].root
+		nwait := root.nwait.Load()
+		if nwait == 0 {
+			continue
+		}
+
+		print("sema ", i, " nwait=", nwait, "\n")
+		lockWithRank(&root.lock, lockRankRoot)
+		sema := *(*uint32)(root.treap.elem)
+		state := *(*int32)(unsafe.Add(root.treap.elem, -4))
+		print("   root goid=", root.treap.g.goid, " elem=", root.treap.elem, " sema=", sema, " state=", state, "\n")
+
+		unlock(&root.lock)
+	}
+}
+
+func debuglogload(d *dlogger, v *atomic.Uint32) {
+	for i := 0; i < 5; i++ {
+		d.u32(v.Load())
+	}
+}
+
+func debuglogload2(d *dlogger, v *uint32) {
+	for i := 0; i < 5; i++ {
+		d.u32(atomic.Load(v))
+	}
+}
+
 func semrelease1(addr *uint32, handoff bool, skipframes int) {
 	root := semtable.rootFor(addr)
-	atomic.Xadd(addr, 1)
+	nwaitref := &root.nwait
+	newAddr := atomic.Xadd(addr, 1)
 
 	// Easy case: no waiters?
 	// This check must happen after the xadd, to avoid a missed wakeup
 	// (see loop in semacquire).
-	if root.nwait.Load() == 0 {
+	if nwaitref.Load() == 0 {
+		l := dlog().s("escaped").hex(uint64(uintptr(unsafe.Pointer(addr)))).u32(newAddr).hex(uint64(uintptr(unsafe.Pointer(root)))).hex(uint64(uintptr(unsafe.Pointer(nwaitref))))
+		debuglogload(l, nwaitref)
+		l.s("/")
+		debuglogload2(l, addr)
+		// lockWithRank(&root.lock, lockRankRoot)
+		// l.u32(root.nwait.Load())
+		// unlock(&root.lock)
+		l.end()
 		return
 	}
 
@@ -188,12 +239,16 @@ func semrelease1(addr *uint32, handoff bool, skipframes int) {
 	if root.nwait.Load() == 0 {
 		// The count is already consumed by another goroutine,
 		// so no need to wake up another goroutine.
+		dlog().s("slowescape").hex(uint64(uintptr(unsafe.Pointer(addr)))).end()
 		unlock(&root.lock)
 		return
 	}
 	s, t0 := root.dequeue(addr)
 	if s != nil {
-		root.nwait.Add(-1)
+		nwait := root.nwait.Add(-1)
+		dlog().s("dequeued").hex(uint64(uintptr(unsafe.Pointer(addr)))).u32(nwait).hex(uint64(uintptr(unsafe.Pointer(root)))).end()
+	} else {
+		dlog().s("nowaiter").hex(uint64(uintptr(unsafe.Pointer(addr)))).u32(root.nwait.Load()).end()
 	}
 	unlock(&root.lock)
 	if s != nil { // May be slow or even yield, so unlock first
