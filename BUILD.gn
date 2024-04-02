@@ -121,11 +121,7 @@ go_test("go_zxwait_test") {
 fuchsia_component("go-exec-test") {
   testonly = true
   manifest = "meta/go_exec_test.cml"
-  deps = [
-    ":go_exec_test",
-    "//third_party/sbase:cat_pkg",
-    "//third_party/sbase:echo_pkg",
-  ]
+  deps = [ ":go_exec_test" ]
 }
 
 fuchsia_component("go-net-test") {
