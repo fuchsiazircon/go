@@ -155,9 +155,9 @@ func removeIfAbsent(root string, keepers map[string]bool) (bool, error) {
 
 					// The following files are all compiled sources and should be ignored
 					// as expected files to find in the outdir.
-					generated_sources := []string{"zdefaultcc.go", "zbootstrap.go", "zcgo.go", "zversion.go", "zzipdata.go"}
-					for _, generated_source := range generated_sources {
-						if filepath.Base(relpath) == generated_source {
+					generatedSources := []string{"zdefaultcc.go", "zbootstrap.go", "zcgo.go", "zversion.go", "zzipdata.go"}
+					for _, generatedSource := range generatedSources {
+						if filepath.Base(relpath) == generatedSource {
 							// skipping generated source file.
 							return nil
 						}
