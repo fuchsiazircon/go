@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ef3601_136cef3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2024-04-09T21:40:37Z",
+      "side": 1,
+      "message": "cool!",
+      "revId": "78fd9f00322fdc54025de4c74b573e16694d33d6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22245f6_28deccce",
+        "filename": "makeroot/makeroot.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 37097
+      },
+      "writtenOn": "2024-04-09T21:40:37Z",
+      "side": 1,
+      "message": "Nit: use camelcase in Go variable names\n```suggestion\n\t\t\t\t\tgeneratedSources :\u003d []string{\"zdefaultcc.go\", \"zbootstrap.go\", \"zcgo.go\", \"zversion.go\", \"zzipdata.go\"}\n\t\t\t\t\tfor _, generatedSource :\u003d range generatedSources {\n\t\t\t\t\t\tif filepath.Base(relpath) \u003d\u003d generatedSource {\n```",
+      "range": {
+        "startLine": 158,
+        "startChar": 5,
+        "endLine": 158,
+        "endChar": 22
+      },
+      "revId": "78fd9f00322fdc54025de4c74b573e16694d33d6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
