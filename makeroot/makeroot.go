@@ -14,12 +14,14 @@ import (
 	"bufio"
 	"bytes"
 	"flag"
+	"fmt"
 	"io"
 	"io/fs"
 	"log"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"time"
 )
 
@@ -144,6 +146,24 @@ func removeIfAbsent(root string, keepers map[string]bool) (bool, error) {
 			// Only remove files, leave dirs alone.
 			if _, ok := keepers[relpath]; !ok {
 				if !info.IsDir() {
+					// The following directories contain compilation outputs and should be
+					// ignored.
+					if strings.HasPrefix(relpath, "bin/") || strings.HasPrefix(relpath, "pkg/") {
+						// skip the file if it matches the prefix.
+						return nil
+					}
+
+					// The following files are all compiled sources and should be ignored
+					// as expected files to find in the outdir.
+					generated_sources := []string{"zdefaultcc.go", "zbootstrap.go", "zcgo.go", "zversion.go", "zzipdata.go"}
+					for _, generated_source := range generated_sources {
+						if filepath.Base(relpath) == generated_source {
+							// skipping generated source file.
+							return nil
+						}
+					}
+
+					fmt.Printf("removing:  %s\n", relpath)
 					somethingRemoved = true
 					if err := os.Remove(path); err != nil {
 						return err
@@ -168,7 +188,7 @@ func main() {
 		log.Fatal(err)
 	}
 
-	var depfileBuf bytes.Buffer  // depfile contents
+	var depfileBuf bytes.Buffer // depfile contents
 	depfileBuf.WriteString(*stampPath)
 	depfileBuf.WriteByte(':')
 
