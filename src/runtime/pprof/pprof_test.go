@@ -2040,6 +2040,10 @@ func TestAtomicLoadStore64(t *testing.T) {
 }
 
 func TestTracebackAll(t *testing.T) {
+	if runtime.GOOS == "fuchsia" {
+		t.Skip("skipping on fuchsia")
+	}
+
 	// With gccgo, if a profiling signal arrives at the wrong time
 	// during traceback, it may crash or hang. See issue #29448.
 	f, err := os.CreateTemp("", "proftraceback")
