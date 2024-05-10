@@ -576,11 +576,13 @@ pkg syscall/zx, type ChannelCallEtcArgs struct, WriteHandles *HandleDisposition
 pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumBytes uint32
 pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumHandles uint32
 pkg syscall/zx, type Clock uint32
+pkg syscall/zx, type CpuSet struct
 pkg syscall/zx, type Duration int64
 pkg syscall/zx, type Error struct
 pkg syscall/zx, type Error struct, Status Status
 pkg syscall/zx, type Error struct, Text string
 pkg syscall/zx, type Event uint32
+pkg syscall/zx, type ExceptionContext struct
 pkg syscall/zx, type FIFOState struct
 pkg syscall/zx, type Futex int32
 pkg syscall/zx, type Handle uint32
@@ -623,6 +625,7 @@ pkg syscall/zx, type InfoVmo struct, NumMappings uint
 pkg syscall/zx, type InfoVmo struct, ParentKoid uint64
 pkg syscall/zx, type InfoVmo struct, ShareCount uint
 pkg syscall/zx, type InfoVmo struct, SizeBytes uint64
+pkg syscall/zx, type IobAllocateIdOptions uint32
 pkg syscall/zx, type Iovec struct
 pkg syscall/zx, type Koid uint64
 pkg syscall/zx, type Log uint32
@@ -646,6 +649,8 @@ pkg syscall/zx, type PortPacketSignal struct, Reserved1 uint64
 pkg syscall/zx, type PortPacketSignal struct, Timestamp uint64
 pkg syscall/zx, type PortPacketSignal struct, Trigger Signals
 pkg syscall/zx, type PortPacketType uint32
+pkg syscall/zx, type ProcessorPowerLevel uint64
+pkg syscall/zx, type ProcessorPowerLevelTransition struct
 pkg syscall/zx, type ProfileInfo struct
 pkg syscall/zx, type Rights uint32
 pkg syscall/zx, type Rrec struct
@@ -681,6 +686,7 @@ pkg syscall/zx, type RrecSelf struct, RecordCount uint32
 pkg syscall/zx, type RrecSelf struct, Subtype uint16
 pkg syscall/zx, type RrecSelf struct, Type uint16
 pkg syscall/zx, type RrecValue interface, unexported methods
+pkg syscall/zx, type SamplerConfig struct
 pkg syscall/zx, type Signals uint32
 pkg syscall/zx, type SmcParameters struct
 pkg syscall/zx, type SmcResult struct

@@ -175,11 +175,11 @@ func Sys_futex_get_owner(value_ptr *Futex, koid *Koid) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue(value_ptr *Futex, wake_count uint32, current_value Futex, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
+func Sys_futex_requeue(value_ptr *Futex, wake_count uint32, current_value int32, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
 
 //go:noescape
 //go:nosplit
-func Sys_futex_requeue_single_owner(value_ptr *Futex, current_value Futex, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
+func Sys_futex_requeue_single_owner(value_ptr *Futex, current_value int32, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -244,6 +244,10 @@ func Sys_interrupt_trigger(handle Handle, options uint32, timestamp Time) Status
 //go:noescape
 //go:nosplit
 func Sys_interrupt_wait(handle Handle, out_timestamp *Time) Status
+
+//go:noescape
+//go:nosplit
+func Sys_iob_allocate_id(handle Handle, options IobAllocateIdOptions, region_index uint32, blob unsafe.Pointer, blob_size uint, id *uint32) Status
 
 //go:noescape
 //go:nosplit
@@ -431,6 +435,10 @@ func Sys_port_cancel(handle Handle, source Handle, key uint64) Status
 
 //go:noescape
 //go:nosplit
+func Sys_port_cancel_key(handle Handle, options uint32, key uint64) Status
+
+//go:noescape
+//go:nosplit
 func Sys_port_create(options uint32, out *Handle) Status
 
 //go:noescape
@@ -467,7 +475,7 @@ func Sys_process_write_memory(handle Handle, vaddr Vaddr, buffer unsafe.Pointer,
 
 //go:noescape
 //go:nosplit
-func Sys_profile_create(root_job Handle, options uint32, profile *ProfileInfo, out *Handle) Status
+func Sys_profile_create(profile_rsrc Handle, options uint32, profile *ProfileInfo, out *Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -488,6 +496,22 @@ func Sys_restricted_kick(thread Handle, options uint32) Status
 //go:noescape
 //go:nosplit
 func Sys_restricted_unbind_state(options uint32) Status
+
+//go:noescape
+//go:nosplit
+func Sys_sampler_attach(iobuffer Handle, thread Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_sampler_create(rsrc Handle, options uint64, config *SamplerConfig, per_cpu_buffers *Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_sampler_start(iobuffer Handle) Status
+
+//go:noescape
+//go:nosplit
+func Sys_sampler_stop(iobuffer Handle) Status
 
 //go:noescape
 //go:nosplit
@@ -647,6 +671,10 @@ func Sys_system_set_performance_info(resource Handle, topic uint32, info unsafe.
 
 //go:noescape
 //go:nosplit
+func Sys_system_set_processor_power_level_domain(resource Handle, options uint64, cpus *CpuSet, power_levels *ProcessorPowerLevel, num_power_levels uint, transitions *ProcessorPowerLevelTransition, num_transitions uint) Status
+
+//go:noescape
+//go:nosplit
 func Sys_system_suspend_enter(resource Handle, resume_deadline Time) Status
 
 //go:noescape
@@ -676,6 +704,10 @@ func Sys_thread_exit()
 //go:noescape
 //go:nosplit
 func Sys_thread_legacy_yield(options uint32) Status
+
+//go:noescape
+//go:nosplit
+func Sys_thread_raise_exception(options uint32, typ uint32, context *ExceptionContext) Status
 
 //go:noescape
 //go:nosplit
@@ -808,6 +840,10 @@ func Sys_vmo_set_cache_policy(handle Handle, cache_policy uint32) Status
 //go:noescape
 //go:nosplit
 func Sys_vmo_set_size(handle Handle, size uint64) Status
+
+//go:noescape
+//go:nosplit
+func Sys_vmo_transfer_data(dst_vmo Handle, options uint32, offset uint64, length uint64, src_vmo Handle, src_offset uint64) Status
 
 //go:noescape
 //go:nosplit
