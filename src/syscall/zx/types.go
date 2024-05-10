@@ -704,6 +704,9 @@ type PortPacketSignal struct {
 	Reserved1 uint64
 }
 
+type IobAllocateIdOptions uint32
+type ProcessorPowerLevel uint64
+
 // TODO(fxbug.dev/42061412): Stubbed for now. Properly generate from FIDL library
 // zx once properly modeled.
 type Iovec struct{}
@@ -713,3 +716,7 @@ type PciInitArg struct{}
 type ProfileInfo struct{}
 type StringView struct{}
 type SystemPowerctlArg struct{}
+type SamplerConfig struct{}
+type CpuSet struct{}
+type ProcessorPowerLevelTransition struct{}
+type ExceptionContext struct{}
