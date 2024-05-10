@@ -94,12 +94,12 @@ type waitingG struct {
 //
 // The returned boolean is true if a pending waiter was canceled and false if
 // there were no waiters to cancel.
-func (w *waitingG) cancelPendingWait(port zx.Port, handle zx.Handle) (bool, error) {
+func (w *waitingG) cancelPendingWait(port zx.Port) (bool, error) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	if !w.mu.canceled {
 		w.mu.canceled = true
-		switch status := zx.Sys_port_cancel(zx.Handle(port), handle, w.key); status {
+		switch status := zx.Sys_port_cancel_key(zx.Handle(port), 0, w.key); status {
 		case zx.ErrOk:
 			return true, nil
 		case zx.ErrNotFound:
@@ -186,7 +186,7 @@ func (w *waiter) close(handle zx.Handle, cb func(zx.Handle) error) error {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	for waiting := range w.mu.allByHandle[handle] {
-		canceled, err := waiting.cancelPendingWait(w.port, handle)
+		canceled, err := waiting.cancelPendingWait(w.port)
 		if err != nil {
 			return err
 		}
@@ -246,7 +246,7 @@ func (w *waiter) Wait(ctx context.Context, handle zx.Handle, signals zx.Signals)
 				return obs, errorFromSignals(obs)
 			case <-done:
 				// Context canceled.
-				canceled, err := waiting.cancelPendingWait(w.port, handle)
+				canceled, err := waiting.cancelPendingWait(w.port)
 				if err != nil {
 					return 0, err
 				}
