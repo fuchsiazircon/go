@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e902f78_5b552f07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2024-05-20T20:59:32Z",
+      "side": 1,
+      "message": "Hi Bruno - this updates the syscall bindings on top of https://fxrev.dev/1010458 in order to generate a definition for zx_port_cancel_key(). I\u0027m using the new entry point in the child CL. In addition to running the script I also added some new stub types so that other new entry points compile.",
+      "revId": "b5f05fe94c13df56aa4ad6251168217172ca1242",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
