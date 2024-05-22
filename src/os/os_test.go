@@ -676,7 +676,10 @@ func TestReaddirnamesOneAtATime(t *testing.T) {
 	dir := "/usr/bin"
 	switch runtime.GOOS {
 	case "fuchsia":
-		dir = "/dev"
+		// A previous version of this test used /dev on Fuchsia but it became
+		// very flaky after changes to devfs. It is disabled because we have no
+		// good use for it.
+		t.Skip("Skipping on Fuchsia. See https://fxbug.dev/342013405")
 	case "android":
 		dir = "/system/bin"
 	case "ios", "wasip1":
