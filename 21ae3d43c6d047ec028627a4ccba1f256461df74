@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe139433_bb19e520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5030
+      },
+      "writtenOn": "2024-05-22T16:36:51Z",
+      "side": 1,
+      "message": "PS2 updates api/fuchsia.txt with the newly defined types.",
+      "revId": "21ae3d43c6d047ec028627a4ccba1f256461df74",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
