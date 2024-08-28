@@ -2251,14 +2251,6 @@ pkg syscall/zx/io, const AllocateModeZeroRange = 16
 pkg syscall/zx/io, const AllocateModeZeroRange AllocateMode
 pkg syscall/zx/io, const AllocateMode_Mask = 63
 pkg syscall/zx/io, const AllocateMode_Mask AllocateMode
-pkg syscall/zx/io, const ConnectionProtocolsConnector = 1
-pkg syscall/zx/io, const ConnectionProtocolsConnector ideal-int
-pkg syscall/zx/io, const ConnectionProtocolsNode = 2
-pkg syscall/zx/io, const ConnectionProtocolsNode ideal-int
-pkg syscall/zx/io, const ConnectionProtocols_unknownData = 0
-pkg syscall/zx/io, const ConnectionProtocols_unknownData ideal-int
-pkg syscall/zx/io, const ConnectorFlags_Mask = 0
-pkg syscall/zx/io, const ConnectorFlags_Mask ConnectorFlags
 pkg syscall/zx/io, const Directory1CloneOrdinal = 6512600400724287855
 pkg syscall/zx/io, const Directory1CloneOrdinal uint64
 pkg syscall/zx/io, const Directory1GetAttrOrdinal = 8689798978500614909
@@ -2295,8 +2287,6 @@ pkg syscall/zx/io, const Directory2CreateSymlinkResultErr = 2
 pkg syscall/zx/io, const Directory2CreateSymlinkResultErr ideal-int
 pkg syscall/zx/io, const Directory2CreateSymlinkResultResponse = 1
 pkg syscall/zx/io, const Directory2CreateSymlinkResultResponse ideal-int
-pkg syscall/zx/io, const Directory2EnumerateOrdinal = 3937494568478622589
-pkg syscall/zx/io, const Directory2EnumerateOrdinal uint64
 pkg syscall/zx/io, const Directory2GetAttributesOrdinal = 4414537700416816443
 pkg syscall/zx/io, const Directory2GetAttributesOrdinal uint64
 pkg syscall/zx/io, const Directory2GetConnectionInfoOrdinal = 6362521381364198667
@@ -2307,8 +2297,8 @@ pkg syscall/zx/io, const Directory2ListExtendedAttributesOrdinal = 5431626189872
 pkg syscall/zx/io, const Directory2ListExtendedAttributesOrdinal uint64
 pkg syscall/zx/io, const Directory2OnRepresentationOrdinal = 6679970090861613324
 pkg syscall/zx/io, const Directory2OnRepresentationOrdinal uint64
-pkg syscall/zx/io, const Directory2Open2Ordinal = 3439711884268033238
-pkg syscall/zx/io, const Directory2Open2Ordinal uint64
+pkg syscall/zx/io, const Directory2Open3Ordinal = 6236883748953765593
+pkg syscall/zx/io, const Directory2Open3Ordinal uint64
 pkg syscall/zx/io, const Directory2QueryOrdinal = 2763219980499352582
 pkg syscall/zx/io, const Directory2QueryOrdinal uint64
 pkg syscall/zx/io, const Directory2RemoveExtendedAttributeOrdinal = 8794297771444732717
@@ -2341,8 +2331,6 @@ pkg syscall/zx/io, const DirectoryCloseOrdinal = 6540867515453498750
 pkg syscall/zx/io, const DirectoryCloseOrdinal uint64
 pkg syscall/zx/io, const DirectoryCreateSymlinkOrdinal = 2435901052462315657
 pkg syscall/zx/io, const DirectoryCreateSymlinkOrdinal uint64
-pkg syscall/zx/io, const DirectoryEnumerateOrdinal = 3937494568478622589
-pkg syscall/zx/io, const DirectoryEnumerateOrdinal uint64
 pkg syscall/zx/io, const DirectoryGetAttrOrdinal = 8689798978500614909
 pkg syscall/zx/io, const DirectoryGetAttrOrdinal uint64
 pkg syscall/zx/io, const DirectoryGetAttributesOrdinal = 4414537700416816443
@@ -2355,22 +2343,18 @@ pkg syscall/zx/io, const DirectoryGetFlagsOrdinal = 6595803110182632097
 pkg syscall/zx/io, const DirectoryGetFlagsOrdinal uint64
 pkg syscall/zx/io, const DirectoryGetTokenOrdinal = 2787337947777369685
 pkg syscall/zx/io, const DirectoryGetTokenOrdinal uint64
-pkg syscall/zx/io, const DirectoryIteratorGetNextOrdinal = 4355173791087153387
-pkg syscall/zx/io, const DirectoryIteratorGetNextOrdinal uint64
-pkg syscall/zx/io, const DirectoryIteratorGetNextResultErr = 2
-pkg syscall/zx/io, const DirectoryIteratorGetNextResultErr ideal-int
-pkg syscall/zx/io, const DirectoryIteratorGetNextResultResponse = 1
-pkg syscall/zx/io, const DirectoryIteratorGetNextResultResponse ideal-int
 pkg syscall/zx/io, const DirectoryLinkOrdinal = 8360374984291987687
 pkg syscall/zx/io, const DirectoryLinkOrdinal uint64
 pkg syscall/zx/io, const DirectoryListExtendedAttributesOrdinal = 5431626189872037072
 pkg syscall/zx/io, const DirectoryListExtendedAttributesOrdinal uint64
+pkg syscall/zx/io, const DirectoryName = "fuchsia.io.Directory"
+pkg syscall/zx/io, const DirectoryName ideal-string
 pkg syscall/zx/io, const DirectoryOnOpenOrdinal = 9207534335756671346
 pkg syscall/zx/io, const DirectoryOnOpenOrdinal uint64
 pkg syscall/zx/io, const DirectoryOnRepresentationOrdinal = 6679970090861613324
 pkg syscall/zx/io, const DirectoryOnRepresentationOrdinal uint64
-pkg syscall/zx/io, const DirectoryOpen2Ordinal = 3439711884268033238
-pkg syscall/zx/io, const DirectoryOpen2Ordinal uint64
+pkg syscall/zx/io, const DirectoryOpen3Ordinal = 6236883748953765593
+pkg syscall/zx/io, const DirectoryOpen3Ordinal uint64
 pkg syscall/zx/io, const DirectoryOpenOrdinal = 3193127272456937152
 pkg syscall/zx/io, const DirectoryOpenOrdinal uint64
 pkg syscall/zx/io, const DirectoryProtocolName_ = "fuchsia.io/Directory"
@@ -2415,6 +2399,8 @@ pkg syscall/zx/io, const DirentTypeSymlink = 10
 pkg syscall/zx/io, const DirentTypeSymlink DirentType
 pkg syscall/zx/io, const DirentTypeUnknown = 0
 pkg syscall/zx/io, const DirentTypeUnknown DirentType
+pkg syscall/zx/io, const DirentType_Unknown = 255
+pkg syscall/zx/io, const DirentType_Unknown DirentType
 pkg syscall/zx/io, const ExtendedAttributeIteratorGetNextOrdinal = 268639596268373415
 pkg syscall/zx/io, const ExtendedAttributeIteratorGetNextOrdinal uint64
 pkg syscall/zx/io, const ExtendedAttributeIteratorGetNextResultErr = 2
@@ -2425,6 +2411,8 @@ pkg syscall/zx/io, const ExtendedAttributeValueBuffer = 2
 pkg syscall/zx/io, const ExtendedAttributeValueBuffer ideal-int
 pkg syscall/zx/io, const ExtendedAttributeValueBytes = 1
 pkg syscall/zx/io, const ExtendedAttributeValueBytes ideal-int
+pkg syscall/zx/io, const ExtendedAttributeValue_unknownData = 0
+pkg syscall/zx/io, const ExtendedAttributeValue_unknownData ideal-int
 pkg syscall/zx/io, const FileAdvisoryLockOrdinal = 7992130864415541162
 pkg syscall/zx/io, const FileAdvisoryLockOrdinal uint64
 pkg syscall/zx/io, const FileAllocateOrdinal = 8645235848064269614
@@ -2465,16 +2453,12 @@ pkg syscall/zx/io, const FileLinkIntoOrdinal = 6121399674497678964
 pkg syscall/zx/io, const FileLinkIntoOrdinal uint64
 pkg syscall/zx/io, const FileListExtendedAttributesOrdinal = 5431626189872037072
 pkg syscall/zx/io, const FileListExtendedAttributesOrdinal uint64
+pkg syscall/zx/io, const FileName = "fuchsia.io.File"
+pkg syscall/zx/io, const FileName ideal-string
 pkg syscall/zx/io, const FileOnOpenOrdinal = 9207534335756671346
 pkg syscall/zx/io, const FileOnOpenOrdinal uint64
 pkg syscall/zx/io, const FileOnRepresentationOrdinal = 6679970090861613324
 pkg syscall/zx/io, const FileOnRepresentationOrdinal uint64
-pkg syscall/zx/io, const FileProtocolFlagsAppend = 1
-pkg syscall/zx/io, const FileProtocolFlagsAppend FileProtocolFlags
-pkg syscall/zx/io, const FileProtocolFlagsTruncate = 2
-pkg syscall/zx/io, const FileProtocolFlagsTruncate FileProtocolFlags
-pkg syscall/zx/io, const FileProtocolFlags_Mask = 3
-pkg syscall/zx/io, const FileProtocolFlags_Mask FileProtocolFlags
 pkg syscall/zx/io, const FileProtocolName_ = "fuchsia.io/File"
 pkg syscall/zx/io, const FileProtocolName_ string
 pkg syscall/zx/io, const FileQueryFilesystemOrdinal = 8013111122914313744
@@ -2529,12 +2513,58 @@ pkg syscall/zx/io, const FileWriteAtResultResponse = 1
 pkg syscall/zx/io, const FileWriteAtResultResponse ideal-int
 pkg syscall/zx/io, const FileWriteOrdinal = 7651971425397809026
 pkg syscall/zx/io, const FileWriteOrdinal uint64
+pkg syscall/zx/io, const FlagsFileAppend = 1048576
+pkg syscall/zx/io, const FlagsFileAppend Flags
+pkg syscall/zx/io, const FlagsFileTruncate = 262144
+pkg syscall/zx/io, const FlagsFileTruncate Flags
+pkg syscall/zx/io, const FlagsFlagMaybeCreate = 65536
+pkg syscall/zx/io, const FlagsFlagMaybeCreate Flags
+pkg syscall/zx/io, const FlagsFlagMustCreate = 131072
+pkg syscall/zx/io, const FlagsFlagMustCreate Flags
+pkg syscall/zx/io, const FlagsFlagSendRepresentation = 1099511627776
+pkg syscall/zx/io, const FlagsFlagSendRepresentation Flags
+pkg syscall/zx/io, const FlagsPermConnect = 1
+pkg syscall/zx/io, const FlagsPermConnect Flags
+pkg syscall/zx/io, const FlagsPermEnumerate = 64
+pkg syscall/zx/io, const FlagsPermEnumerate Flags
+pkg syscall/zx/io, const FlagsPermExecute = 8
+pkg syscall/zx/io, const FlagsPermExecute Flags
+pkg syscall/zx/io, const FlagsPermGetAttributes = 16
+pkg syscall/zx/io, const FlagsPermGetAttributes Flags
+pkg syscall/zx/io, const FlagsPermInheritExecute = 16384
+pkg syscall/zx/io, const FlagsPermInheritExecute Flags
+pkg syscall/zx/io, const FlagsPermInheritWrite = 8192
+pkg syscall/zx/io, const FlagsPermInheritWrite Flags
+pkg syscall/zx/io, const FlagsPermModify = 256
+pkg syscall/zx/io, const FlagsPermModify Flags
+pkg syscall/zx/io, const FlagsPermRead = 2
+pkg syscall/zx/io, const FlagsPermRead Flags
+pkg syscall/zx/io, const FlagsPermSetAttributes = 32
+pkg syscall/zx/io, const FlagsPermSetAttributes Flags
+pkg syscall/zx/io, const FlagsPermTraverse = 128
+pkg syscall/zx/io, const FlagsPermTraverse Flags
+pkg syscall/zx/io, const FlagsPermWrite = 4
+pkg syscall/zx/io, const FlagsPermWrite Flags
+pkg syscall/zx/io, const FlagsProtocolDirectory = 524288
+pkg syscall/zx/io, const FlagsProtocolDirectory Flags
+pkg syscall/zx/io, const FlagsProtocolFile = 8589934592
+pkg syscall/zx/io, const FlagsProtocolFile Flags
+pkg syscall/zx/io, const FlagsProtocolNode = 4194304
+pkg syscall/zx/io, const FlagsProtocolNode Flags
+pkg syscall/zx/io, const FlagsProtocolService = 4294967296
+pkg syscall/zx/io, const FlagsProtocolService Flags
+pkg syscall/zx/io, const FlagsProtocolSymlink = 17179869184
+pkg syscall/zx/io, const FlagsProtocolSymlink Flags
+pkg syscall/zx/io, const Flags_Mask = 1129582649855
+pkg syscall/zx/io, const Flags_Mask Flags
 pkg syscall/zx/io, const HashAlgorithmSha256 = 1
 pkg syscall/zx/io, const HashAlgorithmSha256 HashAlgorithm
 pkg syscall/zx/io, const HashAlgorithmSha512 = 2
 pkg syscall/zx/io, const HashAlgorithmSha512 HashAlgorithm
 pkg syscall/zx/io, const HashAlgorithm_Unknown = 255
 pkg syscall/zx/io, const HashAlgorithm_Unknown HashAlgorithm
+pkg syscall/zx/io, const InheritedWritePermissions = 356
+pkg syscall/zx/io, const InheritedWritePermissions Operations
 pkg syscall/zx/io, const InoUnknown = 18446744073709551615
 pkg syscall/zx/io, const InoUnknown uint64
 pkg syscall/zx/io, const LinkableLinkIntoOrdinal = 6121399674497678964
@@ -2543,6 +2573,14 @@ pkg syscall/zx/io, const LinkableLinkIntoResultErr = 2
 pkg syscall/zx/io, const LinkableLinkIntoResultErr ideal-int
 pkg syscall/zx/io, const LinkableLinkIntoResultResponse = 1
 pkg syscall/zx/io, const LinkableLinkIntoResultResponse ideal-int
+pkg syscall/zx/io, const MaskKnownPermissions = 25087
+pkg syscall/zx/io, const MaskKnownPermissions Flags
+pkg syscall/zx/io, const MaskKnownProtocols = 30069489664
+pkg syscall/zx/io, const MaskKnownProtocols Flags
+pkg syscall/zx/io, const MaskPermissionFlags = 65535
+pkg syscall/zx/io, const MaskPermissionFlags uint64
+pkg syscall/zx/io, const MaskPosixFlags = 4294967295
+pkg syscall/zx/io, const MaskPosixFlags uint64
 pkg syscall/zx/io, const MaxAttributeName_ = 255
 pkg syscall/zx/io, const MaxAttributeName_ uint64
 pkg syscall/zx/io, const MaxBuf = 8192
@@ -2679,16 +2717,14 @@ pkg syscall/zx/io, const NodeAttributesQueryStorageSize = 8
 pkg syscall/zx/io, const NodeAttributesQueryStorageSize NodeAttributesQuery
 pkg syscall/zx/io, const NodeAttributesQueryUid = 512
 pkg syscall/zx/io, const NodeAttributesQueryUid NodeAttributesQuery
-pkg syscall/zx/io, const NodeAttributesQuery_Mask = 65535
+pkg syscall/zx/io, const NodeAttributesQueryVerityEnabled = 65536
+pkg syscall/zx/io, const NodeAttributesQueryVerityEnabled NodeAttributesQuery
+pkg syscall/zx/io, const NodeAttributesQuery_Mask = 131071
 pkg syscall/zx/io, const NodeAttributesQuery_Mask NodeAttributesQuery
 pkg syscall/zx/io, const NodeCloneOrdinal = 6512600400724287855
 pkg syscall/zx/io, const NodeCloneOrdinal uint64
 pkg syscall/zx/io, const NodeCloseOrdinal = 6540867515453498750
 pkg syscall/zx/io, const NodeCloseOrdinal uint64
-pkg syscall/zx/io, const NodeFlagsGetRepresentation = 1
-pkg syscall/zx/io, const NodeFlagsGetRepresentation NodeFlags
-pkg syscall/zx/io, const NodeFlags_Mask = 1
-pkg syscall/zx/io, const NodeFlags_Mask NodeFlags
 pkg syscall/zx/io, const NodeGetAttrOrdinal = 8689798978500614909
 pkg syscall/zx/io, const NodeGetAttrOrdinal uint64
 pkg syscall/zx/io, const NodeGetAttributesOrdinal = 4414537700416816443
@@ -2709,14 +2745,12 @@ pkg syscall/zx/io, const NodeInfoDeprecatedSymlink = 4
 pkg syscall/zx/io, const NodeInfoDeprecatedSymlink ideal-int
 pkg syscall/zx/io, const NodeListExtendedAttributesOrdinal = 5431626189872037072
 pkg syscall/zx/io, const NodeListExtendedAttributesOrdinal uint64
+pkg syscall/zx/io, const NodeName = "fuchsia.io.Node"
+pkg syscall/zx/io, const NodeName ideal-string
 pkg syscall/zx/io, const NodeOnOpenOrdinal = 9207534335756671346
 pkg syscall/zx/io, const NodeOnOpenOrdinal uint64
 pkg syscall/zx/io, const NodeOnRepresentationOrdinal = 6679970090861613324
 pkg syscall/zx/io, const NodeOnRepresentationOrdinal uint64
-pkg syscall/zx/io, const NodeProtocolFlagsMustBeDirectory = 1
-pkg syscall/zx/io, const NodeProtocolFlagsMustBeDirectory NodeProtocolFlags
-pkg syscall/zx/io, const NodeProtocolFlags_Mask = 1
-pkg syscall/zx/io, const NodeProtocolFlags_Mask NodeProtocolFlags
 pkg syscall/zx/io, const NodeProtocolKindsConnector = 1
 pkg syscall/zx/io, const NodeProtocolKindsConnector NodeProtocolKinds
 pkg syscall/zx/io, const NodeProtocolKindsDirectory = 2
@@ -2781,12 +2815,6 @@ pkg syscall/zx/io, const OpenFlagsTruncate = 262144
 pkg syscall/zx/io, const OpenFlagsTruncate OpenFlags
 pkg syscall/zx/io, const OpenFlags_Mask = 534708235
 pkg syscall/zx/io, const OpenFlags_Mask OpenFlags
-pkg syscall/zx/io, const OpenModeAlwaysCreate = 3
-pkg syscall/zx/io, const OpenModeAlwaysCreate OpenMode
-pkg syscall/zx/io, const OpenModeMaybeCreate = 2
-pkg syscall/zx/io, const OpenModeMaybeCreate OpenMode
-pkg syscall/zx/io, const OpenModeOpenExisting = 1
-pkg syscall/zx/io, const OpenModeOpenExisting OpenMode
 pkg syscall/zx/io, const OpenRights = 11
 pkg syscall/zx/io, const OpenRights OpenFlags
 pkg syscall/zx/io, const OpenableOpenOrdinal = 3193127272456937152
@@ -2851,6 +2879,10 @@ pkg syscall/zx/io, const SymlinkCloseOrdinal = 6540867515453498750
 pkg syscall/zx/io, const SymlinkCloseOrdinal uint64
 pkg syscall/zx/io, const SymlinkDescribeOrdinal = 8371117097481679347
 pkg syscall/zx/io, const SymlinkDescribeOrdinal uint64
+pkg syscall/zx/io, const SymlinkDescribeResultFrameworkErr = 3
+pkg syscall/zx/io, const SymlinkDescribeResultFrameworkErr ideal-int
+pkg syscall/zx/io, const SymlinkDescribeResultResponse = 1
+pkg syscall/zx/io, const SymlinkDescribeResultResponse ideal-int
 pkg syscall/zx/io, const SymlinkGetAttrOrdinal = 8689798978500614909
 pkg syscall/zx/io, const SymlinkGetAttrOrdinal uint64
 pkg syscall/zx/io, const SymlinkGetAttributesOrdinal = 4414537700416816443
@@ -2865,12 +2897,12 @@ pkg syscall/zx/io, const SymlinkLinkIntoOrdinal = 6121399674497678964
 pkg syscall/zx/io, const SymlinkLinkIntoOrdinal uint64
 pkg syscall/zx/io, const SymlinkListExtendedAttributesOrdinal = 5431626189872037072
 pkg syscall/zx/io, const SymlinkListExtendedAttributesOrdinal uint64
+pkg syscall/zx/io, const SymlinkName = "fuchsia.io.Symlink"
+pkg syscall/zx/io, const SymlinkName ideal-string
 pkg syscall/zx/io, const SymlinkOnOpenOrdinal = 9207534335756671346
 pkg syscall/zx/io, const SymlinkOnOpenOrdinal uint64
 pkg syscall/zx/io, const SymlinkOnRepresentationOrdinal = 6679970090861613324
 pkg syscall/zx/io, const SymlinkOnRepresentationOrdinal uint64
-pkg syscall/zx/io, const SymlinkProtocolFlags_Mask = 0
-pkg syscall/zx/io, const SymlinkProtocolFlags_Mask SymlinkProtocolFlags
 pkg syscall/zx/io, const SymlinkProtocolName_ = "fuchsia.io/Symlink"
 pkg syscall/zx/io, const SymlinkProtocolName_ string
 pkg syscall/zx/io, const SymlinkQueryFilesystemOrdinal = 8013111122914313744
@@ -2941,16 +2973,12 @@ pkg syscall/zx/io, const XStarDir = 201
 pkg syscall/zx/io, const XStarDir Operations
 pkg syscall/zx/io, func AdvisoryLockingAdvisoryLockResultWithErr(int32) AdvisoryLockingAdvisoryLockResult
 pkg syscall/zx/io, func AdvisoryLockingAdvisoryLockResultWithResponse(AdvisoryLockingAdvisoryLockResponse) AdvisoryLockingAdvisoryLockResult
-pkg syscall/zx/io, func ConnectionProtocolsWithConnector(ConnectorFlags) ConnectionProtocols
-pkg syscall/zx/io, func ConnectionProtocolsWithNode(NodeOptions) ConnectionProtocols
 pkg syscall/zx/io, func Directory2CreateSymlinkResultWithErr(int32) Directory2CreateSymlinkResult
 pkg syscall/zx/io, func Directory2CreateSymlinkResultWithResponse(Directory2CreateSymlinkResponse) Directory2CreateSymlinkResult
 pkg syscall/zx/io, func Directory2RenameResultWithErr(int32) Directory2RenameResult
 pkg syscall/zx/io, func Directory2RenameResultWithResponse(Directory2RenameResponse) Directory2RenameResult
 pkg syscall/zx/io, func Directory2UnlinkResultWithErr(int32) Directory2UnlinkResult
 pkg syscall/zx/io, func Directory2UnlinkResultWithResponse(Directory2UnlinkResponse) Directory2UnlinkResult
-pkg syscall/zx/io, func DirectoryIteratorGetNextResultWithErr(int32) DirectoryIteratorGetNextResult
-pkg syscall/zx/io, func DirectoryIteratorGetNextResultWithResponse(DirectoryIteratorGetNextResponse) DirectoryIteratorGetNextResult
 pkg syscall/zx/io, func ExtendedAttributeIteratorGetNextResultWithErr(int32) ExtendedAttributeIteratorGetNextResult
 pkg syscall/zx/io, func ExtendedAttributeIteratorGetNextResultWithResponse(ExtendedAttributeIteratorGetNextResponse) ExtendedAttributeIteratorGetNextResult
 pkg syscall/zx/io, func ExtendedAttributeValueWithBuffer(zx.VMO) ExtendedAttributeValue
@@ -2974,7 +3002,6 @@ pkg syscall/zx/io, func LinkableLinkIntoResultWithResponse(LinkableLinkIntoRespo
 pkg syscall/zx/io, func NewAdvisoryLockingWithCtxInterfaceRequest() (AdvisoryLockingWithCtxInterfaceRequest, *AdvisoryLockingWithCtxInterface, error)
 pkg syscall/zx/io, func NewDirectory1WithCtxInterfaceRequest() (Directory1WithCtxInterfaceRequest, *Directory1WithCtxInterface, error)
 pkg syscall/zx/io, func NewDirectory2WithCtxInterfaceRequest() (Directory2WithCtxInterfaceRequest, *Directory2WithCtxInterface, error)
-pkg syscall/zx/io, func NewDirectoryIteratorWithCtxInterfaceRequest() (DirectoryIteratorWithCtxInterfaceRequest, *DirectoryIteratorWithCtxInterface, error)
 pkg syscall/zx/io, func NewDirectoryWatcherWithCtxInterfaceRequest() (DirectoryWatcherWithCtxInterfaceRequest, *DirectoryWatcherWithCtxInterface, error)
 pkg syscall/zx/io, func NewDirectoryWithCtxInterfaceRequest() (DirectoryWithCtxInterfaceRequest, *DirectoryWithCtxInterface, error)
 pkg syscall/zx/io, func NewExtendedAttributeIteratorWithCtxInterfaceRequest() (ExtendedAttributeIteratorWithCtxInterfaceRequest, *ExtendedAttributeIteratorWithCtxInterface, error)
@@ -3009,6 +3036,8 @@ pkg syscall/zx/io, func RepresentationWithConnector(ConnectorInfo) Representatio
 pkg syscall/zx/io, func RepresentationWithDirectory(DirectoryInfo) Representation
 pkg syscall/zx/io, func RepresentationWithFile(FileInfo) Representation
 pkg syscall/zx/io, func RepresentationWithSymlink(SymlinkInfo) Representation
+pkg syscall/zx/io, func SymlinkDescribeResultWithFrameworkErr(int32) SymlinkDescribeResult
+pkg syscall/zx/io, func SymlinkDescribeResultWithResponse(SymlinkInfo) SymlinkDescribeResult
 pkg syscall/zx/io, func WritableWriteResultWithErr(int32) WritableWriteResult
 pkg syscall/zx/io, func WritableWriteResultWithResponse(WritableWriteResponse) WritableWriteResult
 pkg syscall/zx/io, method (*AdvisoryLockRange) Marshaler() fidl.Marshaler
@@ -3050,12 +3079,6 @@ pkg syscall/zx/io, method (*ConnectionInfo) HasRights() bool
 pkg syscall/zx/io, method (*ConnectionInfo) HasUnknownData() bool
 pkg syscall/zx/io, method (*ConnectionInfo) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*ConnectionInfo) SetRights(Operations)
-pkg syscall/zx/io, method (*ConnectionProtocols) GetUnknownData() fidl.UnknownData
-pkg syscall/zx/io, method (*ConnectionProtocols) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*ConnectionProtocols) Ordinal() uint64
-pkg syscall/zx/io, method (*ConnectionProtocols) SetConnector(ConnectorFlags)
-pkg syscall/zx/io, method (*ConnectionProtocols) SetNode(NodeOptions)
-pkg syscall/zx/io, method (*ConnectionProtocols) Which() I_connectionProtocolsTag
 pkg syscall/zx/io, method (*ConnectorInfo) ClearAttributes()
 pkg syscall/zx/io, method (*ConnectorInfo) GetAttributes() NodeAttributes2
 pkg syscall/zx/io, method (*ConnectorInfo) GetAttributesWithDefault(NodeAttributes2) NodeAttributes2
@@ -3097,10 +3120,9 @@ pkg syscall/zx/io, method (*Directory2CreateSymlinkResult) Ordinal() uint64
 pkg syscall/zx/io, method (*Directory2CreateSymlinkResult) SetErr(int32)
 pkg syscall/zx/io, method (*Directory2CreateSymlinkResult) SetResponse(Directory2CreateSymlinkResponse)
 pkg syscall/zx/io, method (*Directory2CreateSymlinkResult) Which() I_directory2CreateSymlinkResultTag
-pkg syscall/zx/io, method (*Directory2EnumerateRequest) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*Directory2EventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Directory2EventProxy) OnRepresentation(Representation) error
-pkg syscall/zx/io, method (*Directory2Open2Request) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*Directory2Open3Request) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*Directory2RenameRequest) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*Directory2RenameResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*Directory2RenameResult) Marshaler() fidl.Marshaler
@@ -3118,14 +3140,13 @@ pkg syscall/zx/io, method (*Directory2UnlinkResult) Which() I_directory2UnlinkRe
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) AdvisoryLock(context.Context, AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) Close(context.Context) (unknown.CloseableCloseResult, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) CreateSymlink(context.Context, string, []uint8, SymlinkWithCtxInterfaceRequest) (Directory2CreateSymlinkResult, error)
-pkg syscall/zx/io, method (*Directory2WithCtxInterface) Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) ExpectOnRepresentation(context.Context) (Representation, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) GetConnectionInfo(context.Context) (ConnectionInfo, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*Directory2WithCtxInterface) Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
+pkg syscall/zx/io, method (*Directory2WithCtxInterface) Open3(context.Context, string, Flags, Options, zx.Channel) error
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) Rename(context.Context, string, zx.Event, string) (Directory2RenameResult, error)
@@ -3136,37 +3157,6 @@ pkg syscall/zx/io, method (*Directory2WithCtxInterface) Unlink(context.Context, 
 pkg syscall/zx/io, method (*Directory2WithCtxInterface) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*Directory2WithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Directory2WithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) CreateSymlink(context.Context, string, []uint8, SymlinkWithCtxInterfaceRequest) (Directory2CreateSymlinkResult, error)
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*Directory2WithCtxTransitionalBase) SetExtendedAttribute(context.Context, []uint8, ExtendedAttributeValue, SetExtendedAttributeMode) (Node2SetExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*DirectoryEntry) ClearAbilities()
-pkg syscall/zx/io, method (*DirectoryEntry) ClearId()
-pkg syscall/zx/io, method (*DirectoryEntry) ClearName()
-pkg syscall/zx/io, method (*DirectoryEntry) ClearProtocols()
-pkg syscall/zx/io, method (*DirectoryEntry) GetAbilities() Operations
-pkg syscall/zx/io, method (*DirectoryEntry) GetAbilitiesWithDefault(Operations) Operations
-pkg syscall/zx/io, method (*DirectoryEntry) GetId() uint64
-pkg syscall/zx/io, method (*DirectoryEntry) GetIdWithDefault(uint64) uint64
-pkg syscall/zx/io, method (*DirectoryEntry) GetName() string
-pkg syscall/zx/io, method (*DirectoryEntry) GetNameWithDefault(string) string
-pkg syscall/zx/io, method (*DirectoryEntry) GetProtocols() NodeProtocolKinds
-pkg syscall/zx/io, method (*DirectoryEntry) GetProtocolsWithDefault(NodeProtocolKinds) NodeProtocolKinds
-pkg syscall/zx/io, method (*DirectoryEntry) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/io, method (*DirectoryEntry) HasAbilities() bool
-pkg syscall/zx/io, method (*DirectoryEntry) HasId() bool
-pkg syscall/zx/io, method (*DirectoryEntry) HasName() bool
-pkg syscall/zx/io, method (*DirectoryEntry) HasProtocols() bool
-pkg syscall/zx/io, method (*DirectoryEntry) HasUnknownData() bool
-pkg syscall/zx/io, method (*DirectoryEntry) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*DirectoryEntry) SetAbilities(Operations)
-pkg syscall/zx/io, method (*DirectoryEntry) SetId(uint64)
-pkg syscall/zx/io, method (*DirectoryEntry) SetName(string)
-pkg syscall/zx/io, method (*DirectoryEntry) SetProtocols(NodeProtocolKinds)
-pkg syscall/zx/io, method (*DirectoryEnumerateOptions) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/io, method (*DirectoryEnumerateOptions) HasUnknownData() bool
-pkg syscall/zx/io, method (*DirectoryEnumerateOptions) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*DirectoryEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryEventProxy) OnOpen(int32, *NodeInfoDeprecated) error
 pkg syscall/zx/io, method (*DirectoryEventProxy) OnRepresentation(Representation) error
@@ -3178,26 +3168,7 @@ pkg syscall/zx/io, method (*DirectoryInfo) HasAttributes() bool
 pkg syscall/zx/io, method (*DirectoryInfo) HasUnknownData() bool
 pkg syscall/zx/io, method (*DirectoryInfo) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*DirectoryInfo) SetAttributes(NodeAttributes2)
-pkg syscall/zx/io, method (*DirectoryIteratorEventProxy) Handle() *zx.Handle
-pkg syscall/zx/io, method (*DirectoryIteratorGetNextResponse) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*DirectoryIteratorGetNextResult) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*DirectoryIteratorGetNextResult) Ordinal() uint64
-pkg syscall/zx/io, method (*DirectoryIteratorGetNextResult) SetErr(int32)
-pkg syscall/zx/io, method (*DirectoryIteratorGetNextResult) SetResponse(DirectoryIteratorGetNextResponse)
-pkg syscall/zx/io, method (*DirectoryIteratorGetNextResult) Which() I_directoryIteratorGetNextResultTag
-pkg syscall/zx/io, method (*DirectoryIteratorWithCtxInterface) GetNext(context.Context) (DirectoryIteratorGetNextResult, error)
-pkg syscall/zx/io, method (*DirectoryIteratorWithCtxInterface) Handle() *zx.Handle
-pkg syscall/zx/io, method (*DirectoryIteratorWithCtxInterfaceRequest) Handle() *zx.Handle
-pkg syscall/zx/io, method (*DirectoryIteratorWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
 pkg syscall/zx/io, method (*DirectoryObject) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) ClearOptionalRights()
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) GetOptionalRights() Operations
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) GetOptionalRightsWithDefault(Operations) Operations
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) HasOptionalRights() bool
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) HasUnknownData() bool
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*DirectoryProtocolOptions) SetOptionalRights(Operations)
 pkg syscall/zx/io, method (*DirectoryWatcherEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWatcherWithCtxInterfaceRequest) Handle() *zx.Handle
@@ -3206,7 +3177,6 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) AdvisoryLock(context.Cont
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Clone(context.Context, OpenFlags, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Close(context.Context) (unknown.CloseableCloseResult, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) CreateSymlink(context.Context, string, []uint8, SymlinkWithCtxInterfaceRequest) (Directory2CreateSymlinkResult, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) ExpectOnOpen(context.Context) (int32, *NodeInfoDeprecated, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) ExpectOnRepresentation(context.Context) (Representation, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) GetAttr(context.Context) (int32, NodeAttributes, error)
@@ -3219,7 +3189,7 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Link(context.Context, string, zx.Handle, string) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
+pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Open3(context.Context, string, Flags, Options, zx.Channel) error
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) ReadDirents(context.Context, uint64) (int32, []uint8, error)
@@ -3236,11 +3206,6 @@ pkg syscall/zx/io, method (*DirectoryWithCtxInterface) UpdateAttributes(context.
 pkg syscall/zx/io, method (*DirectoryWithCtxInterface) Watch(context.Context, WatchMask, uint32, DirectoryWatcherWithCtxInterfaceRequest) (int32, error)
 pkg syscall/zx/io, method (*DirectoryWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*DirectoryWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) CreateSymlink(context.Context, string, []uint8, SymlinkWithCtxInterfaceRequest) (Directory2CreateSymlinkResult, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*DirectoryWithCtxTransitionalBase) SetExtendedAttribute(context.Context, []uint8, ExtendedAttributeValue, SetExtendedAttributeMode) (Node2SetExtendedAttributeResult, error)
 pkg syscall/zx/io, method (*ExtendedAttributeIteratorEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*ExtendedAttributeIteratorGetNextResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*ExtendedAttributeIteratorGetNextResult) Marshaler() fidl.Marshaler
@@ -3252,6 +3217,7 @@ pkg syscall/zx/io, method (*ExtendedAttributeIteratorWithCtxInterface) GetNext(c
 pkg syscall/zx/io, method (*ExtendedAttributeIteratorWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*ExtendedAttributeIteratorWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*ExtendedAttributeIteratorWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*ExtendedAttributeValue) GetUnknownData() fidl.UnknownData
 pkg syscall/zx/io, method (*ExtendedAttributeValue) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*ExtendedAttributeValue) Ordinal() uint64
 pkg syscall/zx/io, method (*ExtendedAttributeValue) SetBuffer(zx.VMO)
@@ -3360,10 +3326,6 @@ pkg syscall/zx/io, method (*FileWithCtxInterface) Write(context.Context, []uint8
 pkg syscall/zx/io, method (*FileWithCtxInterface) WriteAt(context.Context, []uint8, uint64) (FileWriteAtResult, error)
 pkg syscall/zx/io, method (*FileWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*FileWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*FileWithCtxTransitionalBase) SetExtendedAttribute(context.Context, []uint8, ExtendedAttributeValue, SetExtendedAttributeMode) (Node2SetExtendedAttributeResult, error)
 pkg syscall/zx/io, method (*FileWriteAtRequest) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*FileWriteAtResponse) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*FileWriteAtResult) Marshaler() fidl.Marshaler
@@ -3381,6 +3343,7 @@ pkg syscall/zx/io, method (*ImmutableNodeAttributes) ClearOptions()
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) ClearProtocols()
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) ClearRootHash()
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) ClearStorageSize()
+pkg syscall/zx/io, method (*ImmutableNodeAttributes) ClearVerityEnabled()
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetAbilities() Operations
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetAbilitiesWithDefault(Operations) Operations
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetChangeTime() uint64
@@ -3400,6 +3363,8 @@ pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetRootHashWithDefault([]ui
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetStorageSize() uint64
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetStorageSizeWithDefault(uint64) uint64
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetVerityEnabled() bool
+pkg syscall/zx/io, method (*ImmutableNodeAttributes) GetVerityEnabledWithDefault(bool) bool
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasAbilities() bool
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasChangeTime() bool
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasContentSize() bool
@@ -3410,6 +3375,7 @@ pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasProtocols() bool
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasRootHash() bool
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasStorageSize() bool
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasUnknownData() bool
+pkg syscall/zx/io, method (*ImmutableNodeAttributes) HasVerityEnabled() bool
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) SetAbilities(Operations)
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) SetChangeTime(uint64)
@@ -3420,6 +3386,7 @@ pkg syscall/zx/io, method (*ImmutableNodeAttributes) SetOptions(VerificationOpti
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) SetProtocols(NodeProtocolKinds)
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) SetRootHash([]uint8)
 pkg syscall/zx/io, method (*ImmutableNodeAttributes) SetStorageSize(uint64)
+pkg syscall/zx/io, method (*ImmutableNodeAttributes) SetVerityEnabled(bool)
 pkg syscall/zx/io, method (*LinkableEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*LinkableLinkIntoRequest) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*LinkableLinkIntoResponse) Marshaler() fidl.Marshaler
@@ -3548,10 +3515,6 @@ pkg syscall/zx/io, method (*Node2WithCtxInterface) Sync(context.Context) (Node2S
 pkg syscall/zx/io, method (*Node2WithCtxInterface) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*Node2WithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*Node2WithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*Node2WithCtxTransitionalBase) GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*Node2WithCtxTransitionalBase) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*Node2WithCtxTransitionalBase) RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*Node2WithCtxTransitionalBase) SetExtendedAttribute(context.Context, []uint8, ExtendedAttributeValue, SetExtendedAttributeMode) (Node2SetExtendedAttributeResult, error)
 pkg syscall/zx/io, method (*NodeAttributes) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*NodeAttributes2) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*NodeEventProxy) Handle() *zx.Handle
@@ -3564,62 +3527,6 @@ pkg syscall/zx/io, method (*NodeInfoDeprecated) SetFile(FileObject)
 pkg syscall/zx/io, method (*NodeInfoDeprecated) SetService(Service)
 pkg syscall/zx/io, method (*NodeInfoDeprecated) SetSymlink(SymlinkObject)
 pkg syscall/zx/io, method (*NodeInfoDeprecated) Which() I_nodeInfoDeprecatedTag
-pkg syscall/zx/io, method (*NodeOptions) ClearAttributes()
-pkg syscall/zx/io, method (*NodeOptions) ClearCreateAttributes()
-pkg syscall/zx/io, method (*NodeOptions) ClearFlags()
-pkg syscall/zx/io, method (*NodeOptions) ClearMode()
-pkg syscall/zx/io, method (*NodeOptions) ClearProtocols()
-pkg syscall/zx/io, method (*NodeOptions) ClearRights()
-pkg syscall/zx/io, method (*NodeOptions) GetAttributes() NodeAttributesQuery
-pkg syscall/zx/io, method (*NodeOptions) GetAttributesWithDefault(NodeAttributesQuery) NodeAttributesQuery
-pkg syscall/zx/io, method (*NodeOptions) GetCreateAttributes() MutableNodeAttributes
-pkg syscall/zx/io, method (*NodeOptions) GetCreateAttributesWithDefault(MutableNodeAttributes) MutableNodeAttributes
-pkg syscall/zx/io, method (*NodeOptions) GetFlags() NodeFlags
-pkg syscall/zx/io, method (*NodeOptions) GetFlagsWithDefault(NodeFlags) NodeFlags
-pkg syscall/zx/io, method (*NodeOptions) GetMode() OpenMode
-pkg syscall/zx/io, method (*NodeOptions) GetModeWithDefault(OpenMode) OpenMode
-pkg syscall/zx/io, method (*NodeOptions) GetProtocols() NodeProtocols
-pkg syscall/zx/io, method (*NodeOptions) GetProtocolsWithDefault(NodeProtocols) NodeProtocols
-pkg syscall/zx/io, method (*NodeOptions) GetRights() Operations
-pkg syscall/zx/io, method (*NodeOptions) GetRightsWithDefault(Operations) Operations
-pkg syscall/zx/io, method (*NodeOptions) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/io, method (*NodeOptions) HasAttributes() bool
-pkg syscall/zx/io, method (*NodeOptions) HasCreateAttributes() bool
-pkg syscall/zx/io, method (*NodeOptions) HasFlags() bool
-pkg syscall/zx/io, method (*NodeOptions) HasMode() bool
-pkg syscall/zx/io, method (*NodeOptions) HasProtocols() bool
-pkg syscall/zx/io, method (*NodeOptions) HasRights() bool
-pkg syscall/zx/io, method (*NodeOptions) HasUnknownData() bool
-pkg syscall/zx/io, method (*NodeOptions) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*NodeOptions) SetAttributes(NodeAttributesQuery)
-pkg syscall/zx/io, method (*NodeOptions) SetCreateAttributes(MutableNodeAttributes)
-pkg syscall/zx/io, method (*NodeOptions) SetFlags(NodeFlags)
-pkg syscall/zx/io, method (*NodeOptions) SetMode(OpenMode)
-pkg syscall/zx/io, method (*NodeOptions) SetProtocols(NodeProtocols)
-pkg syscall/zx/io, method (*NodeOptions) SetRights(Operations)
-pkg syscall/zx/io, method (*NodeProtocols) ClearDirectory()
-pkg syscall/zx/io, method (*NodeProtocols) ClearFile()
-pkg syscall/zx/io, method (*NodeProtocols) ClearNode()
-pkg syscall/zx/io, method (*NodeProtocols) ClearSymlink()
-pkg syscall/zx/io, method (*NodeProtocols) GetDirectory() DirectoryProtocolOptions
-pkg syscall/zx/io, method (*NodeProtocols) GetDirectoryWithDefault(DirectoryProtocolOptions) DirectoryProtocolOptions
-pkg syscall/zx/io, method (*NodeProtocols) GetFile() FileProtocolFlags
-pkg syscall/zx/io, method (*NodeProtocols) GetFileWithDefault(FileProtocolFlags) FileProtocolFlags
-pkg syscall/zx/io, method (*NodeProtocols) GetNode() NodeProtocolFlags
-pkg syscall/zx/io, method (*NodeProtocols) GetNodeWithDefault(NodeProtocolFlags) NodeProtocolFlags
-pkg syscall/zx/io, method (*NodeProtocols) GetSymlink() SymlinkProtocolFlags
-pkg syscall/zx/io, method (*NodeProtocols) GetSymlinkWithDefault(SymlinkProtocolFlags) SymlinkProtocolFlags
-pkg syscall/zx/io, method (*NodeProtocols) GetUnknownData() map[uint64]fidl.UnknownData
-pkg syscall/zx/io, method (*NodeProtocols) HasDirectory() bool
-pkg syscall/zx/io, method (*NodeProtocols) HasFile() bool
-pkg syscall/zx/io, method (*NodeProtocols) HasNode() bool
-pkg syscall/zx/io, method (*NodeProtocols) HasSymlink() bool
-pkg syscall/zx/io, method (*NodeProtocols) HasUnknownData() bool
-pkg syscall/zx/io, method (*NodeProtocols) Marshaler() fidl.Marshaler
-pkg syscall/zx/io, method (*NodeProtocols) SetDirectory(DirectoryProtocolOptions)
-pkg syscall/zx/io, method (*NodeProtocols) SetFile(FileProtocolFlags)
-pkg syscall/zx/io, method (*NodeProtocols) SetNode(NodeProtocolFlags)
-pkg syscall/zx/io, method (*NodeProtocols) SetSymlink(SymlinkProtocolFlags)
 pkg syscall/zx/io, method (*NodeWithCtxInterface) Clone(context.Context, OpenFlags, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*NodeWithCtxInterface) Close(context.Context) (unknown.CloseableCloseResult, error)
 pkg syscall/zx/io, method (*NodeWithCtxInterface) ExpectOnOpen(context.Context) (int32, *NodeInfoDeprecated, error)
@@ -3642,16 +3549,25 @@ pkg syscall/zx/io, method (*NodeWithCtxInterface) Sync(context.Context) (Node2Sy
 pkg syscall/zx/io, method (*NodeWithCtxInterface) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*NodeWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*NodeWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*NodeWithCtxTransitionalBase) SetExtendedAttribute(context.Context, []uint8, ExtendedAttributeValue, SetExtendedAttributeMode) (Node2SetExtendedAttributeResult, error)
 pkg syscall/zx/io, method (*OpenableEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*OpenableOpenRequest) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*OpenableWithCtxInterface) Handle() *zx.Handle
 pkg syscall/zx/io, method (*OpenableWithCtxInterface) Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*OpenableWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*OpenableWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
+pkg syscall/zx/io, method (*Options) ClearAttributes()
+pkg syscall/zx/io, method (*Options) ClearCreateAttributes()
+pkg syscall/zx/io, method (*Options) GetAttributes() NodeAttributesQuery
+pkg syscall/zx/io, method (*Options) GetAttributesWithDefault(NodeAttributesQuery) NodeAttributesQuery
+pkg syscall/zx/io, method (*Options) GetCreateAttributes() MutableNodeAttributes
+pkg syscall/zx/io, method (*Options) GetCreateAttributesWithDefault(MutableNodeAttributes) MutableNodeAttributes
+pkg syscall/zx/io, method (*Options) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/io, method (*Options) HasAttributes() bool
+pkg syscall/zx/io, method (*Options) HasCreateAttributes() bool
+pkg syscall/zx/io, method (*Options) HasUnknownData() bool
+pkg syscall/zx/io, method (*Options) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*Options) SetAttributes(NodeAttributesQuery)
+pkg syscall/zx/io, method (*Options) SetCreateAttributes(MutableNodeAttributes)
 pkg syscall/zx/io, method (*ReadableEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*ReadableReadRequest) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*ReadableReadResponse) Marshaler() fidl.Marshaler
@@ -3681,6 +3597,11 @@ pkg syscall/zx/io, method (*RightsRequest) HasUnknownData() bool
 pkg syscall/zx/io, method (*RightsRequest) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*RightsRequest) SetRights(Operations)
 pkg syscall/zx/io, method (*Service) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*SymlinkDescribeResult) Marshaler() fidl.Marshaler
+pkg syscall/zx/io, method (*SymlinkDescribeResult) Ordinal() uint64
+pkg syscall/zx/io, method (*SymlinkDescribeResult) SetFrameworkErr(int32)
+pkg syscall/zx/io, method (*SymlinkDescribeResult) SetResponse(SymlinkInfo)
+pkg syscall/zx/io, method (*SymlinkDescribeResult) Which() I_symlinkDescribeResultTag
 pkg syscall/zx/io, method (*SymlinkEventProxy) Handle() *zx.Handle
 pkg syscall/zx/io, method (*SymlinkEventProxy) OnOpen(int32, *NodeInfoDeprecated) error
 pkg syscall/zx/io, method (*SymlinkEventProxy) OnRepresentation(Representation) error
@@ -3700,7 +3621,6 @@ pkg syscall/zx/io, method (*SymlinkInfo) SetTarget([]uint8)
 pkg syscall/zx/io, method (*SymlinkObject) Marshaler() fidl.Marshaler
 pkg syscall/zx/io, method (*SymlinkWithCtxInterface) Clone(context.Context, OpenFlags, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, method (*SymlinkWithCtxInterface) Close(context.Context) (unknown.CloseableCloseResult, error)
-pkg syscall/zx/io, method (*SymlinkWithCtxInterface) Describe(context.Context) (SymlinkInfo, error)
 pkg syscall/zx/io, method (*SymlinkWithCtxInterface) ExpectOnOpen(context.Context) (int32, *NodeInfoDeprecated, error)
 pkg syscall/zx/io, method (*SymlinkWithCtxInterface) ExpectOnRepresentation(context.Context) (Representation, error)
 pkg syscall/zx/io, method (*SymlinkWithCtxInterface) GetAttr(context.Context) (int32, NodeAttributes, error)
@@ -3722,10 +3642,6 @@ pkg syscall/zx/io, method (*SymlinkWithCtxInterface) Sync(context.Context) (Node
 pkg syscall/zx/io, method (*SymlinkWithCtxInterface) UpdateAttributes(context.Context, MutableNodeAttributes) (Node2UpdateAttributesResult, error)
 pkg syscall/zx/io, method (*SymlinkWithCtxInterfaceRequest) Handle() *zx.Handle
 pkg syscall/zx/io, method (*SymlinkWithCtxStub) Dispatch(fidl.DispatchArgs) (fidl.Message, bool, error)
-pkg syscall/zx/io, method (*SymlinkWithCtxTransitionalBase) GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*SymlinkWithCtxTransitionalBase) ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, method (*SymlinkWithCtxTransitionalBase) RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
-pkg syscall/zx/io, method (*SymlinkWithCtxTransitionalBase) SetExtendedAttribute(context.Context, []uint8, ExtendedAttributeValue, SetExtendedAttributeMode) (Node2SetExtendedAttributeResult, error)
 pkg syscall/zx/io, method (*UnlinkOptions) ClearFlags()
 pkg syscall/zx/io, method (*UnlinkOptions) GetFlags() UnlinkFlags
 pkg syscall/zx/io, method (*UnlinkOptions) GetFlagsWithDefault(UnlinkFlags) UnlinkFlags
@@ -3771,26 +3687,12 @@ pkg syscall/zx/io, method (AllocateMode) I_BitsIsStrict() bool
 pkg syscall/zx/io, method (AllocateMode) I_BitsMask() AllocateMode
 pkg syscall/zx/io, method (AllocateMode) InvertBits() AllocateMode
 pkg syscall/zx/io, method (AllocateMode) String() string
-pkg syscall/zx/io, method (ConnectorFlags) ClearBits(ConnectorFlags) ConnectorFlags
-pkg syscall/zx/io, method (ConnectorFlags) GetUnknownBits() uint64
-pkg syscall/zx/io, method (ConnectorFlags) HasBits(ConnectorFlags) bool
-pkg syscall/zx/io, method (ConnectorFlags) HasUnknownBits() bool
-pkg syscall/zx/io, method (ConnectorFlags) I_BitsIsStrict() bool
-pkg syscall/zx/io, method (ConnectorFlags) I_BitsMask() ConnectorFlags
-pkg syscall/zx/io, method (ConnectorFlags) InvertBits() ConnectorFlags
-pkg syscall/zx/io, method (ConnectorFlags) String() string
+pkg syscall/zx/io, method (DirectoryWithCtxInterfaceRequest) Name() string
+pkg syscall/zx/io, method (DirectoryWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/io, method (DirentType) I_EnumIsStrict() bool
 pkg syscall/zx/io, method (DirentType) I_EnumValues() []DirentType
 pkg syscall/zx/io, method (DirentType) IsUnknown() bool
 pkg syscall/zx/io, method (DirentType) String() string
-pkg syscall/zx/io, method (FileProtocolFlags) ClearBits(FileProtocolFlags) FileProtocolFlags
-pkg syscall/zx/io, method (FileProtocolFlags) GetUnknownBits() uint64
-pkg syscall/zx/io, method (FileProtocolFlags) HasBits(FileProtocolFlags) bool
-pkg syscall/zx/io, method (FileProtocolFlags) HasUnknownBits() bool
-pkg syscall/zx/io, method (FileProtocolFlags) I_BitsIsStrict() bool
-pkg syscall/zx/io, method (FileProtocolFlags) I_BitsMask() FileProtocolFlags
-pkg syscall/zx/io, method (FileProtocolFlags) InvertBits() FileProtocolFlags
-pkg syscall/zx/io, method (FileProtocolFlags) String() string
 pkg syscall/zx/io, method (FileSignal) ClearBits(FileSignal) FileSignal
 pkg syscall/zx/io, method (FileSignal) GetUnknownBits() uint64
 pkg syscall/zx/io, method (FileSignal) HasBits(FileSignal) bool
@@ -3799,6 +3701,16 @@ pkg syscall/zx/io, method (FileSignal) I_BitsIsStrict() bool
 pkg syscall/zx/io, method (FileSignal) I_BitsMask() FileSignal
 pkg syscall/zx/io, method (FileSignal) InvertBits() FileSignal
 pkg syscall/zx/io, method (FileSignal) String() string
+pkg syscall/zx/io, method (FileWithCtxInterfaceRequest) Name() string
+pkg syscall/zx/io, method (FileWithCtxInterfaceRequest) ToChannel() zx.Channel
+pkg syscall/zx/io, method (Flags) ClearBits(Flags) Flags
+pkg syscall/zx/io, method (Flags) GetUnknownBits() uint64
+pkg syscall/zx/io, method (Flags) HasBits(Flags) bool
+pkg syscall/zx/io, method (Flags) HasUnknownBits() bool
+pkg syscall/zx/io, method (Flags) I_BitsIsStrict() bool
+pkg syscall/zx/io, method (Flags) I_BitsMask() Flags
+pkg syscall/zx/io, method (Flags) InvertBits() Flags
+pkg syscall/zx/io, method (Flags) String() string
 pkg syscall/zx/io, method (HashAlgorithm) I_EnumIsStrict() bool
 pkg syscall/zx/io, method (HashAlgorithm) I_EnumValues() []HashAlgorithm
 pkg syscall/zx/io, method (HashAlgorithm) IsUnknown() bool
@@ -3827,22 +3739,6 @@ pkg syscall/zx/io, method (NodeAttributesQuery) I_BitsIsStrict() bool
 pkg syscall/zx/io, method (NodeAttributesQuery) I_BitsMask() NodeAttributesQuery
 pkg syscall/zx/io, method (NodeAttributesQuery) InvertBits() NodeAttributesQuery
 pkg syscall/zx/io, method (NodeAttributesQuery) String() string
-pkg syscall/zx/io, method (NodeFlags) ClearBits(NodeFlags) NodeFlags
-pkg syscall/zx/io, method (NodeFlags) GetUnknownBits() uint64
-pkg syscall/zx/io, method (NodeFlags) HasBits(NodeFlags) bool
-pkg syscall/zx/io, method (NodeFlags) HasUnknownBits() bool
-pkg syscall/zx/io, method (NodeFlags) I_BitsIsStrict() bool
-pkg syscall/zx/io, method (NodeFlags) I_BitsMask() NodeFlags
-pkg syscall/zx/io, method (NodeFlags) InvertBits() NodeFlags
-pkg syscall/zx/io, method (NodeFlags) String() string
-pkg syscall/zx/io, method (NodeProtocolFlags) ClearBits(NodeProtocolFlags) NodeProtocolFlags
-pkg syscall/zx/io, method (NodeProtocolFlags) GetUnknownBits() uint64
-pkg syscall/zx/io, method (NodeProtocolFlags) HasBits(NodeProtocolFlags) bool
-pkg syscall/zx/io, method (NodeProtocolFlags) HasUnknownBits() bool
-pkg syscall/zx/io, method (NodeProtocolFlags) I_BitsIsStrict() bool
-pkg syscall/zx/io, method (NodeProtocolFlags) I_BitsMask() NodeProtocolFlags
-pkg syscall/zx/io, method (NodeProtocolFlags) InvertBits() NodeProtocolFlags
-pkg syscall/zx/io, method (NodeProtocolFlags) String() string
 pkg syscall/zx/io, method (NodeProtocolKinds) ClearBits(NodeProtocolKinds) NodeProtocolKinds
 pkg syscall/zx/io, method (NodeProtocolKinds) GetUnknownBits() uint64
 pkg syscall/zx/io, method (NodeProtocolKinds) HasBits(NodeProtocolKinds) bool
@@ -3851,6 +3747,8 @@ pkg syscall/zx/io, method (NodeProtocolKinds) I_BitsIsStrict() bool
 pkg syscall/zx/io, method (NodeProtocolKinds) I_BitsMask() NodeProtocolKinds
 pkg syscall/zx/io, method (NodeProtocolKinds) InvertBits() NodeProtocolKinds
 pkg syscall/zx/io, method (NodeProtocolKinds) String() string
+pkg syscall/zx/io, method (NodeWithCtxInterfaceRequest) Name() string
+pkg syscall/zx/io, method (NodeWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/io, method (OpenFlags) ClearBits(OpenFlags) OpenFlags
 pkg syscall/zx/io, method (OpenFlags) GetUnknownBits() uint64
 pkg syscall/zx/io, method (OpenFlags) HasBits(OpenFlags) bool
@@ -3859,10 +3757,6 @@ pkg syscall/zx/io, method (OpenFlags) I_BitsIsStrict() bool
 pkg syscall/zx/io, method (OpenFlags) I_BitsMask() OpenFlags
 pkg syscall/zx/io, method (OpenFlags) InvertBits() OpenFlags
 pkg syscall/zx/io, method (OpenFlags) String() string
-pkg syscall/zx/io, method (OpenMode) I_EnumIsStrict() bool
-pkg syscall/zx/io, method (OpenMode) I_EnumValues() []OpenMode
-pkg syscall/zx/io, method (OpenMode) IsUnknown() bool
-pkg syscall/zx/io, method (OpenMode) String() string
 pkg syscall/zx/io, method (Operations) ClearBits(Operations) Operations
 pkg syscall/zx/io, method (Operations) GetUnknownBits() uint64
 pkg syscall/zx/io, method (Operations) HasBits(Operations) bool
@@ -3879,14 +3773,8 @@ pkg syscall/zx/io, method (SetExtendedAttributeMode) I_EnumIsStrict() bool
 pkg syscall/zx/io, method (SetExtendedAttributeMode) I_EnumValues() []SetExtendedAttributeMode
 pkg syscall/zx/io, method (SetExtendedAttributeMode) IsUnknown() bool
 pkg syscall/zx/io, method (SetExtendedAttributeMode) String() string
-pkg syscall/zx/io, method (SymlinkProtocolFlags) ClearBits(SymlinkProtocolFlags) SymlinkProtocolFlags
-pkg syscall/zx/io, method (SymlinkProtocolFlags) GetUnknownBits() uint64
-pkg syscall/zx/io, method (SymlinkProtocolFlags) HasBits(SymlinkProtocolFlags) bool
-pkg syscall/zx/io, method (SymlinkProtocolFlags) HasUnknownBits() bool
-pkg syscall/zx/io, method (SymlinkProtocolFlags) I_BitsIsStrict() bool
-pkg syscall/zx/io, method (SymlinkProtocolFlags) I_BitsMask() SymlinkProtocolFlags
-pkg syscall/zx/io, method (SymlinkProtocolFlags) InvertBits() SymlinkProtocolFlags
-pkg syscall/zx/io, method (SymlinkProtocolFlags) String() string
+pkg syscall/zx/io, method (SymlinkWithCtxInterfaceRequest) Name() string
+pkg syscall/zx/io, method (SymlinkWithCtxInterfaceRequest) ToChannel() zx.Channel
 pkg syscall/zx/io, method (UnlinkFlags) ClearBits(UnlinkFlags) UnlinkFlags
 pkg syscall/zx/io, method (UnlinkFlags) GetUnknownBits() uint64
 pkg syscall/zx/io, method (UnlinkFlags) HasBits(UnlinkFlags) bool
@@ -3946,18 +3834,11 @@ pkg syscall/zx/io, type AdvisoryLockingWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type AdvisoryLockingWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type AdvisoryLockingWithCtxStub struct
 pkg syscall/zx/io, type AdvisoryLockingWithCtxStub struct, Impl AdvisoryLockingWithCtx
-pkg syscall/zx/io, type AdvisoryLockingWithCtxTransitionalBase struct
 pkg syscall/zx/io, type AllocateMode uint32
 pkg syscall/zx/io, type ConnectionInfo struct
 pkg syscall/zx/io, type ConnectionInfo struct, I_unknownData interface{}
 pkg syscall/zx/io, type ConnectionInfo struct, Rights Operations
 pkg syscall/zx/io, type ConnectionInfo struct, RightsPresent bool
-pkg syscall/zx/io, type ConnectionProtocols struct
-pkg syscall/zx/io, type ConnectionProtocols struct, Connector ConnectorFlags
-pkg syscall/zx/io, type ConnectionProtocols struct, I_unknownData interface{}
-pkg syscall/zx/io, type ConnectionProtocols struct, Node NodeOptions
-pkg syscall/zx/io, type ConnectionProtocols struct, embedded I_connectionProtocolsTag
-pkg syscall/zx/io, type ConnectorFlags uint64
 pkg syscall/zx/io, type ConnectorInfo struct
 pkg syscall/zx/io, type ConnectorInfo struct, Attributes NodeAttributes2
 pkg syscall/zx/io, type ConnectorInfo struct, AttributesPresent bool
@@ -4005,7 +3886,6 @@ pkg syscall/zx/io, type Directory1WithCtxInterfaceRequest struct
 pkg syscall/zx/io, type Directory1WithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type Directory1WithCtxStub struct
 pkg syscall/zx/io, type Directory1WithCtxStub struct, Impl Directory1WithCtx
-pkg syscall/zx/io, type Directory1WithCtxTransitionalBase struct
 pkg syscall/zx/io, type Directory2CreateSymlinkRequest struct
 pkg syscall/zx/io, type Directory2CreateSymlinkRequest struct, Connection SymlinkWithCtxInterfaceRequest
 pkg syscall/zx/io, type Directory2CreateSymlinkRequest struct, Name string
@@ -4015,15 +3895,13 @@ pkg syscall/zx/io, type Directory2CreateSymlinkResult struct
 pkg syscall/zx/io, type Directory2CreateSymlinkResult struct, Err int32
 pkg syscall/zx/io, type Directory2CreateSymlinkResult struct, Response Directory2CreateSymlinkResponse
 pkg syscall/zx/io, type Directory2CreateSymlinkResult struct, embedded I_directory2CreateSymlinkResultTag
-pkg syscall/zx/io, type Directory2EnumerateRequest struct
-pkg syscall/zx/io, type Directory2EnumerateRequest struct, Iterator DirectoryIteratorWithCtxInterfaceRequest
-pkg syscall/zx/io, type Directory2EnumerateRequest struct, Options DirectoryEnumerateOptions
 pkg syscall/zx/io, type Directory2EventProxy struct
 pkg syscall/zx/io, type Directory2EventProxy struct, embedded zx.Channel
-pkg syscall/zx/io, type Directory2Open2Request struct
-pkg syscall/zx/io, type Directory2Open2Request struct, ObjectRequest zx.Channel
-pkg syscall/zx/io, type Directory2Open2Request struct, Path string
-pkg syscall/zx/io, type Directory2Open2Request struct, Protocols ConnectionProtocols
+pkg syscall/zx/io, type Directory2Open3Request struct
+pkg syscall/zx/io, type Directory2Open3Request struct, Flags Flags
+pkg syscall/zx/io, type Directory2Open3Request struct, Object zx.Channel
+pkg syscall/zx/io, type Directory2Open3Request struct, Options Options
+pkg syscall/zx/io, type Directory2Open3Request struct, Path string
 pkg syscall/zx/io, type Directory2RenameRequest struct
 pkg syscall/zx/io, type Directory2RenameRequest struct, Dst string
 pkg syscall/zx/io, type Directory2RenameRequest struct, DstParentToken zx.Event
@@ -4041,16 +3919,15 @@ pkg syscall/zx/io, type Directory2UnlinkResult struct
 pkg syscall/zx/io, type Directory2UnlinkResult struct, Err int32
 pkg syscall/zx/io, type Directory2UnlinkResult struct, Response Directory2UnlinkResponse
 pkg syscall/zx/io, type Directory2UnlinkResult struct, embedded I_directory2UnlinkResultTag
-pkg syscall/zx/io, type Directory2WithCtx interface { AdvisoryLock, Close, CreateSymlink, Enumerate, GetAttributes, GetConnectionInfo, GetExtendedAttribute, ListExtendedAttributes, Open2, Query, RemoveExtendedAttribute, Rename, Reopen, SetExtendedAttribute, Sync, Unlink, UpdateAttributes }
+pkg syscall/zx/io, type Directory2WithCtx interface { AdvisoryLock, Close, CreateSymlink, GetAttributes, GetConnectionInfo, GetExtendedAttribute, ListExtendedAttributes, Open3, Query, RemoveExtendedAttribute, Rename, Reopen, SetExtendedAttribute, Sync, Unlink, UpdateAttributes }
 pkg syscall/zx/io, type Directory2WithCtx interface, AdvisoryLock(context.Context, AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error)
 pkg syscall/zx/io, type Directory2WithCtx interface, Close(context.Context) (unknown.CloseableCloseResult, error)
 pkg syscall/zx/io, type Directory2WithCtx interface, CreateSymlink(context.Context, string, []uint8, SymlinkWithCtxInterfaceRequest) (Directory2CreateSymlinkResult, error)
-pkg syscall/zx/io, type Directory2WithCtx interface, Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type Directory2WithCtx interface, GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
 pkg syscall/zx/io, type Directory2WithCtx interface, GetConnectionInfo(context.Context) (ConnectionInfo, error)
 pkg syscall/zx/io, type Directory2WithCtx interface, GetExtendedAttribute(context.Context, []uint8) (Node2GetExtendedAttributeResult, error)
 pkg syscall/zx/io, type Directory2WithCtx interface, ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
-pkg syscall/zx/io, type Directory2WithCtx interface, Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
+pkg syscall/zx/io, type Directory2WithCtx interface, Open3(context.Context, string, Flags, Options, zx.Channel) error
 pkg syscall/zx/io, type Directory2WithCtx interface, Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, type Directory2WithCtx interface, RemoveExtendedAttribute(context.Context, []uint8) (Node2RemoveExtendedAttributeResult, error)
 pkg syscall/zx/io, type Directory2WithCtx interface, Rename(context.Context, string, zx.Event, string) (Directory2RenameResult, error)
@@ -4065,47 +3942,13 @@ pkg syscall/zx/io, type Directory2WithCtxInterfaceRequest struct
 pkg syscall/zx/io, type Directory2WithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type Directory2WithCtxStub struct
 pkg syscall/zx/io, type Directory2WithCtxStub struct, Impl Directory2WithCtx
-pkg syscall/zx/io, type Directory2WithCtxTransitionalBase struct
-pkg syscall/zx/io, type DirectoryEntry struct
-pkg syscall/zx/io, type DirectoryEntry struct, Abilities Operations
-pkg syscall/zx/io, type DirectoryEntry struct, AbilitiesPresent bool
-pkg syscall/zx/io, type DirectoryEntry struct, I_unknownData interface{}
-pkg syscall/zx/io, type DirectoryEntry struct, Id uint64
-pkg syscall/zx/io, type DirectoryEntry struct, IdPresent bool
-pkg syscall/zx/io, type DirectoryEntry struct, Name string
-pkg syscall/zx/io, type DirectoryEntry struct, NamePresent bool
-pkg syscall/zx/io, type DirectoryEntry struct, Protocols NodeProtocolKinds
-pkg syscall/zx/io, type DirectoryEntry struct, ProtocolsPresent bool
-pkg syscall/zx/io, type DirectoryEnumerateOptions struct
-pkg syscall/zx/io, type DirectoryEnumerateOptions struct, I_unknownData interface{}
 pkg syscall/zx/io, type DirectoryEventProxy struct
 pkg syscall/zx/io, type DirectoryEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type DirectoryInfo struct
 pkg syscall/zx/io, type DirectoryInfo struct, Attributes NodeAttributes2
 pkg syscall/zx/io, type DirectoryInfo struct, AttributesPresent bool
 pkg syscall/zx/io, type DirectoryInfo struct, I_unknownData interface{}
-pkg syscall/zx/io, type DirectoryIteratorEventProxy struct
-pkg syscall/zx/io, type DirectoryIteratorEventProxy struct, embedded zx.Channel
-pkg syscall/zx/io, type DirectoryIteratorGetNextResponse struct
-pkg syscall/zx/io, type DirectoryIteratorGetNextResponse struct, Entries []DirectoryEntry
-pkg syscall/zx/io, type DirectoryIteratorGetNextResult struct
-pkg syscall/zx/io, type DirectoryIteratorGetNextResult struct, Err int32
-pkg syscall/zx/io, type DirectoryIteratorGetNextResult struct, Response DirectoryIteratorGetNextResponse
-pkg syscall/zx/io, type DirectoryIteratorGetNextResult struct, embedded I_directoryIteratorGetNextResultTag
-pkg syscall/zx/io, type DirectoryIteratorWithCtx interface { GetNext }
-pkg syscall/zx/io, type DirectoryIteratorWithCtx interface, GetNext(context.Context) (DirectoryIteratorGetNextResult, error)
-pkg syscall/zx/io, type DirectoryIteratorWithCtxInterface struct
-pkg syscall/zx/io, type DirectoryIteratorWithCtxInterface struct, embedded zx.Channel
-pkg syscall/zx/io, type DirectoryIteratorWithCtxInterfaceRequest struct
-pkg syscall/zx/io, type DirectoryIteratorWithCtxInterfaceRequest struct, embedded zx.Channel
-pkg syscall/zx/io, type DirectoryIteratorWithCtxStub struct
-pkg syscall/zx/io, type DirectoryIteratorWithCtxStub struct, Impl DirectoryIteratorWithCtx
-pkg syscall/zx/io, type DirectoryIteratorWithCtxTransitionalBase struct
 pkg syscall/zx/io, type DirectoryObject struct
-pkg syscall/zx/io, type DirectoryProtocolOptions struct
-pkg syscall/zx/io, type DirectoryProtocolOptions struct, I_unknownData interface{}
-pkg syscall/zx/io, type DirectoryProtocolOptions struct, OptionalRights Operations
-pkg syscall/zx/io, type DirectoryProtocolOptions struct, OptionalRightsPresent bool
 pkg syscall/zx/io, type DirectoryWatcherEventProxy struct
 pkg syscall/zx/io, type DirectoryWatcherEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type DirectoryWatcherWithCtx interface {}
@@ -4115,13 +3958,11 @@ pkg syscall/zx/io, type DirectoryWatcherWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type DirectoryWatcherWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct
 pkg syscall/zx/io, type DirectoryWatcherWithCtxStub struct, Impl DirectoryWatcherWithCtx
-pkg syscall/zx/io, type DirectoryWatcherWithCtxTransitionalBase struct
-pkg syscall/zx/io, type DirectoryWithCtx interface { AdvisoryLock, Clone, Close, CreateSymlink, Enumerate, GetAttr, GetAttributes, GetConnectionInfo, GetExtendedAttribute, GetFlags, GetToken, Link, ListExtendedAttributes, Open, Open2, Query, QueryFilesystem, ReadDirents, RemoveExtendedAttribute, Rename, Reopen, Rewind, SetAttr, SetExtendedAttribute, SetFlags, Sync, Unlink, UpdateAttributes, Watch }
+pkg syscall/zx/io, type DirectoryWithCtx interface { AdvisoryLock, Clone, Close, CreateSymlink, GetAttr, GetAttributes, GetConnectionInfo, GetExtendedAttribute, GetFlags, GetToken, Link, ListExtendedAttributes, Open, Open3, Query, QueryFilesystem, ReadDirents, RemoveExtendedAttribute, Rename, Reopen, Rewind, SetAttr, SetExtendedAttribute, SetFlags, Sync, Unlink, UpdateAttributes, Watch }
 pkg syscall/zx/io, type DirectoryWithCtx interface, AdvisoryLock(context.Context, AdvisoryLockRequest) (AdvisoryLockingAdvisoryLockResult, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, Clone(context.Context, OpenFlags, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Close(context.Context) (unknown.CloseableCloseResult, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, CreateSymlink(context.Context, string, []uint8, SymlinkWithCtxInterfaceRequest) (Directory2CreateSymlinkResult, error)
-pkg syscall/zx/io, type DirectoryWithCtx interface, Enumerate(context.Context, DirectoryEnumerateOptions, DirectoryIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, GetAttr(context.Context) (int32, NodeAttributes, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, GetConnectionInfo(context.Context) (ConnectionInfo, error)
@@ -4131,7 +3972,7 @@ pkg syscall/zx/io, type DirectoryWithCtx interface, GetToken(context.Context) (i
 pkg syscall/zx/io, type DirectoryWithCtx interface, Link(context.Context, string, zx.Handle, string) (int32, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, ListExtendedAttributes(context.Context, ExtendedAttributeIteratorWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Open(context.Context, OpenFlags, ModeType, string, NodeWithCtxInterfaceRequest) error
-pkg syscall/zx/io, type DirectoryWithCtx interface, Open2(context.Context, string, ConnectionProtocols, zx.Channel) error
+pkg syscall/zx/io, type DirectoryWithCtx interface, Open3(context.Context, string, Flags, Options, zx.Channel) error
 pkg syscall/zx/io, type DirectoryWithCtx interface, Query(context.Context) ([]uint8, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, QueryFilesystem(context.Context) (int32, *FilesystemInfo, error)
 pkg syscall/zx/io, type DirectoryWithCtx interface, ReadDirents(context.Context, uint64) (int32, []uint8, error)
@@ -4152,7 +3993,6 @@ pkg syscall/zx/io, type DirectoryWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type DirectoryWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type DirectoryWithCtxStub struct
 pkg syscall/zx/io, type DirectoryWithCtxStub struct, Impl DirectoryWithCtx
-pkg syscall/zx/io, type DirectoryWithCtxTransitionalBase struct
 pkg syscall/zx/io, type DirentType uint8
 pkg syscall/zx/io, type ExtendedAttributeIteratorEventProxy struct
 pkg syscall/zx/io, type ExtendedAttributeIteratorEventProxy struct, embedded zx.Channel
@@ -4171,11 +4011,11 @@ pkg syscall/zx/io, type ExtendedAttributeIteratorWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type ExtendedAttributeIteratorWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type ExtendedAttributeIteratorWithCtxStub struct
 pkg syscall/zx/io, type ExtendedAttributeIteratorWithCtxStub struct, Impl ExtendedAttributeIteratorWithCtx
-pkg syscall/zx/io, type ExtendedAttributeIteratorWithCtxTransitionalBase struct
 pkg syscall/zx/io, type ExtendedAttributeName_ = []uint8
 pkg syscall/zx/io, type ExtendedAttributeValue struct
 pkg syscall/zx/io, type ExtendedAttributeValue struct, Buffer zx.VMO
 pkg syscall/zx/io, type ExtendedAttributeValue struct, Bytes []uint8
+pkg syscall/zx/io, type ExtendedAttributeValue struct, I_unknownData interface{}
 pkg syscall/zx/io, type ExtendedAttributeValue struct, embedded I_extendedAttributeValueTag
 pkg syscall/zx/io, type FileAllocateRequest struct
 pkg syscall/zx/io, type FileAllocateRequest struct, Length uint64
@@ -4216,7 +4056,6 @@ pkg syscall/zx/io, type FileInfo struct, StreamPresent bool
 pkg syscall/zx/io, type FileObject struct
 pkg syscall/zx/io, type FileObject struct, Event zx.Event
 pkg syscall/zx/io, type FileObject struct, Stream zx.Handle
-pkg syscall/zx/io, type FileProtocolFlags uint64
 pkg syscall/zx/io, type FileReadAtRequest struct
 pkg syscall/zx/io, type FileReadAtRequest struct, Count uint64
 pkg syscall/zx/io, type FileReadAtRequest struct, Offset uint64
@@ -4279,7 +4118,6 @@ pkg syscall/zx/io, type FileWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type FileWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type FileWithCtxStub struct
 pkg syscall/zx/io, type FileWithCtxStub struct, Impl FileWithCtx
-pkg syscall/zx/io, type FileWithCtxTransitionalBase struct
 pkg syscall/zx/io, type FileWriteAtRequest struct
 pkg syscall/zx/io, type FileWriteAtRequest struct, Data []uint8
 pkg syscall/zx/io, type FileWriteAtRequest struct, Offset uint64
@@ -4301,13 +4139,12 @@ pkg syscall/zx/io, type FilesystemInfo struct, TotalBytes uint64
 pkg syscall/zx/io, type FilesystemInfo struct, TotalNodes uint64
 pkg syscall/zx/io, type FilesystemInfo struct, UsedBytes uint64
 pkg syscall/zx/io, type FilesystemInfo struct, UsedNodes uint64
+pkg syscall/zx/io, type Flags uint64
 pkg syscall/zx/io, type HashAlgorithm uint8
 pkg syscall/zx/io, type I_advisoryLockingAdvisoryLockResultTag uint64
-pkg syscall/zx/io, type I_connectionProtocolsTag uint64
 pkg syscall/zx/io, type I_directory2CreateSymlinkResultTag uint64
 pkg syscall/zx/io, type I_directory2RenameResultTag uint64
 pkg syscall/zx/io, type I_directory2UnlinkResultTag uint64
-pkg syscall/zx/io, type I_directoryIteratorGetNextResultTag uint64
 pkg syscall/zx/io, type I_extendedAttributeIteratorGetNextResultTag uint64
 pkg syscall/zx/io, type I_extendedAttributeValueTag uint64
 pkg syscall/zx/io, type I_fileAllocateResultTag uint64
@@ -4327,6 +4164,7 @@ pkg syscall/zx/io, type I_node2UpdateAttributesResultTag uint64
 pkg syscall/zx/io, type I_nodeInfoDeprecatedTag uint64
 pkg syscall/zx/io, type I_readableReadResultTag uint64
 pkg syscall/zx/io, type I_representationTag uint64
+pkg syscall/zx/io, type I_symlinkDescribeResultTag uint64
 pkg syscall/zx/io, type I_writableWriteResultTag uint64
 pkg syscall/zx/io, type Id = uint64
 pkg syscall/zx/io, type ImmutableNodeAttributes struct
@@ -4349,6 +4187,8 @@ pkg syscall/zx/io, type ImmutableNodeAttributes struct, RootHash []uint8
 pkg syscall/zx/io, type ImmutableNodeAttributes struct, RootHashPresent bool
 pkg syscall/zx/io, type ImmutableNodeAttributes struct, StorageSize uint64
 pkg syscall/zx/io, type ImmutableNodeAttributes struct, StorageSizePresent bool
+pkg syscall/zx/io, type ImmutableNodeAttributes struct, VerityEnabled bool
+pkg syscall/zx/io, type ImmutableNodeAttributes struct, VerityEnabledPresent bool
 pkg syscall/zx/io, type LinkableEventProxy struct
 pkg syscall/zx/io, type LinkableEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type LinkableLinkIntoRequest struct
@@ -4367,7 +4207,6 @@ pkg syscall/zx/io, type LinkableWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type LinkableWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type LinkableWithCtxStub struct
 pkg syscall/zx/io, type LinkableWithCtxStub struct, Impl LinkableWithCtx
-pkg syscall/zx/io, type LinkableWithCtxTransitionalBase struct
 pkg syscall/zx/io, type ModeType uint32
 pkg syscall/zx/io, type MutableNodeAttributes struct
 pkg syscall/zx/io, type MutableNodeAttributes struct, AccessTime uint64
@@ -4425,7 +4264,6 @@ pkg syscall/zx/io, type Node1WithCtxInterfaceRequest struct
 pkg syscall/zx/io, type Node1WithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type Node1WithCtxStub struct
 pkg syscall/zx/io, type Node1WithCtxStub struct, Impl Node1WithCtx
-pkg syscall/zx/io, type Node1WithCtxTransitionalBase struct
 pkg syscall/zx/io, type Node2EventProxy struct
 pkg syscall/zx/io, type Node2EventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type Node2GetAttributesRequest struct
@@ -4489,7 +4327,6 @@ pkg syscall/zx/io, type Node2WithCtxInterfaceRequest struct
 pkg syscall/zx/io, type Node2WithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type Node2WithCtxStub struct
 pkg syscall/zx/io, type Node2WithCtxStub struct, Impl Node2WithCtx
-pkg syscall/zx/io, type Node2WithCtxTransitionalBase struct
 pkg syscall/zx/io, type NodeAttributeFlags uint32
 pkg syscall/zx/io, type NodeAttributes struct
 pkg syscall/zx/io, type NodeAttributes struct, ContentSize uint64
@@ -4505,39 +4342,13 @@ pkg syscall/zx/io, type NodeAttributes2 struct, MutableAttributes MutableNodeAtt
 pkg syscall/zx/io, type NodeAttributesQuery uint64
 pkg syscall/zx/io, type NodeEventProxy struct
 pkg syscall/zx/io, type NodeEventProxy struct, embedded zx.Channel
-pkg syscall/zx/io, type NodeFlags uint64
 pkg syscall/zx/io, type NodeInfoDeprecated struct
 pkg syscall/zx/io, type NodeInfoDeprecated struct, Directory DirectoryObject
 pkg syscall/zx/io, type NodeInfoDeprecated struct, File FileObject
 pkg syscall/zx/io, type NodeInfoDeprecated struct, Service Service
 pkg syscall/zx/io, type NodeInfoDeprecated struct, Symlink SymlinkObject
 pkg syscall/zx/io, type NodeInfoDeprecated struct, embedded I_nodeInfoDeprecatedTag
-pkg syscall/zx/io, type NodeOptions struct
-pkg syscall/zx/io, type NodeOptions struct, Attributes NodeAttributesQuery
-pkg syscall/zx/io, type NodeOptions struct, AttributesPresent bool
-pkg syscall/zx/io, type NodeOptions struct, CreateAttributes MutableNodeAttributes
-pkg syscall/zx/io, type NodeOptions struct, CreateAttributesPresent bool
-pkg syscall/zx/io, type NodeOptions struct, Flags NodeFlags
-pkg syscall/zx/io, type NodeOptions struct, FlagsPresent bool
-pkg syscall/zx/io, type NodeOptions struct, I_unknownData interface{}
-pkg syscall/zx/io, type NodeOptions struct, Mode OpenMode
-pkg syscall/zx/io, type NodeOptions struct, ModePresent bool
-pkg syscall/zx/io, type NodeOptions struct, Protocols NodeProtocols
-pkg syscall/zx/io, type NodeOptions struct, ProtocolsPresent bool
-pkg syscall/zx/io, type NodeOptions struct, Rights Operations
-pkg syscall/zx/io, type NodeOptions struct, RightsPresent bool
-pkg syscall/zx/io, type NodeProtocolFlags uint64
 pkg syscall/zx/io, type NodeProtocolKinds uint64
-pkg syscall/zx/io, type NodeProtocols struct
-pkg syscall/zx/io, type NodeProtocols struct, Directory DirectoryProtocolOptions
-pkg syscall/zx/io, type NodeProtocols struct, DirectoryPresent bool
-pkg syscall/zx/io, type NodeProtocols struct, File FileProtocolFlags
-pkg syscall/zx/io, type NodeProtocols struct, FilePresent bool
-pkg syscall/zx/io, type NodeProtocols struct, I_unknownData interface{}
-pkg syscall/zx/io, type NodeProtocols struct, Node NodeProtocolFlags
-pkg syscall/zx/io, type NodeProtocols struct, NodePresent bool
-pkg syscall/zx/io, type NodeProtocols struct, Symlink SymlinkProtocolFlags
-pkg syscall/zx/io, type NodeProtocols struct, SymlinkPresent bool
 pkg syscall/zx/io, type NodeWithCtx interface { Clone, Close, GetAttr, GetAttributes, GetConnectionInfo, GetExtendedAttribute, GetFlags, ListExtendedAttributes, Query, QueryFilesystem, RemoveExtendedAttribute, Reopen, SetAttr, SetExtendedAttribute, SetFlags, Sync, UpdateAttributes }
 pkg syscall/zx/io, type NodeWithCtx interface, Clone(context.Context, OpenFlags, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type NodeWithCtx interface, Close(context.Context) (unknown.CloseableCloseResult, error)
@@ -4562,9 +4373,7 @@ pkg syscall/zx/io, type NodeWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type NodeWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type NodeWithCtxStub struct
 pkg syscall/zx/io, type NodeWithCtxStub struct, Impl NodeWithCtx
-pkg syscall/zx/io, type NodeWithCtxTransitionalBase struct
 pkg syscall/zx/io, type OpenFlags uint32
-pkg syscall/zx/io, type OpenMode uint32
 pkg syscall/zx/io, type OpenableEventProxy struct
 pkg syscall/zx/io, type OpenableEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type OpenableOpenRequest struct
@@ -4580,8 +4389,13 @@ pkg syscall/zx/io, type OpenableWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type OpenableWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type OpenableWithCtxStub struct
 pkg syscall/zx/io, type OpenableWithCtxStub struct, Impl OpenableWithCtx
-pkg syscall/zx/io, type OpenableWithCtxTransitionalBase struct
 pkg syscall/zx/io, type Operations uint64
+pkg syscall/zx/io, type Options struct
+pkg syscall/zx/io, type Options struct, Attributes NodeAttributesQuery
+pkg syscall/zx/io, type Options struct, AttributesPresent bool
+pkg syscall/zx/io, type Options struct, CreateAttributes MutableNodeAttributes
+pkg syscall/zx/io, type Options struct, CreateAttributesPresent bool
+pkg syscall/zx/io, type Options struct, I_unknownData interface{}
 pkg syscall/zx/io, type Path = string
 pkg syscall/zx/io, type ReadableEventProxy struct
 pkg syscall/zx/io, type ReadableEventProxy struct, embedded zx.Channel
@@ -4601,7 +4415,6 @@ pkg syscall/zx/io, type ReadableWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type ReadableWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type ReadableWithCtxStub struct
 pkg syscall/zx/io, type ReadableWithCtxStub struct, Impl ReadableWithCtx
-pkg syscall/zx/io, type ReadableWithCtxTransitionalBase struct
 pkg syscall/zx/io, type Representation struct
 pkg syscall/zx/io, type Representation struct, Connector ConnectorInfo
 pkg syscall/zx/io, type Representation struct, Directory DirectoryInfo
@@ -4617,6 +4430,10 @@ pkg syscall/zx/io, type RightsRequest struct, RightsPresent bool
 pkg syscall/zx/io, type SeekOrigin uint32
 pkg syscall/zx/io, type Service struct
 pkg syscall/zx/io, type SetExtendedAttributeMode uint32
+pkg syscall/zx/io, type SymlinkDescribeResult struct
+pkg syscall/zx/io, type SymlinkDescribeResult struct, FrameworkErr int32
+pkg syscall/zx/io, type SymlinkDescribeResult struct, Response SymlinkInfo
+pkg syscall/zx/io, type SymlinkDescribeResult struct, embedded I_symlinkDescribeResultTag
 pkg syscall/zx/io, type SymlinkEventProxy struct
 pkg syscall/zx/io, type SymlinkEventProxy struct, embedded zx.Channel
 pkg syscall/zx/io, type SymlinkInfo struct
@@ -4627,12 +4444,10 @@ pkg syscall/zx/io, type SymlinkInfo struct, Target []uint8
 pkg syscall/zx/io, type SymlinkInfo struct, TargetPresent bool
 pkg syscall/zx/io, type SymlinkObject struct
 pkg syscall/zx/io, type SymlinkObject struct, Target []uint8
-pkg syscall/zx/io, type SymlinkProtocolFlags uint64
 pkg syscall/zx/io, type SymlinkTarget = []uint8
-pkg syscall/zx/io, type SymlinkWithCtx interface { Clone, Close, Describe, GetAttr, GetAttributes, GetConnectionInfo, GetExtendedAttribute, GetFlags, LinkInto, ListExtendedAttributes, Query, QueryFilesystem, RemoveExtendedAttribute, Reopen, SetAttr, SetExtendedAttribute, SetFlags, Sync, UpdateAttributes }
+pkg syscall/zx/io, type SymlinkWithCtx interface { Clone, Close, GetAttr, GetAttributes, GetConnectionInfo, GetExtendedAttribute, GetFlags, LinkInto, ListExtendedAttributes, Query, QueryFilesystem, RemoveExtendedAttribute, Reopen, SetAttr, SetExtendedAttribute, SetFlags, Sync, UpdateAttributes }
 pkg syscall/zx/io, type SymlinkWithCtx interface, Clone(context.Context, OpenFlags, NodeWithCtxInterfaceRequest) error
 pkg syscall/zx/io, type SymlinkWithCtx interface, Close(context.Context) (unknown.CloseableCloseResult, error)
-pkg syscall/zx/io, type SymlinkWithCtx interface, Describe(context.Context) (SymlinkInfo, error)
 pkg syscall/zx/io, type SymlinkWithCtx interface, GetAttr(context.Context) (int32, NodeAttributes, error)
 pkg syscall/zx/io, type SymlinkWithCtx interface, GetAttributes(context.Context, NodeAttributesQuery) (Node2GetAttributesResult, error)
 pkg syscall/zx/io, type SymlinkWithCtx interface, GetConnectionInfo(context.Context) (ConnectionInfo, error)
@@ -4655,7 +4470,6 @@ pkg syscall/zx/io, type SymlinkWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type SymlinkWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type SymlinkWithCtxStub struct
 pkg syscall/zx/io, type SymlinkWithCtxStub struct, Impl SymlinkWithCtx
-pkg syscall/zx/io, type SymlinkWithCtxTransitionalBase struct
 pkg syscall/zx/io, type Token = zx.Event
 pkg syscall/zx/io, type Transfer = []uint8
 pkg syscall/zx/io, type UnlinkFlags uint64
@@ -4682,7 +4496,6 @@ pkg syscall/zx/io, type WritableWithCtxInterfaceRequest struct
 pkg syscall/zx/io, type WritableWithCtxInterfaceRequest struct, embedded zx.Channel
 pkg syscall/zx/io, type WritableWithCtxStub struct
 pkg syscall/zx/io, type WritableWithCtxStub struct, Impl WritableWithCtx
-pkg syscall/zx/io, type WritableWithCtxTransitionalBase struct
 pkg syscall/zx/io, type WritableWriteRequest struct
 pkg syscall/zx/io, type WritableWriteRequest struct, Data []uint8
 pkg syscall/zx/io, type WritableWriteResponse struct
