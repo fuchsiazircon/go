@@ -32,25 +32,18 @@ const (
 	FsRightReadable       = 0x00000001
 	FsRightWritable       = 0x00000002
 	FsRightsReadWrite     = FsRightReadable | FsRightWritable
-	FsRightAdmin          = 0x00000004
 	FsRightExecutable     = 0x00000008
-	FsRights              = FsRightReadable | FsRightWritable | FsRightAdmin | FsRightExecutable
-	FsRightSpace          = 0x0000FFFF
+	FsRights              = FsRightReadable | FsRightWritable | FsRightExecutable
 	FsFlagCreate          = 0x00010000
 	FsFlagExclusive       = 0x00020000
 	FsFlagTruncate        = 0x00040000
 	FsFlagDirectory       = 0x00080000
 	FsFlagAppend          = 0x00100000
-	FsFlagNoRemote        = 0x00200000
 	FsFlagPath            = 0x00400000
-	FsFlagDescribe        = 0x00800000
 	FsFlagNotDirectory    = 0x02000000
 	FsFlagCloneSameRights = 0x04000000
 	FsFlagPosixWritable   = 0x08000000
 	FsFlagPosixExecutable = 0x10000000
-
-	FsFlagsAllowedWithPath = FsFlagPath | FsFlagDirectory |
-		FsFlagNotDirectory | FsFlagDescribe
 )
 
 const (
@@ -58,21 +51,20 @@ const (
 	O_WRONLY = 0x1
 	O_RDWR   = 0x2
 
-	// Flags which align with ZXIO_FS_*
-	O_ADMIN     = FsRightAdmin
+	// Flags which align with fuchsia.io/Flags
 	O_CREAT     = FsFlagCreate
 	O_EXCL      = FsFlagExclusive
 	O_TRUNC     = FsFlagTruncate
 	O_DIRECTORY = FsFlagDirectory
 	O_APPEND    = FsFlagAppend
-	O_NOREMOTE  = FsFlagNoRemote
 	O_PATH      = FsFlagPath
 
-	FdioAlignedFlags = O_ADMIN | O_CREAT | O_EXCL | O_TRUNC | O_DIRECTORY | O_APPEND |
-		O_NOREMOTE | O_PATH
+	FdioAlignedFlags = O_CREAT | O_EXCL | O_TRUNC | O_DIRECTORY | O_APPEND | O_PATH
 
-	// Flags which do not align with ZXIO_FS_*
+	// Flags which do not align with fuchsia.io/Flags
+	O_ADMIN     = 0x00000004
 	O_NONBLOCK  = 0x00000010
+	O_NOREMOTE  = 0x00200000
 	O_DSYNC     = 0x00000020
 	O_SYNC      = 0x00000040 | O_DSYNC
 	O_RSYNC     = O_SYNC
@@ -86,33 +78,29 @@ const (
 	O_TMPFILE   = 0x00004000
 )
 
-// This function must translate the flags exactly as the function fdio_flags_to_zxio
-// in unistd.cc (sdk/lib/fdio/unistd.cc) does.
-func FdioFlagsToZxio(flags uint32, mode uint32) uint32 {
-	var zflags uint32
-	perms := uint32(O_RDONLY | O_WRONLY | O_RDWR)
-	switch flags & perms {
+func PosixFlagsToFuchsiaIo(flags int, mode uint32) fidlIo.Flags {
+	io_flags := fidlIo.FlagsFlagSendRepresentation | fidlIo.Flags(flags&FdioAlignedFlags)
+
+	switch flags & (O_RDONLY | O_WRONLY | O_RDWR) {
 	case O_RDONLY:
-		zflags |= FsRightReadable
+		io_flags |= fidlIo.Flags(fidlIo.RStarDir)
 	case O_WRONLY:
-		zflags |= FsRightWritable
+		io_flags |= fidlIo.Flags(fidlIo.WStarDir)
 	case O_RDWR:
-		zflags |= FsRightReadable | FsRightWritable
+		io_flags |= fidlIo.Flags(fidlIo.RwStarDir)
 	}
 
-	zflags |= FsFlagDescribe
-	zflags |= (flags & FdioAlignedFlags)
-	if (zflags & FsFlagPath) == 0 {
-		// Since this is not opening a Vnode reference, we must specify the exact
-		// rights we wish to inherit for POSIX compatibility.
-		zflags |= FsFlagPosixWritable | FsFlagPosixExecutable
-	} else {
-		zflags &= FsFlagsAllowedWithPath
+	if (flags & O_PATH) == 0 {
+		io_flags |= fidlIo.FlagsPermInheritWrite | fidlIo.FlagsPermInheritExecute
 	}
-	if mode&S_IFDIR != 0 {
-		zflags |= FsFlagDirectory
+
+	if (mode & S_IFDIR) != 0 {
+		io_flags |= fidlIo.FlagsProtocolDirectory
+	} else if flags&(O_CREAT|O_EXCL) != 0 {
+		io_flags |= fidlIo.FlagsProtocolFile
 	}
-	return zflags
+
+	return io_flags
 }
 
 // This function must translate the flags exactly as the function zxio_flags_to_fdio
@@ -512,32 +500,35 @@ func fdioPath(p string) (fdio.FDIO, string) {
 	return c, p
 }
 
-func injectNotDirectoryFlag(flags uint32) uint32 {
-	if flags&FsFlagDirectory == 0 && flags&(FsRightWritable|FsFlagCreate) != 0 {
-		flags |= FsFlagNotDirectory
-	}
-	return flags
-}
-
 func OpenPath(p string, flags int, mode uint32) (fdio.FDIO, error) {
 	if strings.Contains(p, "\x00") {
 		return nil, EINVAL
 	}
 	dir, relp := fdioPath(path.Clean(p))
-	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags), mode))
-	return dir.OpenDeprecated(relp, fidlIo.OpenFlags(zflags))
+	return dir.Open(relp, PosixFlagsToFuchsiaIo(flags, mode))
 }
 
-// Mkdir is implemented as an Open call on Fuchsia. The difference from the regular OpenPath call
-// is that Mkdir does not add the FsFlagNotDirectory flag, and uses O_RDWR as the access mode.
 func Mkdir(p string, mode uint32) error {
 	if strings.Contains(p, "\x00") {
 		return EINVAL
 	}
 	dir, relp := fdioPath(path.Clean(p))
-	zflags := FdioFlagsToZxio(uint32(O_CREAT|O_EXCL|O_RDWR), mode&0777|S_IFDIR)
-	f, err := dir.OpenDeprecated(relp, fidlIo.OpenFlags(zflags))
+	//flags := fidlIo.FlagsFlagMustCreate | fidlIo.FlagsFlagSendRepresentation | fidlIo.FlagsProtocolDirectory
+	flags := fidlIo.FlagsFlagMaybeCreate | fidlIo.FlagsFlagSendRepresentation | fidlIo.FlagsProtocolDirectory
+	f, err := dir.Open(relp, flags)
 	if err != nil {
+		// TODO: Figure out why epitaphs aren't being mapped to the correct OS error.
+		// This casting is here only to demonstrate that we are hitting an epitaph here, and that we
+		// do receive the correct status. This worked before when we were translating the returned
+		// status code (see the zxStatusToError function in node.go) so it's unclear what changed, and
+		// where this is mapped back from a Zircon error to the Go OS error.
+		//
+		// Why did this work before?  Why do some functions return error codes like EINVAL instead of
+		// zx.Error types?
+		zircon_error, valid := err.(*zx.Error)
+		if valid {
+			return &zx.Error{Status: zx.Status(int32(zircon_error.Status)), Text: "io.directory.Open3"}
+		}
 		return err
 	}
 	f.Close()
@@ -560,8 +551,7 @@ func OpenAt(fdParent int, path string, flags int, mode uint32) (fd int, err erro
 	if parent == nil {
 		return -1, EBADF
 	}
-	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags), mode))
-	f, err := parent.OpenDeprecated(path, fidlIo.OpenFlags(zflags))
+	f, err := parent.Open(path, PosixFlagsToFuchsiaIo(flags, mode))
 	if err != nil {
 		return -1, err
 	}
