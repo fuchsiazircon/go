@@ -128,7 +128,12 @@ func (f *Logger) Resize(length uint64) error {
 }
 
 // Open implements FDIO for Logger.
-func (f *Logger) Open(string, io.OpenFlags) (FDIO, error) {
+func (f *Logger) OpenDeprecated(string, io.OpenFlags) (FDIO, error) {
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+}
+
+// Open implements FDIO for Logger.
+func (f *Logger) Open(string, io.Flags) (FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
