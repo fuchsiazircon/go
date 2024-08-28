@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512bf6c6_9dc352b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 33046
+      },
+      "writtenOn": "2024-08-28T17:39:15Z",
+      "side": 1,
+      "message": "lgtm from an io perspective",
+      "revId": "63d11a88b38e9216bf947d6c847949619f4a4722",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
