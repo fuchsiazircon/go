@@ -31,7 +31,7 @@ var (
 const (
 	FsRightReadable       = 0x00000001
 	FsRightWritable       = 0x00000002
-	FsRightsReadWrite      = FsRightReadable | FsRightWritable
+	FsRightsReadWrite     = FsRightReadable | FsRightWritable
 	FsRightAdmin          = 0x00000004
 	FsRightExecutable     = 0x00000008
 	FsRights              = FsRightReadable | FsRightWritable | FsRightAdmin | FsRightExecutable
@@ -525,7 +525,7 @@ func OpenPath(p string, flags int, mode uint32) (fdio.FDIO, error) {
 	}
 	dir, relp := fdioPath(path.Clean(p))
 	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags), mode))
-	return dir.Open(relp, fidlIo.OpenFlags(zflags))
+	return dir.OpenDeprecated(relp, fidlIo.OpenFlags(zflags))
 }
 
 // Mkdir is implemented as an Open call on Fuchsia. The difference from the regular OpenPath call
@@ -536,7 +536,7 @@ func Mkdir(p string, mode uint32) error {
 	}
 	dir, relp := fdioPath(path.Clean(p))
 	zflags := FdioFlagsToZxio(uint32(O_CREAT|O_EXCL|O_RDWR), mode&0777|S_IFDIR)
-	f, err := dir.Open(relp, fidlIo.OpenFlags(zflags))
+	f, err := dir.OpenDeprecated(relp, fidlIo.OpenFlags(zflags))
 	if err != nil {
 		return err
 	}
@@ -561,7 +561,7 @@ func OpenAt(fdParent int, path string, flags int, mode uint32) (fd int, err erro
 		return -1, EBADF
 	}
 	zflags := injectNotDirectoryFlag(FdioFlagsToZxio(uint32(flags), mode))
-	f, err := parent.Open(path, fidlIo.OpenFlags(zflags))
+	f, err := parent.OpenDeprecated(path, fidlIo.OpenFlags(zflags))
 	if err != nil {
 		return -1, err
 	}
