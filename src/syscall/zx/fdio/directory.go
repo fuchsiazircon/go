@@ -44,55 +44,27 @@ func (d *Directory) Close() error {
 	return d.Node.Close()
 }
 
-// Open opens an FDIO at path with the given io1 flags and mode relative to this Directory.
-func (d *Directory) OpenDeprecated(pathname string, flags io.OpenFlags) (FDIO, error) {
-	req, obj, err := io.NewNodeWithCtxInterfaceRequest()
-	if err != nil {
-		return nil, err
-	}
-	fdio, err := func() (FDIO, error) {
-		if err := d.directoryInterface().Open(context.Background(), flags|io.OpenFlagsDescribe, io.ModeType(0), pathname, req); err != nil {
-			return nil, err
-		}
-		status, info, err := obj.ExpectOnOpen(context.Background())
-		if err := zxStatusToError(status, err, "io.directory.Open"); err != nil {
-			return nil, err
-		}
-		return nodeFromInfo(info, obj)
-	}()
-	if err != nil {
-		return nil, newMultiError(((*fidl.ChannelProxy)(obj)).Close(), "closeErr", err, "innerErr")
-	}
-	return fdio, err
-}
-
 // Open opens an FDIO at path with the given flags and mode relative to this Directory.
 func (d *Directory) Open(pathname string, flags io.Flags) (FDIO, error) {
 	req, obj, err := io.NewNodeWithCtxInterfaceRequest()
 	if err != nil {
 		return nil, err
 	}
-	fdio, err := func() (FDIO, error) {
-		if err := d.directoryInterface().Open3(context.Background(), pathname, flags|io.FlagsFlagSendRepresentation, io.Options{}, req.Channel); err != nil {
-			return nil, err
-		}
-		repr, err := obj.ExpectOnRepresentation(context.Background())
-		if err != nil {
-			return nil, err
-		}
-		return nodeFromRepresentation(repr, obj)
-	}()
-	if err != nil {
+	if err := d.directoryInterface().Open3(context.Background(), pathname, flags|io.FlagsFlagSendRepresentation, io.Options{}, req.Channel); err != nil {
 		return nil, newMultiError(((*fidl.ChannelProxy)(obj)).Close(), "closeErr", err, "innerErr")
 	}
-	return fdio, err
+	repr, err := obj.ExpectOnRepresentation(context.Background())
+	if err != nil {
+		return nil, err
+	}
+	return nodeFromRepresentation(repr, obj)
 }
 
 func (d *Directory) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := pathSplit(pathname)
-	parent, err := d.OpenDeprecated(
+	parent, err := d.Open(
 		pathDir(dirpath),
-		io.OpenFlagsRightReadable|io.OpenFlagsDirectory|io.OpenFlagsPosixWritable|io.OpenFlagsPosixExecutable,
+		io.FlagsProtocolDirectory|io.Flags(io.RStarDir)|io.FlagsPermInheritWrite|io.FlagsPermInheritExecute,
 	)
 	if err != nil {
 		return nil, "", err

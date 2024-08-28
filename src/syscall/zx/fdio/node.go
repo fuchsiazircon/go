@@ -62,6 +62,7 @@ func (err *multiError) Error() string {
 	return errStr
 }
 
+// TODO(https://fxbug.dev/356225729): Remove this function when deprecating io1.
 func nodeFromInfo(info *io.NodeInfoDeprecated, node *io.NodeWithCtxInterface) (result FDIO, err error) {
 	if info == nil {
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
@@ -240,11 +241,6 @@ func (n *Node) Seek(offset int64, whence int) (int64, error) {
 // Resize implements FDIO for Node.
 func (n *Node) Resize(length uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
-}
-
-// OpenDeprecated implements FDIO for Node.
-func (n *Node) OpenDeprecated(string, io.OpenFlags) (FDIO, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
 // Open implements FDIO for Node.
