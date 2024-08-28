@@ -146,7 +146,11 @@ func (f *Pipe) Resize(length uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 
-func (f *Pipe) Open(string, io.OpenFlags) (FDIO, error) {
+func (f *Pipe) OpenDeprecated(string, io.OpenFlags) (FDIO, error) {
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
+}
+
+func (f *Pipe) Open(string, io.Flags) (FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe"}
 }
 

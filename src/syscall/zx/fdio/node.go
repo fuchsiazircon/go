@@ -86,6 +86,23 @@ func nodeFromInfo(info *io.NodeInfoDeprecated, node *io.NodeWithCtxInterface) (r
 	return result, nil
 }
 
+func nodeFromRepresentation(repr io.Representation, node *io.NodeWithCtxInterface) (result FDIO, err error) {
+	switch repr.Which() {
+	case io.RepresentationConnector:
+		result = &Node{NodeWithCtxInterface: node}
+	case io.RepresentationFile:
+		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), repr.File.Observer)
+	case io.RepresentationDirectory:
+		result = NewDirectoryWithCtx((*io.DirectoryWithCtxInterface)(node))
+	default:
+		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
+			return nil, err
+		}
+		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	}
+	return result, nil
+}
+
 var _ FDIO = (*Node)(nil)
 
 // Node is a wrapper around an NodeWithCtxInterface which implements FDIO.
@@ -225,8 +242,13 @@ func (n *Node) Resize(length uint64) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 
+// OpenDeprecated implements FDIO for Node.
+func (n *Node) OpenDeprecated(string, io.OpenFlags) (FDIO, error) {
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+}
+
 // Open implements FDIO for Node.
-func (n *Node) Open(string, io.OpenFlags) (FDIO, error) {
+func (n *Node) Open(string, io.Flags) (FDIO, error) {
 	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
 }
 

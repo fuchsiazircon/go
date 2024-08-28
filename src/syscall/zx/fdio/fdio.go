@@ -29,7 +29,10 @@ type FDIO interface {
 	Seek(offset int64, whence int) (int64, error)
 	Resize(length uint64) error
 
-	Open(path string, flags io.OpenFlags) (FDIO, error)
+	Open(path string, flags io.Flags) (FDIO, error)
+	// TODO(https://fxbug.dev/356225729): Migrate callers to use `Open` instead of `OpenDeprecated`.
+	OpenDeprecated(path string, flags io.OpenFlags) (FDIO, error)
+
 	Link(oldpath, newpath string) error
 	Rename(oldpath, newpath string) error
 	Unlink(path string) error
