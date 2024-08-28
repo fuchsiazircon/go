@@ -393,9 +393,6 @@ type LogWithCtx interface {
 	// A null `options` indicates no filtering is requested.
 	ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []fuchsiadiagnostics.LogInterestSelector) error
 }
-
-type LogWithCtxTransitionalBase struct{}
-
 type LogWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogWithCtxInterfaceRequest() (LogWithCtxInterfaceRequest, *LogWithCtxInterface, error) {
@@ -514,9 +511,6 @@ type LogListenerSafeWithCtx interface {
 	// Called when this listener was passed to `DumpLogsSafe()` and all cached logs have been sent.
 	Done(ctx_ _bindings.Context) error
 }
-
-type LogListenerSafeWithCtxTransitionalBase struct{}
-
 type LogListenerSafeWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogListenerSafeWithCtxInterfaceRequest() (LogListenerSafeWithCtxInterfaceRequest, *LogListenerSafeWithCtxInterface, error) {
@@ -624,9 +618,6 @@ type LogSinkWithCtx interface {
 	// for what is expected to be received over the socket.
 	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
 }
-
-type LogSinkWithCtxTransitionalBase struct{}
-
 type LogSinkWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogSinkWithCtxInterfaceRequest() (LogSinkWithCtxInterfaceRequest, *LogSinkWithCtxInterface, error) {

@@ -298,6 +298,16 @@ func (x StreamMode) String() string {
 	return "Unknown"
 }
 
+type All struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mAll = _bindings.CreateLazyMarshaler(All{})
+
+func (msg *All) Marshaler() _bindings.Marshaler {
+	return _mAll
+}
+
 type ArchiveAccessorStreamDiagnosticsRequest struct {
 	_                struct{}                             `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	StreamParameters StreamParameters                     `fidl_offset_v2:"0"`
@@ -321,6 +331,16 @@ func (msg *BatchIteratorGetNextResponse) Marshaler() _bindings.Marshaler {
 	return _mBatchIteratorGetNextResponse
 }
 
+type BatchIteratorWaitForReadyResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mBatchIteratorWaitForReadyResponse = _bindings.CreateLazyMarshaler(BatchIteratorWaitForReadyResponse{})
+
+func (msg *BatchIteratorWaitForReadyResponse) Marshaler() _bindings.Marshaler {
+	return _mBatchIteratorWaitForReadyResponse
+}
+
 // A specified Interest coupled with its designated target,
 type LogInterestSelector struct {
 	_ struct{} `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
@@ -334,17 +354,6 @@ var _mLogInterestSelector = _bindings.CreateLazyMarshaler(LogInterestSelector{})
 
 func (msg *LogInterestSelector) Marshaler() _bindings.Marshaler {
 	return _mLogInterestSelector
-}
-
-type LogSettingsRegisterInterestRequest struct {
-	_         struct{}              `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Selectors []LogInterestSelector `fidl_offset_v2:"0" fidl_bounds:"64"`
-}
-
-var _mLogSettingsRegisterInterestRequest = _bindings.CreateLazyMarshaler(LogSettingsRegisterInterestRequest{})
-
-func (msg *LogSettingsRegisterInterestRequest) Marshaler() _bindings.Marshaler {
-	return _mLogSettingsRegisterInterestRequest
 }
 
 type LogSettingsSetInterestRequest struct {
@@ -417,14 +426,16 @@ func (msg *SubtreeSelector) Marshaler() _bindings.Marshaler {
 type I_batchIteratorGetNextResultTag uint64
 
 const (
-	BatchIteratorGetNextResultResponse = 1 // 0x00000001
-	BatchIteratorGetNextResultErr      = 2 // 0x00000002
+	BatchIteratorGetNextResultResponse     = 1 // 0x00000001
+	BatchIteratorGetNextResultErr          = 2 // 0x00000002
+	BatchIteratorGetNextResultFrameworkErr = 3 // 0x00000003
 )
 
 type BatchIteratorGetNextResult struct {
 	I_batchIteratorGetNextResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	Response                        BatchIteratorGetNextResponse `fidl_ordinal:"1"`
 	Err                             ReaderError                  `fidl_ordinal:"2"`
+	FrameworkErr                    int32                        `fidl_ordinal:"3"`
 }
 
 var _mBatchIteratorGetNextResult = _bindings.CreateLazyMarshaler(BatchIteratorGetNextResult{})
@@ -441,6 +452,9 @@ func (_m *BatchIteratorGetNextResult) reset() {
 	case 2:
 		var _zeroed ReaderError
 		_m.Err = _zeroed
+	case 3:
+		var _zeroed int32
+		_m.FrameworkErr = _zeroed
 	}
 }
 
@@ -473,6 +487,80 @@ func (_m *BatchIteratorGetNextResult) SetErr(err ReaderError) {
 func BatchIteratorGetNextResultWithErr(err ReaderError) BatchIteratorGetNextResult {
 	var _u BatchIteratorGetNextResult
 	_u.SetErr(err)
+	return _u
+}
+
+func (_m *BatchIteratorGetNextResult) SetFrameworkErr(frameworkErr int32) {
+	_m.reset()
+	_m.I_batchIteratorGetNextResultTag = BatchIteratorGetNextResultFrameworkErr
+	_m.FrameworkErr = frameworkErr
+}
+
+func BatchIteratorGetNextResultWithFrameworkErr(frameworkErr int32) BatchIteratorGetNextResult {
+	var _u BatchIteratorGetNextResult
+	_u.SetFrameworkErr(frameworkErr)
+	return _u
+}
+
+type I_batchIteratorWaitForReadyResultTag uint64
+
+const (
+	BatchIteratorWaitForReadyResultResponse     = 1 // 0x00000001
+	BatchIteratorWaitForReadyResultFrameworkErr = 3 // 0x00000003
+)
+
+type BatchIteratorWaitForReadyResult struct {
+	I_batchIteratorWaitForReadyResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                             BatchIteratorWaitForReadyResponse `fidl_ordinal:"1"`
+	FrameworkErr                         int32                             `fidl_ordinal:"3"`
+}
+
+var _mBatchIteratorWaitForReadyResult = _bindings.CreateLazyMarshaler(BatchIteratorWaitForReadyResult{})
+
+func (msg *BatchIteratorWaitForReadyResult) Marshaler() _bindings.Marshaler {
+	return _mBatchIteratorWaitForReadyResult
+}
+
+func (_m *BatchIteratorWaitForReadyResult) reset() {
+	switch _m.I_batchIteratorWaitForReadyResultTag {
+	case 1:
+		var _zeroed BatchIteratorWaitForReadyResponse
+		_m.Response = _zeroed
+	case 3:
+		var _zeroed int32
+		_m.FrameworkErr = _zeroed
+	}
+}
+
+func (_m *BatchIteratorWaitForReadyResult) Which() I_batchIteratorWaitForReadyResultTag {
+	return _m.I_batchIteratorWaitForReadyResultTag
+}
+
+func (_m *BatchIteratorWaitForReadyResult) Ordinal() uint64 {
+	return uint64(_m.I_batchIteratorWaitForReadyResultTag)
+}
+
+func (_m *BatchIteratorWaitForReadyResult) SetResponse(response BatchIteratorWaitForReadyResponse) {
+	_m.reset()
+	_m.I_batchIteratorWaitForReadyResultTag = BatchIteratorWaitForReadyResultResponse
+	_m.Response = response
+}
+
+func BatchIteratorWaitForReadyResultWithResponse(response BatchIteratorWaitForReadyResponse) BatchIteratorWaitForReadyResult {
+	var _u BatchIteratorWaitForReadyResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BatchIteratorWaitForReadyResult) SetFrameworkErr(frameworkErr int32) {
+	_m.reset()
+	_m.I_batchIteratorWaitForReadyResultTag = BatchIteratorWaitForReadyResultFrameworkErr
+	_m.FrameworkErr = frameworkErr
+}
+
+func BatchIteratorWaitForReadyResultWithFrameworkErr(frameworkErr int32) BatchIteratorWaitForReadyResult {
+	var _u BatchIteratorWaitForReadyResult
+	_u.SetFrameworkErr(frameworkErr)
 	return _u
 }
 
@@ -850,6 +938,89 @@ func (_m *StringSelector) GetUnknownData() _bindings.UnknownData {
 	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
+type I_treeNamesTag uint64
+
+const (
+	TreeNames_unknownData = 0 // 0x00000000
+	TreeNamesSome         = 1 // 0x00000001
+	TreeNamesAll          = 2 // 0x00000002
+)
+
+// TreeNames are the set of names of fuchsia.inspect.Trees for a component that
+// were parsed out of a selector. The hierarchy and property selector portions
+// will only be applied to trees that match this set.
+type TreeNames struct {
+	I_treeNamesTag `fidl:"x" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData  interface{}
+	// A specified subset of tree names.
+	Some []string `fidl_bounds:",100" fidl_ordinal:"1"`
+	// All of the available trees. Equivalent to listing all of the names of
+	// trees.
+	All All `fidl_ordinal:"2"`
+}
+
+var _mTreeNames = _bindings.CreateLazyMarshaler(TreeNames{})
+
+func (msg *TreeNames) Marshaler() _bindings.Marshaler {
+	return _mTreeNames
+}
+
+func (_m *TreeNames) reset() {
+	switch _m.I_treeNamesTag {
+	case 1:
+		var _zeroed []string
+		_m.Some = _zeroed
+	case 2:
+		var _zeroed All
+		_m.All = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
+func (_m *TreeNames) Which() I_treeNamesTag {
+	switch _m.I_treeNamesTag {
+	case 1:
+		return TreeNamesSome
+	case 2:
+		return TreeNamesAll
+	default:
+		return TreeNames_unknownData
+	}
+}
+
+func (_m *TreeNames) Ordinal() uint64 {
+	return uint64(_m.I_treeNamesTag)
+}
+
+func (_m *TreeNames) SetSome(some []string) {
+	_m.reset()
+	_m.I_treeNamesTag = TreeNamesSome
+	_m.Some = some
+}
+
+func TreeNamesWithSome(some []string) TreeNames {
+	var _u TreeNames
+	_u.SetSome(some)
+	return _u
+}
+
+func (_m *TreeNames) SetAll(all All) {
+	_m.reset()
+	_m.I_treeNamesTag = TreeNamesAll
+	_m.All = all
+}
+
+func TreeNamesWithAll(all All) TreeNames {
+	var _u TreeNames
+	_u.SetAll(all)
+	return _u
+}
+func (_m *TreeNames) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
+}
+
 type I_treeSelectorTag uint64
 
 const (
@@ -1173,6 +1344,15 @@ type Selector struct {
 	// `component_selector`.
 	TreeSelector        TreeSelector `fidl_ordinal:"2"`
 	TreeSelectorPresent bool
+	// A set of fuchsia.inspect.Tree names to filter with before applying
+	// hierarchy/property selectors.
+	//
+	// Currently, leaving this field out is equivalent to TreeNames::all. This
+	// is a soft transition; eventually it will be equivalent to
+	// TreeNames::some(["root"]), where "root" is the default tree name.
+	// https://fxbug.dev/355732696 tracks this transition.
+	TreeNames        TreeNames `fidl_ordinal:"3"`
+	TreeNamesPresent bool
 }
 
 var _mSelector = _bindings.CreateLazyMarshaler(Selector{})
@@ -1227,6 +1407,30 @@ func (u *Selector) HasTreeSelector() bool {
 
 func (u *Selector) ClearTreeSelector() {
 	u.TreeSelectorPresent = false
+}
+
+func (u *Selector) SetTreeNames(treeNames TreeNames) {
+	u.TreeNames = treeNames
+	u.TreeNamesPresent = true
+}
+
+func (u *Selector) GetTreeNames() TreeNames {
+	return u.TreeNames
+}
+
+func (u *Selector) GetTreeNamesWithDefault(_default TreeNames) TreeNames {
+	if !u.HasTreeNames() {
+		return _default
+	}
+	return u.TreeNames
+}
+
+func (u *Selector) HasTreeNames() bool {
+	return u.TreeNamesPresent
+}
+
+func (u *Selector) ClearTreeNames() {
+	u.TreeNamesPresent = false
 }
 
 func (u *Selector) HasUnknownData() bool {
@@ -1442,58 +1646,11 @@ const (
 
 type ArchiveAccessorWithCtxInterface _bindings.ChannelProxy
 
-// Creates an iterator over diagnostics data on the system.
-//
-//   - The iterator may be finite by streaming in SNAPSHOT mode, serving only the
-//     current state of diagnostics data on the system.
-//
-//   - The iterator may be infinite by streaming in either SNAPSHOT_THEN_SUBSCRIBE
-//     or SUBSCRIBE mode; the prior first provides iteration over the current state of
-//     the sytem, and then both provide ongoing iteration over newly arriving diagnostics
-//     data.
-//
-//   - request `result stream` a [fuchsia.diagnostics/BatchIterator] that diagnostic
-//     records are exposed to the client over.
-//
-//   - epitaphs:
-//
-//   - INVALID_ARGS: A required argument in the StreamParameters struct was missing.
-//
-//   - WRONG_TYPE: A selector provided by the StreamParameters struct was incorrectly
-//     formatted.
-//
-//   - request `stream_parameters` is a [fuchsia.diagnostics/StreamParameter] which
-//     specifies how to configure the stream.
-func (p *ArchiveAccessorWithCtxInterface) StreamDiagnostics(ctx_ _bindings.Context, streamParameters StreamParameters, resultStream BatchIteratorWithCtxInterfaceRequest) error {
-	req_ := &ArchiveAccessorStreamDiagnosticsRequest{StreamParameters: streamParameters, ResultStream: resultStream}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(ArchiveAccessorStreamDiagnosticsOrdinal, req_)
-	return err_
-}
+// NOTE: flexible method ArchiveAccessorWithCtx.StreamDiagnostics is not implemented in Go.
 
 // Outer protocol for interacting with the different diagnostics data sources.
 type ArchiveAccessorWithCtx interface {
-	// Creates an iterator over diagnostics data on the system.
-	//   * The iterator may be finite by streaming in SNAPSHOT mode, serving only the
-	//     current state of diagnostics data on the system.
-	//   * The iterator may be infinite by streaming in either SNAPSHOT_THEN_SUBSCRIBE
-	//     or SUBSCRIBE mode; the prior first provides iteration over the current state of
-	//     the sytem, and then both provide ongoing iteration over newly arriving diagnostics
-	//     data.
-	//
-	// + request `result stream` a [fuchsia.diagnostics/BatchIterator] that diagnostic
-	//   records are exposed to the client over.
-	//   * epitaphs:
-	//      - INVALID_ARGS: A required argument in the StreamParameters struct was missing.
-	//      - WRONG_TYPE: A selector provided by the StreamParameters struct was incorrectly
-	//                    formatted.
-	//
-	// + request `stream_parameters` is a [fuchsia.diagnostics/StreamParameter] which
-	//   specifies how to configure the stream.
-	StreamDiagnostics(ctx_ _bindings.Context, streamParameters StreamParameters, resultStream BatchIteratorWithCtxInterfaceRequest) error
 }
-
-type ArchiveAccessorWithCtxTransitionalBase struct{}
-
 type ArchiveAccessorWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewArchiveAccessorWithCtxInterfaceRequest() (ArchiveAccessorWithCtxInterfaceRequest, *ArchiveAccessorWithCtxInterface, error) {
@@ -1517,17 +1674,6 @@ type ArchiveAccessorWithCtxStub struct {
 
 func (s_ *ArchiveAccessorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case ArchiveAccessorStreamDiagnosticsOrdinal:
-		in_ := &ArchiveAccessorStreamDiagnosticsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.StreamDiagnostics(args_.Ctx, (*in_).StreamParameters, (*in_).ResultStream)
-		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -1535,72 +1681,20 @@ func (s_ *ArchiveAccessorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_b
 type ArchiveAccessorEventProxy _bindings.ChannelProxy
 
 const (
-	BatchIteratorGetNextOrdinal uint64 = 0x781986486c6254a5
+	BatchIteratorGetNextOrdinal      uint64 = 0x781986486c6254a5
+	BatchIteratorWaitForReadyOrdinal uint64 = 0x70598ee271597603
 )
 
 type BatchIteratorWithCtxInterface _bindings.ChannelProxy
 
-// Returns a vector of [fuchsia.diagnostics/FormattedContent] structs
-// with a format dictated by the format_settings argument provided to the Reader protocol
-// which spawned this BatchIterator.
-//
-// An empty vector implies that the data hierarchy has been fully iterated, and subsequent
-// GetNext calls will always return the empty vector.
-//
-// When the BatchIterator is serving results via subscription model, calls to GetNext will
-// hang until there is new data available, it will not return an empty vector.
-//
-//   - returns a vector of FormattedContent structs. Clients connected to a
-//     Batch are expected to call GetNext() until an empty vector
-//     is returned, denoting that the entire data hierarchy has been read.
-//
-//   - error a [fuchsia.diagnostics/ReaderError]
-//     value indicating that there was an issue reading the underlying data hierarchies
-//     or formatting those hierarchies to populate the `batch`. Note, these
-//     issues do not include a single component's data hierarchy failing to be read.
-//     The iterator is tolerant of individual component data sources failing to be read,
-//     whether that failure is a timeout or a malformed binary file.
-//     In the event that a GetNext call fails, that subset of the data hierarchy results is
-//     dropped, but future calls to GetNext will provide new subsets of
-//     FormattedDataHierarchies.
-func (p *BatchIteratorWithCtxInterface) GetNext(ctx_ _bindings.Context) (BatchIteratorGetNextResult, error) {
-	var req_ _bindings.Message
-	resp_ := &BatchIteratorGetNextResult{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(BatchIteratorGetNextOrdinal, req_, resp_)
-	return (*resp_), err_
-}
+// NOTE: flexible method BatchIteratorWithCtx.GetNext is not implemented in Go.
+
+// NOTE: flexible method BatchIteratorWithCtx.WaitForReady is not implemented in Go.
 
 // Conceptually, a directory iterator, where each element in the iterator is a single
 // complete file that can be concatenated with other results.
 type BatchIteratorWithCtx interface {
-	// Returns a vector of [fuchsia.diagnostics/FormattedContent] structs
-	// with a format dictated by the format_settings argument provided to the Reader protocol
-	// which spawned this BatchIterator.
-	//
-	// An empty vector implies that the data hierarchy has been fully iterated, and subsequent
-	// GetNext calls will always return the empty vector.
-	//
-	// When the BatchIterator is serving results via subscription model, calls to GetNext will
-	// hang until there is new data available, it will not return an empty vector.
-	//
-	// - returns a vector of FormattedContent structs. Clients connected to a
-	//   Batch are expected to call GetNext() until an empty vector
-	//   is returned, denoting that the entire data hierarchy has been read.
-	//
-	// * error a [fuchsia.diagnostics/ReaderError]
-	//   value indicating that there was an issue reading the underlying data hierarchies
-	//   or formatting those hierarchies to populate the `batch`. Note, these
-	//   issues do not include a single component's data hierarchy failing to be read.
-	//   The iterator is tolerant of individual component data sources failing to be read,
-	//   whether that failure is a timeout or a malformed binary file.
-	//   In the event that a GetNext call fails, that subset of the data hierarchy results is
-	//   dropped, but future calls to GetNext will provide new subsets of
-	//   FormattedDataHierarchies.
-	GetNext(ctx_ _bindings.Context) (BatchIteratorGetNextResult, error)
 }
-
-type BatchIteratorWithCtxTransitionalBase struct{}
-
 type BatchIteratorWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewBatchIteratorWithCtxInterfaceRequest() (BatchIteratorWithCtxInterfaceRequest, *BatchIteratorWithCtxInterface, error) {
@@ -1614,10 +1708,6 @@ type BatchIteratorWithCtxStub struct {
 
 func (s_ *BatchIteratorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case BatchIteratorGetNextOrdinal:
-		payload, err_ := s_.Impl.GetNext(args_.Ctx)
-		out_ := &payload
-		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -1625,17 +1715,10 @@ func (s_ *BatchIteratorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 type BatchIteratorEventProxy _bindings.ChannelProxy
 
 const (
-	LogSettingsRegisterInterestOrdinal uint64 = 0x49d7c14eec975fb
-	LogSettingsSetInterestOrdinal      uint64 = 0x71beced9d2411f90
+	LogSettingsSetInterestOrdinal uint64 = 0x71beced9d2411f90
 )
 
 type LogSettingsWithCtxInterface _bindings.ChannelProxy
-
-func (p *LogSettingsWithCtxInterface) RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error {
-	req_ := &LogSettingsRegisterInterestRequest{Selectors: selectors}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSettingsRegisterInterestOrdinal, req_)
-	return err_
-}
 
 // Requests a change in interest for the matched components.
 //
@@ -1662,7 +1745,6 @@ func (p *LogSettingsWithCtxInterface) SetInterest(ctx_ _bindings.Context, select
 // This protocol allows clients to modify the logging behavior of components
 // in the system.
 type LogSettingsWithCtx interface {
-	RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error
 	// Requests a change in interest for the matched components.
 	//
 	// Each component holds a set of requested interests.
@@ -1680,9 +1762,6 @@ type LogSettingsWithCtx interface {
 	// new minimum interest in the set.
 	SetInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error
 }
-
-type LogSettingsWithCtxTransitionalBase struct{}
-
 type LogSettingsWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogSettingsWithCtxInterfaceRequest() (LogSettingsWithCtxInterfaceRequest, *LogSettingsWithCtxInterface, error) {
@@ -1706,17 +1785,6 @@ type LogSettingsWithCtxStub struct {
 
 func (s_ *LogSettingsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case LogSettingsRegisterInterestOrdinal:
-		in_ := &LogSettingsRegisterInterestRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.RegisterInterest(args_.Ctx, (*in_).Selectors)
-		return nil, false, err_
 	case LogSettingsSetInterestOrdinal:
 		in_ := &LogSettingsSetInterestRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)

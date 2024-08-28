@@ -149,6 +149,48 @@ func (x Domain) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = MarkDomain(0)
+
+// Domains for a mark. This allows multiple marks to be set and retrieved
+// independently.
+type MarkDomain uint32
+
+const (
+	MarkDomainMark1 MarkDomain = 0
+	MarkDomainMark2 MarkDomain = 1
+)
+
+func (_ MarkDomain) I_EnumValues() []MarkDomain {
+	return []MarkDomain{
+		MarkDomainMark1,
+		MarkDomainMark2,
+	}
+}
+
+func (_ MarkDomain) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x MarkDomain) IsUnknown() bool {
+	switch x {
+	case 0:
+		return false
+	case 1:
+		return false
+	}
+	return true
+}
+
+func (x MarkDomain) String() string {
+	switch x {
+	case 0:
+		return "Mark1"
+	case 1:
+		return "Mark2"
+	}
+	return "Unknown"
+}
+
 var _ _bindings.Enum = StreamSocketProtocol(0)
 
 // Protocols supported by [`fuchsia.posix.socket/StreamSocket`].
@@ -1705,6 +1747,17 @@ func (msg *BaseNetworkSocketShutdownResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseNetworkSocketShutdownResponse
 }
 
+type BaseSocketGetMarkRequest struct {
+	_      struct{}   `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	Domain MarkDomain `fidl_offset_v2:"0"`
+}
+
+var _mBaseSocketGetMarkRequest = _bindings.CreateLazyMarshaler(BaseSocketGetMarkRequest{})
+
+func (msg *BaseSocketGetMarkRequest) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketGetMarkRequest
+}
+
 type BaseSocketSetBindToDeviceRequest struct {
 	_     struct{} `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Value string   `fidl_offset_v2:"0" fidl_bounds:"15"`
@@ -1714,6 +1767,17 @@ var _mBaseSocketSetBindToDeviceRequest = _bindings.CreateLazyMarshaler(BaseSocke
 
 func (msg *BaseSocketSetBindToDeviceRequest) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketSetBindToDeviceRequest
+}
+
+type BaseSocketSetBindToInterfaceIndexRequest struct {
+	_     struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Value uint64   `fidl_offset_v2:"0"`
+}
+
+var _mBaseSocketSetBindToInterfaceIndexRequest = _bindings.CreateLazyMarshaler(BaseSocketSetBindToInterfaceIndexRequest{})
+
+func (msg *BaseSocketSetBindToInterfaceIndexRequest) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketSetBindToInterfaceIndexRequest
 }
 
 type BaseSocketSetBroadcastRequest struct {
@@ -1748,6 +1812,18 @@ var _mBaseSocketSetLingerRequest = _bindings.CreateLazyMarshaler(BaseSocketSetLi
 
 func (msg *BaseSocketSetLingerRequest) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketSetLingerRequest
+}
+
+type BaseSocketSetMarkRequest struct {
+	_      struct{}       `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Domain MarkDomain     `fidl_offset_v2:"0"`
+	Mark   OptionalUint32 `fidl_offset_v2:"8"`
+}
+
+var _mBaseSocketSetMarkRequest = _bindings.CreateLazyMarshaler(BaseSocketSetMarkRequest{})
+
+func (msg *BaseSocketSetMarkRequest) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketSetMarkRequest
 }
 
 type BaseSocketSetNoCheckRequest struct {
@@ -1849,6 +1925,17 @@ func (msg *BaseSocketGetBindToDeviceResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetBindToDeviceResponse
 }
 
+type BaseSocketGetBindToInterfaceIndexResponse struct {
+	_     struct{} `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"8"`
+	Value uint64   `fidl_offset_v2:"0"`
+}
+
+var _mBaseSocketGetBindToInterfaceIndexResponse = _bindings.CreateLazyMarshaler(BaseSocketGetBindToInterfaceIndexResponse{})
+
+func (msg *BaseSocketGetBindToInterfaceIndexResponse) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketGetBindToInterfaceIndexResponse
+}
+
 type BaseSocketGetBroadcastResponse struct {
 	_     struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 	Value bool     `fidl_offset_v2:"0"`
@@ -1891,6 +1978,17 @@ var _mBaseSocketGetLingerResponse = _bindings.CreateLazyMarshaler(BaseSocketGetL
 
 func (msg *BaseSocketGetLingerResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketGetLingerResponse
+}
+
+type BaseSocketGetMarkResponse struct {
+	_    struct{}       `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Mark OptionalUint32 `fidl_offset_v2:"0"`
+}
+
+var _mBaseSocketGetMarkResponse = _bindings.CreateLazyMarshaler(BaseSocketGetMarkResponse{})
+
+func (msg *BaseSocketGetMarkResponse) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketGetMarkResponse
 }
 
 type BaseSocketGetNoCheckResponse struct {
@@ -1980,6 +2078,16 @@ func (msg *BaseSocketSetBindToDeviceResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketSetBindToDeviceResponse
 }
 
+type BaseSocketSetBindToInterfaceIndexResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mBaseSocketSetBindToInterfaceIndexResponse = _bindings.CreateLazyMarshaler(BaseSocketSetBindToInterfaceIndexResponse{})
+
+func (msg *BaseSocketSetBindToInterfaceIndexResponse) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketSetBindToInterfaceIndexResponse
+}
+
 type BaseSocketSetBroadcastResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -2008,6 +2116,16 @@ var _mBaseSocketSetLingerResponse = _bindings.CreateLazyMarshaler(BaseSocketSetL
 
 func (msg *BaseSocketSetLingerResponse) Marshaler() _bindings.Marshaler {
 	return _mBaseSocketSetLingerResponse
+}
+
+type BaseSocketSetMarkResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mBaseSocketSetMarkResponse = _bindings.CreateLazyMarshaler(BaseSocketSetMarkResponse{})
+
+func (msg *BaseSocketSetMarkResponse) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketSetMarkResponse
 }
 
 type BaseSocketSetNoCheckResponse struct {
@@ -6072,6 +6190,68 @@ func BaseSocketGetBindToDeviceResultWithErr(err fuchsiaposix.Errno) BaseSocketGe
 	return _u
 }
 
+type I_baseSocketGetBindToInterfaceIndexResultTag uint64
+
+const (
+	BaseSocketGetBindToInterfaceIndexResultResponse = 1 // 0x00000001
+	BaseSocketGetBindToInterfaceIndexResultErr      = 2 // 0x00000002
+)
+
+type BaseSocketGetBindToInterfaceIndexResult struct {
+	I_baseSocketGetBindToInterfaceIndexResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                                     BaseSocketGetBindToInterfaceIndexResponse `fidl_ordinal:"1"`
+	Err                                          fuchsiaposix.Errno                        `fidl_ordinal:"2"`
+}
+
+var _mBaseSocketGetBindToInterfaceIndexResult = _bindings.CreateLazyMarshaler(BaseSocketGetBindToInterfaceIndexResult{})
+
+func (msg *BaseSocketGetBindToInterfaceIndexResult) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketGetBindToInterfaceIndexResult
+}
+
+func (_m *BaseSocketGetBindToInterfaceIndexResult) reset() {
+	switch _m.I_baseSocketGetBindToInterfaceIndexResultTag {
+	case 1:
+		var _zeroed BaseSocketGetBindToInterfaceIndexResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseSocketGetBindToInterfaceIndexResult) Which() I_baseSocketGetBindToInterfaceIndexResultTag {
+	return _m.I_baseSocketGetBindToInterfaceIndexResultTag
+}
+
+func (_m *BaseSocketGetBindToInterfaceIndexResult) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketGetBindToInterfaceIndexResultTag)
+}
+
+func (_m *BaseSocketGetBindToInterfaceIndexResult) SetResponse(response BaseSocketGetBindToInterfaceIndexResponse) {
+	_m.reset()
+	_m.I_baseSocketGetBindToInterfaceIndexResultTag = BaseSocketGetBindToInterfaceIndexResultResponse
+	_m.Response = response
+}
+
+func BaseSocketGetBindToInterfaceIndexResultWithResponse(response BaseSocketGetBindToInterfaceIndexResponse) BaseSocketGetBindToInterfaceIndexResult {
+	var _u BaseSocketGetBindToInterfaceIndexResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseSocketGetBindToInterfaceIndexResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseSocketGetBindToInterfaceIndexResultTag = BaseSocketGetBindToInterfaceIndexResultErr
+	_m.Err = err
+}
+
+func BaseSocketGetBindToInterfaceIndexResultWithErr(err fuchsiaposix.Errno) BaseSocketGetBindToInterfaceIndexResult {
+	var _u BaseSocketGetBindToInterfaceIndexResult
+	_u.SetErr(err)
+	return _u
+}
+
 type I_baseSocketGetBroadcastResultTag uint64
 
 const (
@@ -6316,6 +6496,68 @@ func (_m *BaseSocketGetLingerResult) SetErr(err fuchsiaposix.Errno) {
 
 func BaseSocketGetLingerResultWithErr(err fuchsiaposix.Errno) BaseSocketGetLingerResult {
 	var _u BaseSocketGetLingerResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_baseSocketGetMarkResultTag uint64
+
+const (
+	BaseSocketGetMarkResultResponse = 1 // 0x00000001
+	BaseSocketGetMarkResultErr      = 2 // 0x00000002
+)
+
+type BaseSocketGetMarkResult struct {
+	I_baseSocketGetMarkResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                     BaseSocketGetMarkResponse `fidl_ordinal:"1"`
+	Err                          fuchsiaposix.Errno        `fidl_ordinal:"2"`
+}
+
+var _mBaseSocketGetMarkResult = _bindings.CreateLazyMarshaler(BaseSocketGetMarkResult{})
+
+func (msg *BaseSocketGetMarkResult) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketGetMarkResult
+}
+
+func (_m *BaseSocketGetMarkResult) reset() {
+	switch _m.I_baseSocketGetMarkResultTag {
+	case 1:
+		var _zeroed BaseSocketGetMarkResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseSocketGetMarkResult) Which() I_baseSocketGetMarkResultTag {
+	return _m.I_baseSocketGetMarkResultTag
+}
+
+func (_m *BaseSocketGetMarkResult) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketGetMarkResultTag)
+}
+
+func (_m *BaseSocketGetMarkResult) SetResponse(response BaseSocketGetMarkResponse) {
+	_m.reset()
+	_m.I_baseSocketGetMarkResultTag = BaseSocketGetMarkResultResponse
+	_m.Response = response
+}
+
+func BaseSocketGetMarkResultWithResponse(response BaseSocketGetMarkResponse) BaseSocketGetMarkResult {
+	var _u BaseSocketGetMarkResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseSocketGetMarkResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseSocketGetMarkResultTag = BaseSocketGetMarkResultErr
+	_m.Err = err
+}
+
+func BaseSocketGetMarkResultWithErr(err fuchsiaposix.Errno) BaseSocketGetMarkResult {
+	var _u BaseSocketGetMarkResult
 	_u.SetErr(err)
 	return _u
 }
@@ -6816,6 +7058,68 @@ func BaseSocketSetBindToDeviceResultWithErr(err fuchsiaposix.Errno) BaseSocketSe
 	return _u
 }
 
+type I_baseSocketSetBindToInterfaceIndexResultTag uint64
+
+const (
+	BaseSocketSetBindToInterfaceIndexResultResponse = 1 // 0x00000001
+	BaseSocketSetBindToInterfaceIndexResultErr      = 2 // 0x00000002
+)
+
+type BaseSocketSetBindToInterfaceIndexResult struct {
+	I_baseSocketSetBindToInterfaceIndexResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                                     BaseSocketSetBindToInterfaceIndexResponse `fidl_ordinal:"1"`
+	Err                                          fuchsiaposix.Errno                        `fidl_ordinal:"2"`
+}
+
+var _mBaseSocketSetBindToInterfaceIndexResult = _bindings.CreateLazyMarshaler(BaseSocketSetBindToInterfaceIndexResult{})
+
+func (msg *BaseSocketSetBindToInterfaceIndexResult) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketSetBindToInterfaceIndexResult
+}
+
+func (_m *BaseSocketSetBindToInterfaceIndexResult) reset() {
+	switch _m.I_baseSocketSetBindToInterfaceIndexResultTag {
+	case 1:
+		var _zeroed BaseSocketSetBindToInterfaceIndexResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseSocketSetBindToInterfaceIndexResult) Which() I_baseSocketSetBindToInterfaceIndexResultTag {
+	return _m.I_baseSocketSetBindToInterfaceIndexResultTag
+}
+
+func (_m *BaseSocketSetBindToInterfaceIndexResult) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketSetBindToInterfaceIndexResultTag)
+}
+
+func (_m *BaseSocketSetBindToInterfaceIndexResult) SetResponse(response BaseSocketSetBindToInterfaceIndexResponse) {
+	_m.reset()
+	_m.I_baseSocketSetBindToInterfaceIndexResultTag = BaseSocketSetBindToInterfaceIndexResultResponse
+	_m.Response = response
+}
+
+func BaseSocketSetBindToInterfaceIndexResultWithResponse(response BaseSocketSetBindToInterfaceIndexResponse) BaseSocketSetBindToInterfaceIndexResult {
+	var _u BaseSocketSetBindToInterfaceIndexResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseSocketSetBindToInterfaceIndexResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseSocketSetBindToInterfaceIndexResultTag = BaseSocketSetBindToInterfaceIndexResultErr
+	_m.Err = err
+}
+
+func BaseSocketSetBindToInterfaceIndexResultWithErr(err fuchsiaposix.Errno) BaseSocketSetBindToInterfaceIndexResult {
+	var _u BaseSocketSetBindToInterfaceIndexResult
+	_u.SetErr(err)
+	return _u
+}
+
 type I_baseSocketSetBroadcastResultTag uint64
 
 const (
@@ -6998,6 +7302,68 @@ func (_m *BaseSocketSetLingerResult) SetErr(err fuchsiaposix.Errno) {
 
 func BaseSocketSetLingerResultWithErr(err fuchsiaposix.Errno) BaseSocketSetLingerResult {
 	var _u BaseSocketSetLingerResult
+	_u.SetErr(err)
+	return _u
+}
+
+type I_baseSocketSetMarkResultTag uint64
+
+const (
+	BaseSocketSetMarkResultResponse = 1 // 0x00000001
+	BaseSocketSetMarkResultErr      = 2 // 0x00000002
+)
+
+type BaseSocketSetMarkResult struct {
+	I_baseSocketSetMarkResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                     BaseSocketSetMarkResponse `fidl_ordinal:"1"`
+	Err                          fuchsiaposix.Errno        `fidl_ordinal:"2"`
+}
+
+var _mBaseSocketSetMarkResult = _bindings.CreateLazyMarshaler(BaseSocketSetMarkResult{})
+
+func (msg *BaseSocketSetMarkResult) Marshaler() _bindings.Marshaler {
+	return _mBaseSocketSetMarkResult
+}
+
+func (_m *BaseSocketSetMarkResult) reset() {
+	switch _m.I_baseSocketSetMarkResultTag {
+	case 1:
+		var _zeroed BaseSocketSetMarkResponse
+		_m.Response = _zeroed
+	case 2:
+		var _zeroed fuchsiaposix.Errno
+		_m.Err = _zeroed
+	}
+}
+
+func (_m *BaseSocketSetMarkResult) Which() I_baseSocketSetMarkResultTag {
+	return _m.I_baseSocketSetMarkResultTag
+}
+
+func (_m *BaseSocketSetMarkResult) Ordinal() uint64 {
+	return uint64(_m.I_baseSocketSetMarkResultTag)
+}
+
+func (_m *BaseSocketSetMarkResult) SetResponse(response BaseSocketSetMarkResponse) {
+	_m.reset()
+	_m.I_baseSocketSetMarkResultTag = BaseSocketSetMarkResultResponse
+	_m.Response = response
+}
+
+func BaseSocketSetMarkResultWithResponse(response BaseSocketSetMarkResponse) BaseSocketSetMarkResult {
+	var _u BaseSocketSetMarkResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BaseSocketSetMarkResult) SetErr(err fuchsiaposix.Errno) {
+	_m.reset()
+	_m.I_baseSocketSetMarkResultTag = BaseSocketSetMarkResultErr
+	_m.Err = err
+}
+
+func BaseSocketSetMarkResultWithErr(err fuchsiaposix.Errno) BaseSocketSetMarkResult {
+	var _u BaseSocketSetMarkResult
 	_u.SetErr(err)
 	return _u
 }
@@ -11886,8 +12252,12 @@ const (
 	BaseDatagramSocketGetAcceptConnOrdinal                          uint64 = 0x67ce6db6c2ec8966
 	BaseDatagramSocketSetBindToDeviceOrdinal                        uint64 = 0x2118b483f28aafc4
 	BaseDatagramSocketGetBindToDeviceOrdinal                        uint64 = 0x1ab1fbf0ef7906c8
+	BaseDatagramSocketSetBindToInterfaceIndexOrdinal                uint64 = 0x6e387a0def00821
+	BaseDatagramSocketGetBindToInterfaceIndexOrdinal                uint64 = 0x59c31dd3e3078295
 	BaseDatagramSocketSetTimestampOrdinal                           uint64 = 0x285d6516c263d839
 	BaseDatagramSocketGetTimestampOrdinal                           uint64 = 0x49f2fffbbcc2bd27
+	BaseDatagramSocketSetMarkOrdinal                                uint64 = 0x6ead6de09f653236
+	BaseDatagramSocketGetMarkOrdinal                                uint64 = 0x57a2752c61d93d47
 	BaseDatagramSocketBindOrdinal                                   uint64 = 0x4bc6400ae92125d
 	BaseDatagramSocketConnectOrdinal                                uint64 = 0x5f05f19bfdd38871
 	BaseDatagramSocketDisconnectOrdinal                             uint64 = 0x74e63b91f7b29b2
@@ -12149,6 +12519,23 @@ func (p *BaseDatagramSocketWithCtxInterface) GetBindToDevice(ctx_ _bindings.Cont
 	return (*resp_), err_
 }
 
+// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+// If `value` is 0, this clears the bound interface.
+func (p *BaseDatagramSocketWithCtxInterface) SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error) {
+	req_ := &BaseSocketSetBindToInterfaceIndexRequest{Value: value}
+	resp_ := &BaseSocketSetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketSetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+func (p *BaseDatagramSocketWithCtxInterface) GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error) {
+	var req_ _bindings.Message
+	resp_ := &BaseSocketGetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketGetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
 // Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 func (p *BaseDatagramSocketWithCtxInterface) SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error) {
 	req_ := &BaseSocketSetTimestampRequest{Value: value}
@@ -12162,6 +12549,26 @@ func (p *BaseDatagramSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context
 	var req_ _bindings.Message
 	resp_ := &BaseSocketGetTimestampResult{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketGetTimestampOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be set independently in each domain.
+func (p *BaseDatagramSocketWithCtxInterface) SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error) {
+	req_ := &BaseSocketSetMarkRequest{Domain: domain, Mark: mark}
+	resp_ := &BaseSocketSetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketSetMarkOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be retrieved independently in each domain.
+func (p *BaseDatagramSocketWithCtxInterface) GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error) {
+	req_ := &BaseSocketGetMarkRequest{Domain: domain}
+	resp_ := &BaseSocketGetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseDatagramSocketGetMarkOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -12630,10 +13037,23 @@ type BaseDatagramSocketWithCtx interface {
 	SetBindToDevice(ctx_ _bindings.Context, value string) (BaseSocketSetBindToDeviceResult, error)
 	// Get `SOL_SOCKET` -> `SO_BINDTODEVICE`.
 	GetBindToDevice(ctx_ _bindings.Context) (BaseSocketGetBindToDeviceResult, error)
+	// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	// If `value` is 0, this clears the bound interface.
+	SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error)
+	// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error)
 	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be set independently in each domain.
+	SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error)
+	// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be retrieved independently in each domain.
+	GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -12738,9 +13158,6 @@ type BaseDatagramSocketWithCtx interface {
 	// - response `proto` the socket's associated protocol.
 	GetInfo(ctx_ _bindings.Context) (BaseDatagramSocketGetInfoResult, error)
 }
-
-type BaseDatagramSocketWithCtxTransitionalBase struct{}
-
 type BaseDatagramSocketWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewBaseDatagramSocketWithCtxInterfaceRequest() (BaseDatagramSocketWithCtxInterfaceRequest, *BaseDatagramSocketWithCtxInterface, error) {
@@ -12941,6 +13358,22 @@ func (s_ *BaseDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) 
 		payload, err_ := s_.Impl.GetBindToDevice(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
+	case BaseDatagramSocketSetBindToInterfaceIndexOrdinal:
+		in_ := &BaseSocketSetBindToInterfaceIndexRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetBindToInterfaceIndex(args_.Ctx, (*in_).Value)
+		out_ := &payload
+		return out_, true, err_
+	case BaseDatagramSocketGetBindToInterfaceIndexOrdinal:
+		payload, err_ := s_.Impl.GetBindToInterfaceIndex(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	case BaseDatagramSocketSetTimestampOrdinal:
 		in_ := &BaseSocketSetTimestampRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -12955,6 +13388,30 @@ func (s_ *BaseDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) 
 		return out_, true, err_
 	case BaseDatagramSocketGetTimestampOrdinal:
 		payload, err_ := s_.Impl.GetTimestamp(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case BaseDatagramSocketSetMarkOrdinal:
+		in_ := &BaseSocketSetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetMark(args_.Ctx, (*in_).Domain, (*in_).Mark)
+		out_ := &payload
+		return out_, true, err_
+	case BaseDatagramSocketGetMarkOrdinal:
+		in_ := &BaseSocketGetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.GetMark(args_.Ctx, (*in_).Domain)
 		out_ := &payload
 		return out_, true, err_
 	case BaseDatagramSocketBindOrdinal:
@@ -13397,8 +13854,12 @@ const (
 	BaseNetworkSocketGetAcceptConnOrdinal                          uint64 = 0x67ce6db6c2ec8966
 	BaseNetworkSocketSetBindToDeviceOrdinal                        uint64 = 0x2118b483f28aafc4
 	BaseNetworkSocketGetBindToDeviceOrdinal                        uint64 = 0x1ab1fbf0ef7906c8
+	BaseNetworkSocketSetBindToInterfaceIndexOrdinal                uint64 = 0x6e387a0def00821
+	BaseNetworkSocketGetBindToInterfaceIndexOrdinal                uint64 = 0x59c31dd3e3078295
 	BaseNetworkSocketSetTimestampOrdinal                           uint64 = 0x285d6516c263d839
 	BaseNetworkSocketGetTimestampOrdinal                           uint64 = 0x49f2fffbbcc2bd27
+	BaseNetworkSocketSetMarkOrdinal                                uint64 = 0x6ead6de09f653236
+	BaseNetworkSocketGetMarkOrdinal                                uint64 = 0x57a2752c61d93d47
 	BaseNetworkSocketBindOrdinal                                   uint64 = 0x4bc6400ae92125d
 	BaseNetworkSocketConnectOrdinal                                uint64 = 0x5f05f19bfdd38871
 	BaseNetworkSocketDisconnectOrdinal                             uint64 = 0x74e63b91f7b29b2
@@ -13659,6 +14120,23 @@ func (p *BaseNetworkSocketWithCtxInterface) GetBindToDevice(ctx_ _bindings.Conte
 	return (*resp_), err_
 }
 
+// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+// If `value` is 0, this clears the bound interface.
+func (p *BaseNetworkSocketWithCtxInterface) SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error) {
+	req_ := &BaseSocketSetBindToInterfaceIndexRequest{Value: value}
+	resp_ := &BaseSocketSetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+func (p *BaseNetworkSocketWithCtxInterface) GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error) {
+	var req_ _bindings.Message
+	resp_ := &BaseSocketGetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
 // Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 func (p *BaseNetworkSocketWithCtxInterface) SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error) {
 	req_ := &BaseSocketSetTimestampRequest{Value: value}
@@ -13672,6 +14150,26 @@ func (p *BaseNetworkSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context)
 	var req_ _bindings.Message
 	resp_ := &BaseSocketGetTimestampResult{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetTimestampOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be set independently in each domain.
+func (p *BaseNetworkSocketWithCtxInterface) SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error) {
+	req_ := &BaseSocketSetMarkRequest{Domain: domain, Mark: mark}
+	resp_ := &BaseSocketSetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketSetMarkOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be retrieved independently in each domain.
+func (p *BaseNetworkSocketWithCtxInterface) GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error) {
+	req_ := &BaseSocketGetMarkRequest{Domain: domain}
+	resp_ := &BaseSocketGetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseNetworkSocketGetMarkOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -14127,10 +14625,23 @@ type BaseNetworkSocketWithCtx interface {
 	SetBindToDevice(ctx_ _bindings.Context, value string) (BaseSocketSetBindToDeviceResult, error)
 	// Get `SOL_SOCKET` -> `SO_BINDTODEVICE`.
 	GetBindToDevice(ctx_ _bindings.Context) (BaseSocketGetBindToDeviceResult, error)
+	// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	// If `value` is 0, this clears the bound interface.
+	SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error)
+	// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error)
 	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be set independently in each domain.
+	SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error)
+	// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be retrieved independently in each domain.
+	GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -14230,9 +14741,6 @@ type BaseNetworkSocketWithCtx interface {
 	// Get `SOL_IP` -> `SO_ORIGINAL_DST`.
 	GetOriginalDestination(ctx_ _bindings.Context) (BaseNetworkSocketGetOriginalDestinationResult, error)
 }
-
-type BaseNetworkSocketWithCtxTransitionalBase struct{}
-
 type BaseNetworkSocketWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewBaseNetworkSocketWithCtxInterfaceRequest() (BaseNetworkSocketWithCtxInterfaceRequest, *BaseNetworkSocketWithCtxInterface, error) {
@@ -14433,6 +14941,22 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		payload, err_ := s_.Impl.GetBindToDevice(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
+	case BaseNetworkSocketSetBindToInterfaceIndexOrdinal:
+		in_ := &BaseSocketSetBindToInterfaceIndexRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetBindToInterfaceIndex(args_.Ctx, (*in_).Value)
+		out_ := &payload
+		return out_, true, err_
+	case BaseNetworkSocketGetBindToInterfaceIndexOrdinal:
+		payload, err_ := s_.Impl.GetBindToInterfaceIndex(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	case BaseNetworkSocketSetTimestampOrdinal:
 		in_ := &BaseSocketSetTimestampRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -14447,6 +14971,30 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		return out_, true, err_
 	case BaseNetworkSocketGetTimestampOrdinal:
 		payload, err_ := s_.Impl.GetTimestamp(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case BaseNetworkSocketSetMarkOrdinal:
+		in_ := &BaseSocketSetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetMark(args_.Ctx, (*in_).Domain, (*in_).Mark)
+		out_ := &payload
+		return out_, true, err_
+	case BaseNetworkSocketGetMarkOrdinal:
+		in_ := &BaseSocketGetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.GetMark(args_.Ctx, (*in_).Domain)
 		out_ := &payload
 		return out_, true, err_
 	case BaseNetworkSocketBindOrdinal:
@@ -14860,33 +15408,37 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 type BaseNetworkSocketEventProxy _bindings.ChannelProxy
 
 const (
-	BaseSocketClone2Ordinal             uint64 = 0x20d8a7aba2168a79
-	BaseSocketCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
-	BaseSocketQueryOrdinal              uint64 = 0x2658edee9decfc06
-	BaseSocketSetReuseAddressOrdinal    uint64 = 0x1fd74ee8b9a4a876
-	BaseSocketGetReuseAddressOrdinal    uint64 = 0x67b7206b8d1bc0a5
-	BaseSocketGetErrorOrdinal           uint64 = 0x5aad39b33e5f6ebb
-	BaseSocketSetBroadcastOrdinal       uint64 = 0x6023e081ce3cd947
-	BaseSocketGetBroadcastOrdinal       uint64 = 0x68796fc556f9780d
-	BaseSocketSetSendBufferOrdinal      uint64 = 0x756eac32d73a7a70
-	BaseSocketGetSendBufferOrdinal      uint64 = 0x78a52fd9c7b2410b
-	BaseSocketSetReceiveBufferOrdinal   uint64 = 0x6b0cf2f1919c7001
-	BaseSocketGetReceiveBufferOrdinal   uint64 = 0x14c1a4b64f709e5c
-	BaseSocketSetKeepAliveOrdinal       uint64 = 0x572df8f0b920d2c7
-	BaseSocketGetKeepAliveOrdinal       uint64 = 0x2dd29d3215f2c9d2
-	BaseSocketSetOutOfBandInlineOrdinal uint64 = 0x3ecb49968bee439
-	BaseSocketGetOutOfBandInlineOrdinal uint64 = 0x348c1ab3aeca1745
-	BaseSocketSetNoCheckOrdinal         uint64 = 0x6bbf00c53a4c78c2
-	BaseSocketGetNoCheckOrdinal         uint64 = 0x2cd4249286417694
-	BaseSocketSetLingerOrdinal          uint64 = 0x45386351246e998e
-	BaseSocketGetLingerOrdinal          uint64 = 0x48eb20fc5ccb0e45
-	BaseSocketSetReusePortOrdinal       uint64 = 0x24dd3e5cb36d9ccb
-	BaseSocketGetReusePortOrdinal       uint64 = 0x7a112c1ab54ff828
-	BaseSocketGetAcceptConnOrdinal      uint64 = 0x67ce6db6c2ec8966
-	BaseSocketSetBindToDeviceOrdinal    uint64 = 0x2118b483f28aafc4
-	BaseSocketGetBindToDeviceOrdinal    uint64 = 0x1ab1fbf0ef7906c8
-	BaseSocketSetTimestampOrdinal       uint64 = 0x285d6516c263d839
-	BaseSocketGetTimestampOrdinal       uint64 = 0x49f2fffbbcc2bd27
+	BaseSocketClone2Ordinal                  uint64 = 0x20d8a7aba2168a79
+	BaseSocketCloseOrdinal                   uint64 = 0x5ac5d459ad7f657e
+	BaseSocketQueryOrdinal                   uint64 = 0x2658edee9decfc06
+	BaseSocketSetReuseAddressOrdinal         uint64 = 0x1fd74ee8b9a4a876
+	BaseSocketGetReuseAddressOrdinal         uint64 = 0x67b7206b8d1bc0a5
+	BaseSocketGetErrorOrdinal                uint64 = 0x5aad39b33e5f6ebb
+	BaseSocketSetBroadcastOrdinal            uint64 = 0x6023e081ce3cd947
+	BaseSocketGetBroadcastOrdinal            uint64 = 0x68796fc556f9780d
+	BaseSocketSetSendBufferOrdinal           uint64 = 0x756eac32d73a7a70
+	BaseSocketGetSendBufferOrdinal           uint64 = 0x78a52fd9c7b2410b
+	BaseSocketSetReceiveBufferOrdinal        uint64 = 0x6b0cf2f1919c7001
+	BaseSocketGetReceiveBufferOrdinal        uint64 = 0x14c1a4b64f709e5c
+	BaseSocketSetKeepAliveOrdinal            uint64 = 0x572df8f0b920d2c7
+	BaseSocketGetKeepAliveOrdinal            uint64 = 0x2dd29d3215f2c9d2
+	BaseSocketSetOutOfBandInlineOrdinal      uint64 = 0x3ecb49968bee439
+	BaseSocketGetOutOfBandInlineOrdinal      uint64 = 0x348c1ab3aeca1745
+	BaseSocketSetNoCheckOrdinal              uint64 = 0x6bbf00c53a4c78c2
+	BaseSocketGetNoCheckOrdinal              uint64 = 0x2cd4249286417694
+	BaseSocketSetLingerOrdinal               uint64 = 0x45386351246e998e
+	BaseSocketGetLingerOrdinal               uint64 = 0x48eb20fc5ccb0e45
+	BaseSocketSetReusePortOrdinal            uint64 = 0x24dd3e5cb36d9ccb
+	BaseSocketGetReusePortOrdinal            uint64 = 0x7a112c1ab54ff828
+	BaseSocketGetAcceptConnOrdinal           uint64 = 0x67ce6db6c2ec8966
+	BaseSocketSetBindToDeviceOrdinal         uint64 = 0x2118b483f28aafc4
+	BaseSocketGetBindToDeviceOrdinal         uint64 = 0x1ab1fbf0ef7906c8
+	BaseSocketSetBindToInterfaceIndexOrdinal uint64 = 0x6e387a0def00821
+	BaseSocketGetBindToInterfaceIndexOrdinal uint64 = 0x59c31dd3e3078295
+	BaseSocketSetTimestampOrdinal            uint64 = 0x285d6516c263d839
+	BaseSocketGetTimestampOrdinal            uint64 = 0x49f2fffbbcc2bd27
+	BaseSocketSetMarkOrdinal                 uint64 = 0x6ead6de09f653236
+	BaseSocketGetMarkOrdinal                 uint64 = 0x57a2752c61d93d47
 )
 
 type BaseSocketWithCtxInterface _bindings.ChannelProxy
@@ -15098,6 +15650,23 @@ func (p *BaseSocketWithCtxInterface) GetBindToDevice(ctx_ _bindings.Context) (Ba
 	return (*resp_), err_
 }
 
+// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+// If `value` is 0, this clears the bound interface.
+func (p *BaseSocketWithCtxInterface) SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error) {
+	req_ := &BaseSocketSetBindToInterfaceIndexRequest{Value: value}
+	resp_ := &BaseSocketSetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+func (p *BaseSocketWithCtxInterface) GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error) {
+	var req_ _bindings.Message
+	resp_ := &BaseSocketGetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
 // Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 func (p *BaseSocketWithCtxInterface) SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error) {
 	req_ := &BaseSocketSetTimestampRequest{Value: value}
@@ -15111,6 +15680,26 @@ func (p *BaseSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context) (BaseS
 	var req_ _bindings.Message
 	resp_ := &BaseSocketGetTimestampResult{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetTimestampOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be set independently in each domain.
+func (p *BaseSocketWithCtxInterface) SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error) {
+	req_ := &BaseSocketSetMarkRequest{Domain: domain, Mark: mark}
+	resp_ := &BaseSocketSetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketSetMarkOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be retrieved independently in each domain.
+func (p *BaseSocketWithCtxInterface) GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error) {
+	req_ := &BaseSocketGetMarkRequest{Domain: domain}
+	resp_ := &BaseSocketGetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BaseSocketGetMarkOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -15174,14 +15763,24 @@ type BaseSocketWithCtx interface {
 	SetBindToDevice(ctx_ _bindings.Context, value string) (BaseSocketSetBindToDeviceResult, error)
 	// Get `SOL_SOCKET` -> `SO_BINDTODEVICE`.
 	GetBindToDevice(ctx_ _bindings.Context) (BaseSocketGetBindToDeviceResult, error)
+	// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	// If `value` is 0, this clears the bound interface.
+	SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error)
+	// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error)
 	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be set independently in each domain.
+	SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error)
+	// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be retrieved independently in each domain.
+	GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error)
 }
-
-type BaseSocketWithCtxTransitionalBase struct{}
-
 type BaseSocketWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewBaseSocketWithCtxInterfaceRequest() (BaseSocketWithCtxInterfaceRequest, *BaseSocketWithCtxInterface, error) {
@@ -15382,6 +15981,22 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		payload, err_ := s_.Impl.GetBindToDevice(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
+	case BaseSocketSetBindToInterfaceIndexOrdinal:
+		in_ := &BaseSocketSetBindToInterfaceIndexRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetBindToInterfaceIndex(args_.Ctx, (*in_).Value)
+		out_ := &payload
+		return out_, true, err_
+	case BaseSocketGetBindToInterfaceIndexOrdinal:
+		payload, err_ := s_.Impl.GetBindToInterfaceIndex(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	case BaseSocketSetTimestampOrdinal:
 		in_ := &BaseSocketSetTimestampRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -15396,6 +16011,30 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		return out_, true, err_
 	case BaseSocketGetTimestampOrdinal:
 		payload, err_ := s_.Impl.GetTimestamp(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case BaseSocketSetMarkOrdinal:
+		in_ := &BaseSocketSetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetMark(args_.Ctx, (*in_).Domain, (*in_).Mark)
+		out_ := &payload
+		return out_, true, err_
+	case BaseSocketGetMarkOrdinal:
+		in_ := &BaseSocketGetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.GetMark(args_.Ctx, (*in_).Domain)
 		out_ := &payload
 		return out_, true, err_
 	}
@@ -15430,8 +16069,12 @@ const (
 	DatagramSocketGetAcceptConnOrdinal                          uint64 = 0x67ce6db6c2ec8966
 	DatagramSocketSetBindToDeviceOrdinal                        uint64 = 0x2118b483f28aafc4
 	DatagramSocketGetBindToDeviceOrdinal                        uint64 = 0x1ab1fbf0ef7906c8
+	DatagramSocketSetBindToInterfaceIndexOrdinal                uint64 = 0x6e387a0def00821
+	DatagramSocketGetBindToInterfaceIndexOrdinal                uint64 = 0x59c31dd3e3078295
 	DatagramSocketSetTimestampOrdinal                           uint64 = 0x285d6516c263d839
 	DatagramSocketGetTimestampOrdinal                           uint64 = 0x49f2fffbbcc2bd27
+	DatagramSocketSetMarkOrdinal                                uint64 = 0x6ead6de09f653236
+	DatagramSocketGetMarkOrdinal                                uint64 = 0x57a2752c61d93d47
 	DatagramSocketBindOrdinal                                   uint64 = 0x4bc6400ae92125d
 	DatagramSocketConnectOrdinal                                uint64 = 0x5f05f19bfdd38871
 	DatagramSocketDisconnectOrdinal                             uint64 = 0x74e63b91f7b29b2
@@ -15696,6 +16339,23 @@ func (p *DatagramSocketWithCtxInterface) GetBindToDevice(ctx_ _bindings.Context)
 	return (*resp_), err_
 }
 
+// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+// If `value` is 0, this clears the bound interface.
+func (p *DatagramSocketWithCtxInterface) SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error) {
+	req_ := &BaseSocketSetBindToInterfaceIndexRequest{Value: value}
+	resp_ := &BaseSocketSetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+func (p *DatagramSocketWithCtxInterface) GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error) {
+	var req_ _bindings.Message
+	resp_ := &BaseSocketGetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
 // Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 func (p *DatagramSocketWithCtxInterface) SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error) {
 	req_ := &BaseSocketSetTimestampRequest{Value: value}
@@ -15709,6 +16369,26 @@ func (p *DatagramSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context) (B
 	var req_ _bindings.Message
 	resp_ := &BaseSocketGetTimestampResult{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetTimestampOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be set independently in each domain.
+func (p *DatagramSocketWithCtxInterface) SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error) {
+	req_ := &BaseSocketSetMarkRequest{Domain: domain, Mark: mark}
+	resp_ := &BaseSocketSetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketSetMarkOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be retrieved independently in each domain.
+func (p *DatagramSocketWithCtxInterface) GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error) {
+	req_ := &BaseSocketGetMarkRequest{Domain: domain}
+	resp_ := &BaseSocketGetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DatagramSocketGetMarkOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -16204,10 +16884,23 @@ type DatagramSocketWithCtx interface {
 	SetBindToDevice(ctx_ _bindings.Context, value string) (BaseSocketSetBindToDeviceResult, error)
 	// Get `SOL_SOCKET` -> `SO_BINDTODEVICE`.
 	GetBindToDevice(ctx_ _bindings.Context) (BaseSocketGetBindToDeviceResult, error)
+	// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	// If `value` is 0, this clears the bound interface.
+	SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error)
+	// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error)
 	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be set independently in each domain.
+	SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error)
+	// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be retrieved independently in each domain.
+	GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -16323,15 +17016,22 @@ type DatagramSocketWithCtx interface {
 	// - response the set of currently requested control messages.
 	RecvMsgPostflight(ctx_ _bindings.Context) (DatagramSocketRecvMsgPostflightResult, error)
 }
-
-type DatagramSocketWithCtxTransitionalBase struct{}
-
 type DatagramSocketWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDatagramSocketWithCtxInterfaceRequest() (DatagramSocketWithCtxInterfaceRequest, *DatagramSocketWithCtxInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
 	return DatagramSocketWithCtxInterfaceRequest(req), (*DatagramSocketWithCtxInterface)(cli), err
 }
+
+// Implements ServiceRequest.
+func (_ DatagramSocketWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.posix.socket.DatagramSocket"
+}
+func (c DatagramSocketWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const DatagramSocketName = "fuchsia.posix.socket.DatagramSocket"
 
 type DatagramSocketWithCtxStub struct {
 	Impl DatagramSocketWithCtx
@@ -16526,6 +17226,22 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		payload, err_ := s_.Impl.GetBindToDevice(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
+	case DatagramSocketSetBindToInterfaceIndexOrdinal:
+		in_ := &BaseSocketSetBindToInterfaceIndexRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetBindToInterfaceIndex(args_.Ctx, (*in_).Value)
+		out_ := &payload
+		return out_, true, err_
+	case DatagramSocketGetBindToInterfaceIndexOrdinal:
+		payload, err_ := s_.Impl.GetBindToInterfaceIndex(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	case DatagramSocketSetTimestampOrdinal:
 		in_ := &BaseSocketSetTimestampRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -16540,6 +17256,30 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		return out_, true, err_
 	case DatagramSocketGetTimestampOrdinal:
 		payload, err_ := s_.Impl.GetTimestamp(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case DatagramSocketSetMarkOrdinal:
+		in_ := &BaseSocketSetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetMark(args_.Ctx, (*in_).Domain, (*in_).Mark)
+		out_ := &payload
+		return out_, true, err_
+	case DatagramSocketGetMarkOrdinal:
+		in_ := &BaseSocketGetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.GetMark(args_.Ctx, (*in_).Domain)
 		out_ := &payload
 		return out_, true, err_
 	case DatagramSocketBindOrdinal:
@@ -17076,9 +17816,6 @@ type ProviderWithCtx interface {
 	// describing the network interfaces on the system.
 	GetInterfaceAddresses(ctx_ _bindings.Context) ([]InterfaceAddresses, error)
 }
-
-type ProviderWithCtxTransitionalBase struct{}
-
 type ProviderWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewProviderWithCtxInterfaceRequest() (ProviderWithCtxInterfaceRequest, *ProviderWithCtxInterface, error) {
@@ -17210,8 +17947,12 @@ const (
 	StreamSocketGetAcceptConnOrdinal                          uint64 = 0x67ce6db6c2ec8966
 	StreamSocketSetBindToDeviceOrdinal                        uint64 = 0x2118b483f28aafc4
 	StreamSocketGetBindToDeviceOrdinal                        uint64 = 0x1ab1fbf0ef7906c8
+	StreamSocketSetBindToInterfaceIndexOrdinal                uint64 = 0x6e387a0def00821
+	StreamSocketGetBindToInterfaceIndexOrdinal                uint64 = 0x59c31dd3e3078295
 	StreamSocketSetTimestampOrdinal                           uint64 = 0x285d6516c263d839
 	StreamSocketGetTimestampOrdinal                           uint64 = 0x49f2fffbbcc2bd27
+	StreamSocketSetMarkOrdinal                                uint64 = 0x6ead6de09f653236
+	StreamSocketGetMarkOrdinal                                uint64 = 0x57a2752c61d93d47
 	StreamSocketBindOrdinal                                   uint64 = 0x4bc6400ae92125d
 	StreamSocketConnectOrdinal                                uint64 = 0x5f05f19bfdd38871
 	StreamSocketDisconnectOrdinal                             uint64 = 0x74e63b91f7b29b2
@@ -17503,6 +18244,23 @@ func (p *StreamSocketWithCtxInterface) GetBindToDevice(ctx_ _bindings.Context) (
 	return (*resp_), err_
 }
 
+// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+// If `value` is 0, this clears the bound interface.
+func (p *StreamSocketWithCtxInterface) SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error) {
+	req_ := &BaseSocketSetBindToInterfaceIndexRequest{Value: value}
+	resp_ := &BaseSocketSetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+func (p *StreamSocketWithCtxInterface) GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error) {
+	var req_ _bindings.Message
+	resp_ := &BaseSocketGetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
 // Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 func (p *StreamSocketWithCtxInterface) SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error) {
 	req_ := &BaseSocketSetTimestampRequest{Value: value}
@@ -17516,6 +18274,26 @@ func (p *StreamSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context) (Bas
 	var req_ _bindings.Message
 	resp_ := &BaseSocketGetTimestampResult{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetTimestampOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be set independently in each domain.
+func (p *StreamSocketWithCtxInterface) SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error) {
+	req_ := &BaseSocketSetMarkRequest{Domain: domain, Mark: mark}
+	resp_ := &BaseSocketSetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketSetMarkOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be retrieved independently in each domain.
+func (p *StreamSocketWithCtxInterface) GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error) {
+	req_ := &BaseSocketGetMarkRequest{Domain: domain}
+	resp_ := &BaseSocketGetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(StreamSocketGetMarkOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -18227,10 +19005,23 @@ type StreamSocketWithCtx interface {
 	SetBindToDevice(ctx_ _bindings.Context, value string) (BaseSocketSetBindToDeviceResult, error)
 	// Get `SOL_SOCKET` -> `SO_BINDTODEVICE`.
 	GetBindToDevice(ctx_ _bindings.Context) (BaseSocketGetBindToDeviceResult, error)
+	// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	// If `value` is 0, this clears the bound interface.
+	SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error)
+	// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error)
 	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be set independently in each domain.
+	SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error)
+	// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be retrieved independently in each domain.
+	GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -18392,15 +19183,22 @@ type StreamSocketWithCtx interface {
 	// Get `SOL_TCP` -> `TCP_USER_TIMEOUT`.
 	GetTcpUserTimeout(ctx_ _bindings.Context) (StreamSocketGetTcpUserTimeoutResult, error)
 }
-
-type StreamSocketWithCtxTransitionalBase struct{}
-
 type StreamSocketWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewStreamSocketWithCtxInterfaceRequest() (StreamSocketWithCtxInterfaceRequest, *StreamSocketWithCtxInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
 	return StreamSocketWithCtxInterfaceRequest(req), (*StreamSocketWithCtxInterface)(cli), err
 }
+
+// Implements ServiceRequest.
+func (_ StreamSocketWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.posix.socket.StreamSocket"
+}
+func (c StreamSocketWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const StreamSocketName = "fuchsia.posix.socket.StreamSocket"
 
 type StreamSocketWithCtxStub struct {
 	Impl StreamSocketWithCtx
@@ -18595,6 +19393,22 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		payload, err_ := s_.Impl.GetBindToDevice(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
+	case StreamSocketSetBindToInterfaceIndexOrdinal:
+		in_ := &BaseSocketSetBindToInterfaceIndexRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetBindToInterfaceIndex(args_.Ctx, (*in_).Value)
+		out_ := &payload
+		return out_, true, err_
+	case StreamSocketGetBindToInterfaceIndexOrdinal:
+		payload, err_ := s_.Impl.GetBindToInterfaceIndex(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	case StreamSocketSetTimestampOrdinal:
 		in_ := &BaseSocketSetTimestampRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -18609,6 +19423,30 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		return out_, true, err_
 	case StreamSocketGetTimestampOrdinal:
 		payload, err_ := s_.Impl.GetTimestamp(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case StreamSocketSetMarkOrdinal:
+		in_ := &BaseSocketSetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetMark(args_.Ctx, (*in_).Domain, (*in_).Mark)
+		out_ := &payload
+		return out_, true, err_
+	case StreamSocketGetMarkOrdinal:
+		in_ := &BaseSocketGetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.GetMark(args_.Ctx, (*in_).Domain)
 		out_ := &payload
 		return out_, true, err_
 	case StreamSocketBindOrdinal:
@@ -19291,8 +20129,12 @@ const (
 	SynchronousDatagramSocketGetAcceptConnOrdinal                          uint64 = 0x67ce6db6c2ec8966
 	SynchronousDatagramSocketSetBindToDeviceOrdinal                        uint64 = 0x2118b483f28aafc4
 	SynchronousDatagramSocketGetBindToDeviceOrdinal                        uint64 = 0x1ab1fbf0ef7906c8
+	SynchronousDatagramSocketSetBindToInterfaceIndexOrdinal                uint64 = 0x6e387a0def00821
+	SynchronousDatagramSocketGetBindToInterfaceIndexOrdinal                uint64 = 0x59c31dd3e3078295
 	SynchronousDatagramSocketSetTimestampOrdinal                           uint64 = 0x285d6516c263d839
 	SynchronousDatagramSocketGetTimestampOrdinal                           uint64 = 0x49f2fffbbcc2bd27
+	SynchronousDatagramSocketSetMarkOrdinal                                uint64 = 0x6ead6de09f653236
+	SynchronousDatagramSocketGetMarkOrdinal                                uint64 = 0x57a2752c61d93d47
 	SynchronousDatagramSocketBindOrdinal                                   uint64 = 0x4bc6400ae92125d
 	SynchronousDatagramSocketConnectOrdinal                                uint64 = 0x5f05f19bfdd38871
 	SynchronousDatagramSocketDisconnectOrdinal                             uint64 = 0x74e63b91f7b29b2
@@ -19557,6 +20399,23 @@ func (p *SynchronousDatagramSocketWithCtxInterface) GetBindToDevice(ctx_ _bindin
 	return (*resp_), err_
 }
 
+// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+// If `value` is 0, this clears the bound interface.
+func (p *SynchronousDatagramSocketWithCtxInterface) SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error) {
+	req_ := &BaseSocketSetBindToInterfaceIndexRequest{Value: value}
+	resp_ := &BaseSocketSetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketSetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+func (p *SynchronousDatagramSocketWithCtxInterface) GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error) {
+	var req_ _bindings.Message
+	resp_ := &BaseSocketGetBindToInterfaceIndexResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketGetBindToInterfaceIndexOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
 // Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 func (p *SynchronousDatagramSocketWithCtxInterface) SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error) {
 	req_ := &BaseSocketSetTimestampRequest{Value: value}
@@ -19570,6 +20429,26 @@ func (p *SynchronousDatagramSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.
 	var req_ _bindings.Message
 	resp_ := &BaseSocketGetTimestampResult{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketGetTimestampOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be set independently in each domain.
+func (p *SynchronousDatagramSocketWithCtxInterface) SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error) {
+	req_ := &BaseSocketSetMarkRequest{Domain: domain, Mark: mark}
+	resp_ := &BaseSocketSetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketSetMarkOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+// unlike the standard SO_MARK, this API has multiple mark domains and each
+// mark can be retrieved independently in each domain.
+func (p *SynchronousDatagramSocketWithCtxInterface) GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error) {
+	req_ := &BaseSocketGetMarkRequest{Domain: domain}
+	resp_ := &BaseSocketGetMarkResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SynchronousDatagramSocketGetMarkOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -20088,10 +20967,23 @@ type SynchronousDatagramSocketWithCtx interface {
 	SetBindToDevice(ctx_ _bindings.Context, value string) (BaseSocketSetBindToDeviceResult, error)
 	// Get `SOL_SOCKET` -> `SO_BINDTODEVICE`.
 	GetBindToDevice(ctx_ _bindings.Context) (BaseSocketGetBindToDeviceResult, error)
+	// Set `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	// If `value` is 0, this clears the bound interface.
+	SetBindToInterfaceIndex(ctx_ _bindings.Context, value uint64) (BaseSocketSetBindToInterfaceIndexResult, error)
+	// Get `SOL_SOCKET` -> `SO_BINDTOIFINDEX`.
+	GetBindToInterfaceIndex(ctx_ _bindings.Context) (BaseSocketGetBindToInterfaceIndexResult, error)
 	// Set `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	SetTimestamp(ctx_ _bindings.Context, value TimestampOption) (BaseSocketSetTimestampResult, error)
 	// Get `SOL_SOCKET` -> `SO_TIMESTAMP` or `SO_TIMESTAMPNS`.
 	GetTimestamp(ctx_ _bindings.Context) (BaseSocketGetTimestampResult, error)
+	// Like setting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be set independently in each domain.
+	SetMark(ctx_ _bindings.Context, domain MarkDomain, mark OptionalUint32) (BaseSocketSetMarkResult, error)
+	// Like getting `SOL_SOCKET` -> `SO_MARK`. The major difference is that
+	// unlike the standard SO_MARK, this API has multiple mark domains and each
+	// mark can be retrieved independently in each domain.
+	GetMark(ctx_ _bindings.Context, domain MarkDomain) (BaseSocketGetMarkResult, error)
 	// Sets the local address used for the socket.
 	Bind(ctx_ _bindings.Context, addr fuchsianet.SocketAddress) (BaseNetworkSocketBindResult, error)
 	// Initiates a connection to a remote address.
@@ -20221,15 +21113,22 @@ type SynchronousDatagramSocketWithCtx interface {
 	// - response `len` the number of bytes sent.
 	SendMsg(ctx_ _bindings.Context, addr *fuchsianet.SocketAddress, data []uint8, control DatagramSocketSendControlData, flags SendMsgFlags) (SynchronousDatagramSocketSendMsgResult, error)
 }
-
-type SynchronousDatagramSocketWithCtxTransitionalBase struct{}
-
 type SynchronousDatagramSocketWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewSynchronousDatagramSocketWithCtxInterfaceRequest() (SynchronousDatagramSocketWithCtxInterfaceRequest, *SynchronousDatagramSocketWithCtxInterface, error) {
 	req, cli, err := _bindings.NewInterfaceRequest()
 	return SynchronousDatagramSocketWithCtxInterfaceRequest(req), (*SynchronousDatagramSocketWithCtxInterface)(cli), err
 }
+
+// Implements ServiceRequest.
+func (_ SynchronousDatagramSocketWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.posix.socket.SynchronousDatagramSocket"
+}
+func (c SynchronousDatagramSocketWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const SynchronousDatagramSocketName = "fuchsia.posix.socket.SynchronousDatagramSocket"
 
 type SynchronousDatagramSocketWithCtxStub struct {
 	Impl SynchronousDatagramSocketWithCtx
@@ -20424,6 +21323,22 @@ func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.Dispatc
 		payload, err_ := s_.Impl.GetBindToDevice(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
+	case SynchronousDatagramSocketSetBindToInterfaceIndexOrdinal:
+		in_ := &BaseSocketSetBindToInterfaceIndexRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetBindToInterfaceIndex(args_.Ctx, (*in_).Value)
+		out_ := &payload
+		return out_, true, err_
+	case SynchronousDatagramSocketGetBindToInterfaceIndexOrdinal:
+		payload, err_ := s_.Impl.GetBindToInterfaceIndex(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	case SynchronousDatagramSocketSetTimestampOrdinal:
 		in_ := &BaseSocketSetTimestampRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
@@ -20438,6 +21353,30 @@ func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.Dispatc
 		return out_, true, err_
 	case SynchronousDatagramSocketGetTimestampOrdinal:
 		payload, err_ := s_.Impl.GetTimestamp(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case SynchronousDatagramSocketSetMarkOrdinal:
+		in_ := &BaseSocketSetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.SetMark(args_.Ctx, (*in_).Domain, (*in_).Mark)
+		out_ := &payload
+		return out_, true, err_
+	case SynchronousDatagramSocketGetMarkOrdinal:
+		in_ := &BaseSocketGetMarkRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.GetMark(args_.Ctx, (*in_).Domain)
 		out_ := &payload
 		return out_, true, err_
 	case SynchronousDatagramSocketBindOrdinal:

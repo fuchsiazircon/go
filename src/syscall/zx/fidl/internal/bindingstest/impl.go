@@ -371,15 +371,10 @@ func (u *SimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
 type ExampleProtocolWithCtxInterface _bindings.ChannelProxy
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type ExampleProtocolWithCtx interface{}
+type ExampleProtocolWithCtx interface {
+}
 type ExampleProtocolWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewExampleProtocolWithCtxInterfaceRequest() (ExampleProtocolWithCtxInterfaceRequest, *ExampleProtocolWithCtxInterface, error) {
@@ -387,15 +382,17 @@ func NewExampleProtocolWithCtxInterfaceRequest() (ExampleProtocolWithCtxInterfac
 	return ExampleProtocolWithCtxInterfaceRequest(req), (*ExampleProtocolWithCtxInterface)(cli), err
 }
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type ExampleProtocolWithCtxStub struct{}
+type ExampleProtocolWithCtxStub struct {
+	Impl ExampleProtocolWithCtx
+}
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type ExampleProtocolEventProxy struct{}
+func (s_ *ExampleProtocolWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type ExampleProtocolEventProxy _bindings.ChannelProxy
 
 const (
 	Test1EchoOrdinal             uint64 = 0x4adc92c9e871ae62
@@ -405,15 +402,20 @@ const (
 	Test1EchoHandleRightsOrdinal uint64 = 0x53b1df24e93e434e
 )
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
 type Test1WithCtxInterface _bindings.ChannelProxy
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type Test1WithCtx interface{}
+// NOTE: flexible method Test1WithCtx.Echo is not implemented in Go.
+
+// NOTE: flexible method Test1WithCtx.NoResponse is not implemented in Go.
+
+// NOTE: flexible method Test1WithCtx.EmptyResponse is not implemented in Go.
+
+// NOTE: flexible event Test1WithCtx.Surprise is not implemented in Go.
+
+// NOTE: flexible method Test1WithCtx.EchoHandleRights is not implemented in Go.
+
+type Test1WithCtx interface {
+}
 type Test1WithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewTest1WithCtxInterfaceRequest() (Test1WithCtxInterfaceRequest, *Test1WithCtxInterface, error) {
@@ -421,12 +423,14 @@ func NewTest1WithCtxInterfaceRequest() (Test1WithCtxInterfaceRequest, *Test1With
 	return Test1WithCtxInterfaceRequest(req), (*Test1WithCtxInterface)(cli), err
 }
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type Test1WithCtxStub struct{}
+type Test1WithCtxStub struct {
+	Impl Test1WithCtx
+}
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type Test1EventProxy struct{}
+func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type Test1EventProxy _bindings.ChannelProxy

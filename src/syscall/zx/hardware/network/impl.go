@@ -44,76 +44,6 @@ const (
 )
 
 type BasePortId = uint8
-type PortClass = DeviceClass
-
-var _ _bindings.Enum = DeviceClass(0)
-
-// Network device class.
-//
-// *Note*: Device implementers are encouraged to propose additions to this
-// enumeration to avoid using ill-fitting variants if there's not a good match
-// available.
-type DeviceClass uint16
-
-const (
-	DeviceClassVirtual  DeviceClass = 0
-	DeviceClassEthernet DeviceClass = 1
-	DeviceClassWlan     DeviceClass = 2
-	DeviceClassPpp      DeviceClass = 3
-	DeviceClassBridge   DeviceClass = 4
-	DeviceClassWlanAp   DeviceClass = 5
-)
-
-func (_ DeviceClass) I_EnumValues() []DeviceClass {
-	return []DeviceClass{
-		DeviceClassVirtual,
-		DeviceClassEthernet,
-		DeviceClassWlan,
-		DeviceClassPpp,
-		DeviceClassBridge,
-		DeviceClassWlanAp,
-	}
-}
-
-func (_ DeviceClass) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x DeviceClass) IsUnknown() bool {
-	switch x {
-	case 0:
-		return false
-	case 1:
-		return false
-	case 2:
-		return false
-	case 3:
-		return false
-	case 4:
-		return false
-	case 5:
-		return false
-	}
-	return true
-}
-
-func (x DeviceClass) String() string {
-	switch x {
-	case 0:
-		return "Virtual"
-	case 1:
-		return "Ethernet"
-	case 2:
-		return "Wlan"
-	case 3:
-		return "Ppp"
-	case 4:
-		return "Bridge"
-	case 5:
-		return "WlanAp"
-	}
-	return "Unknown"
-}
 
 var _ _bindings.Enum = FrameType(0)
 
@@ -250,6 +180,84 @@ func (x MacFilterMode) String() string {
 		return "MulticastPromiscuous"
 	case 2:
 		return "Promiscuous"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Enum = PortClass(0)
+
+// Network port class.
+//
+// *Note*: Device implementers are encouraged to propose additions to this
+// enumeration to avoid using ill-fitting variants if there's not a good match
+// available.
+type PortClass uint16
+
+const (
+	PortClassEthernet   PortClass = 1
+	PortClassWlanClient PortClass = 2
+	PortClassPpp        PortClass = 3
+	PortClassBridge     PortClass = 4
+	PortClassWlanAp     PortClass = 5
+	PortClassVirtual    PortClass = 6
+	PortClassLowpan     PortClass = 7
+
+	// PortClass_Unknown is the default unknown placeholder.
+	PortClass_Unknown PortClass = 0xffff
+)
+
+func (_ PortClass) I_EnumValues() []PortClass {
+	return []PortClass{
+		PortClassEthernet,
+		PortClassWlanClient,
+		PortClassPpp,
+		PortClassBridge,
+		PortClassWlanAp,
+		PortClassVirtual,
+		PortClassLowpan,
+	}
+}
+
+func (_ PortClass) I_EnumIsStrict() bool {
+	return false
+}
+
+func (x PortClass) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	case 5:
+		return false
+	case 6:
+		return false
+	case 7:
+		return false
+	}
+	return true
+}
+
+func (x PortClass) String() string {
+	switch x {
+	case 1:
+		return "Ethernet"
+	case 2:
+		return "WlanClient"
+	case 3:
+		return "Ppp"
+	case 4:
+		return "Bridge"
+	case 5:
+		return "WlanAp"
+	case 6:
+		return "Virtual"
+	case 7:
+		return "Lowpan"
 	}
 	return "Unknown"
 }
@@ -2135,7 +2143,7 @@ type PortBaseInfo struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Port's class. Required.
-	PortClass        DeviceClass `fidl_ordinal:"1"`
+	PortClass        PortClass `fidl_ordinal:"1"`
 	PortClassPresent bool
 	// Supported rx frame types on this port. Required.
 	//
@@ -2164,16 +2172,16 @@ func (msg *PortBaseInfo) Marshaler() _bindings.Marshaler {
 	return _mPortBaseInfo
 }
 
-func (u *PortBaseInfo) SetPortClass(portClass DeviceClass) {
+func (u *PortBaseInfo) SetPortClass(portClass PortClass) {
 	u.PortClass = portClass
 	u.PortClassPresent = true
 }
 
-func (u *PortBaseInfo) GetPortClass() DeviceClass {
+func (u *PortBaseInfo) GetPortClass() PortClass {
 	return u.PortClass
 }
 
-func (u *PortBaseInfo) GetPortClassWithDefault(_default DeviceClass) DeviceClass {
+func (u *PortBaseInfo) GetPortClassWithDefault(_default PortClass) PortClass {
 	if !u.HasPortClass() {
 		return _default
 	}
@@ -2829,9 +2837,6 @@ type DeviceWithCtx interface {
 	// + request `device` the server end for the new connection.
 	Clone(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error
 }
-
-type DeviceWithCtxTransitionalBase struct{}
-
 type DeviceWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDeviceWithCtxInterfaceRequest() (DeviceWithCtxInterfaceRequest, *DeviceWithCtxInterface, error) {
@@ -2922,9 +2927,6 @@ type DeviceInstanceWithCtx interface {
 	// + request `device` device handle.
 	GetDevice(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error
 }
-
-type DeviceInstanceWithCtxTransitionalBase struct{}
-
 type DeviceInstanceWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDeviceInstanceWithCtxInterfaceRequest() (DeviceInstanceWithCtxInterfaceRequest, *DeviceInstanceWithCtxInterface, error) {
@@ -2981,9 +2983,6 @@ type DiagnosticsWithCtx interface {
 	// The call returns once device debug information has been produced.
 	LogDebugInfoToSyslog(ctx_ _bindings.Context) error
 }
-
-type DiagnosticsWithCtxTransitionalBase struct{}
-
 type DiagnosticsWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDiagnosticsWithCtxInterfaceRequest() (DiagnosticsWithCtxInterfaceRequest, *DiagnosticsWithCtxInterface, error) {
@@ -3135,9 +3134,6 @@ type MacAddressingWithCtx interface {
 	// multicast address.
 	RemoveMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error)
 }
-
-type MacAddressingWithCtxTransitionalBase struct{}
-
 type MacAddressingWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewMacAddressingWithCtxInterfaceRequest() (MacAddressingWithCtxInterfaceRequest, *MacAddressingWithCtxInterface, error) {
@@ -3334,9 +3330,6 @@ type PortWithCtx interface {
 	// + request `diagnostics` grants access to diagnostics information.
 	GetDiagnostics(ctx_ _bindings.Context, diagnostics DiagnosticsWithCtxInterfaceRequest) error
 }
-
-type PortWithCtxTransitionalBase struct{}
-
 type PortWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewPortWithCtxInterfaceRequest() (PortWithCtxInterfaceRequest, *PortWithCtxInterface, error) {
@@ -3468,9 +3461,6 @@ type PortWatcherWithCtx interface {
 	// - response `event` next port event.
 	Watch(ctx_ _bindings.Context) (DevicePortEvent, error)
 }
-
-type PortWatcherWithCtxTransitionalBase struct{}
-
 type PortWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewPortWatcherWithCtxInterfaceRequest() (PortWatcherWithCtxInterfaceRequest, *PortWatcherWithCtxInterface, error) {
@@ -3609,9 +3599,6 @@ type SessionWithCtx interface {
 	// or tx FIFO is equivalent to calling `Close`.
 	Close(ctx_ _bindings.Context) error
 }
-
-type SessionWithCtxTransitionalBase struct{}
-
 type SessionWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewSessionWithCtxInterfaceRequest() (SessionWithCtxInterfaceRequest, *SessionWithCtxInterface, error) {
@@ -3697,9 +3684,6 @@ type StatusWatcherWithCtx interface {
 	// - response `device_status` the most recent port status.
 	WatchStatus(ctx_ _bindings.Context) (PortStatus, error)
 }
-
-type StatusWatcherWithCtxTransitionalBase struct{}
-
 type StatusWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewStatusWatcherWithCtxInterfaceRequest() (StatusWatcherWithCtxInterfaceRequest, *StatusWatcherWithCtxInterface, error) {

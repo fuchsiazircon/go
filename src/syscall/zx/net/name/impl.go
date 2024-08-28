@@ -956,9 +956,6 @@ type DnsServerWatcherWithCtx interface {
 	// - response `servers` The list of servers to use for DNS resolution, in priority order.
 	WatchServers(ctx_ _bindings.Context) ([]DnsServer, error)
 }
-
-type DnsServerWatcherWithCtxTransitionalBase struct{}
-
 type DnsServerWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDnsServerWatcherWithCtxInterfaceRequest() (DnsServerWatcherWithCtxInterfaceRequest, *DnsServerWatcherWithCtxInterface, error) {
@@ -1022,9 +1019,6 @@ type LookupWithCtx interface {
 	// Look up a hostname by IP address.
 	LookupHostname(ctx_ _bindings.Context, addr fuchsianet.IpAddress) (LookupLookupHostnameResult, error)
 }
-
-type LookupWithCtxTransitionalBase struct{}
-
 type LookupWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLookupWithCtxInterfaceRequest() (LookupWithCtxInterfaceRequest, *LookupWithCtxInterface, error) {
@@ -1124,9 +1118,6 @@ type LookupAdminWithCtx interface {
 	// - response `servers` The list of servers in use by `LookupAdmin`, in priority order.
 	GetDnsServers(ctx_ _bindings.Context) ([]fuchsianet.SocketAddress, error)
 }
-
-type LookupAdminWithCtxTransitionalBase struct{}
-
 type LookupAdminWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLookupAdminWithCtxInterfaceRequest() (LookupAdminWithCtxInterfaceRequest, *LookupAdminWithCtxInterface, error) {

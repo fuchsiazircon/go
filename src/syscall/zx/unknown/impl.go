@@ -126,9 +126,6 @@ func (p *CloneableWithCtxInterface) Clone2(ctx_ _bindings.Context, request Clone
 type CloneableWithCtx interface {
 	Clone2(ctx_ _bindings.Context, request CloneableWithCtxInterfaceRequest) error
 }
-
-type CloneableWithCtxTransitionalBase struct{}
-
 type CloneableWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewCloneableWithCtxInterfaceRequest() (CloneableWithCtxInterfaceRequest, *CloneableWithCtxInterface, error) {
@@ -196,9 +193,6 @@ type CloseableWithCtx interface {
 	// status.
 	Close(ctx_ _bindings.Context) (CloseableCloseResult, error)
 }
-
-type CloseableWithCtxTransitionalBase struct{}
-
 type CloseableWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewCloseableWithCtxInterfaceRequest() (CloseableWithCtxInterfaceRequest, *CloseableWithCtxInterface, error) {
@@ -239,9 +233,6 @@ func (p *QueryableWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, erro
 type QueryableWithCtx interface {
 	Query(ctx_ _bindings.Context) ([]uint8, error)
 }
-
-type QueryableWithCtxTransitionalBase struct{}
-
 type QueryableWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewQueryableWithCtxInterfaceRequest() (QueryableWithCtxInterfaceRequest, *QueryableWithCtxInterface, error) {

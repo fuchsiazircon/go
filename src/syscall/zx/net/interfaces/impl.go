@@ -176,70 +176,6 @@ func (msg *WatcherWatchResponse) Marshaler() _bindings.Marshaler {
 	return _mWatcherWatchResponse
 }
 
-type I_deviceClassTag uint64
-
-const (
-	DeviceClassLoopback = 1 // 0x00000001
-	DeviceClassDevice   = 2 // 0x00000002
-)
-
-type DeviceClass struct {
-	I_deviceClassTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	// The interface is loopback.
-	Loopback Empty `fidl_ordinal:"1"`
-	// The interface's network device class.
-	Device fuchsiahardwarenetwork.DeviceClass `fidl_ordinal:"2"`
-}
-
-var _mDeviceClass = _bindings.CreateLazyMarshaler(DeviceClass{})
-
-func (msg *DeviceClass) Marshaler() _bindings.Marshaler {
-	return _mDeviceClass
-}
-
-func (_m *DeviceClass) reset() {
-	switch _m.I_deviceClassTag {
-	case 1:
-		var _zeroed Empty
-		_m.Loopback = _zeroed
-	case 2:
-		var _zeroed fuchsiahardwarenetwork.DeviceClass
-		_m.Device = _zeroed
-	}
-}
-
-func (_m *DeviceClass) Which() I_deviceClassTag {
-	return _m.I_deviceClassTag
-}
-
-func (_m *DeviceClass) Ordinal() uint64 {
-	return uint64(_m.I_deviceClassTag)
-}
-
-func (_m *DeviceClass) SetLoopback(loopback Empty) {
-	_m.reset()
-	_m.I_deviceClassTag = DeviceClassLoopback
-	_m.Loopback = loopback
-}
-
-func DeviceClassWithLoopback(loopback Empty) DeviceClass {
-	var _u DeviceClass
-	_u.SetLoopback(loopback)
-	return _u
-}
-
-func (_m *DeviceClass) SetDevice(device fuchsiahardwarenetwork.DeviceClass) {
-	_m.reset()
-	_m.I_deviceClassTag = DeviceClassDevice
-	_m.Device = device
-}
-
-func DeviceClassWithDevice(device fuchsiahardwarenetwork.DeviceClass) DeviceClass {
-	var _u DeviceClass
-	_u.SetDevice(device)
-	return _u
-}
-
 type I_eventTag uint64
 
 const (
@@ -364,6 +300,86 @@ func EventWithIdle(idle Empty) Event {
 	var _u Event
 	_u.SetIdle(idle)
 	return _u
+}
+
+type I_portClassTag uint64
+
+const (
+	PortClass_unknownData = 0 // 0x00000000
+	PortClassLoopback     = 1 // 0x00000001
+	PortClassDevice       = 2 // 0x00000002
+)
+
+// The port class of an interface.
+type PortClass struct {
+	I_portClassTag `fidl:"x" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData  interface{}
+	// The interface is loopback.
+	Loopback Empty `fidl_ordinal:"1"`
+	// The interface's network device port class.
+	Device fuchsiahardwarenetwork.PortClass `fidl_ordinal:"2"`
+}
+
+var _mPortClass = _bindings.CreateLazyMarshaler(PortClass{})
+
+func (msg *PortClass) Marshaler() _bindings.Marshaler {
+	return _mPortClass
+}
+
+func (_m *PortClass) reset() {
+	switch _m.I_portClassTag {
+	case 1:
+		var _zeroed Empty
+		_m.Loopback = _zeroed
+	case 2:
+		var _zeroed fuchsiahardwarenetwork.PortClass
+		_m.Device = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
+func (_m *PortClass) Which() I_portClassTag {
+	switch _m.I_portClassTag {
+	case 1:
+		return PortClassLoopback
+	case 2:
+		return PortClassDevice
+	default:
+		return PortClass_unknownData
+	}
+}
+
+func (_m *PortClass) Ordinal() uint64 {
+	return uint64(_m.I_portClassTag)
+}
+
+func (_m *PortClass) SetLoopback(loopback Empty) {
+	_m.reset()
+	_m.I_portClassTag = PortClassLoopback
+	_m.Loopback = loopback
+}
+
+func PortClassWithLoopback(loopback Empty) PortClass {
+	var _u PortClass
+	_u.SetLoopback(loopback)
+	return _u
+}
+
+func (_m *PortClass) SetDevice(device fuchsiahardwarenetwork.PortClass) {
+	_m.reset()
+	_m.I_portClassTag = PortClassDevice
+	_m.Device = device
+}
+
+func PortClassWithDevice(device fuchsiahardwarenetwork.PortClass) PortClass {
+	var _u PortClass
+	_u.SetDevice(device)
+	return _u
+}
+func (_m *PortClass) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 type I_preferredLifetimeInfoTag uint64
@@ -622,9 +638,6 @@ type Properties struct {
 	// The device is enabled and its physical state is online.
 	Online        bool `fidl_ordinal:"3"`
 	OnlinePresent bool
-	// The device class of the interface. Immutable.
-	DeviceClass        DeviceClass `fidl_ordinal:"4"`
-	DeviceClassPresent bool
 	// Whether there is a default IPv4 route through this interface.
 	HasDefaultIpv4Route        bool `fidl_ordinal:"5"`
 	HasDefaultIpv4RoutePresent bool
@@ -634,6 +647,9 @@ type Properties struct {
 	// The name of the interface. Immutable.
 	Name        string `fidl_bounds:"15" fidl_ordinal:"7"`
 	NamePresent bool
+	// The port class of the interface. Immutable.
+	PortClass        PortClass `fidl_ordinal:"8"`
+	PortClassPresent bool
 }
 
 var _mProperties = _bindings.CreateLazyMarshaler(Properties{})
@@ -714,30 +730,6 @@ func (u *Properties) ClearOnline() {
 	u.OnlinePresent = false
 }
 
-func (u *Properties) SetDeviceClass(deviceClass DeviceClass) {
-	u.DeviceClass = deviceClass
-	u.DeviceClassPresent = true
-}
-
-func (u *Properties) GetDeviceClass() DeviceClass {
-	return u.DeviceClass
-}
-
-func (u *Properties) GetDeviceClassWithDefault(_default DeviceClass) DeviceClass {
-	if !u.HasDeviceClass() {
-		return _default
-	}
-	return u.DeviceClass
-}
-
-func (u *Properties) HasDeviceClass() bool {
-	return u.DeviceClassPresent
-}
-
-func (u *Properties) ClearDeviceClass() {
-	u.DeviceClassPresent = false
-}
-
 func (u *Properties) SetHasDefaultIpv4Route(hasDefaultIpv4Route bool) {
 	u.HasDefaultIpv4Route = hasDefaultIpv4Route
 	u.HasDefaultIpv4RoutePresent = true
@@ -808,6 +800,30 @@ func (u *Properties) HasName() bool {
 
 func (u *Properties) ClearName() {
 	u.NamePresent = false
+}
+
+func (u *Properties) SetPortClass(portClass PortClass) {
+	u.PortClass = portClass
+	u.PortClassPresent = true
+}
+
+func (u *Properties) GetPortClass() PortClass {
+	return u.PortClass
+}
+
+func (u *Properties) GetPortClassWithDefault(_default PortClass) PortClass {
+	if !u.HasPortClass() {
+		return _default
+	}
+	return u.PortClass
+}
+
+func (u *Properties) HasPortClass() bool {
+	return u.PortClassPresent
+}
+
+func (u *Properties) ClearPortClass() {
+	u.PortClassPresent = false
 }
 
 func (u *Properties) HasUnknownData() bool {
@@ -931,9 +947,6 @@ type StateWithCtx interface {
 	//     to enqueue an event.
 	GetWatcher(ctx_ _bindings.Context, options WatcherOptions, watcher WatcherWithCtxInterfaceRequest) error
 }
-
-type StateWithCtxTransitionalBase struct{}
-
 type StateWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewStateWithCtxInterfaceRequest() (StateWithCtxInterfaceRequest, *StateWithCtxInterface, error) {
@@ -1030,9 +1043,6 @@ type WatcherWithCtx interface {
 	// - response `event` the interface change event.
 	Watch(ctx_ _bindings.Context) (Event, error)
 }
-
-type WatcherWithCtxTransitionalBase struct{}
-
 type WatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewWatcherWithCtxInterfaceRequest() (WatcherWithCtxInterfaceRequest, *WatcherWithCtxInterface, error) {
