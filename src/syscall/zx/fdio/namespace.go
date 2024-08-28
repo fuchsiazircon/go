@@ -271,18 +271,6 @@ func (d *dir) getVnode(path string) (vn *vnode, rpath string, isRemote bool, err
 	}
 }
 
-// OpenDeprecated implements FDIO for dir.
-func (d *dir) OpenDeprecated(pathname string, flags io.OpenFlags) (FDIO, error) {
-	vn, relp, isRemote, err := d.getVnode(pathname)
-	if err != nil {
-		return nil, err
-	}
-	if isRemote {
-		return vn.remote.OpenDeprecated(relp, flags)
-	}
-	return &dir{vn}, nil
-}
-
 // Open implements FDIO for dir.
 func (d *dir) Open(pathname string, flags io.Flags) (FDIO, error) {
 	vn, relp, isRemote, err := d.getVnode(pathname)
@@ -297,9 +285,9 @@ func (d *dir) Open(pathname string, flags io.Flags) (FDIO, error) {
 
 func (d *dir) openParent(pathname string) (FDIO, string, error) {
 	dirpath, name := pathSplit(pathname)
-	parent, err := d.OpenDeprecated(
+	parent, err := d.Open(
 		pathDir(dirpath),
-		io.OpenFlagsRightReadable|io.OpenFlagsDirectory|io.OpenFlagsPosixWritable|io.OpenFlagsPosixExecutable,
+		io.FlagsProtocolDirectory|io.Flags(io.RStarDir)|io.FlagsPermInheritWrite|io.FlagsPermInheritExecute,
 	)
 	if err != nil {
 		return nil, "", err
