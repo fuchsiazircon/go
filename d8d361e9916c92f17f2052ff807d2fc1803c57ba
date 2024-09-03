@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b7dcdc_0dd8731c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2024-09-03T21:25:34Z",
+      "side": 1,
+      "message": "Setting -2 until all out-of-tree servers support Open3.",
+      "revId": "d8d361e9916c92f17f2052ff807d2fc1803c57ba",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
