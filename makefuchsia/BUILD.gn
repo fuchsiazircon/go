@@ -5,15 +5,14 @@
 import("//build/go/go_binary.gni")
 import("//build/go/go_library.gni")
 
+assert(is_host, "The go runtime creation happens in the host toolchain only")
+
 go_library("makefuchsia_lib") {
   name = "makefuchsia"
-  sources = [
-    "makefuchsia.go",
-  ]
+  sources = [ "makefuchsia.go" ]
 }
 
 go_binary("makefuchsia") {
   gopackage = "makefuchsia"
   deps = [ ":makefuchsia_lib" ]
-  use_prebuilt_go = true
 }
