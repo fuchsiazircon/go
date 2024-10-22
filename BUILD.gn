@@ -49,7 +49,7 @@ if (is_host && current_toolchain == toolchain_variant.base) {
   }
 
   compiled_action("makefuchsia") {
-    visibility = [ ":go_runtime" ]
+    visibility = [ ":create_go_runtime" ]
     deps = [
       ":makeroot",
       "//sdk/lib/fdio",
@@ -80,19 +80,19 @@ if (is_host && current_toolchain == toolchain_variant.base) {
       rebase_path(_output, root_build_dir),
     ]
   }
-}
 
-group("go_runtime") {
-  if (is_host) {
+  group("create_go_runtime") {
     public_deps = [ ":makefuchsia(${toolchain_variant.base})" ]
-  } else {
-    public_deps = ":go_runtime(${host_toolchain})"
+
+    # The host-toolchain target is restricted in visibility to just this redirection target.
+    visibility = [ ":go_runtime" ]
   }
 }
 
 if (is_fuchsia) {
   # This is the go runtime itself.  It's only defined for the fuchsia toolchain(s)
   group("go_runtime") {
+    # The target that creates it is only defined in the host toolchain.
     public_deps = [ ":create_go_runtime(${host_toolchain})" ]
   }
 
