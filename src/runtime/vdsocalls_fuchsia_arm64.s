@@ -1710,24 +1710,6 @@ TEXT runtime·vdsoCall_zx_pager_supply_pages(SB),NOSPLIT,$0-44
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_pc_firmware_tables(handle uint32, acpi_rsdp unsafe.Pointer, smbios unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_pc_firmware_tables(SB),NOSPLIT,$0-28
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	DMB $0xe
-	MOVD $ret-8(FP), R20 // caller's SP
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVD acpi_rsdp+8(FP), R1
-	MOVD smbios+16(FP), R2
-	BL vdso_zx_pc_firmware_tables(SB)
-	MOVW R0, ret+24(FP)
-	MOVD g_m(g), R21
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
 // func vdsoCall_zx_pci_add_subtract_io_range(handle uint32, mmio uint32, base uint64, len uint64, add uint32) int32
 TEXT runtime·vdsoCall_zx_pci_add_subtract_io_range(SB),NOSPLIT,$0-36
 	GO_ARGS

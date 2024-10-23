@@ -106,7 +106,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_pager_query_dirty_ranges", 0x1e13a323, &vdso_zx_pager_query_dirty_ranges},
 	{"_zx_pager_query_vmo_stats", 0xd3f95338, &vdso_zx_pager_query_vmo_stats},
 	{"_zx_pager_supply_pages", 0x69d1fc7f, &vdso_zx_pager_supply_pages},
-	{"_zx_pc_firmware_tables", 0x1a05d1fe, &vdso_zx_pc_firmware_tables},
 	{"_zx_pci_add_subtract_io_range", 0x5fcd4b03, &vdso_zx_pci_add_subtract_io_range},
 	{"_zx_pci_cfg_pio_rw", 0xda224f4f, &vdso_zx_pci_cfg_pio_rw},
 	{"_zx_pci_config_read", 0xc765eb61, &vdso_zx_pci_config_read},
@@ -309,7 +308,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_pager_query_dirty_ranges zx_pager_query_dirty_ranges
 //go:cgo_import_dynamic vdso_zx_pager_query_vmo_stats zx_pager_query_vmo_stats
 //go:cgo_import_dynamic vdso_zx_pager_supply_pages zx_pager_supply_pages
-//go:cgo_import_dynamic vdso_zx_pc_firmware_tables zx_pc_firmware_tables
 //go:cgo_import_dynamic vdso_zx_pci_add_subtract_io_range zx_pci_add_subtract_io_range
 //go:cgo_import_dynamic vdso_zx_pci_cfg_pio_rw zx_pci_cfg_pio_rw
 //go:cgo_import_dynamic vdso_zx_pci_config_read zx_pci_config_read
@@ -511,7 +509,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_pager_query_dirty_ranges vdso_zx_pager_query_dirty_ranges
 //go:linkname vdso_zx_pager_query_vmo_stats vdso_zx_pager_query_vmo_stats
 //go:linkname vdso_zx_pager_supply_pages vdso_zx_pager_supply_pages
-//go:linkname vdso_zx_pc_firmware_tables vdso_zx_pc_firmware_tables
 //go:linkname vdso_zx_pci_add_subtract_io_range vdso_zx_pci_add_subtract_io_range
 //go:linkname vdso_zx_pci_cfg_pio_rw vdso_zx_pci_cfg_pio_rw
 //go:linkname vdso_zx_pci_config_read vdso_zx_pci_config_read
@@ -982,10 +979,6 @@ func vdsoCall_zx_pager_query_vmo_stats(pager uint32, pager_vmo uint32, options u
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_pager_supply_pages(pager uint32, pager_vmo uint32, offset uint64, length uint64, aux_vmo uint32, aux_offset uint64) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_pc_firmware_tables(handle uint32, acpi_rsdp unsafe.Pointer, smbios unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
@@ -1518,7 +1511,6 @@ var (
 	vdso_zx_pager_query_dirty_ranges              uintptr
 	vdso_zx_pager_query_vmo_stats                 uintptr
 	vdso_zx_pager_supply_pages                    uintptr
-	vdso_zx_pc_firmware_tables                    uintptr
 	vdso_zx_pci_add_subtract_io_range             uintptr
 	vdso_zx_pci_cfg_pio_rw                        uintptr
 	vdso_zx_pci_config_read                       uintptr
