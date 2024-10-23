@@ -368,10 +368,6 @@ TEXT ·Sys_pager_query_vmo_stats(SB),NOSPLIT,$0
 TEXT ·Sys_pager_supply_pages(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pager_supply_pages(SB)
 
-// func Sys_pc_firmware_tables(handle Handle, acpi_rsdp *Paddr, smbios *Paddr) Status
-TEXT ·Sys_pc_firmware_tables(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_pc_firmware_tables(SB)
-
 // func Sys_pci_add_subtract_io_range(handle Handle, mmio uint32, base uint64, len uint64, add uint32) Status
 TEXT ·Sys_pci_add_subtract_io_range(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_pci_add_subtract_io_range(SB)
