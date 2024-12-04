@@ -37,6 +37,11 @@
             to: [ "#netstack" ],
         },
         {
+            dictionary: "diagnostics",
+            from: "parent",
+            to: [ "#netstack" ],
+        },
+        {
             storage: "tmp",
             from: "parent",
             as: "cache",
