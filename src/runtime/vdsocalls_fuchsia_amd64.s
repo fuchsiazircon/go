@@ -922,37 +922,6 @@ TEXT runtime·vdsoCall_zx_framebuffer_get_info(SB),NOSPLIT,$8-44
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_framebuffer_set_range(resource uint32, vmo uint32, len uint32, format uint32, width uint32, height uint32, stride uint32) int32
-TEXT runtime·vdsoCall_zx_framebuffer_set_range(SB),NOSPLIT,$32-36
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	LEAQ ret+0(FP), DX
-	MOVQ -8(DX), CX
-	MOVQ CX, m_vdsoPC(R14)
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL resource+0(FP), DI
-	MOVL vmo+4(FP), SI
-	MOVL len+8(FP), DX
-	MOVL format+12(FP), CX
-	MOVL width+16(FP), R8
-	MOVL height+20(FP), R9
-	MOVL stride+24(FP), R12
-	MOVQ SP, BP   // BP is preserved across vsdo call by the x86-64 ABI
-	ANDQ $~15, SP // stack alignment for x86-64 ABI
-	PUSHQ R12
-	MOVQ vdso_zx_framebuffer_set_range(SB), AX
-	CALL AX
-	POPQ R12
-	MOVQ BP, SP
-	MOVL AX, ret+32(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_futex_get_owner(value_ptr unsafe.Pointer, koid unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_futex_get_owner(SB),NOSPLIT,$8-20
 	GO_ARGS

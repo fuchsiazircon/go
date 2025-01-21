@@ -55,7 +55,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_fifo_read", 0x3ec8acf4, &vdso_zx_fifo_read},
 	{"_zx_fifo_write", 0x18400b63, &vdso_zx_fifo_write},
 	{"_zx_framebuffer_get_info", 0xe6c88924, &vdso_zx_framebuffer_get_info},
-	{"_zx_framebuffer_set_range", 0x364ad6b1, &vdso_zx_framebuffer_set_range},
 	{"_zx_futex_get_owner", 0xf16dec6a, &vdso_zx_futex_get_owner},
 	{"_zx_futex_requeue", 0xd509be7c, &vdso_zx_futex_requeue},
 	{"_zx_futex_requeue_single_owner", 0x8f9a9e7, &vdso_zx_futex_requeue_single_owner},
@@ -257,7 +256,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_fifo_read zx_fifo_read
 //go:cgo_import_dynamic vdso_zx_fifo_write zx_fifo_write
 //go:cgo_import_dynamic vdso_zx_framebuffer_get_info zx_framebuffer_get_info
-//go:cgo_import_dynamic vdso_zx_framebuffer_set_range zx_framebuffer_set_range
 //go:cgo_import_dynamic vdso_zx_futex_get_owner zx_futex_get_owner
 //go:cgo_import_dynamic vdso_zx_futex_requeue zx_futex_requeue
 //go:cgo_import_dynamic vdso_zx_futex_requeue_single_owner zx_futex_requeue_single_owner
@@ -458,7 +456,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_fifo_read vdso_zx_fifo_read
 //go:linkname vdso_zx_fifo_write vdso_zx_fifo_write
 //go:linkname vdso_zx_framebuffer_get_info vdso_zx_framebuffer_get_info
-//go:linkname vdso_zx_framebuffer_set_range vdso_zx_framebuffer_set_range
 //go:linkname vdso_zx_futex_get_owner vdso_zx_futex_get_owner
 //go:linkname vdso_zx_futex_requeue vdso_zx_futex_requeue
 //go:linkname vdso_zx_futex_requeue_single_owner vdso_zx_futex_requeue_single_owner
@@ -775,10 +772,6 @@ func vdsoCall_zx_fifo_write(handle uint32, elem_size uint, data unsafe.Pointer, 
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_framebuffer_get_info(resource uint32, format unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer, stride unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_framebuffer_set_range(resource uint32, vmo uint32, len uint32, format uint32, width uint32, height uint32, stride uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -1460,7 +1453,6 @@ var (
 	vdso_zx_fifo_read                             uintptr
 	vdso_zx_fifo_write                            uintptr
 	vdso_zx_framebuffer_get_info                  uintptr
-	vdso_zx_framebuffer_set_range                 uintptr
 	vdso_zx_futex_get_owner                       uintptr
 	vdso_zx_futex_requeue                         uintptr
 	vdso_zx_futex_requeue_single_owner            uintptr

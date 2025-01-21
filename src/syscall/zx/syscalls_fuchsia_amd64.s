@@ -164,10 +164,6 @@ TEXT ·Sys_fifo_write(SB),NOSPLIT,$0
 TEXT ·Sys_framebuffer_get_info(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_framebuffer_get_info(SB)
 
-// func Sys_framebuffer_set_range(resource Handle, vmo Handle, len uint32, format uint32, width uint32, height uint32, stride uint32) Status
-TEXT ·Sys_framebuffer_set_range(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_framebuffer_set_range(SB)
-
 // func Sys_futex_get_owner(value_ptr *Futex, koid *Koid) Status
 TEXT ·Sys_futex_get_owner(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_get_owner(SB)
