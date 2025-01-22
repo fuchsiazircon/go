@@ -898,30 +898,6 @@ TEXT runtime·vdsoCall_zx_fifo_write(SB),NOSPLIT,$8-44
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_framebuffer_get_info(resource uint32, format unsafe.Pointer, width unsafe.Pointer, height unsafe.Pointer, stride unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_framebuffer_get_info(SB),NOSPLIT,$8-44
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	LEAQ ret+0(FP), DX
-	MOVQ -8(DX), CX
-	MOVQ CX, m_vdsoPC(R14)
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL resource+0(FP), DI
-	MOVQ format+8(FP), SI
-	MOVQ width+16(FP), DX
-	MOVQ height+24(FP), CX
-	MOVQ stride+32(FP), R8
-	MOVQ vdso_zx_framebuffer_get_info(SB), AX
-	CALL AX
-	MOVL AX, ret+40(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_futex_get_owner(value_ptr unsafe.Pointer, koid unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_futex_get_owner(SB),NOSPLIT,$8-20
 	GO_ARGS
