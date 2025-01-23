@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "648a8069_d412028a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2025-01-23T18:25:33Z",
+      "side": 1,
+      "message": "Similar comment as to https://fxrev.dev/1190997 -- this can re-appear if the syscalls are re-generated. The right way to do this would be to fix fidlc/zither to not output the syscall, and then to re-run `fx exec ./regen-syscalls` in `third_party/go`.",
+      "revId": "ce1b8bf7514c8277f9c5f7e8cf68255496ec1b8e",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
