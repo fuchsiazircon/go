@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd093cc2_28d57f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 30867
+      },
+      "writtenOn": "2025-01-23T18:22:44Z",
+      "side": 1,
+      "message": "So, this will work until someone runs `fx exec ./regen-syscalls` in `third-party/go`, at which point these will be re-introduced. Is there a way to have fidlc/zither not output the syscall instead?",
+      "revId": "c29ba9189bdce765e69d808cc529e1c03d42a2af",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
