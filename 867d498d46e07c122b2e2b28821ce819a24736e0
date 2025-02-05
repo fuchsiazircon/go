@@ -16,6 +16,23 @@
       "message": "Looks like Go builds are broken, but that seems unrelated to this change.  Will make sure the Fuchsia tryjobs pass before submission.",
       "revId": "867d498d46e07c122b2e2b28821ce819a24736e0",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a10b9d7_f80a70b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-02-05T21:15:14Z",
+      "side": 1,
+      "message": "Looks like this breaks a few things since we rely on ServiceConnect to open directories in some cases, e.g.:\nhttps://cs.opensource.google/fuchsia/fuchsia/+/main:/src/lib/component/context.go;l\u003d111\n\nWe\u0027ll need to fix that up before this change can be landed, will park this for now.",
+      "revId": "867d498d46e07c122b2e2b28821ce819a24736e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
