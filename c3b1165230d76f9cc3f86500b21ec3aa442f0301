@@ -33,6 +33,24 @@
       "message": "Is `OpenNode` your vehicle for transition here? Just trying to understand why we need this one",
       "revId": "c3b1165230d76f9cc3f86500b21ec3aa442f0301",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac924d4_729ae6c6",
+        "filename": "src/syscall/zx/fdio/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2025-02-05T23:29:23Z",
+      "side": 1,
+      "message": "I see it now",
+      "parentUuid": "9af92524_398c02f9",
+      "revId": "c3b1165230d76f9cc3f86500b21ec3aa442f0301",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
