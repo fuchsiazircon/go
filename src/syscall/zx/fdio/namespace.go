@@ -41,6 +41,8 @@ func (ns *NS) Bind(p string, h zx.Handle) {
 	ns.mu.Unlock()
 }
 
+// TODO(https://fxbug.dev/356225729): Remove this when we no longer have callers using this
+// to open directories (they can use Open instead).
 func (ns *NS) Connect(p string, h zx.Handle) error {
 	if p[0] != '/' {
 		h.Close()
@@ -63,6 +65,30 @@ func (ns *NS) Connect(p string, h zx.Handle) error {
 	}
 	h.Close()
 	return &zx.Error{Status: zx.ErrNotFound, Text: "namespace.Connect"}
+}
+
+func (ns *NS) Open(p string, flags io.Flags, h zx.Handle) error {
+	if p[0] != '/' {
+		h.Close()
+		return &zx.Error{Status: zx.ErrNotFound, Text: "namespace.Open"}
+	}
+	node := p
+	for {
+		ns.mu.Lock()
+		svcHandle := ns.m[node]
+		ns.mu.Unlock()
+		if svcHandle.IsValid() {
+			rest := trimPrefix(p, node)
+			rest = trimPrefix(rest, "/")
+			return OpenNodeAt(svcHandle, rest, flags, h)
+		}
+		if node == "/" {
+			break
+		}
+		node = pathDir(node)
+	}
+	h.Close()
+	return &zx.Error{Status: zx.ErrNotFound, Text: "namespace.Open"}
 }
 
 func (ns *NS) OpenRoot() (FDIO, error) {
