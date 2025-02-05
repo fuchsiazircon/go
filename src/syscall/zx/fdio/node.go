@@ -62,31 +62,6 @@ func (err *multiError) Error() string {
 	return errStr
 }
 
-// TODO(https://fxbug.dev/356225729): Remove this function when deprecating io1.
-func nodeFromInfo(info *io.NodeInfoDeprecated, node *io.NodeWithCtxInterface) (result FDIO, err error) {
-	if info == nil {
-		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
-			return nil, err
-		}
-		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
-	}
-	switch info.Which() {
-	case io.NodeInfoDeprecatedService:
-		// TODO(mknyszek): Figure out the correct type to return here.
-		result = &Node{NodeWithCtxInterface: node}
-	case io.NodeInfoDeprecatedFile:
-		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), info.File.Event)
-	case io.NodeInfoDeprecatedDirectory:
-		result = NewDirectoryWithCtx((*io.DirectoryWithCtxInterface)(node))
-	default:
-		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
-			return nil, err
-		}
-		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
-	}
-	return result, nil
-}
-
 func nodeFromRepresentation(repr io.Representation, node *io.NodeWithCtxInterface) (result FDIO, err error) {
 	switch repr.Which() {
 	case io.RepresentationConnector:
@@ -125,29 +100,6 @@ func (n *Node) Handles() []zx.Handle {
 	return []zx.Handle{
 		zx.Handle(((*fidl.ChannelProxy)(n.NodeWithCtxInterface)).Channel),
 	}
-}
-
-// Clone makes a clone of the node.
-func (n *Node) Clone() (FDIO, error) {
-	req, newNode, err := io.NewNodeWithCtxInterfaceRequest()
-	if err != nil {
-		return nil, err
-	}
-	cloneFlag := io.OpenFlagsCloneSameRights | io.OpenFlagsDescribe
-	fdio, err := func() (FDIO, error) {
-		if err := n.NodeWithCtxInterface.Clone(context.Background(), cloneFlag, req); err != nil {
-			return nil, err
-		}
-		status, info, err := newNode.ExpectOnOpen(context.Background())
-		if err := zxStatusToError(status, err, "io.node.Clone"); err != nil {
-			return nil, err
-		}
-		return nodeFromInfo(info, newNode)
-	}()
-	if err != nil {
-		return nil, newMultiError(((*fidl.ChannelProxy)(newNode)).Close(), "closeErr", err, "innerErr")
-	}
-	return fdio, nil
 }
 
 // Close closes the node.

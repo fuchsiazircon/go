@@ -14,7 +14,6 @@ import (
 type FDIO interface {
 	Handles() []zx.Handle
 
-	Clone() (FDIO, error)
 	Close() error
 
 	Sync() error

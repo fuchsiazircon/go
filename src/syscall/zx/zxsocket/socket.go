@@ -276,11 +276,6 @@ func (s *DatagramSocket) clone() (*DatagramSocket, error) {
 	return NewDatagramSocket(obj)
 }
 
-// Clone implements Socket.
-func (s *DatagramSocket) Clone() (fdio.FDIO, error) {
-	return s.clone()
-}
-
 // Bind implements Socket.
 func (s *DatagramSocket) Bind(addr net.SocketAddress) error {
 	return bind(s.client, addr)
@@ -429,11 +424,6 @@ func (s *StreamSocket) clone() (*StreamSocket, error) {
 		return nil, err
 	}
 	return NewStreamSocket(obj)
-}
-
-// Clone implements Socket.
-func (s *StreamSocket) Clone() (fdio.FDIO, error) {
-	return s.clone()
 }
 
 // Bind implements Socket.

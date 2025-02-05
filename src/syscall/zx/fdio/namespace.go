@@ -129,14 +129,6 @@ func (d *dir) Handles() []zx.Handle {
 	return d.vn.remote.Handles()
 }
 
-// Clone makes a clone of the dir, if possible.
-func (d *dir) Clone() (FDIO, error) {
-	if !d.vn.remote.IsValid() {
-		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
-	}
-	return d.vn.remote.Clone()
-}
-
 // Close closes the dir.
 func (d *dir) Close() error {
 	if !d.vn.remote.IsValid() {

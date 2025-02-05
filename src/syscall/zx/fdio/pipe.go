@@ -39,14 +39,6 @@ func (f *Pipe) Handles() []zx.Handle {
 	return []zx.Handle{zx.Handle(f.s)}
 }
 
-func (f *Pipe) Clone() (FDIO, error) {
-	h, err := f.s.Handle().Duplicate(zx.RightSameRights)
-	if err != nil {
-		return nil, err
-	}
-	return NewPipe(zx.Socket(h)), nil
-}
-
 func (f *Pipe) Close() error {
 	if err := f.s.Close(); err != nil {
 		return err
