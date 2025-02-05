@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b38637_b8dbb1dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-02-05T20:46:50Z",
+      "side": 1,
+      "message": "Looks like Go builds are broken, but that seems unrelated to this change.  Will make sure the Fuchsia tryjobs pass before submission.",
+      "revId": "867d498d46e07c122b2e2b28821ce819a24736e0",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
