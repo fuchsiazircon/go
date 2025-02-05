@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f0094cf_64066eed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-02-05T23:23:52Z",
+      "side": 1,
+      "message": "This is used in a follow-up CL to open /svc with the correct rights:\nhttps://fxrev.dev/1200349",
+      "revId": "c3b1165230d76f9cc3f86500b21ec3aa442f0301",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
