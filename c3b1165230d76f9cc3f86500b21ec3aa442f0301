@@ -18,6 +18,23 @@
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6cdd78_0e4cdcba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-02-06T15:42:53Z",
+      "side": 1,
+      "message": "Ensured this continues to build on Fuchsia, and does not affect failing builds.  To unblock ongoing work I\u0027m going to submit this directly while https://fxbug.dev/394644935 gets worked out.",
+      "revId": "c3b1165230d76f9cc3f86500b21ec3aa442f0301",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af92524_398c02f9",
