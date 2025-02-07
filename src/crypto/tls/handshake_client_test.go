@@ -1581,6 +1581,7 @@ func TestServerSelectingUnconfiguredCipherSuite(t *testing.T) {
 }
 
 func TestVerifyConnection(t *testing.T) {
+	t.Skip("RSA certificates are no longer valid, requires update see https://fxbug.dev/394644935")
 	t.Run("TLSv12", func(t *testing.T) { testVerifyConnection(t, VersionTLS12) })
 	t.Run("TLSv13", func(t *testing.T) { testVerifyConnection(t, VersionTLS13) })
 }
@@ -2548,6 +2549,7 @@ func TestDowngradeCanary(t *testing.T) {
 }
 
 func TestResumptionKeepsOCSPAndSCT(t *testing.T) {
+	t.Skip("RSA certificates are no longer valid, requires update see https://fxbug.dev/394644935")
 	t.Run("TLSv12", func(t *testing.T) { testResumptionKeepsOCSPAndSCT(t, VersionTLS12) })
 	t.Run("TLSv13", func(t *testing.T) { testResumptionKeepsOCSPAndSCT(t, VersionTLS13) })
 }
