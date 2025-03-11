@@ -11861,7 +11861,7 @@ func (u *TcpInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 }
 
 const (
-	BaseDatagramSocketClone2Ordinal                                 uint64 = 0x20d8a7aba2168a79
+	BaseDatagramSocketCloneOrdinal                                 uint64 = 0x20d8a7aba2168a79
 	BaseDatagramSocketCloseOrdinal                                  uint64 = 0x5ac5d459ad7f657e
 	BaseDatagramSocketQueryOrdinal                                  uint64 = 0x2658edee9decfc06
 	BaseDatagramSocketSetReuseAddressOrdinal                        uint64 = 0x1fd74ee8b9a4a876
@@ -11942,9 +11942,9 @@ const (
 
 type BaseDatagramSocketWithCtxInterface _bindings.ChannelProxy
 
-func (p *BaseDatagramSocketWithCtxInterface) Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
-	req_ := &fuchsiaunknown.CloneableClone2Request{Request: request}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseDatagramSocketClone2Ordinal, req_)
+func (p *BaseDatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
+	req_ := &fuchsiaunknown.CloneableCloneRequest{Request: request}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseDatagramSocketCloneOrdinal, req_)
 	return err_
 }
 
@@ -12572,7 +12572,7 @@ func (p *BaseDatagramSocketWithCtxInterface) GetInfo(ctx_ _bindings.Context) (Ba
 //
 // Complete implementations of a datagram socket should compose this protocol.
 type BaseDatagramSocketWithCtx interface {
-	Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
+	Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
 	// Terminates the connection.
 	//
 	// After calling `Close`, the client must not send any other requests.
@@ -12754,8 +12754,8 @@ type BaseDatagramSocketWithCtxStub struct {
 
 func (s_ *BaseDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case BaseDatagramSocketClone2Ordinal:
-		in_ := &fuchsiaunknown.CloneableClone2Request{}
+	case BaseDatagramSocketCloneOrdinal:
+		in_ := &fuchsiaunknown.CloneableCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -12763,7 +12763,7 @@ func (s_ *BaseDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) 
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone2(args_.Ctx, (*in_).Request)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Request)
 		return nil, false, err_
 	case BaseDatagramSocketCloseOrdinal:
 		payload, err_ := s_.Impl.Close(args_.Ctx)
@@ -13372,7 +13372,7 @@ func (s_ *BaseDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) 
 type BaseDatagramSocketEventProxy _bindings.ChannelProxy
 
 const (
-	BaseNetworkSocketClone2Ordinal                                 uint64 = 0x20d8a7aba2168a79
+	BaseNetworkSocketCloneOrdinal                                 uint64 = 0x20d8a7aba2168a79
 	BaseNetworkSocketCloseOrdinal                                  uint64 = 0x5ac5d459ad7f657e
 	BaseNetworkSocketQueryOrdinal                                  uint64 = 0x2658edee9decfc06
 	BaseNetworkSocketSetReuseAddressOrdinal                        uint64 = 0x1fd74ee8b9a4a876
@@ -13452,9 +13452,9 @@ const (
 
 type BaseNetworkSocketWithCtxInterface _bindings.ChannelProxy
 
-func (p *BaseNetworkSocketWithCtxInterface) Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
-	req_ := &fuchsiaunknown.CloneableClone2Request{Request: request}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketClone2Ordinal, req_)
+func (p *BaseNetworkSocketWithCtxInterface) Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
+	req_ := &fuchsiaunknown.CloneableCloneRequest{Request: request}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseNetworkSocketCloneOrdinal, req_)
 	return err_
 }
 
@@ -14069,7 +14069,7 @@ func (p *BaseNetworkSocketWithCtxInterface) GetOriginalDestination(ctx_ _binding
 
 // A network socket.
 type BaseNetworkSocketWithCtx interface {
-	Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
+	Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
 	// Terminates the connection.
 	//
 	// After calling `Close`, the client must not send any other requests.
@@ -14246,8 +14246,8 @@ type BaseNetworkSocketWithCtxStub struct {
 
 func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case BaseNetworkSocketClone2Ordinal:
-		in_ := &fuchsiaunknown.CloneableClone2Request{}
+	case BaseNetworkSocketCloneOrdinal:
+		in_ := &fuchsiaunknown.CloneableCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -14255,7 +14255,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone2(args_.Ctx, (*in_).Request)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Request)
 		return nil, false, err_
 	case BaseNetworkSocketCloseOrdinal:
 		payload, err_ := s_.Impl.Close(args_.Ctx)
@@ -14860,7 +14860,7 @@ func (s_ *BaseNetworkSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (
 type BaseNetworkSocketEventProxy _bindings.ChannelProxy
 
 const (
-	BaseSocketClone2Ordinal             uint64 = 0x20d8a7aba2168a79
+	BaseSocketCloneOrdinal             uint64 = 0x20d8a7aba2168a79
 	BaseSocketCloseOrdinal              uint64 = 0x5ac5d459ad7f657e
 	BaseSocketQueryOrdinal              uint64 = 0x2658edee9decfc06
 	BaseSocketSetReuseAddressOrdinal    uint64 = 0x1fd74ee8b9a4a876
@@ -14891,9 +14891,9 @@ const (
 
 type BaseSocketWithCtxInterface _bindings.ChannelProxy
 
-func (p *BaseSocketWithCtxInterface) Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
-	req_ := &fuchsiaunknown.CloneableClone2Request{Request: request}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseSocketClone2Ordinal, req_)
+func (p *BaseSocketWithCtxInterface) Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
+	req_ := &fuchsiaunknown.CloneableCloneRequest{Request: request}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(BaseSocketCloneOrdinal, req_)
 	return err_
 }
 
@@ -15116,7 +15116,7 @@ func (p *BaseSocketWithCtxInterface) GetTimestamp(ctx_ _bindings.Context) (BaseS
 
 // A socket.
 type BaseSocketWithCtx interface {
-	Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
+	Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
 	// Terminates the connection.
 	//
 	// After calling `Close`, the client must not send any other requests.
@@ -15195,8 +15195,8 @@ type BaseSocketWithCtxStub struct {
 
 func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case BaseSocketClone2Ordinal:
-		in_ := &fuchsiaunknown.CloneableClone2Request{}
+	case BaseSocketCloneOrdinal:
+		in_ := &fuchsiaunknown.CloneableCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -15204,7 +15204,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone2(args_.Ctx, (*in_).Request)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Request)
 		return nil, false, err_
 	case BaseSocketCloseOrdinal:
 		payload, err_ := s_.Impl.Close(args_.Ctx)
@@ -15405,7 +15405,7 @@ func (s_ *BaseSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindin
 type BaseSocketEventProxy _bindings.ChannelProxy
 
 const (
-	DatagramSocketClone2Ordinal                                 uint64 = 0x20d8a7aba2168a79
+	DatagramSocketCloneOrdinal                                 uint64 = 0x20d8a7aba2168a79
 	DatagramSocketCloseOrdinal                                  uint64 = 0x5ac5d459ad7f657e
 	DatagramSocketQueryOrdinal                                  uint64 = 0x2658edee9decfc06
 	DatagramSocketSetReuseAddressOrdinal                        uint64 = 0x1fd74ee8b9a4a876
@@ -15489,9 +15489,9 @@ const (
 
 type DatagramSocketWithCtxInterface _bindings.ChannelProxy
 
-func (p *DatagramSocketWithCtxInterface) Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
-	req_ := &fuchsiaunknown.CloneableClone2Request{Request: request}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketClone2Ordinal, req_)
+func (p *DatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
+	req_ := &fuchsiaunknown.CloneableCloneRequest{Request: request}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(DatagramSocketCloneOrdinal, req_)
 	return err_
 }
 
@@ -16146,7 +16146,7 @@ func (p *DatagramSocketWithCtxInterface) RecvMsgPostflight(ctx_ _bindings.Contex
 
 // A datagram socket.
 type DatagramSocketWithCtx interface {
-	Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
+	Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
 	// Terminates the connection.
 	//
 	// After calling `Close`, the client must not send any other requests.
@@ -16339,8 +16339,8 @@ type DatagramSocketWithCtxStub struct {
 
 func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case DatagramSocketClone2Ordinal:
-		in_ := &fuchsiaunknown.CloneableClone2Request{}
+	case DatagramSocketCloneOrdinal:
+		in_ := &fuchsiaunknown.CloneableCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -16348,7 +16348,7 @@ func (s_ *DatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bi
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone2(args_.Ctx, (*in_).Request)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Request)
 		return nil, false, err_
 	case DatagramSocketCloseOrdinal:
 		payload, err_ := s_.Impl.Close(args_.Ctx)
@@ -17185,7 +17185,7 @@ func (s_ *ProviderWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings
 type ProviderEventProxy _bindings.ChannelProxy
 
 const (
-	StreamSocketClone2Ordinal                                 uint64 = 0x20d8a7aba2168a79
+	StreamSocketCloneOrdinal                                 uint64 = 0x20d8a7aba2168a79
 	StreamSocketCloseOrdinal                                  uint64 = 0x5ac5d459ad7f657e
 	StreamSocketQueryOrdinal                                  uint64 = 0x2658edee9decfc06
 	StreamSocketSetReuseAddressOrdinal                        uint64 = 0x1fd74ee8b9a4a876
@@ -17296,9 +17296,9 @@ const (
 
 type StreamSocketWithCtxInterface _bindings.ChannelProxy
 
-func (p *StreamSocketWithCtxInterface) Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
-	req_ := &fuchsiaunknown.CloneableClone2Request{Request: request}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(StreamSocketClone2Ordinal, req_)
+func (p *StreamSocketWithCtxInterface) Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
+	req_ := &fuchsiaunknown.CloneableCloneRequest{Request: request}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(StreamSocketCloneOrdinal, req_)
 	return err_
 }
 
@@ -18169,7 +18169,7 @@ func (p *StreamSocketWithCtxInterface) GetTcpUserTimeout(ctx_ _bindings.Context)
 // We plan to change this protocol substantially and clients that couple
 // directly to this protocol will make those changes more difficult.
 type StreamSocketWithCtx interface {
-	Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
+	Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
 	// Terminates the connection.
 	//
 	// After calling `Close`, the client must not send any other requests.
@@ -18408,8 +18408,8 @@ type StreamSocketWithCtxStub struct {
 
 func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case StreamSocketClone2Ordinal:
-		in_ := &fuchsiaunknown.CloneableClone2Request{}
+	case StreamSocketCloneOrdinal:
+		in_ := &fuchsiaunknown.CloneableCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -18417,7 +18417,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone2(args_.Ctx, (*in_).Request)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Request)
 		return nil, false, err_
 	case StreamSocketCloseOrdinal:
 		payload, err_ := s_.Impl.Close(args_.Ctx)
@@ -19266,7 +19266,7 @@ func (s_ *StreamSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bind
 type StreamSocketEventProxy _bindings.ChannelProxy
 
 const (
-	SynchronousDatagramSocketClone2Ordinal                                 uint64 = 0x20d8a7aba2168a79
+	SynchronousDatagramSocketCloneOrdinal                                 uint64 = 0x20d8a7aba2168a79
 	SynchronousDatagramSocketCloseOrdinal                                  uint64 = 0x5ac5d459ad7f657e
 	SynchronousDatagramSocketQueryOrdinal                                  uint64 = 0x2658edee9decfc06
 	SynchronousDatagramSocketSetReuseAddressOrdinal                        uint64 = 0x1fd74ee8b9a4a876
@@ -19350,9 +19350,9 @@ const (
 
 type SynchronousDatagramSocketWithCtxInterface _bindings.ChannelProxy
 
-func (p *SynchronousDatagramSocketWithCtxInterface) Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
-	req_ := &fuchsiaunknown.CloneableClone2Request{Request: request}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(SynchronousDatagramSocketClone2Ordinal, req_)
+func (p *SynchronousDatagramSocketWithCtxInterface) Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error {
+	req_ := &fuchsiaunknown.CloneableCloneRequest{Request: request}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(SynchronousDatagramSocketCloneOrdinal, req_)
 	return err_
 }
 
@@ -20030,7 +20030,7 @@ func (p *SynchronousDatagramSocketWithCtxInterface) SendMsg(ctx_ _bindings.Conte
 // We plan to change this protocol substantially and clients that couple
 // directly to this protocol will make those changes more difficult.
 type SynchronousDatagramSocketWithCtx interface {
-	Clone2(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
+	Clone(ctx_ _bindings.Context, request fuchsiaunknown.CloneableWithCtxInterfaceRequest) error
 	// Terminates the connection.
 	//
 	// After calling `Close`, the client must not send any other requests.
@@ -20237,8 +20237,8 @@ type SynchronousDatagramSocketWithCtxStub struct {
 
 func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case SynchronousDatagramSocketClone2Ordinal:
-		in_ := &fuchsiaunknown.CloneableClone2Request{}
+	case SynchronousDatagramSocketCloneOrdinal:
+		in_ := &fuchsiaunknown.CloneableCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -20246,7 +20246,7 @@ func (s_ *SynchronousDatagramSocketWithCtxStub) Dispatch(args_ _bindings.Dispatc
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone2(args_.Ctx, (*in_).Request)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Request)
 		return nil, false, err_
 	case SynchronousDatagramSocketCloseOrdinal:
 		payload, err_ := s_.Impl.Close(args_.Ctx)

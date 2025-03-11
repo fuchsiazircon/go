@@ -50,7 +50,7 @@ func (d *Directory) Open(pathname string, flags io.Flags) (FDIO, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := d.directoryInterface().Open3(context.Background(), pathname, flags|io.FlagsFlagSendRepresentation, io.Options{}, req.Channel); err != nil {
+	if err := d.directoryInterface().Open(context.Background(), pathname, flags|io.FlagsFlagSendRepresentation, io.Options{}, req.Channel); err != nil {
 		return nil, newMultiError(((*fidl.ChannelProxy)(obj)).Close(), "closeErr", err, "innerErr")
 	}
 	repr, err := obj.ExpectOnRepresentation(context.Background())
@@ -132,7 +132,7 @@ func (d *Directory) Rename(oldpath, newpath string) error {
 				context.Background(), oldname, zx.Event(token), newname)
 			if err != nil {
 				return err
-			} else if status.Which() == io.Directory2RenameResultErr {
+			} else if status.Which() == io.DirectoryRenameResultErr {
 				return zxStatusToError(status.Err, nil, "io.directory.Rename")
 			}
 			return nil
