@@ -270,7 +270,7 @@ func (s *DatagramSocket) clone() (*DatagramSocket, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := s.client.Clone2(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
+	if err := s.client.Clone(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
 		return nil, err
 	}
 	return NewDatagramSocket(obj)
@@ -425,7 +425,7 @@ func (s *StreamSocket) clone() (*StreamSocket, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := s.client.Clone2(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
+	if err := s.client.Clone(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
 		return nil, err
 	}
 	return NewStreamSocket(obj)
