@@ -89,7 +89,7 @@ func nodeFromInfo(info *io.NodeInfoDeprecated, node *io.NodeWithCtxInterface) (r
 
 func nodeFromRepresentation(repr io.Representation, node *io.NodeWithCtxInterface) (result FDIO, err error) {
 	switch repr.Which() {
-	case io.RepresentationConnector:
+	case io.RepresentationNode:
 		result = &Node{NodeWithCtxInterface: node}
 	case io.RepresentationFile:
 		result = NewFileWithCtx((*io.FileWithCtxInterface)(node), repr.File.Observer)
@@ -135,7 +135,7 @@ func (n *Node) Clone() (FDIO, error) {
 	}
 	cloneFlag := io.OpenFlagsCloneSameRights | io.OpenFlagsDescribe
 	fdio, err := func() (FDIO, error) {
-		if err := n.NodeWithCtxInterface.Clone(context.Background(), cloneFlag, req); err != nil {
+		if err := n.NodeWithCtxInterface.DeprecatedClone(context.Background(), cloneFlag, req); err != nil {
 			return nil, err
 		}
 		status, info, err := newNode.ExpectOnOpen(context.Background())
@@ -177,9 +177,9 @@ func (n *Node) Sync() error {
 		return err
 	}
 	switch result.Which() {
-	case io.Node2SyncResultErr:
+	case io.NodeSyncResultErr:
 		return &zx.Error{Status: zx.Status(result.Err), Text: "io.node.Sync"}
-	case io.Node2SyncResultResponse:
+	case io.NodeSyncResultResponse:
 		return nil
 	default:
 		panic("unknown variant")
@@ -206,8 +206,8 @@ func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
 
 // GetFlags returns the rights and flags used to access this Node.
 func (n *Node) GetFlags() (io.OpenFlags, error) {
-	status, flags, err := n.NodeWithCtxInterface.GetFlags(context.Background())
-	if err := zxStatusToError(status, err, "io.node.GetFlags"); err != nil {
+	status, flags, err := n.NodeWithCtxInterface.DeprecatedGetFlags(context.Background())
+	if err := zxStatusToError(status, err, "io.node.DeprecatedGetFlags"); err != nil {
 		return 0, err
 	}
 	return flags, nil
