@@ -12,6 +12,7 @@ import (
 	"syscall/zx"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
+	"syscall/zx/unknown"
 )
 
 var _ FDIO = (*File)(nil)
@@ -39,6 +40,22 @@ func (f *File) GetBackingMemory(flags io.VmoFlags) (io.FileGetBackingMemoryResul
 // which is the control channel and an event.
 func (f *File) Handles() []zx.Handle {
 	return append(f.Node.Handles(), zx.Handle(f.Event))
+}
+
+// Clone makes a clone of the File.
+func (f *File) Clone() (FDIO, error) {
+	req, newFile, err := io.NewFileWithCtxInterfaceRequest()
+	if err != nil {
+		return nil, err
+	}
+	if err := f.Node.NodeWithCtxInterface.Clone(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
+		return nil, err
+	}
+	fileInfo, err := newFile.Describe(context.Background())
+	if err != nil {
+		return nil, err
+	}
+	return NewFileWithCtx(newFile, fileInfo.Observer), nil
 }
 
 // Close closes all the control channel and event associated with the file
