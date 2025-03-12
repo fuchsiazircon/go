@@ -13,6 +13,7 @@ import (
 	"syscall/zx/fidl"
 	"syscall/zx/internal/context"
 	"syscall/zx/io"
+	"syscall/zx/unknown"
 )
 
 var _ FDIO = (*Directory)(nil)
@@ -37,6 +38,18 @@ func (d *Directory) getToken() (zx.Handle, error) {
 // directoryInterface returns the underlying Directory FIDL client proxy.
 func (d *Directory) directoryInterface() *io.DirectoryWithCtxInterface {
 	return (*io.DirectoryWithCtxInterface)(d.Node.NodeWithCtxInterface)
+}
+
+// Clone makes a clone of the Directory.
+func (d *Directory) Clone() (FDIO, error) {
+	req, newDirectory, err := io.NewDirectoryWithCtxInterfaceRequest()
+	if err != nil {
+		return nil, err
+	}
+	if err := d.Node.NodeWithCtxInterface.Clone2(context.Background(), (unknown.CloneableWithCtxInterfaceRequest)(req)); err != nil {
+		return nil, err
+	}
+	return NewDirectoryWithCtx(newDirectory), nil
 }
 
 // Close closes the Directory object.
