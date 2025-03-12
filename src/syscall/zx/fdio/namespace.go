@@ -356,7 +356,7 @@ func (d *dir) Rename(oldpath, newpath string) error {
 		context.Background(), oldname, zx.Event(token), newname)
 	if err != nil {
 		return err
-	} else if status.Which() == io.Directory2RenameResultErr {
+	} else if status.Which() == io.DirectoryRenameResultErr {
 		return &zx.Error{Status: zx.Status(status.Err), Text: "fdio.ns.dir"}
 	}
 	return nil

@@ -12,15 +12,15 @@ import (
 	_bindings "syscall/zx/fidl"
 )
 
-type CloneableClone2Request struct {
+type CloneableCloneRequest struct {
 	_       struct{}                         `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Request CloneableWithCtxInterfaceRequest `fidl_offset_v2:"0" fidl_handle_subtype:"4" fidl_bounds:"0"`
 }
 
-var _mCloneableClone2Request = _bindings.CreateLazyMarshaler(CloneableClone2Request{})
+var _mCloneableCloneRequest = _bindings.CreateLazyMarshaler(CloneableCloneRequest{})
 
-func (msg *CloneableClone2Request) Marshaler() _bindings.Marshaler {
-	return _mCloneableClone2Request
+func (msg *CloneableCloneRequest) Marshaler() _bindings.Marshaler {
+	return _mCloneableCloneRequest
 }
 
 type CloseableCloseResponse struct {
@@ -108,14 +108,14 @@ func CloseableCloseResultWithErr(err int32) CloseableCloseResult {
 }
 
 const (
-	CloneableClone2Ordinal uint64 = 0x20d8a7aba2168a79
+	CloneableCloneOrdinal uint64 = 0x20d8a7aba2168a79
 )
 
 type CloneableWithCtxInterface _bindings.ChannelProxy
 
-func (p *CloneableWithCtxInterface) Clone2(ctx_ _bindings.Context, request CloneableWithCtxInterfaceRequest) error {
-	req_ := &CloneableClone2Request{Request: request}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(CloneableClone2Ordinal, req_)
+func (p *CloneableWithCtxInterface) Clone(ctx_ _bindings.Context, request CloneableWithCtxInterfaceRequest) error {
+	req_ := &CloneableCloneRequest{Request: request}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(CloneableCloneOrdinal, req_)
 	return err_
 }
 
@@ -124,11 +124,8 @@ func (p *CloneableWithCtxInterface) Clone2(ctx_ _bindings.Context, request Clone
 // See the composing protocol's documentation for a description of
 // connection-scoped state, if any.
 type CloneableWithCtx interface {
-	Clone2(ctx_ _bindings.Context, request CloneableWithCtxInterfaceRequest) error
+	Clone(ctx_ _bindings.Context, request CloneableWithCtxInterfaceRequest) error
 }
-
-type CloneableWithCtxTransitionalBase struct{}
-
 type CloneableWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewCloneableWithCtxInterfaceRequest() (CloneableWithCtxInterfaceRequest, *CloneableWithCtxInterface, error) {
@@ -142,8 +139,8 @@ type CloneableWithCtxStub struct {
 
 func (s_ *CloneableWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case CloneableClone2Ordinal:
-		in_ := &CloneableClone2Request{}
+	case CloneableCloneOrdinal:
+		in_ := &CloneableCloneRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -151,7 +148,7 @@ func (s_ *CloneableWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.Clone2(args_.Ctx, (*in_).Request)
+		err_ := s_.Impl.Clone(args_.Ctx, (*in_).Request)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -196,9 +193,6 @@ type CloseableWithCtx interface {
 	// status.
 	Close(ctx_ _bindings.Context) (CloseableCloseResult, error)
 }
-
-type CloseableWithCtxTransitionalBase struct{}
-
 type CloseableWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewCloseableWithCtxInterfaceRequest() (CloseableWithCtxInterfaceRequest, *CloseableWithCtxInterface, error) {
@@ -239,9 +233,6 @@ func (p *QueryableWithCtxInterface) Query(ctx_ _bindings.Context) ([]uint8, erro
 type QueryableWithCtx interface {
 	Query(ctx_ _bindings.Context) ([]uint8, error)
 }
-
-type QueryableWithCtxTransitionalBase struct{}
-
 type QueryableWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewQueryableWithCtxInterfaceRequest() (QueryableWithCtxInterfaceRequest, *QueryableWithCtxInterface, error) {

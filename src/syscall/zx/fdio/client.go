@@ -29,9 +29,9 @@ func OpenNodeAt(dir zx.Handle, path string, flags uint64, h zx.Handle) error {
 	if !dir.IsValid() || !h.IsValid() {
 		return &zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.OpenNodeAt"}
 	}
-	// Open the path on the remote using fuchsia.io/Directory.Open3.
+	// Open the path on the remote using fuchsia.io/Directory.Open.
 	iface := (*io.DirectoryWithCtxInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})
-	if err := iface.Open3(context.Background(), path, io.Flags(flags), io.Options{}, zx.Channel(h)); err != nil {
+	if err := iface.Open(context.Background(), path, io.Flags(flags), io.Options{}, zx.Channel(h)); err != nil {
 		h.Close()
 		return err
 	}
@@ -52,9 +52,9 @@ func ServiceConnectAt(dir zx.Handle, path string, h zx.Handle) error {
 	if !dir.IsValid() || !h.IsValid() {
 		return &zx.Error{Status: zx.ErrInvalidArgs, Text: "fdio.ServiceConnectAt"}
 	}
-	// Open the path on the remote using fuchsia.io/Directory.Open3.
+	// Open the path on the remote using fuchsia.io/Directory.Open.
 	iface := (*io.DirectoryWithCtxInterface)(&fidl.ChannelProxy{Channel: zx.Channel(dir)})
-	if err := iface.Open3(context.Background(), path, io.FlagsProtocolService, io.Options{}, zx.Channel(h)); err != nil {
+	if err := iface.Open(context.Background(), path, io.FlagsProtocolService, io.Options{}, zx.Channel(h)); err != nil {
 		h.Close()
 		return err
 	}
