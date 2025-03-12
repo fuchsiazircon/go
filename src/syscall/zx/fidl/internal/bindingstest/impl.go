@@ -371,15 +371,10 @@ func (u *SimpleTable) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
 type ExampleProtocolWithCtxInterface _bindings.ChannelProxy
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type ExampleProtocolWithCtx interface{}
+type ExampleProtocolWithCtx interface {
+}
 type ExampleProtocolWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewExampleProtocolWithCtxInterfaceRequest() (ExampleProtocolWithCtxInterfaceRequest, *ExampleProtocolWithCtxInterface, error) {
@@ -387,15 +382,17 @@ func NewExampleProtocolWithCtxInterfaceRequest() (ExampleProtocolWithCtxInterfac
 	return ExampleProtocolWithCtxInterfaceRequest(req), (*ExampleProtocolWithCtxInterface)(cli), err
 }
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type ExampleProtocolWithCtxStub struct{}
+type ExampleProtocolWithCtxStub struct {
+	Impl ExampleProtocolWithCtx
+}
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type ExampleProtocolEventProxy struct{}
+func (s_ *ExampleProtocolWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type ExampleProtocolEventProxy _bindings.ChannelProxy
 
 const (
 	Test1EchoOrdinal             uint64 = 0x4adc92c9e871ae62
@@ -405,15 +402,57 @@ const (
 	Test1EchoHandleRightsOrdinal uint64 = 0x53b1df24e93e434e
 )
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
 type Test1WithCtxInterface _bindings.ChannelProxy
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type Test1WithCtx interface{}
+// WARNING: flexible method Test1WithCtx.Echo is treated as strict in Go!
+func (p *Test1WithCtxInterface) Echo(ctx_ _bindings.Context, in *string) (Test1EchoResult, error) {
+	req_ := &Test1EchoRequest{In: in}
+	resp_ := &Test1EchoResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// WARNING: flexible method Test1WithCtx.NoResponse is treated as strict in Go!
+func (p *Test1WithCtxInterface) NoResponse(ctx_ _bindings.Context) error {
+	var req_ _bindings.Message
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(Test1NoResponseOrdinal, req_)
+	return err_
+}
+
+// WARNING: flexible method Test1WithCtx.EmptyResponse is treated as strict in Go!
+func (p *Test1WithCtxInterface) EmptyResponse(ctx_ _bindings.Context) (Test1EmptyResponseResult, error) {
+	var req_ _bindings.Message
+	resp_ := &Test1EmptyResponseResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EmptyResponseOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// WARNING: flexible event Test1WithCtx.Surprise is treated as strict in Go!
+func (p *Test1WithCtxInterface) ExpectSurprise(ctx_ _bindings.Context) (string, error) {
+	resp_ := &Test1SurpriseRequest{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(Test1SurpriseOrdinal, resp_)
+	return (*resp_).Foo, err_
+}
+
+// WARNING: flexible method Test1WithCtx.EchoHandleRights is treated as strict in Go!
+func (p *Test1WithCtxInterface) EchoHandleRights(ctx_ _bindings.Context, h _zx.Port) (Test1EchoHandleRightsResult, error) {
+	req_ := &Test1EchoHandleRightsRequest{H: h}
+	resp_ := &Test1EchoHandleRightsResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(Test1EchoHandleRightsOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+type Test1WithCtx interface {
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	Echo(ctx_ _bindings.Context, in *string) (Test1EchoResult, error)
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	NoResponse(ctx_ _bindings.Context) error
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	EmptyResponse(ctx_ _bindings.Context) (Test1EmptyResponseResult, error)
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	EchoHandleRights(ctx_ _bindings.Context, h _zx.Port) (Test1EchoHandleRightsResult, error)
+}
 type Test1WithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewTest1WithCtxInterfaceRequest() (Test1WithCtxInterfaceRequest, *Test1WithCtxInterface, error) {
@@ -421,12 +460,50 @@ func NewTest1WithCtxInterfaceRequest() (Test1WithCtxInterfaceRequest, *Test1With
 	return Test1WithCtxInterfaceRequest(req), (*Test1WithCtxInterface)(cli), err
 }
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type Test1WithCtxStub struct{}
+type Test1WithCtxStub struct {
+	Impl Test1WithCtx
+}
 
-// Bindings for this protocol have not been generated because it is an
-// open protocol. If bindings for open protocols are
-// needed in Go, please contact the FIDL team: fidl-dev@fuchsia.dev.
-type Test1EventProxy struct{}
+func (s_ *Test1WithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case Test1EchoOrdinal:
+		in_ := &Test1EchoRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.Echo(args_.Ctx, (*in_).In)
+		out_ := &payload
+		return out_, true, err_
+	case Test1NoResponseOrdinal:
+		err_ := s_.Impl.NoResponse(args_.Ctx)
+		return nil, false, err_
+	case Test1EmptyResponseOrdinal:
+		payload, err_ := s_.Impl.EmptyResponse(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	case Test1EchoHandleRightsOrdinal:
+		in_ := &Test1EchoHandleRightsRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		payload, err_ := s_.Impl.EchoHandleRights(args_.Ctx, (*in_).H)
+		out_ := &payload
+		return out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type Test1EventProxy _bindings.ChannelProxy
+
+func (p *Test1EventProxy) Surprise(foo string) error {
+	event_ := &Test1SurpriseRequest{Foo: foo}
+	return ((*_bindings.ChannelProxy)(p)).Send(Test1SurpriseOrdinal, event_)
+}
