@@ -1240,25 +1240,6 @@ TEXT runtime·vdsoCall_zx_ktrace_read(SB),NOSPLIT,$0-44
 	MOVD $0, m_vdsoSP(R21)
 	RET
 
-// func vdsoCall_zx_ktrace_write(handle uint32, id uint32, arg0 uint32, arg1 uint32) int32
-TEXT runtime·vdsoCall_zx_ktrace_write(SB),NOSPLIT,$0-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	MOVD g_m(g), R21
-	MOVD LR, m_vdsoPC(R21)
-	DMB $0xe
-	MOVD $ret-8(FP), R20 // caller's SP
-	MOVD R20, m_vdsoSP(R21)
-	MOVW handle+0(FP), R0
-	MOVW id+4(FP), R1
-	MOVW arg0+8(FP), R2
-	MOVW arg1+12(FP), R3
-	BL vdso_zx_ktrace_write(SB)
-	MOVW R0, ret+16(FP)
-	MOVD g_m(g), R21
-	MOVD $0, m_vdsoSP(R21)
-	RET
-
 // func vdsoCall_zx_msi_allocate(handle uint32, count uint32, out_allocation unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_msi_allocate(SB),NOSPLIT,$0-20
 	GO_ARGS

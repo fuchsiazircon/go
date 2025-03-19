@@ -82,7 +82,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_job_set_policy", 0xa45d60ea, &vdso_zx_job_set_policy},
 	{"_zx_ktrace_control", 0x15debecf, &vdso_zx_ktrace_control},
 	{"_zx_ktrace_read", 0x7a59dbca, &vdso_zx_ktrace_read},
-	{"_zx_ktrace_write", 0xc5f714f9, &vdso_zx_ktrace_write},
 	{"_zx_msi_allocate", 0xf5370e42, &vdso_zx_msi_allocate},
 	{"_zx_msi_create", 0xbf7b04f1, &vdso_zx_msi_create},
 	{"_zx_mtrace_control", 0x8c5f3211, &vdso_zx_mtrace_control},
@@ -282,7 +281,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_job_set_policy zx_job_set_policy
 //go:cgo_import_dynamic vdso_zx_ktrace_control zx_ktrace_control
 //go:cgo_import_dynamic vdso_zx_ktrace_read zx_ktrace_read
-//go:cgo_import_dynamic vdso_zx_ktrace_write zx_ktrace_write
 //go:cgo_import_dynamic vdso_zx_msi_allocate zx_msi_allocate
 //go:cgo_import_dynamic vdso_zx_msi_create zx_msi_create
 //go:cgo_import_dynamic vdso_zx_mtrace_control zx_mtrace_control
@@ -481,7 +479,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_job_set_policy vdso_zx_job_set_policy
 //go:linkname vdso_zx_ktrace_control vdso_zx_ktrace_control
 //go:linkname vdso_zx_ktrace_read vdso_zx_ktrace_read
-//go:linkname vdso_zx_ktrace_write vdso_zx_ktrace_write
 //go:linkname vdso_zx_msi_allocate vdso_zx_msi_allocate
 //go:linkname vdso_zx_msi_create vdso_zx_msi_create
 //go:linkname vdso_zx_mtrace_control vdso_zx_mtrace_control
@@ -877,10 +874,6 @@ func vdsoCall_zx_ktrace_control(handle uint32, action uint32, options uint32, pt
 //go:noescape
 //go:nosplit
 func vdsoCall_zx_ktrace_read(handle uint32, data unsafe.Pointer, offset uint32, data_size uint, actual unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
-func vdsoCall_zx_ktrace_write(handle uint32, id uint32, arg0 uint32, arg1 uint32) int32
 
 //go:noescape
 //go:nosplit
@@ -1473,7 +1466,6 @@ var (
 	vdso_zx_job_set_policy                        uintptr
 	vdso_zx_ktrace_control                        uintptr
 	vdso_zx_ktrace_read                           uintptr
-	vdso_zx_ktrace_write                          uintptr
 	vdso_zx_msi_allocate                          uintptr
 	vdso_zx_msi_create                            uintptr
 	vdso_zx_mtrace_control                        uintptr
