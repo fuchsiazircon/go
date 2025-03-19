@@ -272,10 +272,6 @@ TEXT ·Sys_ktrace_control(SB),NOSPLIT,$0
 TEXT ·Sys_ktrace_read(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_ktrace_read(SB)
 
-// func Sys_ktrace_write(handle Handle, id uint32, arg0 uint32, arg1 uint32) Status
-TEXT ·Sys_ktrace_write(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_ktrace_write(SB)
-
 // func Sys_msi_allocate(handle Handle, count uint32, out_allocation *Handle) Status
 TEXT ·Sys_msi_allocate(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_msi_allocate(SB)

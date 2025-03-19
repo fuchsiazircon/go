@@ -1525,29 +1525,6 @@ TEXT runtime·vdsoCall_zx_ktrace_read(SB),NOSPLIT,$8-44
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_ktrace_write(handle uint32, id uint32, arg0 uint32, arg1 uint32) int32
-TEXT runtime·vdsoCall_zx_ktrace_write(SB),NOSPLIT,$8-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	LEAQ ret+0(FP), DX
-	MOVQ -8(DX), CX
-	MOVQ CX, m_vdsoPC(R14)
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVL id+4(FP), SI
-	MOVL arg0+8(FP), DX
-	MOVL arg1+12(FP), CX
-	MOVQ vdso_zx_ktrace_write(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_msi_allocate(handle uint32, count uint32, out_allocation unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_msi_allocate(SB),NOSPLIT,$8-20
 	GO_ARGS

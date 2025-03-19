@@ -283,10 +283,6 @@ func Sys_ktrace_read(handle Handle, data unsafe.Pointer, offset uint32, data_siz
 
 //go:noescape
 //go:nosplit
-func Sys_ktrace_write(handle Handle, id uint32, arg0 uint32, arg1 uint32) Status
-
-//go:noescape
-//go:nosplit
 func Sys_msi_allocate(handle Handle, count uint32, out_allocation *Handle) Status
 
 //go:noescape
