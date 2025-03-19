@@ -24,27 +24,27 @@ TEXT ·Sys_bti_release_quarantine(SB),NOSPLIT,$0
 TEXT ·Sys_cache_flush(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_cache_flush(SB)
 
-// func Sys_channel_call(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
+// func Sys_channel_call(handle Handle, options uint32, deadline InstantMono, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_channel_call(SB)
 
-// func Sys_channel_call_etc(handle Handle, options uint32, deadline Time, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
+// func Sys_channel_call_etc(handle Handle, options uint32, deadline InstantMono, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_etc(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_channel_call_etc(SB)
 
-// func Sys_channel_call_etc_finish(deadline Time, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
+// func Sys_channel_call_etc_finish(deadline InstantMono, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_etc_finish(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_channel_call_etc_finish(SB)
 
-// func Sys_channel_call_etc_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
+// func Sys_channel_call_etc_noretry(handle Handle, options uint32, deadline InstantMono, args *ChannelCallEtcArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_etc_noretry(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_channel_call_etc_noretry(SB)
 
-// func Sys_channel_call_finish(deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
+// func Sys_channel_call_finish(deadline InstantMono, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_finish(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_channel_call_finish(SB)
 
-// func Sys_channel_call_noretry(handle Handle, options uint32, deadline Time, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
+// func Sys_channel_call_noretry(handle Handle, options uint32, deadline InstantMono, args *ChannelCallArgs, actual_bytes *uint32, actual_handles *uint32) Status
 TEXT ·Sys_channel_call_noretry(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_channel_call_noretry(SB)
 
@@ -72,15 +72,23 @@ TEXT ·Sys_channel_write_etc(SB),NOSPLIT,$0
 TEXT ·Sys_clock_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_create(SB)
 
+// func Sys_clock_get_boot() InstantBoot
+TEXT ·Sys_clock_get_boot(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_clock_get_boot(SB)
+
+// func Sys_clock_get_boot_via_kernel() InstantBoot
+TEXT ·Sys_clock_get_boot_via_kernel(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_clock_get_boot_via_kernel(SB)
+
 // func Sys_clock_get_details(handle Handle, options uint64, details unsafe.Pointer) Status
 TEXT ·Sys_clock_get_details(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get_details(SB)
 
-// func Sys_clock_get_monotonic() Time
+// func Sys_clock_get_monotonic() InstantMono
 TEXT ·Sys_clock_get_monotonic(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get_monotonic(SB)
 
-// func Sys_clock_get_monotonic_via_kernel() Time
+// func Sys_clock_get_monotonic_via_kernel() InstantMono
 TEXT ·Sys_clock_get_monotonic_via_kernel(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_get_monotonic_via_kernel(SB)
 
@@ -91,6 +99,22 @@ TEXT ·Sys_clock_read(SB),NOSPLIT,$0
 // func Sys_clock_update(handle Handle, options uint64, args unsafe.Pointer) Status
 TEXT ·Sys_clock_update(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_clock_update(SB)
+
+// func Sys_counter_add(handle Handle, value int64) Status
+TEXT ·Sys_counter_add(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_counter_add(SB)
+
+// func Sys_counter_create(options uint32, out *Handle) Status
+TEXT ·Sys_counter_create(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_counter_create(SB)
+
+// func Sys_counter_read(handle Handle, value *int64) Status
+TEXT ·Sys_counter_read(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_counter_read(SB)
+
+// func Sys_counter_write(handle Handle, value int64) Status
+TEXT ·Sys_counter_write(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_counter_write(SB)
 
 // func Sys_cprng_add_entropy(buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_cprng_add_entropy(SB),NOSPLIT,$0
@@ -104,7 +128,7 @@ TEXT ·Sys_cprng_draw(SB),NOSPLIT,$0
 TEXT ·Sys_cprng_draw_once(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_cprng_draw_once(SB)
 
-// func Sys_deadline_after(nanoseconds Duration) Time
+// func Sys_deadline_after(nanoseconds DurationMono) InstantMono
 TEXT ·Sys_deadline_after(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_deadline_after(SB)
 
@@ -164,15 +188,15 @@ TEXT ·Sys_fifo_write(SB),NOSPLIT,$0
 TEXT ·Sys_futex_get_owner(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_get_owner(SB)
 
-// func Sys_futex_requeue(value_ptr *Futex, wake_count uint32, current_value Futex, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
+// func Sys_futex_requeue(value_ptr *Futex, wake_count uint32, current_value int32, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
 TEXT ·Sys_futex_requeue(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_requeue(SB)
 
-// func Sys_futex_requeue_single_owner(value_ptr *Futex, current_value Futex, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
+// func Sys_futex_requeue_single_owner(value_ptr *Futex, current_value int32, requeue_ptr *Futex, requeue_count uint32, new_requeue_owner Handle) Status
 TEXT ·Sys_futex_requeue_single_owner(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_requeue_single_owner(SB)
 
-// func Sys_futex_wait(value_ptr *Futex, current_value int32, new_futex_owner Handle, deadline Time) Status
+// func Sys_futex_wait(value_ptr *Futex, current_value int32, new_futex_owner Handle, deadline InstantMono) Status
 TEXT ·Sys_futex_wait(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_futex_wait(SB)
 
@@ -236,6 +260,10 @@ TEXT ·Sys_interrupt_trigger(SB),NOSPLIT,$0
 TEXT ·Sys_interrupt_wait(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_interrupt_wait(SB)
 
+// func Sys_iob_allocate_id(handle Handle, options IobAllocateIdOptions, region_index uint32, blob unsafe.Pointer, blob_size uint, id *uint32) Status
+TEXT ·Sys_iob_allocate_id(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_iob_allocate_id(SB)
+
 // func Sys_iob_create(options uint64, regions unsafe.Pointer, num_regions uint, ep0_out *Handle, ep1_out *Handle) Status
 TEXT ·Sys_iob_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_iob_create(SB)
@@ -272,10 +300,6 @@ TEXT ·Sys_ktrace_control(SB),NOSPLIT,$0
 TEXT ·Sys_ktrace_read(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_ktrace_read(SB)
 
-// func Sys_ktrace_write(handle Handle, id uint32, arg0 uint32, arg1 uint32) Status
-TEXT ·Sys_ktrace_write(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_ktrace_write(SB)
-
 // func Sys_msi_allocate(handle Handle, count uint32, out_allocation *Handle) Status
 TEXT ·Sys_msi_allocate(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_msi_allocate(SB)
@@ -288,7 +312,7 @@ TEXT ·Sys_msi_create(SB),NOSPLIT,$0
 TEXT ·Sys_mtrace_control(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_mtrace_control(SB)
 
-// func Sys_nanosleep(deadline Time) Status
+// func Sys_nanosleep(deadline InstantMono) Status
 TEXT ·Sys_nanosleep(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_nanosleep(SB)
 
@@ -324,11 +348,11 @@ TEXT ·Sys_object_signal_peer(SB),NOSPLIT,$0
 TEXT ·Sys_object_wait_async(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_object_wait_async(SB)
 
-// func Sys_object_wait_many(items *WaitItem, num_items uint, deadline Time) Status
+// func Sys_object_wait_many(items *WaitItem, num_items uint, deadline InstantMono) Status
 TEXT ·Sys_object_wait_many(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_object_wait_many(SB)
 
-// func Sys_object_wait_one(handle Handle, signals Signals, deadline Time, observed *Signals) Status
+// func Sys_object_wait_one(handle Handle, signals Signals, deadline InstantMono, observed *Signals) Status
 TEXT ·Sys_object_wait_one(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_object_wait_one(SB)
 
@@ -416,6 +440,10 @@ TEXT ·Sys_pmt_unpin(SB),NOSPLIT,$0
 TEXT ·Sys_port_cancel(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_cancel(SB)
 
+// func Sys_port_cancel_key(handle Handle, options uint32, key uint64) Status
+TEXT ·Sys_port_cancel_key(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_port_cancel_key(SB)
+
 // func Sys_port_create(options uint32, out *Handle) Status
 TEXT ·Sys_port_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_create(SB)
@@ -424,7 +452,7 @@ TEXT ·Sys_port_create(SB),NOSPLIT,$0
 TEXT ·Sys_port_queue(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_queue(SB)
 
-// func Sys_port_wait(handle Handle, deadline Time, packet *PortPacket) Status
+// func Sys_port_wait(handle Handle, deadline InstantMono, packet *PortPacket) Status
 TEXT ·Sys_port_wait(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_port_wait(SB)
 
@@ -452,7 +480,7 @@ TEXT ·Sys_process_start(SB),NOSPLIT,$0
 TEXT ·Sys_process_write_memory(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_process_write_memory(SB)
 
-// func Sys_profile_create(root_job Handle, options uint32, profile *ProfileInfo, out *Handle) Status
+// func Sys_profile_create(profile_rsrc Handle, options uint32, profile *ProfileInfo, out *Handle) Status
 TEXT ·Sys_profile_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_profile_create(SB)
 
@@ -475,6 +503,22 @@ TEXT ·Sys_restricted_kick(SB),NOSPLIT,$0
 // func Sys_restricted_unbind_state(options uint32) Status
 TEXT ·Sys_restricted_unbind_state(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_restricted_unbind_state(SB)
+
+// func Sys_sampler_attach(iobuffer Handle, thread Handle) Status
+TEXT ·Sys_sampler_attach(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_attach(SB)
+
+// func Sys_sampler_create(rsrc Handle, options uint64, config *SamplerConfig, per_cpu_buffers *Handle) Status
+TEXT ·Sys_sampler_create(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_create(SB)
+
+// func Sys_sampler_start(iobuffer Handle) Status
+TEXT ·Sys_sampler_start(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_start(SB)
+
+// func Sys_sampler_stop(iobuffer Handle) Status
+TEXT ·Sys_sampler_stop(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_sampler_stop(SB)
 
 // func Sys_smc_call(handle Handle, parameters *SmcParameters, out_smc_result *SmcResult) Status
 TEXT ·Sys_smc_call(SB),NOSPLIT,$0
@@ -632,9 +676,21 @@ TEXT ·Sys_system_powerctl(SB),NOSPLIT,$0
 TEXT ·Sys_system_set_performance_info(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_set_performance_info(SB)
 
-// func Sys_system_suspend_enter(resource Handle, resume_deadline Time) Status
+// func Sys_system_set_processor_power_domain(resource Handle, options uint64, domain *ProcessorPowerDomain, port Handle, power_levels *ProcessorPowerLevel, num_power_levels uint, transitions *ProcessorPowerLevelTransition, num_transitions uint) Status
+TEXT ·Sys_system_set_processor_power_domain(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_set_processor_power_domain(SB)
+
+// func Sys_system_set_processor_power_state(port Handle, power_state *ProcessorPowerState) Status
+TEXT ·Sys_system_set_processor_power_state(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_set_processor_power_state(SB)
+
+// func Sys_system_suspend_enter(resource Handle, resume_deadline InstantBoot) Status
 TEXT ·Sys_system_suspend_enter(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_system_suspend_enter(SB)
+
+// func Sys_system_watch_memory_stall(resource Handle, kind uint32, threshold Duration, window Duration, event *Handle) Status
+TEXT ·Sys_system_watch_memory_stall(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_system_watch_memory_stall(SB)
 
 // func Sys_task_create_exception_channel(handle Handle, options uint32, out *Handle) Status
 TEXT ·Sys_task_create_exception_channel(SB),NOSPLIT,$0
@@ -664,6 +720,10 @@ TEXT ·Sys_thread_exit(SB),NOSPLIT,$0
 TEXT ·Sys_thread_legacy_yield(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_thread_legacy_yield(SB)
 
+// func Sys_thread_raise_exception(options uint32, typ uint32, context *ExceptionContext) Status
+TEXT ·Sys_thread_raise_exception(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_thread_raise_exception(SB)
+
 // func Sys_thread_read_state(handle Handle, kind uint32, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_thread_read_state(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_thread_read_state(SB)
@@ -676,11 +736,19 @@ TEXT ·Sys_thread_start(SB),NOSPLIT,$0
 TEXT ·Sys_thread_write_state(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_thread_write_state(SB)
 
-// func Sys_ticks_get() Ticks
+// func Sys_ticks_get() InstantMonoTicks
 TEXT ·Sys_ticks_get(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_ticks_get(SB)
 
-// func Sys_ticks_get_via_kernel() Ticks
+// func Sys_ticks_get_boot() InstantBootTicks
+TEXT ·Sys_ticks_get_boot(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_ticks_get_boot(SB)
+
+// func Sys_ticks_get_boot_via_kernel() InstantBootTicks
+TEXT ·Sys_ticks_get_boot_via_kernel(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_ticks_get_boot_via_kernel(SB)
+
+// func Sys_ticks_get_via_kernel() InstantMonoTicks
 TEXT ·Sys_ticks_get_via_kernel(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_ticks_get_via_kernel(SB)
 
@@ -776,6 +844,10 @@ TEXT ·Sys_vmo_create_physical(SB),NOSPLIT,$0
 TEXT ·Sys_vmo_get_size(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_get_size(SB)
 
+// func Sys_vmo_get_stream_size(handle Handle, size *uint64) Status
+TEXT ·Sys_vmo_get_stream_size(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vmo_get_stream_size(SB)
+
 // func Sys_vmo_op_range(handle Handle, op uint32, offset uint64, size uint64, buffer unsafe.Pointer, buffer_size uint) Status
 TEXT ·Sys_vmo_op_range(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_op_range(SB)
@@ -795,6 +867,14 @@ TEXT ·Sys_vmo_set_cache_policy(SB),NOSPLIT,$0
 // func Sys_vmo_set_size(handle Handle, size uint64) Status
 TEXT ·Sys_vmo_set_size(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_vmo_set_size(SB)
+
+// func Sys_vmo_set_stream_size(handle Handle, size uint64) Status
+TEXT ·Sys_vmo_set_stream_size(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vmo_set_stream_size(SB)
+
+// func Sys_vmo_transfer_data(dst_vmo Handle, options uint32, offset uint64, length uint64, src_vmo Handle, src_offset uint64) Status
+TEXT ·Sys_vmo_transfer_data(SB),NOSPLIT,$0
+	JMP runtime·vdsoCall_zx_vmo_transfer_data(SB)
 
 // func Sys_vmo_write(handle Handle, buffer unsafe.Pointer, offset uint64, buffer_size uint) Status
 TEXT ·Sys_vmo_write(SB),NOSPLIT,$0
