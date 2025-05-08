@@ -728,8 +728,9 @@ func UtimesNano(path string, ts []Timespec) (err error) {
 	if ts[1].Sec == UTIME_OMIT {
 		return nil
 	}
-	return f.SetAttr(uint32(fidlIo.NodeAttributeFlagsModificationTime), fidlIo.NodeAttributes{
-		ModificationTime: uint64(TimespecToNsec(ts[1])),
+	return f.UpdateAttributes(fidlIo.MutableNodeAttributes{
+		ModificationTime:        uint64(TimespecToNsec(ts[1])),
+		ModificationTimePresent: true,
 	})
 }
 

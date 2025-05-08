@@ -159,8 +159,8 @@ func (d *dir) GetAttr() (io.NodeAttributes, error) {
 	}, nil
 }
 
-// SetAttr implements FDIO for dir.
-func (d *dir) SetAttr(flags uint32, attr io.NodeAttributes) error {
+// UpdateAttributes implements FDIO for dir.
+func (d *dir) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
 }
 

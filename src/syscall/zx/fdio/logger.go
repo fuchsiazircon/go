@@ -56,8 +56,8 @@ func (f *Logger) GetAttr() (io.NodeAttributes, error) {
 	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
-// SetAttr implements FDIO for Logger.
-func (f *Logger) SetAttr(flags uint32, attr io.NodeAttributes) error {
+// UpdateAttributes implements FDIO for Logger.
+func (f *Logger) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
 }
 
