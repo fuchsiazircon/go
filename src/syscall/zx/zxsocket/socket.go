@@ -50,8 +50,8 @@ func (*stub) GetAttr() (io.NodeAttributes, error) {
 	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetAttr"}
 }
 
-func (*stub) SetAttr(uint32, io.NodeAttributes) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.SetAttr"}
+func (*stub) UpdateAttributes(attributes io.MutableNodeAttributes) error {
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.UpdateAttributes"}
 }
 
 func (*stub) GetFlags() (io.OpenFlags, error) {
