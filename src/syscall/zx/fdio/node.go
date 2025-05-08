@@ -159,12 +159,11 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 	return attrs, nil
 }
 
-// SetAttr sets the attributes for Node as defined by flags.
-func (n *Node) SetAttr(flags uint32, attr io.NodeAttributes) error {
+// UpdateAttributes sets the attributes for Node as defined by attributes.
+func (n *Node) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 	{
-		flags := io.NodeAttributeFlags(flags)
-		status, err := n.NodeWithCtxInterface.SetAttr(context.Background(), flags, attr)
-		return zxStatusToError(status, err, "io.node.SetAttr")
+		response, err := n.NodeWithCtxInterface.UpdateAttributes(context.Background(), attributes)
+		return zxStatusToError(response.Err, err, "io.node.UpdateAttributes")
 	}
 }
 

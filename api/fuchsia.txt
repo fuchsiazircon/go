@@ -1155,7 +1155,7 @@ pkg syscall/zx/fdio, const VtypePipe = 4096
 pkg syscall/zx/fdio, const VtypePipe Vtype
 pkg syscall/zx/fdio, const VtypeSock = 49152
 pkg syscall/zx/fdio, const VtypeSock Vtype
-pkg syscall/zx/fdio, type FDIO interface { Clone, Close, GetAttr, GetFlags, Handles, Link, Open, Read, ReadAt, ReadDirents, Rename, Resize, Rewind, Seek, SetAttr, Sync, Unlink, Write, WriteAt }
+pkg syscall/zx/fdio, type FDIO interface { Clone, Close, GetAttr, GetFlags, Handles, Link, Open, Read, ReadAt, ReadDirents, Rename, Resize, Rewind, Seek, Sync, Unlink, UpdateAttributes, Write, WriteAt }
 pkg syscall/zx/fdio, type FDIO interface, Clone() (FDIO, error)
 pkg syscall/zx/fdio, type FDIO interface, Close() error
 pkg syscall/zx/fdio, type FDIO interface, GetAttr() (io.NodeAttributes, error)
@@ -1170,9 +1170,9 @@ pkg syscall/zx/fdio, type FDIO interface, Rename(string, string) error
 pkg syscall/zx/fdio, type FDIO interface, Resize(uint64) error
 pkg syscall/zx/fdio, type FDIO interface, Rewind() error
 pkg syscall/zx/fdio, type FDIO interface, Seek(int64, int) (int64, error)
-pkg syscall/zx/fdio, type FDIO interface, SetAttr(uint32, io.NodeAttributes) error
 pkg syscall/zx/fdio, type FDIO interface, Sync() error
 pkg syscall/zx/fdio, type FDIO interface, Unlink(string) error
+pkg syscall/zx/fdio, type FDIO interface, UpdateAttributes(io.MutableNodeAttributes) error
 pkg syscall/zx/fdio, type FDIO interface, Write([]uint8) (int, error)
 pkg syscall/zx/fdio, type FDIO interface, WriteAt([]uint8, int64) (int, error)
 pkg syscall/zx/fdio, type Vtype uint32
