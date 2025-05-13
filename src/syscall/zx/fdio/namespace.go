@@ -165,8 +165,8 @@ func (d *dir) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 }
 
 // GetFlags implements FDIO for dir.
-func (*dir) GetFlags() (io.OpenFlags, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir"}
+func (*dir) GetFlags() (io.Flags, error) {
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir.GetFlags"}
 }
 
 func (d *dir) Read(data []byte) (int, error) {

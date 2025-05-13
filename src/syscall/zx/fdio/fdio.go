@@ -20,7 +20,7 @@ type FDIO interface {
 	Sync() error
 	GetAttr() (io.NodeAttributes, error)
 	UpdateAttributes(attributes io.MutableNodeAttributes) error
-	GetFlags() (io.OpenFlags, error)
+	GetFlags() (io.Flags, error)
 
 	Read(data []byte) (int, error)
 	ReadAt(data []byte, off int64) (int, error)

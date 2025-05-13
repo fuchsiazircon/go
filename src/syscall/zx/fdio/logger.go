@@ -62,7 +62,7 @@ func (f *Logger) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 }
 
 // GetFlags implements FDIO for Logger.
-func (*Logger) GetFlags() (io.OpenFlags, error) {
+func (*Logger) GetFlags() (io.Flags, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.GetFlags"}
 }
 
