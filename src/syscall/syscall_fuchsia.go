@@ -601,15 +601,15 @@ func Fstat(fd int, stat *Stat_t) error {
 		return err
 	}
 
-	attr, err := f.GetAttr()
+	attr, err := f.GetAttributes()
 	if err != nil {
 		return err
 	}
-	stat.Dev = uint64(attr.Mode)
-	stat.Ino = attr.Id
-	stat.Size = attr.ContentSize
-	stat.CreateTime = attr.CreationTime
-	stat.ModifyTime = attr.ModificationTime
+	stat.Dev = uint64(attr.MutableAttributes.Mode)
+	stat.Ino = uint64(attr.ImmutableAttributes.Id)
+	stat.Size = attr.ImmutableAttributes.ContentSize
+	stat.CreateTime = attr.MutableAttributes.CreationTime
+	stat.ModifyTime = attr.MutableAttributes.ModificationTime
 	return nil
 }
 
