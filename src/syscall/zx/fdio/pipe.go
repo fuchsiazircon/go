@@ -68,7 +68,7 @@ func (f *Pipe) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 }
 
 // GetFlags implements FDIO for Pipe.
-func (*Pipe) GetFlags() (io.OpenFlags, error) {
+func (*Pipe) GetFlags() (io.Flags, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe.GetFlags"}
 }
 
