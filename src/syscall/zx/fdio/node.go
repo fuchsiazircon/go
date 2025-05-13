@@ -74,7 +74,7 @@ func nodeFromRepresentation(repr io.Representation, node *io.NodeWithCtxInterfac
 		if err = ((*fidl.ChannelProxy)(node)).Channel.Close(); err != nil {
 			return nil, err
 		}
-		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+		return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node Unhandled Representation"}
 	}
 	return result, nil
 }
@@ -123,7 +123,7 @@ func (n *Node) Close() error {
 		}
 		switch result.Which() {
 		case unknown.CloseableCloseResultErr:
-			return &zx.Error{Status: zx.Status(result.Err), Text: "io.node.Close"}
+			return &zx.Error{Status: zx.Status(result.Err), Text: "fdio.Node.Close"}
 		case unknown.CloseableCloseResultResponse:
 			return nil
 		default:
@@ -142,7 +142,7 @@ func (n *Node) Sync() error {
 	}
 	switch result.Which() {
 	case io.NodeSyncResultErr:
-		return &zx.Error{Status: zx.Status(result.Err), Text: "io.node.Sync"}
+		return &zx.Error{Status: zx.Status(result.Err), Text: "fdio.Node.Sync"}
 	case io.NodeSyncResultResponse:
 		return nil
 	default:
@@ -153,7 +153,7 @@ func (n *Node) Sync() error {
 // GetAttr returns the attributes for the Node.
 func (n *Node) GetAttr() (io.NodeAttributes, error) {
 	status, attrs, err := n.NodeWithCtxInterface.GetAttr(context.Background())
-	if err := zxStatusToError(status, err, "io.node.GetAttr"); err != nil {
+	if err := zxStatusToError(status, err, "fdio.Node.GetAttr"); err != nil {
 		return io.NodeAttributes{}, err
 	}
 	return attrs, nil
@@ -163,14 +163,14 @@ func (n *Node) GetAttr() (io.NodeAttributes, error) {
 func (n *Node) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 	{
 		response, err := n.NodeWithCtxInterface.UpdateAttributes(context.Background(), attributes)
-		return zxStatusToError(response.Err, err, "io.node.UpdateAttributes")
+		return zxStatusToError(response.Err, err, "fdio.Node.UpdateAttributes")
 	}
 }
 
 // GetFlags returns the rights and flags used to access this Node.
 func (n *Node) GetFlags() (io.OpenFlags, error) {
 	status, flags, err := n.NodeWithCtxInterface.DeprecatedGetFlags(context.Background())
-	if err := zxStatusToError(status, err, "io.node.DeprecatedGetFlags"); err != nil {
+	if err := zxStatusToError(status, err, "fdio.Node.GetFlags"); err != nil {
 		return 0, err
 	}
 	return flags, nil
@@ -178,60 +178,60 @@ func (n *Node) GetFlags() (io.OpenFlags, error) {
 
 // Read implements FDIO for Node.
 func (n *Node) Read(data []byte) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Read"}
 }
 
 // ReadAt implements FDIO for Node.
 func (n *Node) ReadAt(data []byte, off int64) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.ReadAt"}
 }
 
 // Write implements FDIO for Node.
 func (n *Node) Write(data []byte) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Write"}
 }
 
 // WriteAt implements FDIO for Node.
 func (n *Node) WriteAt(data []byte, off int64) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.WriteAt"}
 }
 
 // Seek implements FDIO for Node.
 func (n *Node) Seek(offset int64, whence int) (int64, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Seek"}
 }
 
 // Resize implements FDIO for Node.
 func (n *Node) Resize(length uint64) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Resize"}
 }
 
 // Open implements FDIO for Node.
 func (n *Node) Open(string, io.Flags) (FDIO, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Open"}
 }
 
 // Link implements FDIO for Node.
 func (n *Node) Link(oldpath, newpath string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Link"}
 }
 
 // Rename implements FDIO for Node.
 func (n *Node) Rename(oldpath, newpath string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Rename"}
 }
 
 // Unlink implements FDIO for Node.
 func (n *Node) Unlink(path string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Unlink"}
 }
 
 // ReadDirents implements FDIO for Node.
 func (n *Node) ReadDirents(max uint64) ([]byte, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.ReadDirents"}
 }
 
 // Rewind implements FDIO for Node.
 func (n *Node) Rewind() error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "io.node"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Node.Rewind"}
 }

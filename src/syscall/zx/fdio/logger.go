@@ -48,32 +48,32 @@ func (f *Logger) Close() error {
 
 // Sync implements FDIO for Logger.
 func (f *Logger) Sync() error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Sync"}
 }
 
 // GetAttr implements FDIO for Logger.
 func (f *Logger) GetAttr() (io.NodeAttributes, error) {
-	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.GetAttr"}
 }
 
 // UpdateAttributes implements FDIO for Logger.
 func (f *Logger) UpdateAttributes(attributes io.MutableNodeAttributes) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.UpdateAttributes"}
 }
 
 // GetFlags implements FDIO for Logger.
 func (*Logger) GetFlags() (io.OpenFlags, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.GetFlags"}
 }
 
 // Read implements FDIO for Logger.
 func (f *Logger) Read(data []byte) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Read"}
 }
 
 // ReadAt implements FDIO for Logger.
 func (f *Logger) ReadAt(data []byte, off int64) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.ReadAt"}
 }
 
 // Write implements FDIO for Logger.
@@ -114,45 +114,45 @@ func (f *Logger) Write(data []byte) (int, error) {
 
 // WriteAt implements FDIO for Logger.
 func (f *Logger) WriteAt(data []byte, off int64) (int, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.WriteAt"}
 }
 
 // Seek implements FDIO for Logger.
 func (f *Logger) Seek(offset int64, whence int) (int64, error) {
-	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Seek"}
 }
 
 // Resize implements FDIO for Logger.
 func (f *Logger) Resize(length uint64) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Resize"}
 }
 
 // Open implements FDIO for Logger.
 func (f *Logger) Open(string, io.Flags) (FDIO, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Open"}
 }
 
 // Link implements FDIO for Logger.
 func (f *Logger) Link(oldpath, newpath string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Link"}
 }
 
 // Rename implements FDIO for Logger.
 func (f *Logger) Rename(oldpath, newpath string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Rename"}
 }
 
 // Unlink implements FDIO for Logger.
 func (f *Logger) Unlink(path string) error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Unlink"}
 }
 
 // ReadDirents implements FDIO for Logger.
 func (f *Logger) ReadDirents(max uint64) ([]byte, error) {
-	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return nil, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.ReadDirents"}
 }
 
 // Rewind implements FDIO for Logger.
 func (f *Logger) Rewind() error {
-	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.logger"}
+	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Logger.Rewind"}
 }
