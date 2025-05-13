@@ -171,7 +171,8 @@ type Stat_t struct {
 	Size       uint64
 	CreateTime uint64
 	ModifyTime uint64
-	Mode       uint64
+	Mode       uint32
+	IsDir      bool
 }
 
 func Getpid() (pid int) {
@@ -601,15 +602,16 @@ func Fstat(fd int, stat *Stat_t) error {
 		return err
 	}
 
-	attr, err := f.GetAttr()
+	attr, err := f.GetAttributes()
 	if err != nil {
 		return err
 	}
-	stat.Dev = uint64(attr.Mode)
-	stat.Ino = attr.Id
-	stat.Size = attr.ContentSize
-	stat.CreateTime = attr.CreationTime
-	stat.ModifyTime = attr.ModificationTime
+	stat.Mode = attr.MutableAttributes.Mode
+	stat.Ino = attr.ImmutableAttributes.Id
+	stat.Size = attr.ImmutableAttributes.ContentSize
+	stat.CreateTime = attr.MutableAttributes.CreationTime
+	stat.ModifyTime = attr.MutableAttributes.ModificationTime
+	stat.IsDir = (attr.ImmutableAttributes.Protocols & fidlIo.NodeProtocolKindsDirectory) == fidlIo.NodeProtocolKindsDirectory
 	return nil
 }
 
