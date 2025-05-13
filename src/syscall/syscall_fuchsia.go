@@ -171,7 +171,8 @@ type Stat_t struct {
 	Size       uint64
 	CreateTime uint64
 	ModifyTime uint64
-	Mode       uint64
+	Mode       uint32
+	IsDir      bool
 }
 
 func Getpid() (pid int) {
@@ -584,6 +585,10 @@ func OpenFDIO(f fdio.FDIO) (fd int) {
 	return i + fdsOff
 }
 
+func ProtocolsHasDirectory(protocols fidlIo.NodeProtocolKinds) bool {
+	protocols&fidlIo.NodeProtocolKindsDirectory == fidlIo.NodeProtocolKindsDirectory
+}
+
 func Fstat(fd int, stat *Stat_t) error {
 	if fd < fdsOff {
 		return EINVAL
@@ -601,15 +606,16 @@ func Fstat(fd int, stat *Stat_t) error {
 		return err
 	}
 
-	attr, err := f.GetAttr()
+	attr, err := f.GetAttributes()
 	if err != nil {
 		return err
 	}
-	stat.Dev = uint64(attr.Mode)
-	stat.Ino = attr.Id
-	stat.Size = attr.ContentSize
-	stat.CreateTime = attr.CreationTime
-	stat.ModifyTime = attr.ModificationTime
+	stat.Mode = attr.MutableAttributes.Mode
+	stat.Ino = attr.ImmutableAttributes.Id
+	stat.Size = attr.ImmutableAttributes.ContentSize
+	stat.CreateTime = attr.MutableAttributes.CreationTime
+	stat.ModifyTime = attr.MutableAttributes.ModificationTime
+	stat.IsDir = ProtocolsHasDirectory(attr.ImmutableAttributes.Protocols)
 	return nil
 }
 

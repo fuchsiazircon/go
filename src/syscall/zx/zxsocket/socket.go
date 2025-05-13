@@ -46,8 +46,11 @@ func (*stub) Sync() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.Sync"}
 }
 
-func (*stub) GetAttr() (io.NodeAttributes, error) {
-	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetAttr"}
+func (*stub) GetAttributes() (io.NodeAttributes2, error) {
+	return (
+		io.NodeAttributes2{},
+		&zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetAttributes"},
+	)
 }
 
 func (*stub) UpdateAttributes(attributes io.MutableNodeAttributes) error {

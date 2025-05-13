@@ -59,8 +59,11 @@ func (f *Pipe) Sync() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe.Sync"}
 }
 
-func (f *Pipe) GetAttr() (io.NodeAttributes, error) {
-	return io.NodeAttributes{}, &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe.GetAttr"}
+func (f *Pipe) GetAttributes() (io.NodeAttributes2, error) {
+	return (
+		io.NodeAttributes2{},
+		&zx.Error{Status: zx.ErrNotSupported, Text: "fdio.Pipe.GetAttributes"},
+	)
 }
 
 func (f *Pipe) UpdateAttributes(attributes io.MutableNodeAttributes) error {

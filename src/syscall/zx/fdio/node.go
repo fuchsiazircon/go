@@ -163,13 +163,15 @@ func (n *Node) Sync() error {
 	}
 }
 
-// GetAttr returns the attributes for the Node.
-func (n *Node) GetAttr() (io.NodeAttributes, error) {
-	status, attrs, err := n.NodeWithCtxInterface.GetAttr(context.Background())
-	if err := zxStatusToError(status, err, "fdio.Node.GetAttr"); err != nil {
-		return io.NodeAttributes{}, err
+// GetAttributes returns the attributes for the Node.
+func (n *Node) GetAttributes() (io.NodeAttributes2, error) {
+	// To make this less brittle, we query all attribute the server supports.
+	const query io.NodeAttributesQuery = io.NodeAttributesQuery_Mask
+	response, err := n.NodeWithCtxInterface.GetAttributes(context.Background(), query)
+	if err := zxStatusToError(response.Err, err, "fdio.Node.GetAttributes"); err != nil {
+		return io.NodeAttributes2{}, err
 	}
-	return attrs, nil
+	return response.Response, nil
 }
 
 // UpdateAttributes sets the attributes for Node as defined by attributes.
