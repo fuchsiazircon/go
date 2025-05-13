@@ -54,7 +54,7 @@ func (*stub) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.UpdateAttributes"}
 }
 
-func (*stub) GetFlags() (io.OpenFlags, error) {
+func (*stub) GetFlags() (io.Flags, error) {
 	return 0, &zx.Error{Status: zx.ErrNotSupported, Text: "zxsocket.Socket.GetFlags"}
 }
 

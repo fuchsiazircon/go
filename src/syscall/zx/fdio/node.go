@@ -26,6 +26,19 @@ func zxStatusToError(status int32, err error, text string) error {
 	return nil
 }
 
+func fidlResponseToError(response_err int32, framework_err int32, err error, text string) error {
+	if err != nil {
+		return err
+	}
+	if zx.Status(framework_err) != zx.ErrOk {
+		return &zx.Error{Status: zx.Status(framework_err), Text: text}
+	}
+	if zx.Status(response_err) != zx.ErrOk {
+		return &zx.Error{Status: zx.Status(response_err), Text: text}
+	}
+	return nil
+}
+
 type multiError struct {
 	err1    error
 	err2    error
@@ -168,12 +181,12 @@ func (n *Node) UpdateAttributes(attributes io.MutableNodeAttributes) error {
 }
 
 // GetFlags returns the rights and flags used to access this Node.
-func (n *Node) GetFlags() (io.OpenFlags, error) {
-	status, flags, err := n.NodeWithCtxInterface.DeprecatedGetFlags(context.Background())
-	if err := zxStatusToError(status, err, "fdio.Node.GetFlags"); err != nil {
+func (n *Node) GetFlags() (io.Flags, error) {
+	response, err := n.NodeWithCtxInterface.GetFlags(context.Background())
+	if err := fidlResponseToError(response.Err, response.FrameworkErr, err, "fdio.Node.GetFlags"); err != nil {
 		return 0, err
 	}
-	return flags, nil
+	return response.Response.Flags, nil
 }
 
 // Read implements FDIO for Node.
