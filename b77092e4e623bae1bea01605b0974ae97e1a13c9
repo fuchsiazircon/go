@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f717763e_1ff4e39e",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2025-05-13T22:57:39Z",
+      "side": 1,
+      "message": "nit: these two are still the same did you mean to make them different too",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 62
+      },
+      "revId": "b77092e4e623bae1bea01605b0974ae97e1a13c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
