@@ -11,13 +11,13 @@ import (
 func fillFileStatFromSys(fs *fileStat, name string) {
 	fs.name = basename(name)
 	fs.size = int64(fs.sys.Size)
-	// For now, pretend files have all bits. This should really be:
-	// fs.mode = FileMode(fs.sys.Dev & 0777)
-	// but we don't really set file modes properly and testing for executables
-	// in $PATH fails without the x bit set.
+	// We don't support POSIX mode bits on most Fuchsia filesystems, and testing for executables
+	// in $PATH fails without the x bit set. For now we just set rwxrw-rw- on everything.
 	fs.mode = FileMode(0766)
-
-	switch fs.sys.Dev & 0xf000 {
+	if fs.sys.IsDir {
+		fs.mode = fs.mode | ModeDir
+	}
+	switch fs.sys.Mode & 0xf000 {
 	case 0x4000:
 		fs.mode = fs.mode | ModeDir
 	case 0x2000:

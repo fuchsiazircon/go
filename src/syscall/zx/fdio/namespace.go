@@ -150,12 +150,20 @@ func (d *dir) Sync() error {
 	return &zx.Error{Status: zx.ErrNotSupported, Text: "fdio.ns.dir.Sync"}
 }
 
-// GetAttr implements FDIO for dir.
-func (d *dir) GetAttr() (io.NodeAttributes, error) {
-	return io.NodeAttributes{
-		Mode:      uint32(io.ModeTypeDirectory) | uint32(VtypeIRUSR),
-		Id:        1,
-		LinkCount: 1,
+// GetAttributes implements FDIO for dir.
+func (d *dir) GetAttributes() (io.NodeAttributes2, error) {
+	return io.NodeAttributes2{
+		ImmutableAttributes: io.ImmutableNodeAttributes{
+			Abilities:        io.RStarDir,
+			AbilitiesPresent: true,
+			Id:               io.InoUnknown,
+			IdPresent:        true,
+			LinkCount:        1,
+			LinkCountPresent: true,
+			Protocols:        io.NodeProtocolKindsDirectory,
+			ProtocolsPresent: true,
+		},
+		MutableAttributes: io.MutableNodeAttributes{},
 	}, nil
 }
 
