@@ -22,6 +22,30 @@
       },
       "revId": "b77092e4e623bae1bea01605b0974ae97e1a13c9",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "277ddf76_a8b8562a",
+        "filename": "src/syscall/zx/fdio/namespace.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-05-14T14:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f717763e_1ff4e39e",
+      "range": {
+        "startLine": 374,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 62
+      },
+      "revId": "b77092e4e623bae1bea01605b0974ae97e1a13c9",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
