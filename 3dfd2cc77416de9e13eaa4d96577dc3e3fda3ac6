@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99a0f9c_ef771385",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-05-14T20:02:33Z",
+      "side": 1,
+      "message": "We probably need to synthesize an approximate set of mode bits from the node\u0027s protocols/abilities similar to what\u0027s done in zxio/fdio.",
+      "range": {
+        "startLine": 608,
+        "startChar": 1,
+        "endLine": 608,
+        "endChar": 47
+      },
+      "revId": "3dfd2cc77416de9e13eaa4d96577dc3e3fda3ac6",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
