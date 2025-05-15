@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162b00a3_8c886393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 59949
+      },
+      "writtenOn": "2025-05-15T16:45:45Z",
+      "side": 1,
+      "message": "This should be the last Go-related CL for the io2 migration!  Thanks a ton for all the reviews ❤️",
+      "revId": "fac7ab0905779055a07b04329c0446ce161fa989",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
