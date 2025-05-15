@@ -18,7 +18,7 @@ type FDIO interface {
 	Close() error
 
 	Sync() error
-	GetAttr() (io.NodeAttributes, error)
+	GetAttributes(query io.NodeAttributesQuery) (io.NodeAttributes2, error)
 	UpdateAttributes(attributes io.MutableNodeAttributes) error
 	GetFlags() (io.OpenFlags, error)
 

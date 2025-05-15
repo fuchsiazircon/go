@@ -150,13 +150,20 @@ func (n *Node) Sync() error {
 	}
 }
 
-// GetAttr returns the attributes for the Node.
-func (n *Node) GetAttr() (io.NodeAttributes, error) {
-	status, attrs, err := n.NodeWithCtxInterface.GetAttr(context.Background())
-	if err := zxStatusToError(status, err, "io.node.GetAttr"); err != nil {
-		return io.NodeAttributes{}, err
+// GetAttributes returns the attributes for the Node.
+func (n *Node) GetAttributes(query io.NodeAttributesQuery) (io.NodeAttributes2, error) {
+	result, err := n.NodeWithCtxInterface.GetAttributes(context.Background(), query)
+	if err != nil {
+		return io.NodeAttributes2{}, err
 	}
-	return attrs, nil
+	switch result.Which() {
+	case io.NodeGetAttributesResultErr:
+		return io.NodeAttributes2{}, &zx.Error{Status: zx.Status(result.Err), Text: "io.node.GetAttributes"}
+	case io.NodeGetAttributesResultResponse:
+		return result.Response, nil
+	default:
+		panic("unknown variant")
+	}
 }
 
 // UpdateAttributes sets the attributes for Node as defined by attributes.
