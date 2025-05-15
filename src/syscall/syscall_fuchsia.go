@@ -601,7 +601,8 @@ func Fstat(fd int, stat *Stat_t) error {
 		return err
 	}
 
-	attr, err := f.GetAttr()
+	query := fidlIo.NodeAttributesQuery.Mode | fidlIo.NodeAttributesQuery.Id | fidlIo.NodeAttributesQuery.ContentSize | fidlIo.NodeAttributesQuery.CreationTime | fidlIo.NodeAttributesQuery.ModificationTime
+	attr, err := f.GetAttributes(query)
 	if err != nil {
 		return err
 	}
