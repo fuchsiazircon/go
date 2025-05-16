@@ -16,6 +16,91 @@
       "message": "This should be the last Go-related CL for the io2 migration!  Thanks a ton for all the reviews ❤️",
       "revId": "fac7ab0905779055a07b04329c0446ce161fa989",
       "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c72c0e0_cd3ea7b1",
+        "filename": "src/syscall/syscall_fuchsia.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2025-05-16T03:30:55Z",
+      "side": 1,
+      "message": "ditto long line",
+      "revId": "fac7ab0905779055a07b04329c0446ce161fa989",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954b64aa_d65f061e",
+        "filename": "src/syscall/zx/fdio/logger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2025-05-16T03:30:55Z",
+      "side": 1,
+      "message": "ditto long line",
+      "revId": "fac7ab0905779055a07b04329c0446ce161fa989",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca81550_032648da",
+        "filename": "src/syscall/zx/fdio/node.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2025-05-16T03:30:55Z",
+      "side": 1,
+      "message": "nit: can you do something about this broken line if gofmt will allow you",
+      "revId": "fac7ab0905779055a07b04329c0446ce161fa989",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43d4567_db43c338",
+        "filename": "src/syscall/zx/fdio/pipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2025-05-16T03:30:55Z",
+      "side": 1,
+      "message": "ditto long line",
+      "revId": "fac7ab0905779055a07b04329c0446ce161fa989",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc95048c_5a89de7e",
+        "filename": "src/syscall/zx/zxsocket/socket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 32184
+      },
+      "writtenOn": "2025-05-16T03:30:55Z",
+      "side": 1,
+      "message": "ditto long line",
+      "revId": "fac7ab0905779055a07b04329c0446ce161fa989",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
     }
   ]
 }
