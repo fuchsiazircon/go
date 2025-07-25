@@ -77,13 +77,13 @@ func interfaceTable(ifindex int) ([]Interface, error) {
 				// on this and will need to be updated.
 				// i.Flags |= FlagUp
 			}
-			switch class := event.Existing.GetDeviceClass(); class.Which() {
-			case interfaces.DeviceClassLoopback:
+			switch class := event.Existing.GetPortClass(); class.Which() {
+			case interfaces.PortClassLoopback:
 				i.Flags |= FlagLoopback
-			case interfaces.DeviceClassDevice:
+			case interfaces.PortClassDevice:
 				// TODO(https://fxbug.dev/42120957): Set Flag{Broadcast,Multicast}.
 				switch class.Device {
-				case network.DeviceClassPpp:
+				case network.PortClassPpp:
 					i.Flags |= FlagPointToPoint
 				}
 			}

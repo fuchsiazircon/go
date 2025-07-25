@@ -48,9 +48,7 @@ const (
 	MaxAttributeName_ uint64 = 255
 	// The maximal buffer size which can be transmitted for buffered operations.
 	// This capacity is currently set somewhat arbitrarily.
-	MaxBuf uint64 = 8192
-	// The maximum length, in bytes, of a single filesystem component.
-	MaxFilename     uint64 = 255
+	MaxBuf          uint64 = 8192
 	MaxFsNameBuffer uint64 = 32
 	// The maximum size for an extended attribute value to be included inline.
 	// Values larger than this size are passed in a vmo.
@@ -65,21 +63,7 @@ const (
 	MaxSelinuxContextAttributeLen uint64 = 256
 	// The maximum I/O size that is allowed for read/write operations using
 	// byte vectors.
-	MaxTransferSize uint64 = 8192
-	// Bits reserved for posix protections. Native fuchsia filesystems
-	// are not required to set bits contained within `MODE_PROTECTION_MASK`,
-	// but filesystems that wish to do so may refer to sys/stat.h for their
-	// definitions.
-	ModeProtectionMask  uint32 = 4095
-	ModeTypeBlockDevice uint32 = 24576
-	ModeTypeDirectory   uint32 = 16384
-	ModeTypeFile        uint32 = 32768
-	// Bits indicating node type. The canonical mechanism to check
-	// for a node type is to take 'mode', bitwise AND it with the
-	// `MODE_TYPE_MASK`, and check exact equality against a mode type.
-	ModeTypeMask      uint32 = 1044480
-	ModeTypeService   uint32 = 65536
-	ModeTypeSymlink   uint32 = 40960
+	MaxTransferSize   uint64 = 8192
 	NodeProtocolName_ string = "fuchsia.io/Node"
 	// Flags used when opening a node reference must fall within this mask.
 	OpenFlagsAllowedWithNodeReference OpenFlags = 46661632
@@ -629,21 +613,21 @@ var _ _bindings.Bits = Flags(0)
 
 // Flags used to specify how a node should be opened. Note that ranges of bits are reserved
 // for specific use cases:
-//   - Bits  1-16: Permission flags `PERM_*` (e.g. [`Flags.PERM_READ`]).
+//   - Bits  1-16: Permission flags `PERM_*` (e.g. [`Flags.PERM_READ_BYTES`]).
 //   - Bits 17-32: POSIX compatibile `O_*` flags (e.g. [`Flags.FILE_TRUNCATE`] or `O_TRUNC`).
 //   - Bits 33-64: Fuchsia-specific flags.
 type Flags uint64
 
 const (
 	FlagsPermConnect                  Flags = 1
-	FlagsPermRead                     Flags = 2
-	FlagsPermWrite                    Flags = 4
+	FlagsPermReadBytes                Flags = 2
+	FlagsPermWriteBytes               Flags = 4
 	FlagsPermExecute                  Flags = 8
 	FlagsPermGetAttributes            Flags = 16
-	FlagsPermSetAttributes            Flags = 32
+	FlagsPermUpdateAttributes         Flags = 32
 	FlagsPermEnumerate                Flags = 64
 	FlagsPermTraverse                 Flags = 128
-	FlagsPermModify                   Flags = 256
+	FlagsPermModifyDirectory          Flags = 256
 	FlagsPermInheritWrite             Flags = 8192
 	FlagsPermInheritExecute           Flags = 16384
 	FlagsProtocolService              Flags = 4294967296
@@ -702,13 +686,13 @@ func (x Flags) String() string {
 		if buf.Len() != 0 {
 			buf.WriteRune('|')
 		}
-		buf.WriteString("PermRead")
+		buf.WriteString("PermReadBytes")
 	}
 	if 4&x != 0 {
 		if buf.Len() != 0 {
 			buf.WriteRune('|')
 		}
-		buf.WriteString("PermWrite")
+		buf.WriteString("PermWriteBytes")
 	}
 	if 8&x != 0 {
 		if buf.Len() != 0 {
@@ -726,7 +710,7 @@ func (x Flags) String() string {
 		if buf.Len() != 0 {
 			buf.WriteRune('|')
 		}
-		buf.WriteString("PermSetAttributes")
+		buf.WriteString("PermUpdateAttributes")
 	}
 	if 64&x != 0 {
 		if buf.Len() != 0 {
@@ -744,7 +728,7 @@ func (x Flags) String() string {
 		if buf.Len() != 0 {
 			buf.WriteRune('|')
 		}
-		buf.WriteString("PermModify")
+		buf.WriteString("PermModifyDirectory")
 	}
 	if 8192&x != 0 {
 		if buf.Len() != 0 {
@@ -950,27 +934,28 @@ var _ _bindings.Bits = NodeAttributesQuery(0)
 type NodeAttributesQuery uint64
 
 const (
-	NodeAttributesQueryProtocols        NodeAttributesQuery = 1
-	NodeAttributesQueryAbilities        NodeAttributesQuery = 2
-	NodeAttributesQueryContentSize      NodeAttributesQuery = 4
-	NodeAttributesQueryStorageSize      NodeAttributesQuery = 8
-	NodeAttributesQueryLinkCount        NodeAttributesQuery = 16
-	NodeAttributesQueryId               NodeAttributesQuery = 32
-	NodeAttributesQueryCreationTime     NodeAttributesQuery = 64
-	NodeAttributesQueryModificationTime NodeAttributesQuery = 128
-	NodeAttributesQueryMode             NodeAttributesQuery = 256
-	NodeAttributesQueryUid              NodeAttributesQuery = 512
-	NodeAttributesQueryGid              NodeAttributesQuery = 1024
-	NodeAttributesQueryRdev             NodeAttributesQuery = 2048
-	NodeAttributesQueryAccessTime       NodeAttributesQuery = 4096
-	NodeAttributesQueryChangeTime       NodeAttributesQuery = 8192
-	NodeAttributesQueryOptions          NodeAttributesQuery = 16384
-	NodeAttributesQueryRootHash         NodeAttributesQuery = 32768
-	NodeAttributesQueryVerityEnabled    NodeAttributesQuery = 65536
-	NodeAttributesQueryCasefold         NodeAttributesQuery = 131072
-	NodeAttributesQuerySelinuxContext   NodeAttributesQuery = 262144
-	NodeAttributesQueryWrappingKeyId    NodeAttributesQuery = 524288
-	NodeAttributesQuery_Mask            NodeAttributesQuery = 1048575
+	NodeAttributesQueryProtocols               NodeAttributesQuery = 1
+	NodeAttributesQueryAbilities               NodeAttributesQuery = 2
+	NodeAttributesQueryContentSize             NodeAttributesQuery = 4
+	NodeAttributesQueryStorageSize             NodeAttributesQuery = 8
+	NodeAttributesQueryLinkCount               NodeAttributesQuery = 16
+	NodeAttributesQueryId                      NodeAttributesQuery = 32
+	NodeAttributesQueryCreationTime            NodeAttributesQuery = 64
+	NodeAttributesQueryModificationTime        NodeAttributesQuery = 128
+	NodeAttributesQueryMode                    NodeAttributesQuery = 256
+	NodeAttributesQueryUid                     NodeAttributesQuery = 512
+	NodeAttributesQueryGid                     NodeAttributesQuery = 1024
+	NodeAttributesQueryRdev                    NodeAttributesQuery = 2048
+	NodeAttributesQueryAccessTime              NodeAttributesQuery = 4096
+	NodeAttributesQueryChangeTime              NodeAttributesQuery = 8192
+	NodeAttributesQueryOptions                 NodeAttributesQuery = 16384
+	NodeAttributesQueryRootHash                NodeAttributesQuery = 32768
+	NodeAttributesQueryVerityEnabled           NodeAttributesQuery = 65536
+	NodeAttributesQueryCasefold                NodeAttributesQuery = 131072
+	NodeAttributesQuerySelinuxContext          NodeAttributesQuery = 262144
+	NodeAttributesQueryWrappingKeyId           NodeAttributesQuery = 524288
+	NodeAttributesQueryPendingAccessTimeUpdate NodeAttributesQuery = 1048576
+	NodeAttributesQuery_Mask                   NodeAttributesQuery = 2097151
 )
 
 func (_ NodeAttributesQuery) I_BitsMask() NodeAttributesQuery {
@@ -1124,6 +1109,12 @@ func (x NodeAttributesQuery) String() string {
 			buf.WriteRune('|')
 		}
 		buf.WriteString("WrappingKeyId")
+	}
+	if 1048576&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("PendingAccessTimeUpdate")
 	}
 	if buf.Len() == 0 {
 		buf.WriteString("<empty bits>")
@@ -2258,6 +2249,18 @@ func (msg *NodeDeprecatedCloneRequest) Marshaler() _bindings.Marshaler {
 	return _mNodeDeprecatedCloneRequest
 }
 
+type NodeDeprecatedGetAttrResponse struct {
+	_          struct{}       `fidl:"s" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	S          int32          `fidl_offset_v2:"0"`
+	Attributes NodeAttributes `fidl_offset_v2:"8"`
+}
+
+var _mNodeDeprecatedGetAttrResponse = _bindings.CreateLazyMarshaler(NodeDeprecatedGetAttrResponse{})
+
+func (msg *NodeDeprecatedGetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeDeprecatedGetAttrResponse
+}
+
 type NodeDeprecatedGetFlagsResponse struct {
 	_     struct{}  `fidl:"s" fidl_size_v2:"8" fidl_alignment_v2:"4"`
 	S     int32     `fidl_offset_v2:"0"`
@@ -2268,6 +2271,29 @@ var _mNodeDeprecatedGetFlagsResponse = _bindings.CreateLazyMarshaler(NodeDepreca
 
 func (msg *NodeDeprecatedGetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mNodeDeprecatedGetFlagsResponse
+}
+
+type NodeDeprecatedSetAttrRequest struct {
+	_          struct{}           `fidl:"s" fidl_size_v2:"64" fidl_alignment_v2:"8"`
+	Flags      NodeAttributeFlags `fidl_offset_v2:"0"`
+	Attributes NodeAttributes     `fidl_offset_v2:"8"`
+}
+
+var _mNodeDeprecatedSetAttrRequest = _bindings.CreateLazyMarshaler(NodeDeprecatedSetAttrRequest{})
+
+func (msg *NodeDeprecatedSetAttrRequest) Marshaler() _bindings.Marshaler {
+	return _mNodeDeprecatedSetAttrRequest
+}
+
+type NodeDeprecatedSetAttrResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
+	S int32    `fidl_offset_v2:"0"`
+}
+
+var _mNodeDeprecatedSetAttrResponse = _bindings.CreateLazyMarshaler(NodeDeprecatedSetAttrResponse{})
+
+func (msg *NodeDeprecatedSetAttrResponse) Marshaler() _bindings.Marshaler {
+	return _mNodeDeprecatedSetAttrResponse
 }
 
 type NodeDeprecatedSetFlagsRequest struct {
@@ -2290,18 +2316,6 @@ var _mNodeDeprecatedSetFlagsResponse = _bindings.CreateLazyMarshaler(NodeDepreca
 
 func (msg *NodeDeprecatedSetFlagsResponse) Marshaler() _bindings.Marshaler {
 	return _mNodeDeprecatedSetFlagsResponse
-}
-
-type NodeGetAttrResponse struct {
-	_          struct{}       `fidl:"s" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	S          int32          `fidl_offset_v2:"0"`
-	Attributes NodeAttributes `fidl_offset_v2:"8"`
-}
-
-var _mNodeGetAttrResponse = _bindings.CreateLazyMarshaler(NodeGetAttrResponse{})
-
-func (msg *NodeGetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mNodeGetAttrResponse
 }
 
 type NodeGetAttributesRequest struct {
@@ -2373,29 +2387,6 @@ var _mNodeRemoveExtendedAttributeRequest = _bindings.CreateLazyMarshaler(NodeRem
 
 func (msg *NodeRemoveExtendedAttributeRequest) Marshaler() _bindings.Marshaler {
 	return _mNodeRemoveExtendedAttributeRequest
-}
-
-type NodeSetAttrRequest struct {
-	_          struct{}           `fidl:"s" fidl_size_v2:"64" fidl_alignment_v2:"8"`
-	Flags      NodeAttributeFlags `fidl_offset_v2:"0"`
-	Attributes NodeAttributes     `fidl_offset_v2:"8"`
-}
-
-var _mNodeSetAttrRequest = _bindings.CreateLazyMarshaler(NodeSetAttrRequest{})
-
-func (msg *NodeSetAttrRequest) Marshaler() _bindings.Marshaler {
-	return _mNodeSetAttrRequest
-}
-
-type NodeSetAttrResponse struct {
-	_ struct{} `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	S int32    `fidl_offset_v2:"0"`
-}
-
-var _mNodeSetAttrResponse = _bindings.CreateLazyMarshaler(NodeSetAttrResponse{})
-
-func (msg *NodeSetAttrResponse) Marshaler() _bindings.Marshaler {
-	return _mNodeSetAttrResponse
 }
 
 type NodeSetExtendedAttributeRequest struct {
@@ -4165,7 +4156,7 @@ type I_representationTag uint64
 
 const (
 	Representation_unknownData = 0 // 0x00000000
-	RepresentationNode    = 1 // 0x00000001
+	RepresentationNode         = 1 // 0x00000001
 	RepresentationDirectory    = 2 // 0x00000002
 	RepresentationFile         = 3 // 0x00000003
 	RepresentationSymlink      = 4 // 0x00000004
@@ -4174,32 +4165,13 @@ const (
 type Representation struct {
 	I_representationTag `fidl:"x" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	I_unknownData       interface{}
-	// Auxiliary data for the connector representation of a node, used
-	// for protocol discovery and connection.
-	//
-	// It supports connecting to arbitrary protocols exported by the
-	// filesystem server at a path, including ones that do not compose
-	// [`Node`].
-	//
-	// See [`NodeProtocolKinds.CONNECTOR`].
-	Connector ConnectorInfo `fidl_ordinal:"1"`
-	// Auxiliary data for the directory representation of a node. The
-	// selection of this variant in [`Representation`] implies that the
-	// connection speaks the [`Directory`] protocol.
-	//
-	// See [`NodeProtocolKinds.DIRECTORY`].
+	// The [`Node`] protocol was negotiated for this connection.
+	Node NodeInfo `fidl_ordinal:"1"`
+	// The [`File`] protocol was negotiated for this connection.
 	Directory DirectoryInfo `fidl_ordinal:"2"`
-	// Auxiliary data for the file representation of a node. The
-	// selection of this variant in [`Representation`] implies that the
-	// connection speaks the [`File`] protocol.
-	//
-	// See [`NodeProtocolKinds.FILE`].
+	// The [`File`] protocol was negotiated for this connection.
 	File FileInfo `fidl_ordinal:"3"`
-	// Auxilliary data for the symlink representation of a node. The
-	// selection of this variant in [`Representation`] implies that the
-	// connection speaks the [`Symlink`] protocol.
-	//
-	// See [`NodeProtocolKinds.SYMLINK`].
+	// The [`Symlink`] protocol was negotiated for this connection.
 	Symlink SymlinkInfo `fidl_ordinal:"4"`
 }
 
@@ -4212,8 +4184,8 @@ func (msg *Representation) Marshaler() _bindings.Marshaler {
 func (_m *Representation) reset() {
 	switch _m.I_representationTag {
 	case 1:
-		var _zeroed ConnectorInfo
-		_m.Connector = _zeroed
+		var _zeroed NodeInfo
+		_m.Node = _zeroed
 	case 2:
 		var _zeroed DirectoryInfo
 		_m.Directory = _zeroed
@@ -4248,15 +4220,15 @@ func (_m *Representation) Ordinal() uint64 {
 	return uint64(_m.I_representationTag)
 }
 
-func (_m *Representation) SetConnector(connector ConnectorInfo) {
+func (_m *Representation) SetNode(node NodeInfo) {
 	_m.reset()
 	_m.I_representationTag = RepresentationNode
-	_m.Connector = connector
+	_m.Node = node
 }
 
-func RepresentationWithConnector(connector ConnectorInfo) Representation {
+func RepresentationWithNode(node NodeInfo) Representation {
 	var _u Representation
-	_u.SetConnector(connector)
+	_u.SetNode(node)
 	return _u
 }
 
@@ -4659,52 +4631,6 @@ func (u *ConnectionInfo) HasUnknownData() bool {
 }
 
 func (u *ConnectionInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
-	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
-}
-
-type ConnectorInfo struct {
-	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
-	I_unknownData interface{}
-	// Requested attributes for the object. This is only populated if requested.
-	Attributes        NodeAttributes2 `fidl_ordinal:"1"`
-	AttributesPresent bool
-}
-
-var _mConnectorInfo = _bindings.CreateLazyMarshaler(ConnectorInfo{})
-
-func (msg *ConnectorInfo) Marshaler() _bindings.Marshaler {
-	return _mConnectorInfo
-}
-
-func (u *ConnectorInfo) SetAttributes(attributes NodeAttributes2) {
-	u.Attributes = attributes
-	u.AttributesPresent = true
-}
-
-func (u *ConnectorInfo) GetAttributes() NodeAttributes2 {
-	return u.Attributes
-}
-
-func (u *ConnectorInfo) GetAttributesWithDefault(_default NodeAttributes2) NodeAttributes2 {
-	if !u.HasAttributes() {
-		return _default
-	}
-	return u.Attributes
-}
-
-func (u *ConnectorInfo) HasAttributes() bool {
-	return u.AttributesPresent
-}
-
-func (u *ConnectorInfo) ClearAttributes() {
-	u.AttributesPresent = false
-}
-
-func (u *ConnectorInfo) HasUnknownData() bool {
-	return u.I_unknownData != nil
-}
-
-func (u *ConnectorInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -5501,6 +5427,52 @@ func (u *MutableNodeAttributes) GetUnknownData() map[uint64]_bindings.UnknownDat
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
+// Information that describes the target node.
+type NodeInfo struct {
+	_                 struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData     interface{}
+	Attributes        NodeAttributes2 `fidl_ordinal:"1"`
+	AttributesPresent bool
+}
+
+var _mNodeInfo = _bindings.CreateLazyMarshaler(NodeInfo{})
+
+func (msg *NodeInfo) Marshaler() _bindings.Marshaler {
+	return _mNodeInfo
+}
+
+func (u *NodeInfo) SetAttributes(attributes NodeAttributes2) {
+	u.Attributes = attributes
+	u.AttributesPresent = true
+}
+
+func (u *NodeInfo) GetAttributes() NodeAttributes2 {
+	return u.Attributes
+}
+
+func (u *NodeInfo) GetAttributesWithDefault(_default NodeAttributes2) NodeAttributes2 {
+	if !u.HasAttributes() {
+		return _default
+	}
+	return u.Attributes
+}
+
+func (u *NodeInfo) HasAttributes() bool {
+	return u.AttributesPresent
+}
+
+func (u *NodeInfo) ClearAttributes() {
+	u.AttributesPresent = false
+}
+
+func (u *NodeInfo) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *NodeInfo) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 // Options which can be used when opening nodes. Unlike [`Flags`], these options are designed for
 // specific use cases (e.g. to reduce round-trip latency when requesting attributes).
 type Options struct {
@@ -5883,15 +5855,14 @@ const (
 	DirectoryQueryOrdinal                   uint64 = 0x2658edee9decfc06
 	DirectoryDeprecatedCloneOrdinal         uint64 = 0x5a61678f293ce16f
 	DirectoryOnOpenOrdinal                  uint64 = 0x7fc7bbb1dbfd1972
-	DirectoryGetAttrOrdinal                 uint64 = 0x78985e216314dafd
-	DirectorySetAttrOrdinal                 uint64 = 0x4186c0f40d938f46
+	DirectoryDeprecatedGetAttrOrdinal       uint64 = 0x78985e216314dafd
+	DirectoryDeprecatedSetAttrOrdinal       uint64 = 0x4186c0f40d938f46
 	DirectoryDeprecatedGetFlagsOrdinal      uint64 = 0x5b88fffb8eda3aa1
 	DirectoryDeprecatedSetFlagsOrdinal      uint64 = 0x5295b76c71fde733
 	DirectoryGetFlagsOrdinal                uint64 = 0x176eb318f64ec23
 	DirectorySetFlagsOrdinal                uint64 = 0x55a8028685791ea8
 	DirectoryQueryFilesystemOrdinal         uint64 = 0x6f344a1c6b0a0610
 	DirectoryOnRepresentationOrdinal        uint64 = 0x5cb40567d80a510c
-	DirectoryGetConnectionInfoOrdinal       uint64 = 0x584c377c7c0a6d0b
 	DirectoryGetAttributesOrdinal           uint64 = 0x3d4396a638ea053b
 	DirectoryUpdateAttributesOrdinal        uint64 = 0x3308c1da5a89bf08
 	DirectorySyncOrdinal                    uint64 = 0x2c5c27ca0ab5dc49
@@ -5992,26 +5963,19 @@ func (p *DirectoryWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32,
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// Acquires information about the node.
-//
-// This method does not require any rights.
-func (p *DirectoryWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
+// DEPRECATED - Use `Node.GetAttributes` instead.
+func (p *DirectoryWithCtxInterface) DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
-	resp_ := &NodeGetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetAttrOrdinal, req_, resp_)
+	resp_ := &NodeDeprecatedGetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDeprecatedGetAttrOrdinal, req_, resp_)
 	return (*resp_).S, (*resp_).Attributes, err_
 }
 
-// Updates information about the node.
-//
-// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-//
-// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *DirectoryWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
-	req_ := &NodeSetAttrRequest{Flags: flags, Attributes: attributes}
-	resp_ := &NodeSetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectorySetAttrOrdinal, req_, resp_)
+// DEPRECATED - Use `Node.UpdateAttributes` instead.
+func (p *DirectoryWithCtxInterface) DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
+	req_ := &NodeDeprecatedSetAttrRequest{Flags: flags, Attributes: attributes}
+	resp_ := &NodeDeprecatedSetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryDeprecatedSetAttrOrdinal, req_, resp_)
 	return (*resp_).S, err_
 }
 
@@ -6074,37 +6038,15 @@ func (p *DirectoryWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-// from the server, and is sent exactly once.
+// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+// This event will be sent as the first message from the server, and is sent exactly once.
 //
-// The active variant corresponds to one of the supported protocols of
-// the node, and represents the result of the connection-time
-// negotiation. Provides auxiliary handles if applicable.
-//
-// If the client specified more than one protocol in `protocols` during
-// [`Directory.Open`], the [`Representation`] carries additionally the
-// result of the connection-time negotiation via its tag.
-//
-// The elements have one-to-one correspondence with the members of
-// [`NodeProtocolKinds`].
-//
-// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-// inherent `Describe` methods on the specific protocols. It exists as
-// an optimization to avoid an additional round trip.
+// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+// attributes are also returned in the event.
 func (p *DirectoryWithCtxInterface) ExpectOnRepresentation(ctx_ _bindings.Context) (Representation, error) {
 	resp_ := &Representation{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(DirectoryOnRepresentationOrdinal, resp_)
-	return (*resp_), err_
-}
-
-// Acquires information about the connection.
-//
-// This method does not require any rights.
-func (p *DirectoryWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &ConnectionInfo{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(DirectoryGetConnectionInfoOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -6213,6 +6155,7 @@ func (p *DirectoryWithCtxInterface) RemoveExtendedAttribute(ctx_ _bindings.Conte
 }
 
 // DEPRECATED - Use `fuchsia.io/Directory.Open` instead.
+// WARNING: flexible method DirectoryWithCtx.DeprecatedOpen is treated as strict in Go!
 func (p *DirectoryWithCtxInterface) DeprecatedOpen(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error {
 	req_ := &DirectoryDeprecatedOpenRequest{Flags: flags, Mode: mode, Path: path, Object: object}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(DirectoryDeprecatedOpenOrdinal, req_)
@@ -6455,17 +6398,10 @@ type DirectoryWithCtx interface {
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// Acquires information about the node.
-	//
-	// This method does not require any rights.
-	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
-	// Updates information about the node.
-	//
-	// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-	//
-	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
+	// DEPRECATED - Use `Node.GetAttributes` instead.
+	DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// DEPRECATED - Use `Node.UpdateAttributes` instead.
+	DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// [DEPRECATED - Use new GetFlags method instead.]
 	DeprecatedGetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// [DEPRECATED - Use new SetFlags method instead.]
@@ -6493,28 +6429,12 @@ type DirectoryWithCtx interface {
 	SetFlags(ctx_ _bindings.Context, flags Flags) (NodeSetFlagsResult, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
-	// An event produced eagerly by the server if requested by
-	// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-	// from the server, and is sent exactly once.
+	// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+	// This event will be sent as the first message from the server, and is sent exactly once.
 	//
-	// The active variant corresponds to one of the supported protocols of
-	// the node, and represents the result of the connection-time
-	// negotiation. Provides auxiliary handles if applicable.
-	//
-	// If the client specified more than one protocol in `protocols` during
-	// [`Directory.Open`], the [`Representation`] carries additionally the
-	// result of the connection-time negotiation via its tag.
-	//
-	// The elements have one-to-one correspondence with the members of
-	// [`NodeProtocolKinds`].
-	//
-	// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-	// inherent `Describe` methods on the specific protocols. It exists as
-	// an optimization to avoid an additional round trip.
-	// Acquires information about the connection.
-	//
-	// This method does not require any rights.
-	GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error)
+	// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+	// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+	// attributes are also returned in the event.
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -6579,6 +6499,7 @@ type DirectoryWithCtx interface {
 	// This method requires the [`Rights.UPDATE_ATTRIBUTES`] right.
 	RemoveExtendedAttribute(ctx_ _bindings.Context, name []uint8) (NodeRemoveExtendedAttributeResult, error)
 	// DEPRECATED - Use `fuchsia.io/Directory.Open` instead.
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
 	DeprecatedOpen(ctx_ _bindings.Context, flags OpenFlags, mode ModeType, path string, object NodeWithCtxInterfaceRequest) error
 	// Open (or create) a node relative to this directory. Any errors are communicated via an
 	// epitaph sent on the `object` channel.
@@ -6780,12 +6701,12 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		}
 		err_ := s_.Impl.DeprecatedClone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case DirectoryGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := &NodeGetAttrResponse{S: s, Attributes: attributes}
+	case DirectoryDeprecatedGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.DeprecatedGetAttr(args_.Ctx)
+		out_ := &NodeDeprecatedGetAttrResponse{S: s, Attributes: attributes}
 		return out_, true, err_
-	case DirectorySetAttrOrdinal:
-		in_ := &NodeSetAttrRequest{}
+	case DirectoryDeprecatedSetAttrOrdinal:
+		in_ := &NodeDeprecatedSetAttrRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -6793,8 +6714,8 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
-		out_ := &NodeSetAttrResponse{S: s}
+		s, err_ := s_.Impl.DeprecatedSetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
+		out_ := &NodeDeprecatedSetAttrResponse{S: s}
 		return out_, true, err_
 	case DirectoryDeprecatedGetFlagsOrdinal:
 		s, flags, err_ := s_.Impl.DeprecatedGetFlags(args_.Ctx)
@@ -6831,10 +6752,6 @@ func (s_ *DirectoryWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_binding
 	case DirectoryQueryFilesystemOrdinal:
 		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
 		out_ := &NodeQueryFilesystemResponse{S: s, Info: info}
-		return out_, true, err_
-	case DirectoryGetConnectionInfoOrdinal:
-		payload, err_ := s_.Impl.GetConnectionInfo(args_.Ctx)
-		out_ := &payload
 		return out_, true, err_
 	case DirectoryGetAttributesOrdinal:
 		in_ := &NodeGetAttributesRequest{}
@@ -7123,15 +7040,14 @@ const (
 	FileQueryOrdinal                   uint64 = 0x2658edee9decfc06
 	FileDeprecatedCloneOrdinal         uint64 = 0x5a61678f293ce16f
 	FileOnOpenOrdinal                  uint64 = 0x7fc7bbb1dbfd1972
-	FileGetAttrOrdinal                 uint64 = 0x78985e216314dafd
-	FileSetAttrOrdinal                 uint64 = 0x4186c0f40d938f46
+	FileDeprecatedGetAttrOrdinal       uint64 = 0x78985e216314dafd
+	FileDeprecatedSetAttrOrdinal       uint64 = 0x4186c0f40d938f46
 	FileDeprecatedGetFlagsOrdinal      uint64 = 0x5b88fffb8eda3aa1
 	FileDeprecatedSetFlagsOrdinal      uint64 = 0x5295b76c71fde733
 	FileGetFlagsOrdinal                uint64 = 0x176eb318f64ec23
 	FileSetFlagsOrdinal                uint64 = 0x55a8028685791ea8
 	FileQueryFilesystemOrdinal         uint64 = 0x6f344a1c6b0a0610
 	FileOnRepresentationOrdinal        uint64 = 0x5cb40567d80a510c
-	FileGetConnectionInfoOrdinal       uint64 = 0x584c377c7c0a6d0b
 	FileGetAttributesOrdinal           uint64 = 0x3d4396a638ea053b
 	FileUpdateAttributesOrdinal        uint64 = 0x3308c1da5a89bf08
 	FileSyncOrdinal                    uint64 = 0x2c5c27ca0ab5dc49
@@ -7261,26 +7177,19 @@ func (p *FileWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *Nod
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// Acquires information about the node.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
+// DEPRECATED - Use `Node.GetAttributes` instead.
+func (p *FileWithCtxInterface) DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
-	resp_ := &NodeGetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetAttrOrdinal, req_, resp_)
+	resp_ := &NodeDeprecatedGetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileDeprecatedGetAttrOrdinal, req_, resp_)
 	return (*resp_).S, (*resp_).Attributes, err_
 }
 
-// Updates information about the node.
-//
-// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-//
-// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *FileWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
-	req_ := &NodeSetAttrRequest{Flags: flags, Attributes: attributes}
-	resp_ := &NodeSetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileSetAttrOrdinal, req_, resp_)
+// DEPRECATED - Use `Node.UpdateAttributes` instead.
+func (p *FileWithCtxInterface) DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
+	req_ := &NodeDeprecatedSetAttrRequest{Flags: flags, Attributes: attributes}
+	resp_ := &NodeDeprecatedSetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileDeprecatedSetAttrOrdinal, req_, resp_)
 	return (*resp_).S, err_
 }
 
@@ -7343,37 +7252,15 @@ func (p *FileWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-// from the server, and is sent exactly once.
+// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+// This event will be sent as the first message from the server, and is sent exactly once.
 //
-// The active variant corresponds to one of the supported protocols of
-// the node, and represents the result of the connection-time
-// negotiation. Provides auxiliary handles if applicable.
-//
-// If the client specified more than one protocol in `protocols` during
-// [`Directory.Open`], the [`Representation`] carries additionally the
-// result of the connection-time negotiation via its tag.
-//
-// The elements have one-to-one correspondence with the members of
-// [`NodeProtocolKinds`].
-//
-// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-// inherent `Describe` methods on the specific protocols. It exists as
-// an optimization to avoid an additional round trip.
+// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+// attributes are also returned in the event.
 func (p *FileWithCtxInterface) ExpectOnRepresentation(ctx_ _bindings.Context) (Representation, error) {
 	resp_ := &Representation{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(FileOnRepresentationOrdinal, resp_)
-	return (*resp_), err_
-}
-
-// Acquires information about the connection.
-//
-// This method does not require any rights.
-func (p *FileWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &ConnectionInfo{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(FileGetConnectionInfoOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -7754,17 +7641,10 @@ type FileWithCtx interface {
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// Acquires information about the node.
-	//
-	// This method does not require any rights.
-	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
-	// Updates information about the node.
-	//
-	// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-	//
-	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
+	// DEPRECATED - Use `Node.GetAttributes` instead.
+	DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// DEPRECATED - Use `Node.UpdateAttributes` instead.
+	DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// [DEPRECATED - Use new GetFlags method instead.]
 	DeprecatedGetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// [DEPRECATED - Use new SetFlags method instead.]
@@ -7792,28 +7672,12 @@ type FileWithCtx interface {
 	SetFlags(ctx_ _bindings.Context, flags Flags) (NodeSetFlagsResult, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
-	// An event produced eagerly by the server if requested by
-	// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-	// from the server, and is sent exactly once.
+	// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+	// This event will be sent as the first message from the server, and is sent exactly once.
 	//
-	// The active variant corresponds to one of the supported protocols of
-	// the node, and represents the result of the connection-time
-	// negotiation. Provides auxiliary handles if applicable.
-	//
-	// If the client specified more than one protocol in `protocols` during
-	// [`Directory.Open`], the [`Representation`] carries additionally the
-	// result of the connection-time negotiation via its tag.
-	//
-	// The elements have one-to-one correspondence with the members of
-	// [`NodeProtocolKinds`].
-	//
-	// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-	// inherent `Describe` methods on the specific protocols. It exists as
-	// an optimization to avoid an additional round trip.
-	// Acquires information about the connection.
-	//
-	// This method does not require any rights.
-	GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error)
+	// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+	// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+	// attributes are also returned in the event.
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -8095,12 +7959,12 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.DeprecatedClone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case FileGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := &NodeGetAttrResponse{S: s, Attributes: attributes}
+	case FileDeprecatedGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.DeprecatedGetAttr(args_.Ctx)
+		out_ := &NodeDeprecatedGetAttrResponse{S: s, Attributes: attributes}
 		return out_, true, err_
-	case FileSetAttrOrdinal:
-		in_ := &NodeSetAttrRequest{}
+	case FileDeprecatedSetAttrOrdinal:
+		in_ := &NodeDeprecatedSetAttrRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -8108,8 +7972,8 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
-		out_ := &NodeSetAttrResponse{S: s}
+		s, err_ := s_.Impl.DeprecatedSetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
+		out_ := &NodeDeprecatedSetAttrResponse{S: s}
 		return out_, true, err_
 	case FileDeprecatedGetFlagsOrdinal:
 		s, flags, err_ := s_.Impl.DeprecatedGetFlags(args_.Ctx)
@@ -8146,10 +8010,6 @@ func (s_ *FileWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 	case FileQueryFilesystemOrdinal:
 		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
 		out_ := &NodeQueryFilesystemResponse{S: s, Info: info}
-		return out_, true, err_
-	case FileGetConnectionInfoOrdinal:
-		payload, err_ := s_.Impl.GetConnectionInfo(args_.Ctx)
-		out_ := &payload
 		return out_, true, err_
 	case FileGetAttributesOrdinal:
 		in_ := &NodeGetAttributesRequest{}
@@ -8450,15 +8310,14 @@ const (
 	NodeQueryOrdinal                   uint64 = 0x2658edee9decfc06
 	NodeDeprecatedCloneOrdinal         uint64 = 0x5a61678f293ce16f
 	NodeOnOpenOrdinal                  uint64 = 0x7fc7bbb1dbfd1972
-	NodeGetAttrOrdinal                 uint64 = 0x78985e216314dafd
-	NodeSetAttrOrdinal                 uint64 = 0x4186c0f40d938f46
+	NodeDeprecatedGetAttrOrdinal       uint64 = 0x78985e216314dafd
+	NodeDeprecatedSetAttrOrdinal       uint64 = 0x4186c0f40d938f46
 	NodeDeprecatedGetFlagsOrdinal      uint64 = 0x5b88fffb8eda3aa1
 	NodeDeprecatedSetFlagsOrdinal      uint64 = 0x5295b76c71fde733
 	NodeGetFlagsOrdinal                uint64 = 0x176eb318f64ec23
 	NodeSetFlagsOrdinal                uint64 = 0x55a8028685791ea8
 	NodeQueryFilesystemOrdinal         uint64 = 0x6f344a1c6b0a0610
 	NodeOnRepresentationOrdinal        uint64 = 0x5cb40567d80a510c
-	NodeGetConnectionInfoOrdinal       uint64 = 0x584c377c7c0a6d0b
 	NodeGetAttributesOrdinal           uint64 = 0x3d4396a638ea053b
 	NodeUpdateAttributesOrdinal        uint64 = 0x3308c1da5a89bf08
 	NodeSyncOrdinal                    uint64 = 0x2c5c27ca0ab5dc49
@@ -8519,26 +8378,19 @@ func (p *NodeWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *Nod
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// Acquires information about the node.
-//
-// This method does not require any rights.
-func (p *NodeWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
+// DEPRECATED - Use `Node.GetAttributes` instead.
+func (p *NodeWithCtxInterface) DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
-	resp_ := &NodeGetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeGetAttrOrdinal, req_, resp_)
+	resp_ := &NodeDeprecatedGetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeDeprecatedGetAttrOrdinal, req_, resp_)
 	return (*resp_).S, (*resp_).Attributes, err_
 }
 
-// Updates information about the node.
-//
-// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-//
-// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *NodeWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
-	req_ := &NodeSetAttrRequest{Flags: flags, Attributes: attributes}
-	resp_ := &NodeSetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeSetAttrOrdinal, req_, resp_)
+// DEPRECATED - Use `Node.UpdateAttributes` instead.
+func (p *NodeWithCtxInterface) DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
+	req_ := &NodeDeprecatedSetAttrRequest{Flags: flags, Attributes: attributes}
+	resp_ := &NodeDeprecatedSetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeDeprecatedSetAttrOrdinal, req_, resp_)
 	return (*resp_).S, err_
 }
 
@@ -8601,37 +8453,15 @@ func (p *NodeWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32, *
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-// from the server, and is sent exactly once.
+// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+// This event will be sent as the first message from the server, and is sent exactly once.
 //
-// The active variant corresponds to one of the supported protocols of
-// the node, and represents the result of the connection-time
-// negotiation. Provides auxiliary handles if applicable.
-//
-// If the client specified more than one protocol in `protocols` during
-// [`Directory.Open`], the [`Representation`] carries additionally the
-// result of the connection-time negotiation via its tag.
-//
-// The elements have one-to-one correspondence with the members of
-// [`NodeProtocolKinds`].
-//
-// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-// inherent `Describe` methods on the specific protocols. It exists as
-// an optimization to avoid an additional round trip.
+// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+// attributes are also returned in the event.
 func (p *NodeWithCtxInterface) ExpectOnRepresentation(ctx_ _bindings.Context) (Representation, error) {
 	resp_ := &Representation{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(NodeOnRepresentationOrdinal, resp_)
-	return (*resp_), err_
-}
-
-// Acquires information about the connection.
-//
-// This method does not require any rights.
-func (p *NodeWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &ConnectionInfo{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(NodeGetConnectionInfoOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -8762,17 +8592,10 @@ type NodeWithCtx interface {
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// Acquires information about the node.
-	//
-	// This method does not require any rights.
-	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
-	// Updates information about the node.
-	//
-	// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-	//
-	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
+	// DEPRECATED - Use `Node.GetAttributes` instead.
+	DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// DEPRECATED - Use `Node.UpdateAttributes` instead.
+	DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// [DEPRECATED - Use new GetFlags method instead.]
 	DeprecatedGetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// [DEPRECATED - Use new SetFlags method instead.]
@@ -8800,28 +8623,12 @@ type NodeWithCtx interface {
 	SetFlags(ctx_ _bindings.Context, flags Flags) (NodeSetFlagsResult, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
-	// An event produced eagerly by the server if requested by
-	// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-	// from the server, and is sent exactly once.
+	// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+	// This event will be sent as the first message from the server, and is sent exactly once.
 	//
-	// The active variant corresponds to one of the supported protocols of
-	// the node, and represents the result of the connection-time
-	// negotiation. Provides auxiliary handles if applicable.
-	//
-	// If the client specified more than one protocol in `protocols` during
-	// [`Directory.Open`], the [`Representation`] carries additionally the
-	// result of the connection-time negotiation via its tag.
-	//
-	// The elements have one-to-one correspondence with the members of
-	// [`NodeProtocolKinds`].
-	//
-	// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-	// inherent `Describe` methods on the specific protocols. It exists as
-	// an optimization to avoid an additional round trip.
-	// Acquires information about the connection.
-	//
-	// This method does not require any rights.
-	GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error)
+	// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+	// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+	// attributes are also returned in the event.
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -8939,12 +8746,12 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		}
 		err_ := s_.Impl.DeprecatedClone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case NodeGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := &NodeGetAttrResponse{S: s, Attributes: attributes}
+	case NodeDeprecatedGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.DeprecatedGetAttr(args_.Ctx)
+		out_ := &NodeDeprecatedGetAttrResponse{S: s, Attributes: attributes}
 		return out_, true, err_
-	case NodeSetAttrOrdinal:
-		in_ := &NodeSetAttrRequest{}
+	case NodeDeprecatedSetAttrOrdinal:
+		in_ := &NodeDeprecatedSetAttrRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -8952,8 +8759,8 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
-		out_ := &NodeSetAttrResponse{S: s}
+		s, err_ := s_.Impl.DeprecatedSetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
+		out_ := &NodeDeprecatedSetAttrResponse{S: s}
 		return out_, true, err_
 	case NodeDeprecatedGetFlagsOrdinal:
 		s, flags, err_ := s_.Impl.DeprecatedGetFlags(args_.Ctx)
@@ -8990,10 +8797,6 @@ func (s_ *NodeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mes
 	case NodeQueryFilesystemOrdinal:
 		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
 		out_ := &NodeQueryFilesystemResponse{S: s, Info: info}
-		return out_, true, err_
-	case NodeGetConnectionInfoOrdinal:
-		payload, err_ := s_.Impl.GetConnectionInfo(args_.Ctx)
-		out_ := &payload
 		return out_, true, err_
 	case NodeGetAttributesOrdinal:
 		in_ := &NodeGetAttributesRequest{}
@@ -9175,15 +8978,14 @@ const (
 	SymlinkQueryOrdinal                   uint64 = 0x2658edee9decfc06
 	SymlinkDeprecatedCloneOrdinal         uint64 = 0x5a61678f293ce16f
 	SymlinkOnOpenOrdinal                  uint64 = 0x7fc7bbb1dbfd1972
-	SymlinkGetAttrOrdinal                 uint64 = 0x78985e216314dafd
-	SymlinkSetAttrOrdinal                 uint64 = 0x4186c0f40d938f46
+	SymlinkDeprecatedGetAttrOrdinal       uint64 = 0x78985e216314dafd
+	SymlinkDeprecatedSetAttrOrdinal       uint64 = 0x4186c0f40d938f46
 	SymlinkDeprecatedGetFlagsOrdinal      uint64 = 0x5b88fffb8eda3aa1
 	SymlinkDeprecatedSetFlagsOrdinal      uint64 = 0x5295b76c71fde733
 	SymlinkGetFlagsOrdinal                uint64 = 0x176eb318f64ec23
 	SymlinkSetFlagsOrdinal                uint64 = 0x55a8028685791ea8
 	SymlinkQueryFilesystemOrdinal         uint64 = 0x6f344a1c6b0a0610
 	SymlinkOnRepresentationOrdinal        uint64 = 0x5cb40567d80a510c
-	SymlinkGetConnectionInfoOrdinal       uint64 = 0x584c377c7c0a6d0b
 	SymlinkGetAttributesOrdinal           uint64 = 0x3d4396a638ea053b
 	SymlinkUpdateAttributesOrdinal        uint64 = 0x3308c1da5a89bf08
 	SymlinkSyncOrdinal                    uint64 = 0x2c5c27ca0ab5dc49
@@ -9274,26 +9076,19 @@ func (p *SymlinkWithCtxInterface) ExpectOnOpen(ctx_ _bindings.Context) (int32, *
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// Acquires information about the node.
-//
-// This method does not require any rights.
-func (p *SymlinkWithCtxInterface) GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
+// DEPRECATED - Use `Node.GetAttributes` instead.
+func (p *SymlinkWithCtxInterface) DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error) {
 	var req_ _bindings.Message
-	resp_ := &NodeGetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SymlinkGetAttrOrdinal, req_, resp_)
+	resp_ := &NodeDeprecatedGetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SymlinkDeprecatedGetAttrOrdinal, req_, resp_)
 	return (*resp_).S, (*resp_).Attributes, err_
 }
 
-// Updates information about the node.
-//
-// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-//
-// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-// `ZX_ERR_BAD_HANDLE`.
-func (p *SymlinkWithCtxInterface) SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
-	req_ := &NodeSetAttrRequest{Flags: flags, Attributes: attributes}
-	resp_ := &NodeSetAttrResponse{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SymlinkSetAttrOrdinal, req_, resp_)
+// DEPRECATED - Use `Node.UpdateAttributes` instead.
+func (p *SymlinkWithCtxInterface) DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error) {
+	req_ := &NodeDeprecatedSetAttrRequest{Flags: flags, Attributes: attributes}
+	resp_ := &NodeDeprecatedSetAttrResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SymlinkDeprecatedSetAttrOrdinal, req_, resp_)
 	return (*resp_).S, err_
 }
 
@@ -9356,37 +9151,15 @@ func (p *SymlinkWithCtxInterface) QueryFilesystem(ctx_ _bindings.Context) (int32
 	return (*resp_).S, (*resp_).Info, err_
 }
 
-// An event produced eagerly by the server if requested by
-// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-// from the server, and is sent exactly once.
+// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+// This event will be sent as the first message from the server, and is sent exactly once.
 //
-// The active variant corresponds to one of the supported protocols of
-// the node, and represents the result of the connection-time
-// negotiation. Provides auxiliary handles if applicable.
-//
-// If the client specified more than one protocol in `protocols` during
-// [`Directory.Open`], the [`Representation`] carries additionally the
-// result of the connection-time negotiation via its tag.
-//
-// The elements have one-to-one correspondence with the members of
-// [`NodeProtocolKinds`].
-//
-// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-// inherent `Describe` methods on the specific protocols. It exists as
-// an optimization to avoid an additional round trip.
+// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+// attributes are also returned in the event.
 func (p *SymlinkWithCtxInterface) ExpectOnRepresentation(ctx_ _bindings.Context) (Representation, error) {
 	resp_ := &Representation{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Recv(SymlinkOnRepresentationOrdinal, resp_)
-	return (*resp_), err_
-}
-
-// Acquires information about the connection.
-//
-// This method does not require any rights.
-func (p *SymlinkWithCtxInterface) GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error) {
-	var req_ _bindings.Message
-	resp_ := &ConnectionInfo{}
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(SymlinkGetConnectionInfoOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -9548,17 +9321,10 @@ type SymlinkWithCtx interface {
 	// Indicates the success or failure of the open operation, and optionally describes the
 	// object. If the status is `ZX_OK`, `info` contains descriptive information about the object
 	// (the same as would be returned by `Describe`).
-	// Acquires information about the node.
-	//
-	// This method does not require any rights.
-	GetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
-	// Updates information about the node.
-	//
-	// Returns `ZX_ERR_NOT_SUPPORTED` if any attributes specified by [`flags`] are not supported.
-	//
-	// This method requires following rights: `OpenFlags.RIGHT_WRITABLE`, otherwise returns
-	// `ZX_ERR_BAD_HANDLE`.
-	SetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
+	// DEPRECATED - Use `Node.GetAttributes` instead.
+	DeprecatedGetAttr(ctx_ _bindings.Context) (int32, NodeAttributes, error)
+	// DEPRECATED - Use `Node.UpdateAttributes` instead.
+	DeprecatedSetAttr(ctx_ _bindings.Context, flags NodeAttributeFlags, attributes NodeAttributes) (int32, error)
 	// [DEPRECATED - Use new GetFlags method instead.]
 	DeprecatedGetFlags(ctx_ _bindings.Context) (int32, OpenFlags, error)
 	// [DEPRECATED - Use new SetFlags method instead.]
@@ -9586,28 +9352,12 @@ type SymlinkWithCtx interface {
 	SetFlags(ctx_ _bindings.Context, flags Flags) (NodeSetFlagsResult, error)
 	// Query the filesystem for filesystem-specific information.
 	QueryFilesystem(ctx_ _bindings.Context) (int32, *FilesystemInfo, error)
-	// An event produced eagerly by the server if requested by
-	// [`NodeFlags.GET_REPRESENTATION`]. This event will be the first message
-	// from the server, and is sent exactly once.
+	// An event produced eagerly by the server if requested by [`Flags.FLAG_SEND_REPRESENTATION`].
+	// This event will be sent as the first message from the server, and is sent exactly once.
 	//
-	// The active variant corresponds to one of the supported protocols of
-	// the node, and represents the result of the connection-time
-	// negotiation. Provides auxiliary handles if applicable.
-	//
-	// If the client specified more than one protocol in `protocols` during
-	// [`Directory.Open`], the [`Representation`] carries additionally the
-	// result of the connection-time negotiation via its tag.
-	//
-	// The elements have one-to-one correspondence with the members of
-	// [`NodeProtocolKinds`].
-	//
-	// This is a special case of [`fuchsia.unknown/Queryable.Query`] +
-	// inherent `Describe` methods on the specific protocols. It exists as
-	// an optimization to avoid an additional round trip.
-	// Acquires information about the connection.
-	//
-	// This method does not require any rights.
-	GetConnectionInfo(ctx_ _bindings.Context) (ConnectionInfo, error)
+	// The active variant corresponds to the negotiated protocol for the target node (i.e. the
+	// protocol which this channel now speaks). Additionally, auxiliary handles and requested
+	// attributes are also returned in the event.
 	// Acquires information about the node.
 	//
 	// The attributes of a node should be stable, independent of the
@@ -9739,12 +9489,12 @@ func (s_ *SymlinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 		}
 		err_ := s_.Impl.DeprecatedClone(args_.Ctx, (*in_).Flags, (*in_).Object)
 		return nil, false, err_
-	case SymlinkGetAttrOrdinal:
-		s, attributes, err_ := s_.Impl.GetAttr(args_.Ctx)
-		out_ := &NodeGetAttrResponse{S: s, Attributes: attributes}
+	case SymlinkDeprecatedGetAttrOrdinal:
+		s, attributes, err_ := s_.Impl.DeprecatedGetAttr(args_.Ctx)
+		out_ := &NodeDeprecatedGetAttrResponse{S: s, Attributes: attributes}
 		return out_, true, err_
-	case SymlinkSetAttrOrdinal:
-		in_ := &NodeSetAttrRequest{}
+	case SymlinkDeprecatedSetAttrOrdinal:
+		in_ := &NodeDeprecatedSetAttrRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -9752,8 +9502,8 @@ func (s_ *SymlinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		s, err_ := s_.Impl.SetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
-		out_ := &NodeSetAttrResponse{S: s}
+		s, err_ := s_.Impl.DeprecatedSetAttr(args_.Ctx, (*in_).Flags, (*in_).Attributes)
+		out_ := &NodeDeprecatedSetAttrResponse{S: s}
 		return out_, true, err_
 	case SymlinkDeprecatedGetFlagsOrdinal:
 		s, flags, err_ := s_.Impl.DeprecatedGetFlags(args_.Ctx)
@@ -9790,10 +9540,6 @@ func (s_ *SymlinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 	case SymlinkQueryFilesystemOrdinal:
 		s, info, err_ := s_.Impl.QueryFilesystem(args_.Ctx)
 		out_ := &NodeQueryFilesystemResponse{S: s, Info: info}
-		return out_, true, err_
-	case SymlinkGetConnectionInfoOrdinal:
-		payload, err_ := s_.Impl.GetConnectionInfo(args_.Ctx)
-		out_ := &payload
 		return out_, true, err_
 	case SymlinkGetAttributesOrdinal:
 		in_ := &NodeGetAttributesRequest{}

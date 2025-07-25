@@ -20,6 +20,7 @@ const (
 
 type Hostname = string
 type InterfaceId = uint64
+type Mark = uint32
 type RouteMetric = uint32
 
 var _ _bindings.Enum = IpVersion(0)
@@ -59,6 +60,48 @@ func (x IpVersion) String() string {
 		return "V4"
 	case 2:
 		return "V6"
+	}
+	return "Unknown"
+}
+
+var _ _bindings.Enum = MarkDomain(0)
+
+// Domains for a mark. This allows multiple marks to be set and retrieved
+// independently.
+type MarkDomain uint8
+
+const (
+	MarkDomainMark1 MarkDomain = 1
+	MarkDomainMark2 MarkDomain = 2
+)
+
+func (_ MarkDomain) I_EnumValues() []MarkDomain {
+	return []MarkDomain{
+		MarkDomainMark1,
+		MarkDomainMark2,
+	}
+}
+
+func (_ MarkDomain) I_EnumIsStrict() bool {
+	return true
+}
+
+func (x MarkDomain) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	}
+	return true
+}
+
+func (x MarkDomain) String() string {
+	switch x {
+	case 1:
+		return "Mark1"
+	case 2:
+		return "Mark2"
 	}
 	return "Unknown"
 }
@@ -323,4 +366,78 @@ func SocketAddressWithIpv6(ipv6 Ipv6SocketAddress) SocketAddress {
 	var _u SocketAddress
 	_u.SetIpv6(ipv6)
 	return _u
+}
+
+// Includes all the marks the platform supports.
+type Marks struct {
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The mark in the `MARK_1` domain.
+	Mark1        uint32 `fidl_ordinal:"1"`
+	Mark1Present bool
+	// The mark in the `MARK_2` domain.
+	Mark2        uint32 `fidl_ordinal:"2"`
+	Mark2Present bool
+}
+
+var _mMarks = _bindings.CreateLazyMarshaler(Marks{})
+
+func (msg *Marks) Marshaler() _bindings.Marshaler {
+	return _mMarks
+}
+
+func (u *Marks) SetMark1(mark1 uint32) {
+	u.Mark1 = mark1
+	u.Mark1Present = true
+}
+
+func (u *Marks) GetMark1() uint32 {
+	return u.Mark1
+}
+
+func (u *Marks) GetMark1WithDefault(_default uint32) uint32 {
+	if !u.HasMark1() {
+		return _default
+	}
+	return u.Mark1
+}
+
+func (u *Marks) HasMark1() bool {
+	return u.Mark1Present
+}
+
+func (u *Marks) ClearMark1() {
+	u.Mark1Present = false
+}
+
+func (u *Marks) SetMark2(mark2 uint32) {
+	u.Mark2 = mark2
+	u.Mark2Present = true
+}
+
+func (u *Marks) GetMark2() uint32 {
+	return u.Mark2
+}
+
+func (u *Marks) GetMark2WithDefault(_default uint32) uint32 {
+	if !u.HasMark2() {
+		return _default
+	}
+	return u.Mark2
+}
+
+func (u *Marks) HasMark2() bool {
+	return u.Mark2Present
+}
+
+func (u *Marks) ClearMark2() {
+	u.Mark2Present = false
+}
+
+func (u *Marks) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *Marks) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
