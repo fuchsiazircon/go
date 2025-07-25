@@ -88,6 +88,8 @@ generate_file sdk/fidl/fuchsia.net.name net/name \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
   --files sdk/fidl/fuchsia.net/*.fidl
 
+generate_file sdk/fidl/fuchsia.net.tcp net/tcp
+
 generate_file sdk/fidl/fuchsia.posix posix
 
 generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
@@ -96,7 +98,8 @@ generate_file sdk/fidl/fuchsia.posix.socket posix/socket \
   --files sdk/fidl/fuchsia.net/*.fidl \
   --files sdk/fidl/fuchsia.hardware.network/*.fidl \
   --files sdk/fidl/fuchsia.net.interfaces/*.fidl \
-  --files sdk/fidl/fuchsia.posix/*.fidl
+  --files sdk/fidl/fuchsia.posix/*.fidl \
+  --files sdk/fidl/fuchsia.net.tcp/*.fidl
 
 generate_file sdk/fidl/fuchsia.hardware.network hardware/network \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
