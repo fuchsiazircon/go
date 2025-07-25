@@ -5485,6 +5485,109 @@ pkg syscall/zx/net/name, type SocketProxyDnsServerSource struct, SourceInterface
 pkg syscall/zx/net/name, type SocketProxyDnsServerSource struct, SourceInterfacePresent bool
 pkg syscall/zx/net/name, type StaticDnsServerSource struct
 pkg syscall/zx/net/name, type StaticDnsServerSource struct, I_unknownData interface{}
+pkg syscall/zx/net/tcp, const CongestionControlStateCongestionWindowReduced = 2
+pkg syscall/zx/net/tcp, const CongestionControlStateCongestionWindowReduced CongestionControlState
+pkg syscall/zx/net/tcp, const CongestionControlStateDisorder = 1
+pkg syscall/zx/net/tcp, const CongestionControlStateDisorder CongestionControlState
+pkg syscall/zx/net/tcp, const CongestionControlStateLoss = 4
+pkg syscall/zx/net/tcp, const CongestionControlStateLoss CongestionControlState
+pkg syscall/zx/net/tcp, const CongestionControlStateOpen = 0
+pkg syscall/zx/net/tcp, const CongestionControlStateOpen CongestionControlState
+pkg syscall/zx/net/tcp, const CongestionControlStateRecovery = 3
+pkg syscall/zx/net/tcp, const CongestionControlStateRecovery CongestionControlState
+pkg syscall/zx/net/tcp, const StateClose = 7
+pkg syscall/zx/net/tcp, const StateClose State
+pkg syscall/zx/net/tcp, const StateCloseWait = 8
+pkg syscall/zx/net/tcp, const StateCloseWait State
+pkg syscall/zx/net/tcp, const StateClosing = 11
+pkg syscall/zx/net/tcp, const StateClosing State
+pkg syscall/zx/net/tcp, const StateEstablished = 1
+pkg syscall/zx/net/tcp, const StateEstablished State
+pkg syscall/zx/net/tcp, const StateFinWait1 = 4
+pkg syscall/zx/net/tcp, const StateFinWait1 State
+pkg syscall/zx/net/tcp, const StateFinWait2 = 5
+pkg syscall/zx/net/tcp, const StateFinWait2 State
+pkg syscall/zx/net/tcp, const StateLastAck = 9
+pkg syscall/zx/net/tcp, const StateLastAck State
+pkg syscall/zx/net/tcp, const StateListen = 10
+pkg syscall/zx/net/tcp, const StateListen State
+pkg syscall/zx/net/tcp, const StateSynRecv = 3
+pkg syscall/zx/net/tcp, const StateSynRecv State
+pkg syscall/zx/net/tcp, const StateSynSent = 2
+pkg syscall/zx/net/tcp, const StateSynSent State
+pkg syscall/zx/net/tcp, const StateTimeWait = 6
+pkg syscall/zx/net/tcp, const StateTimeWait State
+pkg syscall/zx/net/tcp, method (*Info) ClearCaState()
+pkg syscall/zx/net/tcp, method (*Info) ClearReorderSeen()
+pkg syscall/zx/net/tcp, method (*Info) ClearRtoUsec()
+pkg syscall/zx/net/tcp, method (*Info) ClearRttUsec()
+pkg syscall/zx/net/tcp, method (*Info) ClearRttVarUsec()
+pkg syscall/zx/net/tcp, method (*Info) ClearSndCwnd()
+pkg syscall/zx/net/tcp, method (*Info) ClearSndSsthresh()
+pkg syscall/zx/net/tcp, method (*Info) ClearState()
+pkg syscall/zx/net/tcp, method (*Info) GetCaState() CongestionControlState
+pkg syscall/zx/net/tcp, method (*Info) GetCaStateWithDefault(CongestionControlState) CongestionControlState
+pkg syscall/zx/net/tcp, method (*Info) GetReorderSeen() bool
+pkg syscall/zx/net/tcp, method (*Info) GetReorderSeenWithDefault(bool) bool
+pkg syscall/zx/net/tcp, method (*Info) GetRtoUsec() uint32
+pkg syscall/zx/net/tcp, method (*Info) GetRtoUsecWithDefault(uint32) uint32
+pkg syscall/zx/net/tcp, method (*Info) GetRttUsec() uint32
+pkg syscall/zx/net/tcp, method (*Info) GetRttUsecWithDefault(uint32) uint32
+pkg syscall/zx/net/tcp, method (*Info) GetRttVarUsec() uint32
+pkg syscall/zx/net/tcp, method (*Info) GetRttVarUsecWithDefault(uint32) uint32
+pkg syscall/zx/net/tcp, method (*Info) GetSndCwnd() uint32
+pkg syscall/zx/net/tcp, method (*Info) GetSndCwndWithDefault(uint32) uint32
+pkg syscall/zx/net/tcp, method (*Info) GetSndSsthresh() uint32
+pkg syscall/zx/net/tcp, method (*Info) GetSndSsthreshWithDefault(uint32) uint32
+pkg syscall/zx/net/tcp, method (*Info) GetState() State
+pkg syscall/zx/net/tcp, method (*Info) GetStateWithDefault(State) State
+pkg syscall/zx/net/tcp, method (*Info) GetUnknownData() map[uint64]fidl.UnknownData
+pkg syscall/zx/net/tcp, method (*Info) HasCaState() bool
+pkg syscall/zx/net/tcp, method (*Info) HasReorderSeen() bool
+pkg syscall/zx/net/tcp, method (*Info) HasRtoUsec() bool
+pkg syscall/zx/net/tcp, method (*Info) HasRttUsec() bool
+pkg syscall/zx/net/tcp, method (*Info) HasRttVarUsec() bool
+pkg syscall/zx/net/tcp, method (*Info) HasSndCwnd() bool
+pkg syscall/zx/net/tcp, method (*Info) HasSndSsthresh() bool
+pkg syscall/zx/net/tcp, method (*Info) HasState() bool
+pkg syscall/zx/net/tcp, method (*Info) HasUnknownData() bool
+pkg syscall/zx/net/tcp, method (*Info) Marshaler() fidl.Marshaler
+pkg syscall/zx/net/tcp, method (*Info) SetCaState(CongestionControlState)
+pkg syscall/zx/net/tcp, method (*Info) SetReorderSeen(bool)
+pkg syscall/zx/net/tcp, method (*Info) SetRtoUsec(uint32)
+pkg syscall/zx/net/tcp, method (*Info) SetRttUsec(uint32)
+pkg syscall/zx/net/tcp, method (*Info) SetRttVarUsec(uint32)
+pkg syscall/zx/net/tcp, method (*Info) SetSndCwnd(uint32)
+pkg syscall/zx/net/tcp, method (*Info) SetSndSsthresh(uint32)
+pkg syscall/zx/net/tcp, method (*Info) SetState(State)
+pkg syscall/zx/net/tcp, method (CongestionControlState) I_EnumIsStrict() bool
+pkg syscall/zx/net/tcp, method (CongestionControlState) I_EnumValues() []CongestionControlState
+pkg syscall/zx/net/tcp, method (CongestionControlState) IsUnknown() bool
+pkg syscall/zx/net/tcp, method (CongestionControlState) String() string
+pkg syscall/zx/net/tcp, method (State) I_EnumIsStrict() bool
+pkg syscall/zx/net/tcp, method (State) I_EnumValues() []State
+pkg syscall/zx/net/tcp, method (State) IsUnknown() bool
+pkg syscall/zx/net/tcp, method (State) String() string
+pkg syscall/zx/net/tcp, type CongestionControlState uint32
+pkg syscall/zx/net/tcp, type Info struct
+pkg syscall/zx/net/tcp, type Info struct, CaState CongestionControlState
+pkg syscall/zx/net/tcp, type Info struct, CaStatePresent bool
+pkg syscall/zx/net/tcp, type Info struct, I_unknownData interface{}
+pkg syscall/zx/net/tcp, type Info struct, ReorderSeen bool
+pkg syscall/zx/net/tcp, type Info struct, ReorderSeenPresent bool
+pkg syscall/zx/net/tcp, type Info struct, RtoUsec uint32
+pkg syscall/zx/net/tcp, type Info struct, RtoUsecPresent bool
+pkg syscall/zx/net/tcp, type Info struct, RttUsec uint32
+pkg syscall/zx/net/tcp, type Info struct, RttUsecPresent bool
+pkg syscall/zx/net/tcp, type Info struct, RttVarUsec uint32
+pkg syscall/zx/net/tcp, type Info struct, RttVarUsecPresent bool
+pkg syscall/zx/net/tcp, type Info struct, SndCwnd uint32
+pkg syscall/zx/net/tcp, type Info struct, SndCwndPresent bool
+pkg syscall/zx/net/tcp, type Info struct, SndSsthresh uint32
+pkg syscall/zx/net/tcp, type Info struct, SndSsthreshPresent bool
+pkg syscall/zx/net/tcp, type Info struct, State State
+pkg syscall/zx/net/tcp, type Info struct, StatePresent bool
+pkg syscall/zx/net/tcp, type State uint32
 pkg syscall/zx/posix, const Edeadlock = 35
 pkg syscall/zx/posix, const Edeadlock Errno
 pkg syscall/zx/posix, const Enotsup = 95
@@ -7346,28 +7449,6 @@ pkg syscall/zx/posix/socket, const TcpCongestionControlStateOpen = 0
 pkg syscall/zx/posix/socket, const TcpCongestionControlStateOpen TcpCongestionControlState
 pkg syscall/zx/posix/socket, const TcpCongestionControlStateRecovery = 3
 pkg syscall/zx/posix/socket, const TcpCongestionControlStateRecovery TcpCongestionControlState
-pkg syscall/zx/posix/socket, const TcpStateClose = 7
-pkg syscall/zx/posix/socket, const TcpStateClose TcpState
-pkg syscall/zx/posix/socket, const TcpStateCloseWait = 8
-pkg syscall/zx/posix/socket, const TcpStateCloseWait TcpState
-pkg syscall/zx/posix/socket, const TcpStateClosing = 11
-pkg syscall/zx/posix/socket, const TcpStateClosing TcpState
-pkg syscall/zx/posix/socket, const TcpStateEstablished = 1
-pkg syscall/zx/posix/socket, const TcpStateEstablished TcpState
-pkg syscall/zx/posix/socket, const TcpStateFinWait1 = 4
-pkg syscall/zx/posix/socket, const TcpStateFinWait1 TcpState
-pkg syscall/zx/posix/socket, const TcpStateFinWait2 = 5
-pkg syscall/zx/posix/socket, const TcpStateFinWait2 TcpState
-pkg syscall/zx/posix/socket, const TcpStateLastAck = 9
-pkg syscall/zx/posix/socket, const TcpStateLastAck TcpState
-pkg syscall/zx/posix/socket, const TcpStateListen = 10
-pkg syscall/zx/posix/socket, const TcpStateListen TcpState
-pkg syscall/zx/posix/socket, const TcpStateSynRecv = 3
-pkg syscall/zx/posix/socket, const TcpStateSynRecv TcpState
-pkg syscall/zx/posix/socket, const TcpStateSynSent = 2
-pkg syscall/zx/posix/socket, const TcpStateSynSent TcpState
-pkg syscall/zx/posix/socket, const TcpStateTimeWait = 6
-pkg syscall/zx/posix/socket, const TcpStateTimeWait TcpState
 pkg syscall/zx/posix/socket, const TimestampOptionDisabled = 0
 pkg syscall/zx/posix/socket, const TimestampOptionDisabled TimestampOption
 pkg syscall/zx/posix/socket, const TimestampOptionMicrosecond = 2
@@ -9266,8 +9347,8 @@ pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndCwnd() uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndCwndWithDefault(uint32) uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndSsthresh() uint32
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetSndSsthreshWithDefault(uint32) uint32
-pkg syscall/zx/posix/socket, method (*TcpInfo) GetState() TcpState
-pkg syscall/zx/posix/socket, method (*TcpInfo) GetStateWithDefault(TcpState) TcpState
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetState() tcp.State
+pkg syscall/zx/posix/socket, method (*TcpInfo) GetStateWithDefault(tcp.State) tcp.State
 pkg syscall/zx/posix/socket, method (*TcpInfo) GetUnknownData() map[uint64]fidl.UnknownData
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasCaState() bool
 pkg syscall/zx/posix/socket, method (*TcpInfo) HasReorderSeen() bool
@@ -9286,7 +9367,7 @@ pkg syscall/zx/posix/socket, method (*TcpInfo) SetRttUsec(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetRttVarUsec(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetSndCwnd(uint32)
 pkg syscall/zx/posix/socket, method (*TcpInfo) SetSndSsthresh(uint32)
-pkg syscall/zx/posix/socket, method (*TcpInfo) SetState(TcpState)
+pkg syscall/zx/posix/socket, method (*TcpInfo) SetState(tcp.State)
 pkg syscall/zx/posix/socket, method (*Timestamp) Marshaler() fidl.Marshaler
 pkg syscall/zx/posix/socket, method (CmsgRequests) ClearBits(CmsgRequests) CmsgRequests
 pkg syscall/zx/posix/socket, method (CmsgRequests) GetUnknownBits() uint64
@@ -9356,10 +9437,6 @@ pkg syscall/zx/posix/socket, method (TcpCongestionControlState) I_EnumIsStrict()
 pkg syscall/zx/posix/socket, method (TcpCongestionControlState) I_EnumValues() []TcpCongestionControlState
 pkg syscall/zx/posix/socket, method (TcpCongestionControlState) IsUnknown() bool
 pkg syscall/zx/posix/socket, method (TcpCongestionControlState) String() string
-pkg syscall/zx/posix/socket, method (TcpState) I_EnumIsStrict() bool
-pkg syscall/zx/posix/socket, method (TcpState) I_EnumValues() []TcpState
-pkg syscall/zx/posix/socket, method (TcpState) IsUnknown() bool
-pkg syscall/zx/posix/socket, method (TcpState) String() string
 pkg syscall/zx/posix/socket, method (TimestampOption) I_EnumIsStrict() bool
 pkg syscall/zx/posix/socket, method (TimestampOption) I_EnumValues() []TimestampOption
 pkg syscall/zx/posix/socket, method (TimestampOption) IsUnknown() bool
@@ -11040,9 +11117,9 @@ pkg syscall/zx/posix/socket, type TcpInfo struct, SndCwnd uint32
 pkg syscall/zx/posix/socket, type TcpInfo struct, SndCwndPresent bool
 pkg syscall/zx/posix/socket, type TcpInfo struct, SndSsthresh uint32
 pkg syscall/zx/posix/socket, type TcpInfo struct, SndSsthreshPresent bool
-pkg syscall/zx/posix/socket, type TcpInfo struct, State TcpState
+pkg syscall/zx/posix/socket, type TcpInfo struct, State tcp.State
 pkg syscall/zx/posix/socket, type TcpInfo struct, StatePresent bool
-pkg syscall/zx/posix/socket, type TcpState uint32
+pkg syscall/zx/posix/socket, type TcpState = tcp.State
 pkg syscall/zx/posix/socket, type Timestamp struct
 pkg syscall/zx/posix/socket, type Timestamp struct, Nanoseconds int64
 pkg syscall/zx/posix/socket, type Timestamp struct, Requested TimestampOption
