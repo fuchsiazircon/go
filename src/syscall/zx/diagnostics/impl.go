@@ -10,11 +10,13 @@ package diagnostics
 
 import (
 	_zx "syscall/zx"
+	fuchsiadiagnosticstypes "syscall/zx/diagnostics/types"
 	_bindings "syscall/zx/fidl"
 	fuchsiamem "syscall/zx/mem"
 )
 
 const (
+	ComponentUrlArgName_ string = "$__url"
 	// The size 64 was chosen because entries in batches are handles to
 	// VMOs and there is a limit of 64 handles per fidl message.
 	MaximumEntriesPerBatch uint16 = 64
@@ -25,7 +27,9 @@ const (
 	// Max number of LogInterestSelectors that can be specified via a listener.
 	MaxLogSelectors         uint8  = 64
 	MaxMonikerSegments      uint16 = 25
-	MaxStringSelectorLength uint16 = 100
+	MaxStringSelectorLength uint16 = 1024
+	MonikerArgName_         string = "$__moniker"
+	RolledOutArgName_       string = "$__rolled_out"
 )
 
 var _ _bindings.Enum = DataType(0)
@@ -90,6 +94,11 @@ const (
 	// Dump read results per the Diagnostics CBOR
 	// Schema specifications.
 	FormatCbor Format = 3
+
+	// Dump read results per the Diagnostics FXT
+	// Schema specifications. This is only supported
+	// for logs.
+	FormatFxt Format = 4
 )
 
 func (_ Format) I_EnumValues() []Format {
@@ -97,6 +106,7 @@ func (_ Format) I_EnumValues() []Format {
 		FormatJson,
 		FormatText,
 		FormatCbor,
+		FormatFxt,
 	}
 }
 
@@ -112,6 +122,8 @@ func (x Format) IsUnknown() bool {
 		return false
 	case 3:
 		return false
+	case 4:
+		return false
 	}
 	return true
 }
@@ -124,6 +136,8 @@ func (x Format) String() string {
 		return "Text"
 	case 3:
 		return "Cbor"
+	case 4:
+		return "Fxt"
 	}
 	return "Unknown"
 }
@@ -160,83 +174,6 @@ func (x ReaderError) String() string {
 	switch x {
 	case 1:
 		return "Io"
-	}
-	return "Unknown"
-}
-
-var _ _bindings.Enum = Severity(0)
-
-// The severity of a given record.
-type Severity uint8
-
-const (
-
-	// Trace records include detailed information about program execution.
-	SeverityTrace Severity = 16
-
-	// Debug records include development-facing information about program execution.
-	SeverityDebug Severity = 32
-
-	// Info records include general information about program execution. (default)
-	SeverityInfo Severity = 48
-
-	// Warning records include information about potentially problematic operations.
-	SeverityWarn Severity = 64
-
-	// Error records include information about failed operations.
-	SeverityError Severity = 80
-
-	// Fatal records convey information about operations which cause a program's termination.
-	SeverityFatal Severity = 96
-)
-
-func (_ Severity) I_EnumValues() []Severity {
-	return []Severity{
-		SeverityTrace,
-		SeverityDebug,
-		SeverityInfo,
-		SeverityWarn,
-		SeverityError,
-		SeverityFatal,
-	}
-}
-
-func (_ Severity) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x Severity) IsUnknown() bool {
-	switch x {
-	case 16:
-		return false
-	case 32:
-		return false
-	case 48:
-		return false
-	case 64:
-		return false
-	case 80:
-		return false
-	case 96:
-		return false
-	}
-	return true
-}
-
-func (x Severity) String() string {
-	switch x {
-	case 16:
-		return "Trace"
-	case 32:
-		return "Debug"
-	case 48:
-		return "Info"
-	case 64:
-		return "Warn"
-	case 80:
-		return "Error"
-	case 96:
-		return "Fatal"
 	}
 	return "Unknown"
 }
@@ -298,6 +235,16 @@ func (x StreamMode) String() string {
 	return "Unknown"
 }
 
+type All struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mAll = _bindings.CreateLazyMarshaler(All{})
+
+func (msg *All) Marshaler() _bindings.Marshaler {
+	return _mAll
+}
+
 type ArchiveAccessorStreamDiagnosticsRequest struct {
 	_                struct{}                             `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
 	StreamParameters StreamParameters                     `fidl_offset_v2:"0"`
@@ -308,6 +255,16 @@ var _mArchiveAccessorStreamDiagnosticsRequest = _bindings.CreateLazyMarshaler(Ar
 
 func (msg *ArchiveAccessorStreamDiagnosticsRequest) Marshaler() _bindings.Marshaler {
 	return _mArchiveAccessorStreamDiagnosticsRequest
+}
+
+type ArchiveAccessorWaitForReadyResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mArchiveAccessorWaitForReadyResponse = _bindings.CreateLazyMarshaler(ArchiveAccessorWaitForReadyResponse{})
+
+func (msg *ArchiveAccessorWaitForReadyResponse) Marshaler() _bindings.Marshaler {
+	return _mArchiveAccessorWaitForReadyResponse
 }
 
 type BatchIteratorGetNextResponse struct {
@@ -321,13 +278,32 @@ func (msg *BatchIteratorGetNextResponse) Marshaler() _bindings.Marshaler {
 	return _mBatchIteratorGetNextResponse
 }
 
-// A specified Interest coupled with its designated target,
+type BatchIteratorWaitForReadyResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mBatchIteratorWaitForReadyResponse = _bindings.CreateLazyMarshaler(BatchIteratorWaitForReadyResponse{})
+
+func (msg *BatchIteratorWaitForReadyResponse) Marshaler() _bindings.Marshaler {
+	return _mBatchIteratorWaitForReadyResponse
+}
+
+type LogFlusherWaitUntilFlushedResponse struct {
+	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
+}
+
+var _mLogFlusherWaitUntilFlushedResponse = _bindings.CreateLazyMarshaler(LogFlusherWaitUntilFlushedResponse{})
+
+func (msg *LogFlusherWaitUntilFlushedResponse) Marshaler() _bindings.Marshaler {
+	return _mLogFlusherWaitUntilFlushedResponse
+}
+
 type LogInterestSelector struct {
 	_ struct{} `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
 	// Matches the components for which the interest will be requested.
 	Selector ComponentSelector `fidl_offset_v2:"0"`
 	// The interest level that will be sent to components matching the selector.
-	Interest Interest `fidl_offset_v2:"16"`
+	Interest fuchsiadiagnosticstypes.Interest `fidl_offset_v2:"16"`
 }
 
 var _mLogInterestSelector = _bindings.CreateLazyMarshaler(LogInterestSelector{})
@@ -336,26 +312,16 @@ func (msg *LogInterestSelector) Marshaler() _bindings.Marshaler {
 	return _mLogInterestSelector
 }
 
-type LogSettingsRegisterInterestRequest struct {
-	_         struct{}              `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Selectors []LogInterestSelector `fidl_offset_v2:"0" fidl_bounds:"64"`
+type LogStreamConnectRequest struct {
+	_      struct{}         `fidl:"s" fidl_size_v2:"24" fidl_alignment_v2:"8"`
+	Socket _zx.Socket       `fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"16392" fidl_bounds:"0"`
+	Opts   LogStreamOptions `fidl_offset_v2:"8"`
 }
 
-var _mLogSettingsRegisterInterestRequest = _bindings.CreateLazyMarshaler(LogSettingsRegisterInterestRequest{})
+var _mLogStreamConnectRequest = _bindings.CreateLazyMarshaler(LogStreamConnectRequest{})
 
-func (msg *LogSettingsRegisterInterestRequest) Marshaler() _bindings.Marshaler {
-	return _mLogSettingsRegisterInterestRequest
-}
-
-type LogSettingsSetInterestRequest struct {
-	_         struct{}              `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Selectors []LogInterestSelector `fidl_offset_v2:"0" fidl_bounds:"64"`
-}
-
-var _mLogSettingsSetInterestRequest = _bindings.CreateLazyMarshaler(LogSettingsSetInterestRequest{})
-
-func (msg *LogSettingsSetInterestRequest) Marshaler() _bindings.Marshaler {
-	return _mLogSettingsSetInterestRequest
+func (msg *LogStreamConnectRequest) Marshaler() _bindings.Marshaler {
+	return _mLogStreamConnectRequest
 }
 
 // A selector defining a set of nodes to match, and on those matched nodes a set of named
@@ -414,17 +380,81 @@ func (msg *SubtreeSelector) Marshaler() _bindings.Marshaler {
 	return _mSubtreeSelector
 }
 
+type I_archiveAccessorWaitForReadyResultTag uint64
+
+const (
+	ArchiveAccessorWaitForReadyResultResponse     = 1 // 0x00000001
+	ArchiveAccessorWaitForReadyResultFrameworkErr = 3 // 0x00000003
+)
+
+type ArchiveAccessorWaitForReadyResult struct {
+	I_archiveAccessorWaitForReadyResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                               ArchiveAccessorWaitForReadyResponse `fidl_ordinal:"1"`
+	FrameworkErr                           int32                               `fidl_ordinal:"3"`
+}
+
+var _mArchiveAccessorWaitForReadyResult = _bindings.CreateLazyMarshaler(ArchiveAccessorWaitForReadyResult{})
+
+func (msg *ArchiveAccessorWaitForReadyResult) Marshaler() _bindings.Marshaler {
+	return _mArchiveAccessorWaitForReadyResult
+}
+
+func (_m *ArchiveAccessorWaitForReadyResult) reset() {
+	switch _m.I_archiveAccessorWaitForReadyResultTag {
+	case 1:
+		var _zeroed ArchiveAccessorWaitForReadyResponse
+		_m.Response = _zeroed
+	case 3:
+		var _zeroed int32
+		_m.FrameworkErr = _zeroed
+	}
+}
+
+func (_m *ArchiveAccessorWaitForReadyResult) Which() I_archiveAccessorWaitForReadyResultTag {
+	return _m.I_archiveAccessorWaitForReadyResultTag
+}
+
+func (_m *ArchiveAccessorWaitForReadyResult) Ordinal() uint64 {
+	return uint64(_m.I_archiveAccessorWaitForReadyResultTag)
+}
+
+func (_m *ArchiveAccessorWaitForReadyResult) SetResponse(response ArchiveAccessorWaitForReadyResponse) {
+	_m.reset()
+	_m.I_archiveAccessorWaitForReadyResultTag = ArchiveAccessorWaitForReadyResultResponse
+	_m.Response = response
+}
+
+func ArchiveAccessorWaitForReadyResultWithResponse(response ArchiveAccessorWaitForReadyResponse) ArchiveAccessorWaitForReadyResult {
+	var _u ArchiveAccessorWaitForReadyResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *ArchiveAccessorWaitForReadyResult) SetFrameworkErr(frameworkErr int32) {
+	_m.reset()
+	_m.I_archiveAccessorWaitForReadyResultTag = ArchiveAccessorWaitForReadyResultFrameworkErr
+	_m.FrameworkErr = frameworkErr
+}
+
+func ArchiveAccessorWaitForReadyResultWithFrameworkErr(frameworkErr int32) ArchiveAccessorWaitForReadyResult {
+	var _u ArchiveAccessorWaitForReadyResult
+	_u.SetFrameworkErr(frameworkErr)
+	return _u
+}
+
 type I_batchIteratorGetNextResultTag uint64
 
 const (
-	BatchIteratorGetNextResultResponse = 1 // 0x00000001
-	BatchIteratorGetNextResultErr      = 2 // 0x00000002
+	BatchIteratorGetNextResultResponse     = 1 // 0x00000001
+	BatchIteratorGetNextResultErr          = 2 // 0x00000002
+	BatchIteratorGetNextResultFrameworkErr = 3 // 0x00000003
 )
 
 type BatchIteratorGetNextResult struct {
 	I_batchIteratorGetNextResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
 	Response                        BatchIteratorGetNextResponse `fidl_ordinal:"1"`
 	Err                             ReaderError                  `fidl_ordinal:"2"`
+	FrameworkErr                    int32                        `fidl_ordinal:"3"`
 }
 
 var _mBatchIteratorGetNextResult = _bindings.CreateLazyMarshaler(BatchIteratorGetNextResult{})
@@ -441,6 +471,9 @@ func (_m *BatchIteratorGetNextResult) reset() {
 	case 2:
 		var _zeroed ReaderError
 		_m.Err = _zeroed
+	case 3:
+		var _zeroed int32
+		_m.FrameworkErr = _zeroed
 	}
 }
 
@@ -473,6 +506,80 @@ func (_m *BatchIteratorGetNextResult) SetErr(err ReaderError) {
 func BatchIteratorGetNextResultWithErr(err ReaderError) BatchIteratorGetNextResult {
 	var _u BatchIteratorGetNextResult
 	_u.SetErr(err)
+	return _u
+}
+
+func (_m *BatchIteratorGetNextResult) SetFrameworkErr(frameworkErr int32) {
+	_m.reset()
+	_m.I_batchIteratorGetNextResultTag = BatchIteratorGetNextResultFrameworkErr
+	_m.FrameworkErr = frameworkErr
+}
+
+func BatchIteratorGetNextResultWithFrameworkErr(frameworkErr int32) BatchIteratorGetNextResult {
+	var _u BatchIteratorGetNextResult
+	_u.SetFrameworkErr(frameworkErr)
+	return _u
+}
+
+type I_batchIteratorWaitForReadyResultTag uint64
+
+const (
+	BatchIteratorWaitForReadyResultResponse     = 1 // 0x00000001
+	BatchIteratorWaitForReadyResultFrameworkErr = 3 // 0x00000003
+)
+
+type BatchIteratorWaitForReadyResult struct {
+	I_batchIteratorWaitForReadyResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                             BatchIteratorWaitForReadyResponse `fidl_ordinal:"1"`
+	FrameworkErr                         int32                             `fidl_ordinal:"3"`
+}
+
+var _mBatchIteratorWaitForReadyResult = _bindings.CreateLazyMarshaler(BatchIteratorWaitForReadyResult{})
+
+func (msg *BatchIteratorWaitForReadyResult) Marshaler() _bindings.Marshaler {
+	return _mBatchIteratorWaitForReadyResult
+}
+
+func (_m *BatchIteratorWaitForReadyResult) reset() {
+	switch _m.I_batchIteratorWaitForReadyResultTag {
+	case 1:
+		var _zeroed BatchIteratorWaitForReadyResponse
+		_m.Response = _zeroed
+	case 3:
+		var _zeroed int32
+		_m.FrameworkErr = _zeroed
+	}
+}
+
+func (_m *BatchIteratorWaitForReadyResult) Which() I_batchIteratorWaitForReadyResultTag {
+	return _m.I_batchIteratorWaitForReadyResultTag
+}
+
+func (_m *BatchIteratorWaitForReadyResult) Ordinal() uint64 {
+	return uint64(_m.I_batchIteratorWaitForReadyResultTag)
+}
+
+func (_m *BatchIteratorWaitForReadyResult) SetResponse(response BatchIteratorWaitForReadyResponse) {
+	_m.reset()
+	_m.I_batchIteratorWaitForReadyResultTag = BatchIteratorWaitForReadyResultResponse
+	_m.Response = response
+}
+
+func BatchIteratorWaitForReadyResultWithResponse(response BatchIteratorWaitForReadyResponse) BatchIteratorWaitForReadyResult {
+	var _u BatchIteratorWaitForReadyResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *BatchIteratorWaitForReadyResult) SetFrameworkErr(frameworkErr int32) {
+	_m.reset()
+	_m.I_batchIteratorWaitForReadyResultTag = BatchIteratorWaitForReadyResultFrameworkErr
+	_m.FrameworkErr = frameworkErr
+}
+
+func BatchIteratorWaitForReadyResultWithFrameworkErr(frameworkErr int32) BatchIteratorWaitForReadyResult {
+	var _u BatchIteratorWaitForReadyResult
+	_u.SetFrameworkErr(frameworkErr)
 	return _u
 }
 
@@ -563,8 +670,8 @@ type I_formattedContentTag uint64
 const (
 	FormattedContent_unknownData = 0 // 0x00000000
 	FormattedContentJson         = 1 // 0x00000001
-	FormattedContentText         = 2 // 0x00000002
 	FormattedContentCbor         = 3 // 0x00000003
+	FormattedContentFxt          = 4 // 0x00000004
 )
 
 // A fidl union containing a complete hierarchy of structured diagnostics
@@ -575,13 +682,16 @@ type FormattedContent struct {
 	// A diagnostics schema encoded as json.
 	// The VMO will contain up to 1mb of diagnostics data.
 	Json fuchsiamem.Buffer `fidl_ordinal:"1"`
-	// A diagnostics schema encoded as text.
-	// The VMO will contain up to 1mb of diagnostics data.
-	Text fuchsiamem.Buffer `fidl_ordinal:"2"`
 	// A diagnostics schema encoded as cbor.
 	// The VMO will contain up to 1mb of diagnostics data.
 	// The size will be in ZX_PROP_VMO_CONTENT_SIZE.
 	Cbor _zx.VMO `fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"3"`
+	// A diagnostics schema encoded as FXT.
+	// This is only valid for logs data.
+	// The VMO will contain up to PerformanceConfiguration/max_aggregate_content_size_bytes
+	// of diagnostics data, or 1mb if not specified.
+	// The size will be in ZX_PROP_VMO_CONTENT_SIZE.
+	Fxt _zx.VMO `fidl_handle_subtype:"3" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"4"`
 }
 
 var _mFormattedContent = _bindings.CreateLazyMarshaler(FormattedContent{})
@@ -595,12 +705,12 @@ func (_m *FormattedContent) reset() {
 	case 1:
 		var _zeroed fuchsiamem.Buffer
 		_m.Json = _zeroed
-	case 2:
-		var _zeroed fuchsiamem.Buffer
-		_m.Text = _zeroed
 	case 3:
 		var _zeroed _zx.VMO
 		_m.Cbor = _zeroed
+	case 4:
+		var _zeroed _zx.VMO
+		_m.Fxt = _zeroed
 	default:
 		var _zeroed interface{}
 		_m.I_unknownData = _zeroed
@@ -611,10 +721,10 @@ func (_m *FormattedContent) Which() I_formattedContentTag {
 	switch _m.I_formattedContentTag {
 	case 1:
 		return FormattedContentJson
-	case 2:
-		return FormattedContentText
 	case 3:
 		return FormattedContentCbor
+	case 4:
+		return FormattedContentFxt
 	default:
 		return FormattedContent_unknownData
 	}
@@ -636,18 +746,6 @@ func FormattedContentWithJson(json fuchsiamem.Buffer) FormattedContent {
 	return _u
 }
 
-func (_m *FormattedContent) SetText(text fuchsiamem.Buffer) {
-	_m.reset()
-	_m.I_formattedContentTag = FormattedContentText
-	_m.Text = text
-}
-
-func FormattedContentWithText(text fuchsiamem.Buffer) FormattedContent {
-	var _u FormattedContent
-	_u.SetText(text)
-	return _u
-}
-
 func (_m *FormattedContent) SetCbor(cbor _zx.VMO) {
 	_m.reset()
 	_m.I_formattedContentTag = FormattedContentCbor
@@ -659,8 +757,82 @@ func FormattedContentWithCbor(cbor _zx.VMO) FormattedContent {
 	_u.SetCbor(cbor)
 	return _u
 }
+
+func (_m *FormattedContent) SetFxt(fxt _zx.VMO) {
+	_m.reset()
+	_m.I_formattedContentTag = FormattedContentFxt
+	_m.Fxt = fxt
+}
+
+func FormattedContentWithFxt(fxt _zx.VMO) FormattedContent {
+	var _u FormattedContent
+	_u.SetFxt(fxt)
+	return _u
+}
 func (_m *FormattedContent) GetUnknownData() _bindings.UnknownData {
 	return _m.I_unknownData.(_bindings.UnknownData)
+}
+
+type I_logFlusherWaitUntilFlushedResultTag uint64
+
+const (
+	LogFlusherWaitUntilFlushedResultResponse     = 1 // 0x00000001
+	LogFlusherWaitUntilFlushedResultFrameworkErr = 3 // 0x00000003
+)
+
+type LogFlusherWaitUntilFlushedResult struct {
+	I_logFlusherWaitUntilFlushedResultTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	Response                              LogFlusherWaitUntilFlushedResponse `fidl_ordinal:"1"`
+	FrameworkErr                          int32                              `fidl_ordinal:"3"`
+}
+
+var _mLogFlusherWaitUntilFlushedResult = _bindings.CreateLazyMarshaler(LogFlusherWaitUntilFlushedResult{})
+
+func (msg *LogFlusherWaitUntilFlushedResult) Marshaler() _bindings.Marshaler {
+	return _mLogFlusherWaitUntilFlushedResult
+}
+
+func (_m *LogFlusherWaitUntilFlushedResult) reset() {
+	switch _m.I_logFlusherWaitUntilFlushedResultTag {
+	case 1:
+		var _zeroed LogFlusherWaitUntilFlushedResponse
+		_m.Response = _zeroed
+	case 3:
+		var _zeroed int32
+		_m.FrameworkErr = _zeroed
+	}
+}
+
+func (_m *LogFlusherWaitUntilFlushedResult) Which() I_logFlusherWaitUntilFlushedResultTag {
+	return _m.I_logFlusherWaitUntilFlushedResultTag
+}
+
+func (_m *LogFlusherWaitUntilFlushedResult) Ordinal() uint64 {
+	return uint64(_m.I_logFlusherWaitUntilFlushedResultTag)
+}
+
+func (_m *LogFlusherWaitUntilFlushedResult) SetResponse(response LogFlusherWaitUntilFlushedResponse) {
+	_m.reset()
+	_m.I_logFlusherWaitUntilFlushedResultTag = LogFlusherWaitUntilFlushedResultResponse
+	_m.Response = response
+}
+
+func LogFlusherWaitUntilFlushedResultWithResponse(response LogFlusherWaitUntilFlushedResponse) LogFlusherWaitUntilFlushedResult {
+	var _u LogFlusherWaitUntilFlushedResult
+	_u.SetResponse(response)
+	return _u
+}
+
+func (_m *LogFlusherWaitUntilFlushedResult) SetFrameworkErr(frameworkErr int32) {
+	_m.reset()
+	_m.I_logFlusherWaitUntilFlushedResultTag = LogFlusherWaitUntilFlushedResultFrameworkErr
+	_m.FrameworkErr = frameworkErr
+}
+
+func LogFlusherWaitUntilFlushedResultWithFrameworkErr(frameworkErr int32) LogFlusherWaitUntilFlushedResult {
+	var _u LogFlusherWaitUntilFlushedResult
+	_u.SetFrameworkErr(frameworkErr)
+	return _u
 }
 
 type I_selectorArgumentTag uint64
@@ -782,10 +954,8 @@ type StringSelector struct {
 	//   In addition, the "**" literal is treated as a special sequence that may match
 	//   multiple levels in a component selector only. See |ComponentSelector| for
 	//   details.
-	StringPattern string `fidl_bounds:"100" fidl_ordinal:"1"`
-	//  This is a provided string that defines an exact string to match against. No
-	//  characters are treated as special, or carry special syntax.
-	ExactMatch string `fidl_bounds:"100" fidl_ordinal:"2"`
+	StringPattern string `fidl_bounds:"1024" fidl_ordinal:"1"`
+	ExactMatch    string `fidl_bounds:"1024" fidl_ordinal:"2"`
 }
 
 var _mStringSelector = _bindings.CreateLazyMarshaler(StringSelector{})
@@ -847,6 +1017,89 @@ func StringSelectorWithExactMatch(exactMatch string) StringSelector {
 	return _u
 }
 func (_m *StringSelector) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
+}
+
+type I_treeNamesTag uint64
+
+const (
+	TreeNames_unknownData = 0 // 0x00000000
+	TreeNamesSome         = 1 // 0x00000001
+	TreeNamesAll          = 2 // 0x00000002
+)
+
+// TreeNames are the set of names of fuchsia.inspect.Trees for a component that
+// were parsed out of a selector. The hierarchy and property selector portions
+// will only be applied to trees that match this set.
+type TreeNames struct {
+	I_treeNamesTag `fidl:"x" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData  interface{}
+	// A specified subset of tree names.
+	Some []string `fidl_bounds:",1024" fidl_ordinal:"1"`
+	// All of the available trees. Equivalent to listing all of the names of
+	// trees.
+	All All `fidl_ordinal:"2"`
+}
+
+var _mTreeNames = _bindings.CreateLazyMarshaler(TreeNames{})
+
+func (msg *TreeNames) Marshaler() _bindings.Marshaler {
+	return _mTreeNames
+}
+
+func (_m *TreeNames) reset() {
+	switch _m.I_treeNamesTag {
+	case 1:
+		var _zeroed []string
+		_m.Some = _zeroed
+	case 2:
+		var _zeroed All
+		_m.All = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
+func (_m *TreeNames) Which() I_treeNamesTag {
+	switch _m.I_treeNamesTag {
+	case 1:
+		return TreeNamesSome
+	case 2:
+		return TreeNamesAll
+	default:
+		return TreeNames_unknownData
+	}
+}
+
+func (_m *TreeNames) Ordinal() uint64 {
+	return uint64(_m.I_treeNamesTag)
+}
+
+func (_m *TreeNames) SetSome(some []string) {
+	_m.reset()
+	_m.I_treeNamesTag = TreeNamesSome
+	_m.Some = some
+}
+
+func TreeNamesWithSome(some []string) TreeNames {
+	var _u TreeNames
+	_u.SetSome(some)
+	return _u
+}
+
+func (_m *TreeNames) SetAll(all All) {
+	_m.reset()
+	_m.I_treeNamesTag = TreeNamesAll
+	_m.All = all
+}
+
+func TreeNamesWithAll(all All) TreeNames {
+	var _u TreeNames
+	_u.SetAll(all)
+	return _u
+}
+func (_m *TreeNames) GetUnknownData() _bindings.UnknownData {
 	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
@@ -1009,54 +1262,208 @@ func (u *ComponentSelector) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
-// Interest expresses the scope of clients' desired diagnostics data,
-// e.g. for filtering messages or controlling their generation.
-type Interest struct {
+type LogSettingsSetComponentInterestRequest struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
-	// Minimum desired severity. Components should include records at or
-	// above this severity.
-	//
-	// If not present, interpreted as Severity.INFO.
-	MinSeverity        Severity `fidl_ordinal:"1"`
-	MinSeverityPresent bool
+	// List of selectors. Required.
+	Selectors        []LogInterestSelector `fidl_bounds:"64" fidl_ordinal:"1"`
+	SelectorsPresent bool
+	// Whether or not to persist the setting change after disconnection.
+	// Optional. Defaults to false.
+	Persist        bool `fidl_ordinal:"2"`
+	PersistPresent bool
 }
 
-var _mInterest = _bindings.CreateLazyMarshaler(Interest{})
+var _mLogSettingsSetComponentInterestRequest = _bindings.CreateLazyMarshaler(LogSettingsSetComponentInterestRequest{})
 
-func (msg *Interest) Marshaler() _bindings.Marshaler {
-	return _mInterest
+func (msg *LogSettingsSetComponentInterestRequest) Marshaler() _bindings.Marshaler {
+	return _mLogSettingsSetComponentInterestRequest
 }
 
-func (u *Interest) SetMinSeverity(minSeverity Severity) {
-	u.MinSeverity = minSeverity
-	u.MinSeverityPresent = true
+func (u *LogSettingsSetComponentInterestRequest) SetSelectors(selectors []LogInterestSelector) {
+	u.Selectors = selectors
+	u.SelectorsPresent = true
 }
 
-func (u *Interest) GetMinSeverity() Severity {
-	return u.MinSeverity
+func (u *LogSettingsSetComponentInterestRequest) GetSelectors() []LogInterestSelector {
+	return u.Selectors
 }
 
-func (u *Interest) GetMinSeverityWithDefault(_default Severity) Severity {
-	if !u.HasMinSeverity() {
+func (u *LogSettingsSetComponentInterestRequest) GetSelectorsWithDefault(_default []LogInterestSelector) []LogInterestSelector {
+	if !u.HasSelectors() {
 		return _default
 	}
-	return u.MinSeverity
+	return u.Selectors
 }
 
-func (u *Interest) HasMinSeverity() bool {
-	return u.MinSeverityPresent
+func (u *LogSettingsSetComponentInterestRequest) HasSelectors() bool {
+	return u.SelectorsPresent
 }
 
-func (u *Interest) ClearMinSeverity() {
-	u.MinSeverityPresent = false
+func (u *LogSettingsSetComponentInterestRequest) ClearSelectors() {
+	u.SelectorsPresent = false
 }
 
-func (u *Interest) HasUnknownData() bool {
+func (u *LogSettingsSetComponentInterestRequest) SetPersist(persist bool) {
+	u.Persist = persist
+	u.PersistPresent = true
+}
+
+func (u *LogSettingsSetComponentInterestRequest) GetPersist() bool {
+	return u.Persist
+}
+
+func (u *LogSettingsSetComponentInterestRequest) GetPersistWithDefault(_default bool) bool {
+	if !u.HasPersist() {
+		return _default
+	}
+	return u.Persist
+}
+
+func (u *LogSettingsSetComponentInterestRequest) HasPersist() bool {
+	return u.PersistPresent
+}
+
+func (u *LogSettingsSetComponentInterestRequest) ClearPersist() {
+	u.PersistPresent = false
+}
+
+func (u *LogSettingsSetComponentInterestRequest) HasUnknownData() bool {
 	return u.I_unknownData != nil
 }
 
-func (u *Interest) GetUnknownData() map[uint64]_bindings.UnknownData {
+func (u *LogSettingsSetComponentInterestRequest) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
+type LogStreamOptions struct {
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// What logs to stream through this socket.
+	Mode        StreamMode `fidl_ordinal:"1"`
+	ModePresent bool
+	// Whether or not to include the moniker in the record arguments.
+	// Default: false
+	IncludeMoniker        bool `fidl_ordinal:"2"`
+	IncludeMonikerPresent bool
+	// Whether or not to include the component url in the record arguments.
+	// Default: false
+	IncludeComponentUrl        bool `fidl_ordinal:"3"`
+	IncludeComponentUrlPresent bool
+	// Whether or not to include the number of rolled out logs in the record
+	// arguments.
+	// Default: false
+	IncludeRolledOut        bool `fidl_ordinal:"4"`
+	IncludeRolledOutPresent bool
+}
+
+var _mLogStreamOptions = _bindings.CreateLazyMarshaler(LogStreamOptions{})
+
+func (msg *LogStreamOptions) Marshaler() _bindings.Marshaler {
+	return _mLogStreamOptions
+}
+
+func (u *LogStreamOptions) SetMode(mode StreamMode) {
+	u.Mode = mode
+	u.ModePresent = true
+}
+
+func (u *LogStreamOptions) GetMode() StreamMode {
+	return u.Mode
+}
+
+func (u *LogStreamOptions) GetModeWithDefault(_default StreamMode) StreamMode {
+	if !u.HasMode() {
+		return _default
+	}
+	return u.Mode
+}
+
+func (u *LogStreamOptions) HasMode() bool {
+	return u.ModePresent
+}
+
+func (u *LogStreamOptions) ClearMode() {
+	u.ModePresent = false
+}
+
+func (u *LogStreamOptions) SetIncludeMoniker(includeMoniker bool) {
+	u.IncludeMoniker = includeMoniker
+	u.IncludeMonikerPresent = true
+}
+
+func (u *LogStreamOptions) GetIncludeMoniker() bool {
+	return u.IncludeMoniker
+}
+
+func (u *LogStreamOptions) GetIncludeMonikerWithDefault(_default bool) bool {
+	if !u.HasIncludeMoniker() {
+		return _default
+	}
+	return u.IncludeMoniker
+}
+
+func (u *LogStreamOptions) HasIncludeMoniker() bool {
+	return u.IncludeMonikerPresent
+}
+
+func (u *LogStreamOptions) ClearIncludeMoniker() {
+	u.IncludeMonikerPresent = false
+}
+
+func (u *LogStreamOptions) SetIncludeComponentUrl(includeComponentUrl bool) {
+	u.IncludeComponentUrl = includeComponentUrl
+	u.IncludeComponentUrlPresent = true
+}
+
+func (u *LogStreamOptions) GetIncludeComponentUrl() bool {
+	return u.IncludeComponentUrl
+}
+
+func (u *LogStreamOptions) GetIncludeComponentUrlWithDefault(_default bool) bool {
+	if !u.HasIncludeComponentUrl() {
+		return _default
+	}
+	return u.IncludeComponentUrl
+}
+
+func (u *LogStreamOptions) HasIncludeComponentUrl() bool {
+	return u.IncludeComponentUrlPresent
+}
+
+func (u *LogStreamOptions) ClearIncludeComponentUrl() {
+	u.IncludeComponentUrlPresent = false
+}
+
+func (u *LogStreamOptions) SetIncludeRolledOut(includeRolledOut bool) {
+	u.IncludeRolledOut = includeRolledOut
+	u.IncludeRolledOutPresent = true
+}
+
+func (u *LogStreamOptions) GetIncludeRolledOut() bool {
+	return u.IncludeRolledOut
+}
+
+func (u *LogStreamOptions) GetIncludeRolledOutWithDefault(_default bool) bool {
+	if !u.HasIncludeRolledOut() {
+		return _default
+	}
+	return u.IncludeRolledOut
+}
+
+func (u *LogStreamOptions) HasIncludeRolledOut() bool {
+	return u.IncludeRolledOutPresent
+}
+
+func (u *LogStreamOptions) ClearIncludeRolledOut() {
+	u.IncludeRolledOutPresent = false
+}
+
+func (u *LogStreamOptions) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *LogStreamOptions) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
@@ -1173,6 +1580,13 @@ type Selector struct {
 	// `component_selector`.
 	TreeSelector        TreeSelector `fidl_ordinal:"2"`
 	TreeSelectorPresent bool
+	// A set of fuchsia.inspect.Tree names to filter with before applying
+	// hierarchy/property selectors.
+	//
+	// Omitting a name-filter is equivalent to TreeNames::some(["root"]).
+	// Note that "root" is the default tree name.
+	TreeNames        TreeNames `fidl_ordinal:"3"`
+	TreeNamesPresent bool
 }
 
 var _mSelector = _bindings.CreateLazyMarshaler(Selector{})
@@ -1227,6 +1641,30 @@ func (u *Selector) HasTreeSelector() bool {
 
 func (u *Selector) ClearTreeSelector() {
 	u.TreeSelectorPresent = false
+}
+
+func (u *Selector) SetTreeNames(treeNames TreeNames) {
+	u.TreeNames = treeNames
+	u.TreeNamesPresent = true
+}
+
+func (u *Selector) GetTreeNames() TreeNames {
+	return u.TreeNames
+}
+
+func (u *Selector) GetTreeNamesWithDefault(_default TreeNames) TreeNames {
+	if !u.HasTreeNames() {
+		return _default
+	}
+	return u.TreeNames
+}
+
+func (u *Selector) HasTreeNames() bool {
+	return u.TreeNamesPresent
+}
+
+func (u *Selector) ClearTreeNames() {
+	u.TreeNamesPresent = false
 }
 
 func (u *Selector) HasUnknownData() bool {
@@ -1438,6 +1876,7 @@ func (u *StreamParameters) GetUnknownData() map[uint64]_bindings.UnknownData {
 
 const (
 	ArchiveAccessorStreamDiagnosticsOrdinal uint64 = 0x20c73e2ecd653c3e
+	ArchiveAccessorWaitForReadyOrdinal      uint64 = 0x122963198011bd24
 )
 
 type ArchiveAccessorWithCtxInterface _bindings.ChannelProxy
@@ -1464,10 +1903,22 @@ type ArchiveAccessorWithCtxInterface _bindings.ChannelProxy
 //
 //   - request `stream_parameters` is a [fuchsia.diagnostics/StreamParameter] which
 //     specifies how to configure the stream.
+//
+// WARNING: flexible method ArchiveAccessorWithCtx.StreamDiagnostics is treated as strict in Go!
 func (p *ArchiveAccessorWithCtxInterface) StreamDiagnostics(ctx_ _bindings.Context, streamParameters StreamParameters, resultStream BatchIteratorWithCtxInterfaceRequest) error {
 	req_ := &ArchiveAccessorStreamDiagnosticsRequest{StreamParameters: streamParameters, ResultStream: resultStream}
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(ArchiveAccessorStreamDiagnosticsOrdinal, req_)
 	return err_
+}
+
+// Ensures that the connection with the server was established to prevent
+// races when using other pipelined methods of this protocol.
+// WARNING: flexible method ArchiveAccessorWithCtx.WaitForReady is treated as strict in Go!
+func (p *ArchiveAccessorWithCtxInterface) WaitForReady(ctx_ _bindings.Context) (ArchiveAccessorWaitForReadyResult, error) {
+	var req_ _bindings.Message
+	resp_ := &ArchiveAccessorWaitForReadyResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(ArchiveAccessorWaitForReadyOrdinal, req_, resp_)
+	return (*resp_), err_
 }
 
 // Outer protocol for interacting with the different diagnostics data sources.
@@ -1489,11 +1940,13 @@ type ArchiveAccessorWithCtx interface {
 	//
 	// + request `stream_parameters` is a [fuchsia.diagnostics/StreamParameter] which
 	//   specifies how to configure the stream.
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
 	StreamDiagnostics(ctx_ _bindings.Context, streamParameters StreamParameters, resultStream BatchIteratorWithCtxInterfaceRequest) error
+	// Ensures that the connection with the server was established to prevent
+	// races when using other pipelined methods of this protocol.
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	WaitForReady(ctx_ _bindings.Context) (ArchiveAccessorWaitForReadyResult, error)
 }
-
-type ArchiveAccessorWithCtxTransitionalBase struct{}
-
 type ArchiveAccessorWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewArchiveAccessorWithCtxInterfaceRequest() (ArchiveAccessorWithCtxInterfaceRequest, *ArchiveAccessorWithCtxInterface, error) {
@@ -1528,6 +1981,10 @@ func (s_ *ArchiveAccessorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_b
 		}
 		err_ := s_.Impl.StreamDiagnostics(args_.Ctx, (*in_).StreamParameters, (*in_).ResultStream)
 		return nil, false, err_
+	case ArchiveAccessorWaitForReadyOrdinal:
+		payload, err_ := s_.Impl.WaitForReady(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -1535,7 +1992,8 @@ func (s_ *ArchiveAccessorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_b
 type ArchiveAccessorEventProxy _bindings.ChannelProxy
 
 const (
-	BatchIteratorGetNextOrdinal uint64 = 0x781986486c6254a5
+	BatchIteratorGetNextOrdinal      uint64 = 0x781986486c6254a5
+	BatchIteratorWaitForReadyOrdinal uint64 = 0x70598ee271597603
 )
 
 type BatchIteratorWithCtxInterface _bindings.ChannelProxy
@@ -1563,10 +2021,22 @@ type BatchIteratorWithCtxInterface _bindings.ChannelProxy
 //     In the event that a GetNext call fails, that subset of the data hierarchy results is
 //     dropped, but future calls to GetNext will provide new subsets of
 //     FormattedDataHierarchies.
+//
+// WARNING: flexible method BatchIteratorWithCtx.GetNext is treated as strict in Go!
 func (p *BatchIteratorWithCtxInterface) GetNext(ctx_ _bindings.Context) (BatchIteratorGetNextResult, error) {
 	var req_ _bindings.Message
 	resp_ := &BatchIteratorGetNextResult{}
 	err_ := ((*_bindings.ChannelProxy)(p)).Call(BatchIteratorGetNextOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+// Indicates that the BatchIterator has been connected. If the
+// BatchIterator hasn't been connected, this method will hang until it is.
+// WARNING: flexible method BatchIteratorWithCtx.WaitForReady is treated as strict in Go!
+func (p *BatchIteratorWithCtxInterface) WaitForReady(ctx_ _bindings.Context) (BatchIteratorWaitForReadyResult, error) {
+	var req_ _bindings.Message
+	resp_ := &BatchIteratorWaitForReadyResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(BatchIteratorWaitForReadyOrdinal, req_, resp_)
 	return (*resp_), err_
 }
 
@@ -1596,11 +2066,13 @@ type BatchIteratorWithCtx interface {
 	//   In the event that a GetNext call fails, that subset of the data hierarchy results is
 	//   dropped, but future calls to GetNext will provide new subsets of
 	//   FormattedDataHierarchies.
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
 	GetNext(ctx_ _bindings.Context) (BatchIteratorGetNextResult, error)
+	// Indicates that the BatchIterator has been connected. If the
+	// BatchIterator hasn't been connected, this method will hang until it is.
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	WaitForReady(ctx_ _bindings.Context) (BatchIteratorWaitForReadyResult, error)
 }
-
-type BatchIteratorWithCtxTransitionalBase struct{}
-
 type BatchIteratorWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewBatchIteratorWithCtxInterfaceRequest() (BatchIteratorWithCtxInterfaceRequest, *BatchIteratorWithCtxInterface, error) {
@@ -1618,6 +2090,10 @@ func (s_ *BatchIteratorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 		payload, err_ := s_.Impl.GetNext(args_.Ctx)
 		out_ := &payload
 		return out_, true, err_
+	case BatchIteratorWaitForReadyOrdinal:
+		payload, err_ := s_.Impl.WaitForReady(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -1625,64 +2101,134 @@ func (s_ *BatchIteratorWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bin
 type BatchIteratorEventProxy _bindings.ChannelProxy
 
 const (
-	LogSettingsRegisterInterestOrdinal uint64 = 0x49d7c14eec975fb
-	LogSettingsSetInterestOrdinal      uint64 = 0x71beced9d2411f90
+	LogFlusherWaitUntilFlushedOrdinal uint64 = 0x7dc4892e46748b5b
+)
+
+type LogFlusherWithCtxInterface _bindings.ChannelProxy
+
+// Flushes all pending logs through the logging pipeline
+// to the serial port. Logs written to sockets prior to
+// the call to Flush are guaranteed to be fully written
+// to serial when this returns. Logs written to sockets
+// after this call has been received by Archivist are
+// not guaranteed to be flushed.
+// Additionally, sockets must actually be connected to the Archivist
+// before this call is made. If a socket hasn't been
+// received by Archivist yet, those logs may be dropped.
+// To ensure that logs are properly flushed, make sure
+// to wait for the initial interest when logging.
+// Important note: This may be called from the host,
+// but host sockets will NOT be flushed by this method.
+// If you write data from the host (not on the device,
+// there is no guarantee that such logs will ever be printed).
+// WARNING: flexible method LogFlusherWithCtx.WaitUntilFlushed is treated as strict in Go!
+func (p *LogFlusherWithCtxInterface) WaitUntilFlushed(ctx_ _bindings.Context) (LogFlusherWaitUntilFlushedResult, error) {
+	var req_ _bindings.Message
+	resp_ := &LogFlusherWaitUntilFlushedResult{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogFlusherWaitUntilFlushedOrdinal, req_, resp_)
+	return (*resp_), err_
+}
+
+type LogFlusherWithCtx interface {
+	// Flushes all pending logs through the logging pipeline
+	// to the serial port. Logs written to sockets prior to
+	// the call to Flush are guaranteed to be fully written
+	// to serial when this returns. Logs written to sockets
+	// after this call has been received by Archivist are
+	// not guaranteed to be flushed.
+	// Additionally, sockets must actually be connected to the Archivist
+	// before this call is made. If a socket hasn't been
+	// received by Archivist yet, those logs may be dropped.
+	// To ensure that logs are properly flushed, make sure
+	// to wait for the initial interest when logging.
+	// Important note: This may be called from the host,
+	// but host sockets will NOT be flushed by this method.
+	// If you write data from the host (not on the device,
+	// there is no guarantee that such logs will ever be printed).
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	WaitUntilFlushed(ctx_ _bindings.Context) (LogFlusherWaitUntilFlushedResult, error)
+}
+type LogFlusherWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewLogFlusherWithCtxInterfaceRequest() (LogFlusherWithCtxInterfaceRequest, *LogFlusherWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return LogFlusherWithCtxInterfaceRequest(req), (*LogFlusherWithCtxInterface)(cli), err
+}
+
+// Implements ServiceRequest.
+func (_ LogFlusherWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.diagnostics.LogFlusher"
+}
+func (c LogFlusherWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const LogFlusherName = "fuchsia.diagnostics.LogFlusher"
+
+type LogFlusherWithCtxStub struct {
+	Impl LogFlusherWithCtx
+}
+
+func (s_ *LogFlusherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case LogFlusherWaitUntilFlushedOrdinal:
+		payload, err_ := s_.Impl.WaitUntilFlushed(args_.Ctx)
+		out_ := &payload
+		return out_, true, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type LogFlusherEventProxy _bindings.ChannelProxy
+
+const (
+	LogSettingsSetComponentInterestOrdinal uint64 = 0x35f7004d2367f6c1
 )
 
 type LogSettingsWithCtxInterface _bindings.ChannelProxy
-
-func (p *LogSettingsWithCtxInterface) RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error {
-	req_ := &LogSettingsRegisterInterestRequest{Selectors: selectors}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSettingsRegisterInterestOrdinal, req_)
-	return err_
-}
 
 // Requests a change in interest for the matched components.
 //
 // Each component holds a set of requested interests.
 //
-// When a new request on LogSettings#SetInterest is received,
+// When a new request on LogSettings#SetComponentInterest is received,
 // the sets for matched components receive the new minimum interest.
 // If the interest is less than the previous minimum interest, then a
-// `SetInterest` request is sent with the new minimum interest.
+// `SetComponentInterest` request is sent with the new minimum interest.
 //
-// If a connection to `LogSettings` sends another `SetInterest`
+// If a connection to `LogSettings` sends another `SetComponentInterest`
 // request, its previous interest request will be undone.
 //
 // When the connection to `LogSettings` is finished, the interests are
-// undone. Each matched component minimum interest is updated with the
-// new minimum interest in the set.
-func (p *LogSettingsWithCtxInterface) SetInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error {
-	req_ := &LogSettingsSetInterestRequest{Selectors: selectors}
+// undone, unless persist is set to true. Each matched component minimum
+// interest is updated with the new minimum interest in the set.
+func (p *LogSettingsWithCtxInterface) SetComponentInterest(ctx_ _bindings.Context, payload LogSettingsSetComponentInterestRequest) error {
+	req_ := &payload
 	var resp_ _bindings.Message
-	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSettingsSetInterestOrdinal, req_, resp_)
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(LogSettingsSetComponentInterestOrdinal, req_, resp_)
 	return err_
 }
 
 // This protocol allows clients to modify the logging behavior of components
 // in the system.
 type LogSettingsWithCtx interface {
-	RegisterInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error
 	// Requests a change in interest for the matched components.
 	//
 	// Each component holds a set of requested interests.
 	//
-	// When a new request on LogSettings#SetInterest is received,
+	// When a new request on LogSettings#SetComponentInterest is received,
 	// the sets for matched components receive the new minimum interest.
 	// If the interest is less than the previous minimum interest, then a
-	// `SetInterest` request is sent with the new minimum interest.
+	// `SetComponentInterest` request is sent with the new minimum interest.
 	//
-	// If a connection to `LogSettings` sends another `SetInterest`
+	// If a connection to `LogSettings` sends another `SetComponentInterest`
 	// request, its previous interest request will be undone.
 	//
 	// When the connection to `LogSettings` is finished, the interests are
-	// undone. Each matched component minimum interest is updated with the
-	// new minimum interest in the set.
-	SetInterest(ctx_ _bindings.Context, selectors []LogInterestSelector) error
+	// undone, unless persist is set to true. Each matched component minimum
+	// interest is updated with the new minimum interest in the set.
+	SetComponentInterest(ctx_ _bindings.Context, payload LogSettingsSetComponentInterestRequest) error
 }
-
-type LogSettingsWithCtxTransitionalBase struct{}
-
 type LogSettingsWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogSettingsWithCtxInterfaceRequest() (LogSettingsWithCtxInterfaceRequest, *LogSettingsWithCtxInterface, error) {
@@ -1706,8 +2252,8 @@ type LogSettingsWithCtxStub struct {
 
 func (s_ *LogSettingsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case LogSettingsRegisterInterestOrdinal:
-		in_ := &LogSettingsRegisterInterestRequest{}
+	case LogSettingsSetComponentInterestOrdinal:
+		in_ := &LogSettingsSetComponentInterestRequest{}
 		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
 		if !ok {
 			return nil, false, _bindings.ErrMissingMarshalerContext
@@ -1715,21 +2261,90 @@ func (s_ *LogSettingsWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindi
 		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
 			return nil, false, err_
 		}
-		err_ := s_.Impl.RegisterInterest(args_.Ctx, (*in_).Selectors)
-		return nil, false, err_
-	case LogSettingsSetInterestOrdinal:
-		in_ := &LogSettingsSetInterestRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.SetInterest(args_.Ctx, (*in_).Selectors)
+		err_ := s_.Impl.SetComponentInterest(args_.Ctx, (*in_))
 		return nil, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
 
 type LogSettingsEventProxy _bindings.ChannelProxy
+
+const (
+	LogStreamConnectOrdinal uint64 = 0x745eb34f10d51a88
+)
+
+type LogStreamWithCtxInterface _bindings.ChannelProxy
+
+// Enables clients to stream all logs stored in the Archivist.
+// Expects a Datagram socket handle that can be written to.
+//
+// Logs will be written in the original FXT format with two additional
+// arguments appended at the end of the record depending on the options
+// passed:
+//
+//   - `$__moniker`: the moniker of the component that emitted the log.
+//   - `$__url`: the URL of the component that emitted the log.
+//   - `$__rolled_out`: the number of logs that were rolled out from the
+//     buffer before this one.
+//
+// WARNING: flexible method LogStreamWithCtx.Connect is treated as strict in Go!
+func (p *LogStreamWithCtxInterface) Connect(ctx_ _bindings.Context, socket _zx.Socket, opts LogStreamOptions) error {
+	req_ := &LogStreamConnectRequest{Socket: socket, Opts: opts}
+	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogStreamConnectOrdinal, req_)
+	return err_
+}
+
+type LogStreamWithCtx interface {
+	// Enables clients to stream all logs stored in the Archivist.
+	// Expects a Datagram socket handle that can be written to.
+	//
+	// Logs will be written in the original FXT format with two additional
+	// arguments appended at the end of the record depending on the options
+	// passed:
+	//
+	//     - `$__moniker`: the moniker of the component that emitted the log.
+	//     - `$__url`: the URL of the component that emitted the log.
+	//     - `$__rolled_out`: the number of logs that were rolled out from the
+	//       buffer before this one.
+	// WARNING: method is marked flexible in protocol, but treated as strict by these bindings!
+	Connect(ctx_ _bindings.Context, socket _zx.Socket, opts LogStreamOptions) error
+}
+type LogStreamWithCtxInterfaceRequest _bindings.InterfaceRequest
+
+func NewLogStreamWithCtxInterfaceRequest() (LogStreamWithCtxInterfaceRequest, *LogStreamWithCtxInterface, error) {
+	req, cli, err := _bindings.NewInterfaceRequest()
+	return LogStreamWithCtxInterfaceRequest(req), (*LogStreamWithCtxInterface)(cli), err
+}
+
+// Implements ServiceRequest.
+func (_ LogStreamWithCtxInterfaceRequest) Name() string {
+	return "fuchsia.diagnostics.LogStream"
+}
+func (c LogStreamWithCtxInterfaceRequest) ToChannel() _zx.Channel {
+	return c.Channel
+}
+
+const LogStreamName = "fuchsia.diagnostics.LogStream"
+
+type LogStreamWithCtxStub struct {
+	Impl LogStreamWithCtx
+}
+
+func (s_ *LogStreamWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
+	switch args_.Ordinal {
+	case LogStreamConnectOrdinal:
+		in_ := &LogStreamConnectRequest{}
+		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
+		if !ok {
+			return nil, false, _bindings.ErrMissingMarshalerContext
+		}
+		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
+			return nil, false, err_
+		}
+		err_ := s_.Impl.Connect(args_.Ctx, (*in_).Socket, (*in_).Opts)
+		return nil, false, err_
+	}
+	return nil, false, _bindings.ErrUnknownOrdinal
+}
+
+type LogStreamEventProxy _bindings.ChannelProxy
