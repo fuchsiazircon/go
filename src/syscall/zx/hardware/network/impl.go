@@ -44,76 +44,6 @@ const (
 )
 
 type BasePortId = uint8
-type PortClass = DeviceClass
-
-var _ _bindings.Enum = DeviceClass(0)
-
-// Network device class.
-//
-// *Note*: Device implementers are encouraged to propose additions to this
-// enumeration to avoid using ill-fitting variants if there's not a good match
-// available.
-type DeviceClass uint16
-
-const (
-	DeviceClassVirtual  DeviceClass = 0
-	DeviceClassEthernet DeviceClass = 1
-	DeviceClassWlan     DeviceClass = 2
-	DeviceClassPpp      DeviceClass = 3
-	DeviceClassBridge   DeviceClass = 4
-	DeviceClassWlanAp   DeviceClass = 5
-)
-
-func (_ DeviceClass) I_EnumValues() []DeviceClass {
-	return []DeviceClass{
-		DeviceClassVirtual,
-		DeviceClassEthernet,
-		DeviceClassWlan,
-		DeviceClassPpp,
-		DeviceClassBridge,
-		DeviceClassWlanAp,
-	}
-}
-
-func (_ DeviceClass) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x DeviceClass) IsUnknown() bool {
-	switch x {
-	case 0:
-		return false
-	case 1:
-		return false
-	case 2:
-		return false
-	case 3:
-		return false
-	case 4:
-		return false
-	case 5:
-		return false
-	}
-	return true
-}
-
-func (x DeviceClass) String() string {
-	switch x {
-	case 0:
-		return "Virtual"
-	case 1:
-		return "Ethernet"
-	case 2:
-		return "Wlan"
-	case 3:
-		return "Ppp"
-	case 4:
-		return "Bridge"
-	case 5:
-		return "WlanAp"
-	}
-	return "Unknown"
-}
 
 var _ _bindings.Enum = FrameType(0)
 
@@ -124,6 +54,9 @@ const (
 	FrameTypeEthernet FrameType = 1
 	FrameTypeIpv4     FrameType = 2
 	FrameTypeIpv6     FrameType = 3
+
+	// FrameType_Unknown is the default unknown placeholder.
+	FrameType_Unknown FrameType = 0xff
 )
 
 func (_ FrameType) I_EnumValues() []FrameType {
@@ -135,7 +68,7 @@ func (_ FrameType) I_EnumValues() []FrameType {
 }
 
 func (_ FrameType) I_EnumIsStrict() bool {
-	return true
+	return false
 }
 
 func (x FrameType) IsUnknown() bool {
@@ -216,6 +149,9 @@ const (
 
 	// Device accepts all frames.
 	MacFilterModePromiscuous MacFilterMode = 2
+
+	// MacFilterMode_Unknown is the default unknown placeholder.
+	MacFilterMode_Unknown MacFilterMode = 0xffffffff
 )
 
 func (_ MacFilterMode) I_EnumValues() []MacFilterMode {
@@ -227,7 +163,7 @@ func (_ MacFilterMode) I_EnumValues() []MacFilterMode {
 }
 
 func (_ MacFilterMode) I_EnumIsStrict() bool {
-	return true
+	return false
 }
 
 func (x MacFilterMode) IsUnknown() bool {
@@ -254,6 +190,84 @@ func (x MacFilterMode) String() string {
 	return "Unknown"
 }
 
+var _ _bindings.Enum = PortClass(0)
+
+// Network port class.
+//
+// *Note*: Device implementers are encouraged to propose additions to this
+// enumeration to avoid using ill-fitting variants if there's not a good match
+// available.
+type PortClass uint16
+
+const (
+	PortClassEthernet   PortClass = 1
+	PortClassWlanClient PortClass = 2
+	PortClassPpp        PortClass = 3
+	PortClassBridge     PortClass = 4
+	PortClassWlanAp     PortClass = 5
+	PortClassVirtual    PortClass = 6
+	PortClassLowpan     PortClass = 7
+
+	// PortClass_Unknown is the default unknown placeholder.
+	PortClass_Unknown PortClass = 0xffff
+)
+
+func (_ PortClass) I_EnumValues() []PortClass {
+	return []PortClass{
+		PortClassEthernet,
+		PortClassWlanClient,
+		PortClassPpp,
+		PortClassBridge,
+		PortClassWlanAp,
+		PortClassVirtual,
+		PortClassLowpan,
+	}
+}
+
+func (_ PortClass) I_EnumIsStrict() bool {
+	return false
+}
+
+func (x PortClass) IsUnknown() bool {
+	switch x {
+	case 1:
+		return false
+	case 2:
+		return false
+	case 3:
+		return false
+	case 4:
+		return false
+	case 5:
+		return false
+	case 6:
+		return false
+	case 7:
+		return false
+	}
+	return true
+}
+
+func (x PortClass) String() string {
+	switch x {
+	case 1:
+		return "Ethernet"
+	case 2:
+		return "WlanClient"
+	case 3:
+		return "Ppp"
+	case 4:
+		return "Bridge"
+	case 5:
+		return "WlanAp"
+	case 6:
+		return "Virtual"
+	case 7:
+		return "Lowpan"
+	}
+	return "Unknown"
+}
+
 var _ _bindings.Enum = RxAcceleration(0)
 
 // Available rx acceleration features.
@@ -275,6 +289,9 @@ const (
 
 	// Inbound rx frame validated the UDP checksum.
 	RxAccelerationValidatedUdpChecksum RxAcceleration = 3
+
+	// RxAcceleration_Unknown is the default unknown placeholder.
+	RxAcceleration_Unknown RxAcceleration = 0xff
 )
 
 func (_ RxAcceleration) I_EnumValues() []RxAcceleration {
@@ -287,7 +304,7 @@ func (_ RxAcceleration) I_EnumValues() []RxAcceleration {
 }
 
 func (_ RxAcceleration) I_EnumIsStrict() bool {
-	return true
+	return false
 }
 
 func (x RxAcceleration) IsUnknown() bool {
@@ -343,6 +360,9 @@ const (
 	// Request that the device calculate the UDP checksum and write it in
 	// place.
 	TxAccelerationComputeUdpChecksum TxAcceleration = 3
+
+	// TxAcceleration_Unknown is the default unknown placeholder.
+	TxAcceleration_Unknown TxAcceleration = 0xff
 )
 
 func (_ TxAcceleration) I_EnumValues() []TxAcceleration {
@@ -355,7 +375,7 @@ func (_ TxAcceleration) I_EnumValues() []TxAcceleration {
 }
 
 func (_ TxAcceleration) I_EnumIsStrict() bool {
-	return true
+	return false
 }
 
 func (x TxAcceleration) IsUnknown() bool {
@@ -656,10 +676,11 @@ var _ _bindings.Bits = SessionFlags(0)
 type SessionFlags uint16
 
 const (
-	SessionFlagsPrimary         SessionFlags = 1
-	SessionFlagsListenTx        SessionFlags = 2
-	SessionFlagsReportInvalidRx SessionFlags = 4
-	SessionFlags_Mask           SessionFlags = 7
+	SessionFlagsPrimary              SessionFlags = 1
+	SessionFlagsListenTx             SessionFlags = 2
+	SessionFlagsReportInvalidRx      SessionFlags = 4
+	SessionFlagsReceiveRxPowerLeases SessionFlags = 8
+	SessionFlags_Mask                SessionFlags = 15
 )
 
 func (_ SessionFlags) I_BitsMask() SessionFlags {
@@ -711,6 +732,12 @@ func (x SessionFlags) String() string {
 			buf.WriteRune('|')
 		}
 		buf.WriteString("ReportInvalidRx")
+	}
+	if 8&x != 0 {
+		if buf.Len() != 0 {
+			buf.WriteRune('|')
+		}
+		buf.WriteString("ReceiveRxPowerLeases")
 	}
 	if buf.Len() == 0 {
 		buf.WriteString("<empty bits>")
@@ -804,7 +831,7 @@ func (_ TxFlags) I_BitsMask() TxFlags {
 }
 
 func (_ TxFlags) I_BitsIsStrict() bool {
-	return true
+	return false
 }
 
 func (x TxFlags) HasUnknownBits() bool {
@@ -953,7 +980,7 @@ func (_ TxReturnFlags) I_BitsMask() TxReturnFlags {
 }
 
 func (_ TxReturnFlags) I_BitsIsStrict() bool {
-	return true
+	return false
 }
 
 func (x TxReturnFlags) HasUnknownBits() bool {
@@ -1357,6 +1384,17 @@ func (msg *SessionDetachRequest) Marshaler() _bindings.Marshaler {
 	return _mSessionDetachRequest
 }
 
+type SessionWatchDelegatedRxLeaseResponse struct {
+	_     struct{}         `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Lease DelegatedRxLease `fidl_offset_v2:"0"`
+}
+
+var _mSessionWatchDelegatedRxLeaseResponse = _bindings.CreateLazyMarshaler(SessionWatchDelegatedRxLeaseResponse{})
+
+func (msg *SessionWatchDelegatedRxLeaseResponse) Marshaler() _bindings.Marshaler {
+	return _mSessionWatchDelegatedRxLeaseResponse
+}
+
 type SessionAttachResponse struct {
 	_ struct{} `fidl:"s" fidl_size_v2:"1" fidl_alignment_v2:"1"`
 }
@@ -1386,6 +1424,67 @@ var _mStatusWatcherWatchStatusResponse = _bindings.CreateLazyMarshaler(StatusWat
 
 func (msg *StatusWatcherWatchStatusResponse) Marshaler() _bindings.Marshaler {
 	return _mStatusWatcherWatchStatusResponse
+}
+
+type I_delegatedRxLeaseHandleTag uint64
+
+const (
+	DelegatedRxLeaseHandle_unknownData = 0 // 0x00000000
+	DelegatedRxLeaseHandleChannel      = 1 // 0x00000001
+)
+
+type DelegatedRxLeaseHandle struct {
+	I_delegatedRxLeaseHandleTag `fidl:"x" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData               interface{}
+	// An untyped channel representing a lease.
+	//
+	// Close the channel to release the lease.
+	Channel _zx.Channel `fidl_handle_subtype:"4" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+}
+
+var _mDelegatedRxLeaseHandle = _bindings.CreateLazyMarshaler(DelegatedRxLeaseHandle{})
+
+func (msg *DelegatedRxLeaseHandle) Marshaler() _bindings.Marshaler {
+	return _mDelegatedRxLeaseHandle
+}
+
+func (_m *DelegatedRxLeaseHandle) reset() {
+	switch _m.I_delegatedRxLeaseHandleTag {
+	case 1:
+		var _zeroed _zx.Channel
+		_m.Channel = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
+	}
+}
+
+func (_m *DelegatedRxLeaseHandle) Which() I_delegatedRxLeaseHandleTag {
+	switch _m.I_delegatedRxLeaseHandleTag {
+	case 1:
+		return DelegatedRxLeaseHandleChannel
+	default:
+		return DelegatedRxLeaseHandle_unknownData
+	}
+}
+
+func (_m *DelegatedRxLeaseHandle) Ordinal() uint64 {
+	return uint64(_m.I_delegatedRxLeaseHandleTag)
+}
+
+func (_m *DelegatedRxLeaseHandle) SetChannel(channel _zx.Channel) {
+	_m.reset()
+	_m.I_delegatedRxLeaseHandleTag = DelegatedRxLeaseHandleChannel
+	_m.Channel = channel
+}
+
+func DelegatedRxLeaseHandleWithChannel(channel _zx.Channel) DelegatedRxLeaseHandle {
+	var _u DelegatedRxLeaseHandle
+	_u.SetChannel(channel)
+	return _u
+}
+func (_m *DelegatedRxLeaseHandle) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 type I_devicePortEventTag uint64
@@ -1673,6 +1772,96 @@ func SessionDetachResultWithErr(err int32) SessionDetachResult {
 	var _u SessionDetachResult
 	_u.SetErr(err)
 	return _u
+}
+
+// An aqcuired lease that is propagated up to applications.
+type DelegatedRxLease struct {
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData interface{}
+	// The frame after which the lease in `handle` can be released.
+	//
+	// Agents observing leases must keep track of received frames with an
+	// increasing counter to be able to properly relinquish leases after the
+	// frame `hold_until_frame` is fully processed.
+	//
+	// This value can be interpreted as either the 1-based index of a given
+	// frame or as the total number of exchanged frames so far, which are
+	// mathematically equivalent.
+	//
+	// This mechanism allows for wake lease handles from received frames to be
+	// passed up and keep the system from suspension until the frame is fully
+	// processed.
+	//
+	// Required.
+	HoldUntilFrame        uint64 `fidl_ordinal:"1"`
+	HoldUntilFramePresent bool
+	// A handle representing the held lease.
+	//
+	// Required.
+	Handle        DelegatedRxLeaseHandle `fidl_ordinal:"2"`
+	HandlePresent bool
+}
+
+var _mDelegatedRxLease = _bindings.CreateLazyMarshaler(DelegatedRxLease{})
+
+func (msg *DelegatedRxLease) Marshaler() _bindings.Marshaler {
+	return _mDelegatedRxLease
+}
+
+func (u *DelegatedRxLease) SetHoldUntilFrame(holdUntilFrame uint64) {
+	u.HoldUntilFrame = holdUntilFrame
+	u.HoldUntilFramePresent = true
+}
+
+func (u *DelegatedRxLease) GetHoldUntilFrame() uint64 {
+	return u.HoldUntilFrame
+}
+
+func (u *DelegatedRxLease) GetHoldUntilFrameWithDefault(_default uint64) uint64 {
+	if !u.HasHoldUntilFrame() {
+		return _default
+	}
+	return u.HoldUntilFrame
+}
+
+func (u *DelegatedRxLease) HasHoldUntilFrame() bool {
+	return u.HoldUntilFramePresent
+}
+
+func (u *DelegatedRxLease) ClearHoldUntilFrame() {
+	u.HoldUntilFramePresent = false
+}
+
+func (u *DelegatedRxLease) SetHandle(handle DelegatedRxLeaseHandle) {
+	u.Handle = handle
+	u.HandlePresent = true
+}
+
+func (u *DelegatedRxLease) GetHandle() DelegatedRxLeaseHandle {
+	return u.Handle
+}
+
+func (u *DelegatedRxLease) GetHandleWithDefault(_default DelegatedRxLeaseHandle) DelegatedRxLeaseHandle {
+	if !u.HasHandle() {
+		return _default
+	}
+	return u.Handle
+}
+
+func (u *DelegatedRxLease) HasHandle() bool {
+	return u.HandlePresent
+}
+
+func (u *DelegatedRxLease) ClearHandle() {
+	u.HandlePresent = false
+}
+
+func (u *DelegatedRxLease) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *DelegatedRxLease) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
 // Network device base info.
@@ -2135,7 +2324,7 @@ type PortBaseInfo struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
 	// Port's class. Required.
-	PortClass        DeviceClass `fidl_ordinal:"1"`
+	PortClass        PortClass `fidl_ordinal:"1"`
 	PortClassPresent bool
 	// Supported rx frame types on this port. Required.
 	//
@@ -2164,16 +2353,16 @@ func (msg *PortBaseInfo) Marshaler() _bindings.Marshaler {
 	return _mPortBaseInfo
 }
 
-func (u *PortBaseInfo) SetPortClass(portClass DeviceClass) {
+func (u *PortBaseInfo) SetPortClass(portClass PortClass) {
 	u.PortClass = portClass
 	u.PortClassPresent = true
 }
 
-func (u *PortBaseInfo) GetPortClass() DeviceClass {
+func (u *PortBaseInfo) GetPortClass() PortClass {
 	return u.PortClass
 }
 
-func (u *PortBaseInfo) GetPortClassWithDefault(_default DeviceClass) DeviceClass {
+func (u *PortBaseInfo) GetPortClassWithDefault(_default PortClass) PortClass {
 	if !u.HasPortClass() {
 		return _default
 	}
@@ -2829,9 +3018,6 @@ type DeviceWithCtx interface {
 	// + request `device` the server end for the new connection.
 	Clone(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error
 }
-
-type DeviceWithCtxTransitionalBase struct{}
-
 type DeviceWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDeviceWithCtxInterfaceRequest() (DeviceWithCtxInterfaceRequest, *DeviceWithCtxInterface, error) {
@@ -2922,9 +3108,6 @@ type DeviceInstanceWithCtx interface {
 	// + request `device` device handle.
 	GetDevice(ctx_ _bindings.Context, device DeviceWithCtxInterfaceRequest) error
 }
-
-type DeviceInstanceWithCtxTransitionalBase struct{}
-
 type DeviceInstanceWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDeviceInstanceWithCtxInterfaceRequest() (DeviceInstanceWithCtxInterfaceRequest, *DeviceInstanceWithCtxInterface, error) {
@@ -2981,9 +3164,6 @@ type DiagnosticsWithCtx interface {
 	// The call returns once device debug information has been produced.
 	LogDebugInfoToSyslog(ctx_ _bindings.Context) error
 }
-
-type DiagnosticsWithCtxTransitionalBase struct{}
-
 type DiagnosticsWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDiagnosticsWithCtxInterfaceRequest() (DiagnosticsWithCtxInterfaceRequest, *DiagnosticsWithCtxInterface, error) {
@@ -3135,9 +3315,6 @@ type MacAddressingWithCtx interface {
 	// multicast address.
 	RemoveMulticastAddress(ctx_ _bindings.Context, address fuchsianet.MacAddress) (int32, error)
 }
-
-type MacAddressingWithCtxTransitionalBase struct{}
-
 type MacAddressingWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewMacAddressingWithCtxInterfaceRequest() (MacAddressingWithCtxInterfaceRequest, *MacAddressingWithCtxInterface, error) {
@@ -3334,9 +3511,6 @@ type PortWithCtx interface {
 	// + request `diagnostics` grants access to diagnostics information.
 	GetDiagnostics(ctx_ _bindings.Context, diagnostics DiagnosticsWithCtxInterfaceRequest) error
 }
-
-type PortWithCtxTransitionalBase struct{}
-
 type PortWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewPortWithCtxInterfaceRequest() (PortWithCtxInterfaceRequest, *PortWithCtxInterface, error) {
@@ -3468,9 +3642,6 @@ type PortWatcherWithCtx interface {
 	// - response `event` next port event.
 	Watch(ctx_ _bindings.Context) (DevicePortEvent, error)
 }
-
-type PortWatcherWithCtxTransitionalBase struct{}
-
 type PortWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewPortWatcherWithCtxInterfaceRequest() (PortWatcherWithCtxInterfaceRequest, *PortWatcherWithCtxInterface, error) {
@@ -3495,9 +3666,10 @@ func (s_ *PortWatcherWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindi
 type PortWatcherEventProxy _bindings.ChannelProxy
 
 const (
-	SessionAttachOrdinal uint64 = 0x1e89c9013e201379
-	SessionDetachOrdinal uint64 = 0x68c40cf8fb549867
-	SessionCloseOrdinal  uint64 = 0x393d5070394a92f6
+	SessionAttachOrdinal                uint64 = 0x1e89c9013e201379
+	SessionDetachOrdinal                uint64 = 0x68c40cf8fb549867
+	SessionCloseOrdinal                 uint64 = 0x393d5070394a92f6
+	SessionWatchDelegatedRxLeaseOrdinal uint64 = 0x764d823ee64803b5
 )
 
 type SessionWithCtxInterface _bindings.ChannelProxy
@@ -3548,6 +3720,27 @@ func (p *SessionWithCtxInterface) Close(ctx_ _bindings.Context) error {
 	var req_ _bindings.Message
 	err_ := ((*_bindings.ChannelProxy)(p)).Send(SessionCloseOrdinal, req_)
 	return err_
+}
+
+// Watchers for delegated receive wakeup leases.
+//
+// Calls block until a lease is delegated by the device. If a call to
+// `WatchDelegatedRxLease` is made while a previous call is blocking, the
+// session is closed with `ZX_ERR_BAD_STATE`. Will never yield any values
+// for sessions created without [`SessionFlags.RECEIVE_RX_POWER_LEASES`].
+//
+// Given a single lease is assumed sufficient to keep the system awake, the
+// server only keeps a single lease in its buffer. If a new delegated lease
+// becomes available and the client hasn't popped the previous one with a
+// call to `WatchDelegatedRxLease`, the server drops the previously pending
+// lease.
+//
+// See [`DelegatedRxLease`] for how to handle delegated leases.
+func (p *SessionWithCtxInterface) WatchDelegatedRxLease(ctx_ _bindings.Context) (DelegatedRxLease, error) {
+	var req_ _bindings.Message
+	resp_ := &SessionWatchDelegatedRxLeaseResponse{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Call(SessionWatchDelegatedRxLeaseOrdinal, req_, resp_)
+	return (*resp_).Lease, err_
 }
 
 // Represents a session with a Network device.
@@ -3608,10 +3801,22 @@ type SessionWithCtx interface {
 	// either the rx or tx FIFOs) once the epitaph is received. Closing the rx
 	// or tx FIFO is equivalent to calling `Close`.
 	Close(ctx_ _bindings.Context) error
+	// Watchers for delegated receive wakeup leases.
+	//
+	// Calls block until a lease is delegated by the device. If a call to
+	// `WatchDelegatedRxLease` is made while a previous call is blocking, the
+	// session is closed with `ZX_ERR_BAD_STATE`. Will never yield any values
+	// for sessions created without [`SessionFlags.RECEIVE_RX_POWER_LEASES`].
+	//
+	// Given a single lease is assumed sufficient to keep the system awake, the
+	// server only keeps a single lease in its buffer. If a new delegated lease
+	// becomes available and the client hasn't popped the previous one with a
+	// call to `WatchDelegatedRxLease`, the server drops the previously pending
+	// lease.
+	//
+	// See [`DelegatedRxLease`] for how to handle delegated leases.
+	WatchDelegatedRxLease(ctx_ _bindings.Context) (DelegatedRxLease, error)
 }
-
-type SessionWithCtxTransitionalBase struct{}
-
 type SessionWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewSessionWithCtxInterfaceRequest() (SessionWithCtxInterfaceRequest, *SessionWithCtxInterface, error) {
@@ -3652,6 +3857,10 @@ func (s_ *SessionWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 	case SessionCloseOrdinal:
 		err_ := s_.Impl.Close(args_.Ctx)
 		return nil, false, err_
+	case SessionWatchDelegatedRxLeaseOrdinal:
+		lease, err_ := s_.Impl.WatchDelegatedRxLease(args_.Ctx)
+		out_ := &SessionWatchDelegatedRxLeaseResponse{Lease: lease}
+		return out_, true, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
 }
@@ -3697,9 +3906,6 @@ type StatusWatcherWithCtx interface {
 	// - response `device_status` the most recent port status.
 	WatchStatus(ctx_ _bindings.Context) (PortStatus, error)
 }
-
-type StatusWatcherWithCtxTransitionalBase struct{}
-
 type StatusWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewStatusWatcherWithCtxInterfaceRequest() (StatusWatcherWithCtxInterfaceRequest, *StatusWatcherWithCtxInterface, error) {

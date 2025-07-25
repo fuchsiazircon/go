@@ -180,14 +180,17 @@ func (msg *LookupLookupIpResponse) Marshaler() _bindings.Marshaler {
 type I_dnsServerSourceTag uint64
 
 const (
+	DnsServerSource_unknownData = 0 // 0x00000000
 	DnsServerSourceStaticSource = 1 // 0x00000001
 	DnsServerSourceDhcp         = 2 // 0x00000002
 	DnsServerSourceNdp          = 3 // 0x00000003
 	DnsServerSourceDhcpv6       = 4 // 0x00000004
+	DnsServerSourceSocketProxy  = 5 // 0x00000005
 )
 
 type DnsServerSource struct {
-	I_dnsServerSourceTag `fidl:"x!" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_dnsServerSourceTag `fidl:"x" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData        interface{}
 	// The server is statically configured through
 	// [`fuchsia.net.name/LookupAdmin.SetDefaultServers`].
 	StaticSource StaticDnsServerSource `fidl_ordinal:"1"`
@@ -197,6 +200,10 @@ type DnsServerSource struct {
 	Ndp NdpDnsServerSource `fidl_ordinal:"3"`
 	// The server was discovered through DHCPv6.
 	Dhcpv6 Dhcpv6DnsServerSource `fidl_ordinal:"4"`
+	// The server was discovered through the socketproxy component, which
+	// communicates DNS information from networks that are provisioned by
+	// an agent other than Fuchsia.
+	SocketProxy SocketProxyDnsServerSource `fidl_ordinal:"5"`
 }
 
 var _mDnsServerSource = _bindings.CreateLazyMarshaler(DnsServerSource{})
@@ -219,11 +226,30 @@ func (_m *DnsServerSource) reset() {
 	case 4:
 		var _zeroed Dhcpv6DnsServerSource
 		_m.Dhcpv6 = _zeroed
+	case 5:
+		var _zeroed SocketProxyDnsServerSource
+		_m.SocketProxy = _zeroed
+	default:
+		var _zeroed interface{}
+		_m.I_unknownData = _zeroed
 	}
 }
 
 func (_m *DnsServerSource) Which() I_dnsServerSourceTag {
-	return _m.I_dnsServerSourceTag
+	switch _m.I_dnsServerSourceTag {
+	case 1:
+		return DnsServerSourceStaticSource
+	case 2:
+		return DnsServerSourceDhcp
+	case 3:
+		return DnsServerSourceNdp
+	case 4:
+		return DnsServerSourceDhcpv6
+	case 5:
+		return DnsServerSourceSocketProxy
+	default:
+		return DnsServerSource_unknownData
+	}
 }
 
 func (_m *DnsServerSource) Ordinal() uint64 {
@@ -276,6 +302,21 @@ func DnsServerSourceWithDhcpv6(dhcpv6 Dhcpv6DnsServerSource) DnsServerSource {
 	var _u DnsServerSource
 	_u.SetDhcpv6(dhcpv6)
 	return _u
+}
+
+func (_m *DnsServerSource) SetSocketProxy(socketProxy SocketProxyDnsServerSource) {
+	_m.reset()
+	_m.I_dnsServerSourceTag = DnsServerSourceSocketProxy
+	_m.SocketProxy = socketProxy
+}
+
+func DnsServerSourceWithSocketProxy(socketProxy SocketProxyDnsServerSource) DnsServerSource {
+	var _u DnsServerSource
+	_u.SetSocketProxy(socketProxy)
+	return _u
+}
+func (_m *DnsServerSource) GetUnknownData() _bindings.UnknownData {
+	return _m.I_unknownData.(_bindings.UnknownData)
 }
 
 type I_lookupAdminSetDnsServersResultTag uint64
@@ -894,6 +935,52 @@ func (u *NdpDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
 	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
 }
 
+type SocketProxyDnsServerSource struct {
+	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
+	I_unknownData interface{}
+	// The interface index over which this server was discovered.
+	SourceInterface        uint64 `fidl_ordinal:"1"`
+	SourceInterfacePresent bool
+}
+
+var _mSocketProxyDnsServerSource = _bindings.CreateLazyMarshaler(SocketProxyDnsServerSource{})
+
+func (msg *SocketProxyDnsServerSource) Marshaler() _bindings.Marshaler {
+	return _mSocketProxyDnsServerSource
+}
+
+func (u *SocketProxyDnsServerSource) SetSourceInterface(sourceInterface uint64) {
+	u.SourceInterface = sourceInterface
+	u.SourceInterfacePresent = true
+}
+
+func (u *SocketProxyDnsServerSource) GetSourceInterface() uint64 {
+	return u.SourceInterface
+}
+
+func (u *SocketProxyDnsServerSource) GetSourceInterfaceWithDefault(_default uint64) uint64 {
+	if !u.HasSourceInterface() {
+		return _default
+	}
+	return u.SourceInterface
+}
+
+func (u *SocketProxyDnsServerSource) HasSourceInterface() bool {
+	return u.SourceInterfacePresent
+}
+
+func (u *SocketProxyDnsServerSource) ClearSourceInterface() {
+	u.SourceInterfacePresent = false
+}
+
+func (u *SocketProxyDnsServerSource) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *SocketProxyDnsServerSource) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 type StaticDnsServerSource struct {
 	_             struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData interface{}
@@ -956,9 +1043,6 @@ type DnsServerWatcherWithCtx interface {
 	// - response `servers` The list of servers to use for DNS resolution, in priority order.
 	WatchServers(ctx_ _bindings.Context) ([]DnsServer, error)
 }
-
-type DnsServerWatcherWithCtxTransitionalBase struct{}
-
 type DnsServerWatcherWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewDnsServerWatcherWithCtxInterfaceRequest() (DnsServerWatcherWithCtxInterfaceRequest, *DnsServerWatcherWithCtxInterface, error) {
@@ -1022,9 +1106,6 @@ type LookupWithCtx interface {
 	// Look up a hostname by IP address.
 	LookupHostname(ctx_ _bindings.Context, addr fuchsianet.IpAddress) (LookupLookupHostnameResult, error)
 }
-
-type LookupWithCtxTransitionalBase struct{}
-
 type LookupWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLookupWithCtxInterfaceRequest() (LookupWithCtxInterfaceRequest, *LookupWithCtxInterface, error) {
@@ -1124,9 +1205,6 @@ type LookupAdminWithCtx interface {
 	// - response `servers` The list of servers in use by `LookupAdmin`, in priority order.
 	GetDnsServers(ctx_ _bindings.Context) ([]fuchsianet.SocketAddress, error)
 }
-
-type LookupAdminWithCtxTransitionalBase struct{}
-
 type LookupAdminWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLookupAdminWithCtxInterfaceRequest() (LookupAdminWithCtxInterfaceRequest, *LookupAdminWithCtxInterface, error) {
