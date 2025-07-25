@@ -112,9 +112,15 @@ generate_file sdk/fidl/fuchsia.mem mem \
 
 generate_file sdk/fidl/fuchsia.diagnostics diagnostics \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
-  --files sdk/fidl/fuchsia.mem/*.fidl
+  --files sdk/fidl/fuchsia.mem/*.fidl \
+  --files sdk/fidl/fuchsia.diagnostics.types/*.fidl
+
+generate_file sdk/fidl/fuchsia.diagnostics.types diagnostics/types \
+  --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
 
 generate_file sdk/fidl/fuchsia.logger logger \
   --files zircon/vdso/zx_common.fidl zircon/vdso/rights.fidl \
   --files sdk/fidl/fuchsia.mem/*.fidl \
+  --files sdk/fidl/fuchsia.diagnostics.types/*.fidl \
   --files sdk/fidl/fuchsia.diagnostics/*.fidl
+
