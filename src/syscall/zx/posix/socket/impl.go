@@ -13,6 +13,7 @@ import (
 	_zx "syscall/zx"
 	_bindings "syscall/zx/fidl"
 	fuchsianet "syscall/zx/net"
+	fuchsianettcp "syscall/zx/net/tcp"
 	fuchsiaposix "syscall/zx/posix"
 	fuchsiaunknown "syscall/zx/unknown"
 )
@@ -43,6 +44,8 @@ const (
 	UserSignal4                            uint32 = 268435456
 	UserSignal5                            uint32 = 536870912
 )
+
+type TcpState = fuchsianettcp.State
 
 var _ _bindings.Enum = DatagramSocketProtocol(0)
 
@@ -288,101 +291,6 @@ func (x TcpCongestionControlState) String() string {
 		return "Recovery"
 	case 4:
 		return "Loss"
-	}
-	return "Unknown"
-}
-
-var _ _bindings.Enum = TcpState(0)
-
-// TCP state machine state.
-type TcpState uint32
-
-const (
-	TcpStateEstablished TcpState = 1
-	TcpStateSynSent     TcpState = 2
-	TcpStateSynRecv     TcpState = 3
-	TcpStateFinWait1    TcpState = 4
-	TcpStateFinWait2    TcpState = 5
-	TcpStateTimeWait    TcpState = 6
-	TcpStateClose       TcpState = 7
-	TcpStateCloseWait   TcpState = 8
-	TcpStateLastAck     TcpState = 9
-	TcpStateListen      TcpState = 10
-	TcpStateClosing     TcpState = 11
-)
-
-func (_ TcpState) I_EnumValues() []TcpState {
-	return []TcpState{
-		TcpStateEstablished,
-		TcpStateSynSent,
-		TcpStateSynRecv,
-		TcpStateFinWait1,
-		TcpStateFinWait2,
-		TcpStateTimeWait,
-		TcpStateClose,
-		TcpStateCloseWait,
-		TcpStateLastAck,
-		TcpStateListen,
-		TcpStateClosing,
-	}
-}
-
-func (_ TcpState) I_EnumIsStrict() bool {
-	return true
-}
-
-func (x TcpState) IsUnknown() bool {
-	switch x {
-	case 1:
-		return false
-	case 2:
-		return false
-	case 3:
-		return false
-	case 4:
-		return false
-	case 5:
-		return false
-	case 6:
-		return false
-	case 7:
-		return false
-	case 8:
-		return false
-	case 9:
-		return false
-	case 10:
-		return false
-	case 11:
-		return false
-	}
-	return true
-}
-
-func (x TcpState) String() string {
-	switch x {
-	case 1:
-		return "Established"
-	case 2:
-		return "SynSent"
-	case 3:
-		return "SynRecv"
-	case 4:
-		return "FinWait1"
-	case 5:
-		return "FinWait2"
-	case 6:
-		return "TimeWait"
-	case 7:
-		return "Close"
-	case 8:
-		return "CloseWait"
-	case 9:
-		return "LastAck"
-	case 10:
-		return "Listen"
-	case 11:
-		return "Closing"
 	}
 	return "Unknown"
 }
@@ -12304,7 +12212,7 @@ func (u *SynchronousDatagramSocketDescribeResponse) GetUnknownData() map[uint64]
 type TcpInfo struct {
 	_                  struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"false"`
 	I_unknownData      interface{}
-	State              TcpState `fidl_ordinal:"1"`
+	State              fuchsianettcp.State `fidl_ordinal:"1"`
 	StatePresent       bool
 	CaState            TcpCongestionControlState `fidl_ordinal:"2"`
 	CaStatePresent     bool
@@ -12328,16 +12236,16 @@ func (msg *TcpInfo) Marshaler() _bindings.Marshaler {
 	return _mTcpInfo
 }
 
-func (u *TcpInfo) SetState(state TcpState) {
+func (u *TcpInfo) SetState(state fuchsianettcp.State) {
 	u.State = state
 	u.StatePresent = true
 }
 
-func (u *TcpInfo) GetState() TcpState {
+func (u *TcpInfo) GetState() fuchsianettcp.State {
 	return u.State
 }
 
-func (u *TcpInfo) GetStateWithDefault(_default TcpState) TcpState {
+func (u *TcpInfo) GetStateWithDefault(_default fuchsianettcp.State) fuchsianettcp.State {
 	if !u.HasState() {
 		return _default
 	}
