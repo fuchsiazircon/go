@@ -10,7 +10,7 @@ package logger
 
 import (
 	_zx "syscall/zx"
-	fuchsiadiagnostics "syscall/zx/diagnostics"
+	fuchsiadiagnosticstypes "syscall/zx/diagnostics/types"
 	_bindings "syscall/zx/fidl"
 )
 
@@ -147,18 +147,6 @@ func (x LogLevelFilter) String() string {
 	return "Unknown"
 }
 
-type LogDumpLogsSafeRequest struct {
-	_           struct{}                        `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	LogListener LogListenerSafeWithCtxInterface `fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions               `fidl_offset_v2:"8"`
-}
-
-var _mLogDumpLogsSafeRequest = _bindings.CreateLazyMarshaler(LogDumpLogsSafeRequest{})
-
-func (msg *LogDumpLogsSafeRequest) Marshaler() _bindings.Marshaler {
-	return _mLogDumpLogsSafeRequest
-}
-
 type LogFilterOptions struct {
 	_           struct{} `fidl:"s" fidl_size_v2:"56" fidl_alignment_v2:"8"`
 	FilterByPid bool     `fidl_offset_v2:"0"`
@@ -196,19 +184,6 @@ func (msg *LogListenSafeRequest) Marshaler() _bindings.Marshaler {
 	return _mLogListenSafeRequest
 }
 
-type LogListenSafeWithSelectorsRequest struct {
-	_           struct{}                                 `fidl:"s" fidl_size_v2:"32" fidl_alignment_v2:"8"`
-	LogListener LogListenerSafeWithCtxInterface          `fidl_offset_v2:"0" fidl_handle_subtype:"4"`
-	Options     *LogFilterOptions                        `fidl_offset_v2:"8"`
-	Selectors   []fuchsiadiagnostics.LogInterestSelector `fidl_offset_v2:"16" fidl_bounds:"64"`
-}
-
-var _mLogListenSafeWithSelectorsRequest = _bindings.CreateLazyMarshaler(LogListenSafeWithSelectorsRequest{})
-
-func (msg *LogListenSafeWithSelectorsRequest) Marshaler() _bindings.Marshaler {
-	return _mLogListenSafeWithSelectorsRequest
-}
-
 type LogListenerSafeLogManyRequest struct {
 	_   struct{}     `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
 	Log []LogMessage `fidl_offset_v2:"0" fidl_bounds:""`
@@ -235,7 +210,7 @@ type LogMessage struct {
 	_   struct{} `fidl:"s" fidl_size_v2:"64" fidl_alignment_v2:"8"`
 	Pid uint64   `fidl_offset_v2:"0"`
 	Tid uint64   `fidl_offset_v2:"8"`
-	// [zx_clock_get_monotonic](https://fuchsia.dev/fuchsia-src/reference/syscalls/clock_get_monotonic.md)
+	// [zx_clock_get_boot](https://fuchsia.dev/fuchsia-src/reference/syscalls/clock_get_boot.md)
 	Time     int64 `fidl_offset_v2:"16"`
 	Severity int32 `fidl_offset_v2:"24"`
 	// See [wire_format.h](https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/ulib/syslog/include/lib/syslog/wire_format.h).
@@ -252,17 +227,6 @@ func (msg *LogMessage) Marshaler() _bindings.Marshaler {
 	return _mLogMessage
 }
 
-type LogSinkConnectRequest struct {
-	_      struct{}   `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
-	Socket _zx.Socket `fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
-}
-
-var _mLogSinkConnectRequest = _bindings.CreateLazyMarshaler(LogSinkConnectRequest{})
-
-func (msg *LogSinkConnectRequest) Marshaler() _bindings.Marshaler {
-	return _mLogSinkConnectRequest
-}
-
 type LogSinkConnectStructuredRequest struct {
 	_      struct{}   `fidl:"s" fidl_size_v2:"4" fidl_alignment_v2:"4"`
 	Socket _zx.Socket `fidl_offset_v2:"0" fidl_handle_subtype:"14" fidl_handle_rights:"2147483648" fidl_bounds:"0"`
@@ -275,8 +239,8 @@ func (msg *LogSinkConnectStructuredRequest) Marshaler() _bindings.Marshaler {
 }
 
 type LogSinkWaitForInterestChangeResponse struct {
-	_    struct{}                    `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
-	Data fuchsiadiagnostics.Interest `fidl_offset_v2:"0"`
+	_    struct{}                         `fidl:"s" fidl_size_v2:"16" fidl_alignment_v2:"8"`
+	Data fuchsiadiagnosticstypes.Interest `fidl_offset_v2:"0"`
 }
 
 var _mLogSinkWaitForInterestChangeResponse = _bindings.CreateLazyMarshaler(LogSinkWaitForInterestChangeResponse{})
@@ -347,10 +311,79 @@ func LogSinkWaitForInterestChangeResultWithErr(err InterestChangeError) LogSinkW
 	return _u
 }
 
+type LogSinkOnInitRequest struct {
+	_               struct{} `fidl:"t" fidl_size_v2:"16" fidl_alignment_v2:"8" fidl_resource:"true"`
+	I_unknownData   interface{}
+	Buffer          _zx.Handle `fidl_handle_subtype:"33" fidl_handle_rights:"2147483648" fidl_bounds:"0" fidl_ordinal:"1"`
+	BufferPresent   bool
+	Interest        fuchsiadiagnosticstypes.Interest `fidl_ordinal:"2"`
+	InterestPresent bool
+}
+
+var _mLogSinkOnInitRequest = _bindings.CreateLazyMarshaler(LogSinkOnInitRequest{})
+
+func (msg *LogSinkOnInitRequest) Marshaler() _bindings.Marshaler {
+	return _mLogSinkOnInitRequest
+}
+
+func (u *LogSinkOnInitRequest) SetBuffer(buffer _zx.Handle) {
+	u.Buffer = buffer
+	u.BufferPresent = true
+}
+
+func (u *LogSinkOnInitRequest) GetBuffer() _zx.Handle {
+	return u.Buffer
+}
+
+func (u *LogSinkOnInitRequest) GetBufferWithDefault(_default _zx.Handle) _zx.Handle {
+	if !u.HasBuffer() {
+		return _default
+	}
+	return u.Buffer
+}
+
+func (u *LogSinkOnInitRequest) HasBuffer() bool {
+	return u.BufferPresent
+}
+
+func (u *LogSinkOnInitRequest) ClearBuffer() {
+	u.BufferPresent = false
+}
+
+func (u *LogSinkOnInitRequest) SetInterest(interest fuchsiadiagnosticstypes.Interest) {
+	u.Interest = interest
+	u.InterestPresent = true
+}
+
+func (u *LogSinkOnInitRequest) GetInterest() fuchsiadiagnosticstypes.Interest {
+	return u.Interest
+}
+
+func (u *LogSinkOnInitRequest) GetInterestWithDefault(_default fuchsiadiagnosticstypes.Interest) fuchsiadiagnosticstypes.Interest {
+	if !u.HasInterest() {
+		return _default
+	}
+	return u.Interest
+}
+
+func (u *LogSinkOnInitRequest) HasInterest() bool {
+	return u.InterestPresent
+}
+
+func (u *LogSinkOnInitRequest) ClearInterest() {
+	u.InterestPresent = false
+}
+
+func (u *LogSinkOnInitRequest) HasUnknownData() bool {
+	return u.I_unknownData != nil
+}
+
+func (u *LogSinkOnInitRequest) GetUnknownData() map[uint64]_bindings.UnknownData {
+	return u.I_unknownData.(map[uint64]_bindings.UnknownData)
+}
+
 const (
-	LogListenSafeOrdinal              uint64 = 0x4e523b04952a61b1
-	LogDumpLogsSafeOrdinal            uint64 = 0x14e39f9cada72519
-	LogListenSafeWithSelectorsOrdinal uint64 = 0x1b365178771a007e
+	LogListenSafeOrdinal uint64 = 0x4e523b04952a61b1
 )
 
 type LogWithCtxInterface _bindings.ChannelProxy
@@ -364,38 +397,13 @@ func (p *LogWithCtxInterface) ListenSafe(ctx_ _bindings.Context, logListener Log
 	return err_
 }
 
-// Dumps all cached logs by calling LogMany() followed by Done() on `log_listener`.
-// A null `options` indicates no filtering is requested.
-func (p *LogWithCtxInterface) DumpLogsSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error {
-	req_ := &LogDumpLogsSafeRequest{LogListener: logListener, Options: options}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogDumpLogsSafeOrdinal, req_)
-	return err_
-}
-
-// Listens to new log entries by calling Log() on `log_listener`.
-// A null `options` indicates no filtering is requested.
-func (p *LogWithCtxInterface) ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []fuchsiadiagnostics.LogInterestSelector) error {
-	req_ := &LogListenSafeWithSelectorsRequest{LogListener: logListener, Options: options, Selectors: selectors}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogListenSafeWithSelectorsOrdinal, req_)
-	return err_
-}
-
 // Interface for LogListenerSafe to register to listen to logs.
 type LogWithCtx interface {
 	// Dumps all cached logs by calling LogMany() in batches followed by Log() for each new log
 	// message.
 	// A null `options` indicates no filtering is requested.
 	ListenSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error
-	// Dumps all cached logs by calling LogMany() followed by Done() on `log_listener`.
-	// A null `options` indicates no filtering is requested.
-	DumpLogsSafe(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions) error
-	// Listens to new log entries by calling Log() on `log_listener`.
-	// A null `options` indicates no filtering is requested.
-	ListenSafeWithSelectors(ctx_ _bindings.Context, logListener LogListenerSafeWithCtxInterface, options *LogFilterOptions, selectors []fuchsiadiagnostics.LogInterestSelector) error
 }
-
-type LogWithCtxTransitionalBase struct{}
-
 type LogWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogWithCtxInterfaceRequest() (LogWithCtxInterfaceRequest, *LogWithCtxInterface, error) {
@@ -429,28 +437,6 @@ func (s_ *LogWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Mess
 			return nil, false, err_
 		}
 		err_ := s_.Impl.ListenSafe(args_.Ctx, (*in_).LogListener, (*in_).Options)
-		return nil, false, err_
-	case LogDumpLogsSafeOrdinal:
-		in_ := &LogDumpLogsSafeRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.DumpLogsSafe(args_.Ctx, (*in_).LogListener, (*in_).Options)
-		return nil, false, err_
-	case LogListenSafeWithSelectorsOrdinal:
-		in_ := &LogListenSafeWithSelectorsRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.ListenSafeWithSelectors(args_.Ctx, (*in_).LogListener, (*in_).Options, (*in_).Selectors)
 		return nil, false, err_
 	}
 	return nil, false, _bindings.ErrUnknownOrdinal
@@ -514,9 +500,6 @@ type LogListenerSafeWithCtx interface {
 	// Called when this listener was passed to `DumpLogsSafe()` and all cached logs have been sent.
 	Done(ctx_ _bindings.Context) error
 }
-
-type LogListenerSafeWithCtxTransitionalBase struct{}
-
 type LogListenerSafeWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogListenerSafeWithCtxInterfaceRequest() (LogListenerSafeWithCtxInterfaceRequest, *LogListenerSafeWithCtxInterface, error) {
@@ -562,21 +545,20 @@ func (s_ *LogListenerSafeWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_b
 type LogListenerSafeEventProxy _bindings.ChannelProxy
 
 const (
-	LogSinkConnectOrdinal               uint64 = 0x64cc4b58ae95c61b
+	LogSinkOnInitOrdinal                uint64 = 0x61e0ad0e16df6aba
 	LogSinkWaitForInterestChangeOrdinal uint64 = 0x1dad20560c197242
 	LogSinkConnectStructuredOrdinal     uint64 = 0x635424b504b2a74c
 )
 
 type LogSinkWithCtxInterface _bindings.ChannelProxy
 
-// Send this socket to be drained.
-//
-// See [wire_format.h](https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/ulib/syslog/include/lib/syslog/wire_format.h)
-// for what is expected to be received over the socket.
-func (p *LogSinkWithCtxInterface) Connect(ctx_ _bindings.Context, socket _zx.Socket) error {
-	req_ := &LogSinkConnectRequest{Socket: socket}
-	err_ := ((*_bindings.ChannelProxy)(p)).Send(LogSinkConnectOrdinal, req_)
-	return err_
+// This event is sent whenever Archivist accepts a new connection. Clients may use
+// the returned IOBuffer to write logs.
+// WARNING: flexible event LogSinkWithCtx.OnInit is treated as strict in Go!
+func (p *LogSinkWithCtxInterface) ExpectOnInit(ctx_ _bindings.Context) (LogSinkOnInitRequest, error) {
+	resp_ := &LogSinkOnInitRequest{}
+	err_ := ((*_bindings.ChannelProxy)(p)).Recv(LogSinkOnInitOrdinal, resp_)
+	return (*resp_), err_
 }
 
 // LogSink implementers will return to this hanging-get whenever the scope of
@@ -605,11 +587,8 @@ func (p *LogSinkWithCtxInterface) ConnectStructured(ctx_ _bindings.Context, sock
 
 // Drains a program's logs.
 type LogSinkWithCtx interface {
-	// Send this socket to be drained.
-	//
-	// See [wire_format.h](https://cs.opensource.google/fuchsia/fuchsia/+/main:zircon/system/ulib/syslog/include/lib/syslog/wire_format.h)
-	// for what is expected to be received over the socket.
-	Connect(ctx_ _bindings.Context, socket _zx.Socket) error
+	// This event is sent whenever Archivist accepts a new connection. Clients may use
+	// the returned IOBuffer to write logs.
 	// LogSink implementers will return to this hanging-get whenever the scope of
 	// their interest changes. Clients are expected to emit messages based on
 	// the registered Interest. In the event that an empty interest is
@@ -624,9 +603,6 @@ type LogSinkWithCtx interface {
 	// for what is expected to be received over the socket.
 	ConnectStructured(ctx_ _bindings.Context, socket _zx.Socket) error
 }
-
-type LogSinkWithCtxTransitionalBase struct{}
-
 type LogSinkWithCtxInterfaceRequest _bindings.InterfaceRequest
 
 func NewLogSinkWithCtxInterfaceRequest() (LogSinkWithCtxInterfaceRequest, *LogSinkWithCtxInterface, error) {
@@ -650,17 +626,6 @@ type LogSinkWithCtxStub struct {
 
 func (s_ *LogSinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.Message, bool, error) {
 	switch args_.Ordinal {
-	case LogSinkConnectOrdinal:
-		in_ := &LogSinkConnectRequest{}
-		marshalerCtx, ok := _bindings.GetMarshalerContext(args_.Ctx)
-		if !ok {
-			return nil, false, _bindings.ErrMissingMarshalerContext
-		}
-		if err_ := _bindings.Unmarshal(marshalerCtx, args_.Bytes, args_.HandleInfos, in_); err_ != nil {
-			return nil, false, err_
-		}
-		err_ := s_.Impl.Connect(args_.Ctx, (*in_).Socket)
-		return nil, false, err_
 	case LogSinkWaitForInterestChangeOrdinal:
 		payload, err_ := s_.Impl.WaitForInterestChange(args_.Ctx)
 		out_ := &payload
@@ -681,3 +646,8 @@ func (s_ *LogSinkWithCtxStub) Dispatch(args_ _bindings.DispatchArgs) (_bindings.
 }
 
 type LogSinkEventProxy _bindings.ChannelProxy
+
+func (p *LogSinkEventProxy) OnInit(payload LogSinkOnInitRequest) error {
+	event_ := &payload
+	return ((*_bindings.ChannelProxy)(p)).Send(LogSinkOnInitOrdinal, event_)
+}
