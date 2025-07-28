@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0895a87_140a048b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 66174
+      },
+      "writtenOn": "2025-07-28T13:30:05Z",
+      "side": 1,
+      "message": "The spellchecker warnings are not actionable on this change because they\u0027re copied from the underlying FIDL definitions",
+      "revId": "a3655710fbd69f9fb2a814a461d7d4707c9b25a1",
+      "serverId": "ccdefb6c-23ea-33ff-848c-339fc6ca2269"
+    }
+  ]
+}
