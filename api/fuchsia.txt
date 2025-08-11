@@ -447,7 +447,7 @@ pkg syscall/zx, const SocketPeek ideal-int
 pkg syscall/zx, const SocketStream = 0
 pkg syscall/zx, const SocketStream ideal-int
 pkg syscall/zx, const TimensecInfinite = 9223372036854775807
-pkg syscall/zx, const TimensecInfinite Time
+pkg syscall/zx, const TimensecInfinite InstantMono
 pkg syscall/zx, const VMOChildOptionNoWrite = 32
 pkg syscall/zx, const VMOChildOptionNoWrite ideal-int
 pkg syscall/zx, const VMOChildOptionResizable = 4
@@ -577,10 +577,12 @@ pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumBytes uint32
 pkg syscall/zx, type ChannelCallEtcArgs struct, WriteNumHandles uint32
 pkg syscall/zx, type Clock uint32
 pkg syscall/zx, type Duration int64
+pkg syscall/zx, type DurationMono int64
 pkg syscall/zx, type Error struct
 pkg syscall/zx, type Error struct, Status Status
 pkg syscall/zx, type Error struct, Text string
 pkg syscall/zx, type Event uint32
+pkg syscall/zx, type ExceptionContext struct
 pkg syscall/zx, type FIFOState struct
 pkg syscall/zx, type Futex int32
 pkg syscall/zx, type Handle uint32
@@ -623,6 +625,12 @@ pkg syscall/zx, type InfoVmo struct, NumMappings uint
 pkg syscall/zx, type InfoVmo struct, ParentKoid uint64
 pkg syscall/zx, type InfoVmo struct, ShareCount uint
 pkg syscall/zx, type InfoVmo struct, SizeBytes uint64
+pkg syscall/zx, type InstantBoot int64
+pkg syscall/zx, type InstantBootTicks int64
+pkg syscall/zx, type InstantMono int64
+pkg syscall/zx, type InstantMonoTicks int64
+pkg syscall/zx, type IobAllocateIdOptions struct
+pkg syscall/zx, type IobWriteOptions struct
 pkg syscall/zx, type Iovec struct
 pkg syscall/zx, type Koid uint64
 pkg syscall/zx, type Log uint32
@@ -646,6 +654,10 @@ pkg syscall/zx, type PortPacketSignal struct, Reserved1 uint64
 pkg syscall/zx, type PortPacketSignal struct, Timestamp uint64
 pkg syscall/zx, type PortPacketSignal struct, Trigger Signals
 pkg syscall/zx, type PortPacketType uint32
+pkg syscall/zx, type ProcessorPowerDomain struct
+pkg syscall/zx, type ProcessorPowerLevel struct
+pkg syscall/zx, type ProcessorPowerLevelTransition struct
+pkg syscall/zx, type ProcessorPowerState struct
 pkg syscall/zx, type ProfileInfo struct
 pkg syscall/zx, type Rights uint32
 pkg syscall/zx, type Rrec struct
@@ -681,6 +693,7 @@ pkg syscall/zx, type RrecSelf struct, RecordCount uint32
 pkg syscall/zx, type RrecSelf struct, Subtype uint16
 pkg syscall/zx, type RrecSelf struct, Type uint16
 pkg syscall/zx, type RrecValue interface, unexported methods
+pkg syscall/zx, type SamplerConfig struct
 pkg syscall/zx, type Signals uint32
 pkg syscall/zx, type SmcParameters struct
 pkg syscall/zx, type SmcResult struct
@@ -689,6 +702,7 @@ pkg syscall/zx, type Status int32
 pkg syscall/zx, type StreamSeekOrigin uint32
 pkg syscall/zx, type StringView struct
 pkg syscall/zx, type SystemPowerctlArg struct
+pkg syscall/zx, type SystemSuspendOption struct
 pkg syscall/zx, type Ticks int64
 pkg syscall/zx, type Time int64
 pkg syscall/zx, type VMAR uint32
@@ -701,6 +715,8 @@ pkg syscall/zx, type WaitItem struct
 pkg syscall/zx, type WaitItem struct, Handle Handle
 pkg syscall/zx, type WaitItem struct, Pending Signals
 pkg syscall/zx, type WaitItem struct, WaitFor Signals
+pkg syscall/zx, type WakeSourceReportEntry struct
+pkg syscall/zx, type WakeSourceReportHeader struct
 pkg syscall/zx, var EOF error
 pkg syscall/zx, var EPIPE error
 pkg syscall/zx/diagnostics, const ArchiveAccessorName = "fuchsia.diagnostics.ArchiveAccessor"
