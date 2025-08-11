@@ -14,10 +14,15 @@ type Koid uint64     // zx_koid_t
 type Signals uint32  // zx_signals_t
 type Status int32    // zx_status_t
 
-type Clock uint32   // zx_clock_t,
-type Duration int64 // zx_duration_t, nanoseconds
-type Ticks int64    // zx_ticks_t
-type Time int64     // zx_time_t, nanoseconds
+type Clock uint32            // zx_clock_t,
+type Duration int64          // zx_duration_t, nanoseconds
+type DurationMono int64      // zx_duration_t, nanoseconds on monotonic timeline
+type Ticks int64             // zx_ticks_t
+type Time int64              // zx_time_t, nanoseconds
+type InstantMono int64       // zx_instant_mono_t, nanoseconds on monotonic timeline
+type InstantBoot int64       // zx_instant_boot_t, nanoseconds on boot timeline
+type InstantMonoTicks int64  // zx_instant_mono_ticks_t, ticks on monotonic timeline
+type InstantBootTicks int64  // zx_instant_boot_ticks_t, ticks on boot timeline
 
 type Paddr uintptr // zx_paddr_t
 type Vaddr uintptr // zx_vaddr_t
@@ -599,7 +604,7 @@ const (
 )
 
 const (
-	TimensecInfinite = Time(0x7FFFFFFFFFFFFFFF)
+	TimensecInfinite = InstantMono(0x7FFFFFFFFFFFFFFF)
 )
 
 // EOF is used like io.EOF.
@@ -706,10 +711,21 @@ type PortPacketSignal struct {
 
 // TODO(fxbug.dev/42061412): Stubbed for now. Properly generate from FIDL library
 // zx once properly modeled.
+type IobAllocateIdOptions struct{}
+type IobWriteOptions struct{}
 type Iovec struct{}
 type PciBar struct{}
-type PcieDeviceInfo struct{}
 type PciInitArg struct{}
+type PcieDeviceInfo struct{}
+type ProcessorPowerDomain struct{}
+type ProcessorPowerLevel struct{}
+type ProcessorPowerLevelTransition struct{}
+type ProcessorPowerState struct{}
 type ProfileInfo struct{}
+type SamplerConfig struct{}
 type StringView struct{}
 type SystemPowerctlArg struct{}
+type SystemSuspendOption struct{}
+type WakeSourceReportEntry struct{}
+type WakeSourceReportHeader struct{}
+type ExceptionContext struct{}

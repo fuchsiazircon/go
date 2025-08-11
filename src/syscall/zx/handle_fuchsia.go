@@ -202,7 +202,7 @@ func (h *Handle) SetProperty(property uint32, data []byte) error {
 	return nil
 }
 
-func WaitMany(items []WaitItem, timeout Time) error {
+func WaitMany(items []WaitItem, timeout InstantMono) error {
 	var ptr *WaitItem
 	if len(items) > 0 {
 		ptr = &items[0]
@@ -270,7 +270,7 @@ func (c *Channel) WriteEtc(data []byte, handleDispositions []HandleDisposition, 
 	return nil
 }
 
-func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, _ error) {
+func (c *Channel) Call(flags uint32, deadline InstantMono, wData []byte, wHandles []Handle, rData []byte, rHandles []Handle) (actualBytes, actualHandles uint32, _ error) {
 	args := &ChannelCallArgs{
 		WriteBytes:      bytesPtr(wData),
 		WriteHandles:    handlePtr(wHandles),
@@ -288,7 +288,7 @@ func (c *Channel) Call(flags uint32, deadline Time, wData []byte, wHandles []Han
 	return actualBytes, actualHandles, nil
 }
 
-func (c *Channel) CallEtc(flags uint32, deadline Time, wData []byte, wHandles []HandleDisposition, rData []byte, rHandles []HandleInfo) (actualBytes, actualHandles uint32, _ error) {
+func (c *Channel) CallEtc(flags uint32, deadline InstantMono, wData []byte, wHandles []HandleDisposition, rData []byte, rHandles []HandleInfo) (actualBytes, actualHandles uint32, _ error) {
 	args := &ChannelCallEtcArgs{
 		WriteBytes:      bytesPtr(wData),
 		WriteHandles:    handleDispositionPtr(wHandles),
@@ -328,7 +328,7 @@ func (p *Port) Queue(packet PortPacket) error {
 
 // Wait for a PortPacket, which must be as large as the largest
 // possible packet that may be received.
-func (p *Port) Wait(packet *PortPacket, deadline Time) error {
+func (p *Port) Wait(packet *PortPacket, deadline InstantMono) error {
 	if status := Sys_port_wait(p.Handle().Load(), deadline, packet); status != ErrOk {
 		return &Error{Status: status, Text: "zx.Port.Wait"}
 	}
