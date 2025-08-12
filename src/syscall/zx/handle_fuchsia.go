@@ -336,8 +336,8 @@ func (p *Port) Wait(packet *PortPacket, deadline InstantMono) error {
 }
 
 func (p *Port) Cancel(source Handle, key uint64) error {
-	if status := Sys_port_cancel(p.Handle().Load(), source, key); status != ErrOk {
-		return &Error{Status: status, Text: "zx.Port.Cancel"}
+	if status := Sys_port_cancel_key(p.Handle().Load(), 0, key); status != ErrOk {
+		return &Error{Status: status, Text: "zx.Port.CancelKey"}
 	}
 	return nil
 }
