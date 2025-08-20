@@ -4124,27 +4124,6 @@ TEXT runtime·vdsoCall_zx_task_suspend(SB),NOSPLIT,$8-20
 	MOVQ $0, m_vdsoSP(R14)
 	RET
 
-// func vdsoCall_zx_task_suspend_token(handle uint32, token unsafe.Pointer) int32
-TEXT runtime·vdsoCall_zx_task_suspend_token(SB),NOSPLIT,$8-20
-	GO_ARGS
-	NO_LOCAL_POINTERS
-	get_tls(CX)
-	MOVQ g(CX), AX
-	MOVQ g_m(AX), R14
-	PUSHQ R14
-	LEAQ ret+0(FP), DX
-	MOVQ -8(DX), CX
-	MOVQ CX, m_vdsoPC(R14)
-	MOVQ DX, m_vdsoSP(R14)
-	MOVL handle+0(FP), DI
-	MOVQ token+8(FP), SI
-	MOVQ vdso_zx_task_suspend_token(SB), AX
-	CALL AX
-	MOVL AX, ret+16(FP)
-	POPQ R14
-	MOVQ $0, m_vdsoSP(R14)
-	RET
-
 // func vdsoCall_zx_thread_create(process uint32, name unsafe.Pointer, name_size uint, options uint32, out unsafe.Pointer) int32
 TEXT runtime·vdsoCall_zx_thread_create(SB),NOSPLIT,$8-44
 	GO_ARGS

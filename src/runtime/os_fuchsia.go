@@ -764,7 +764,7 @@ func profileLoop() {
 			}
 
 			var token uint32
-			if status := vdsoCall_zx_task_suspend_token(thread, unsafe.Pointer(&token)); status == ZX_OK {
+			if status := vdsoCall_zx_task_suspend(thread, unsafe.Pointer(&token)); status == ZX_OK {
 				profilem(mp, thread)
 			}
 			vdsoCall_zx_handle_close(token)
