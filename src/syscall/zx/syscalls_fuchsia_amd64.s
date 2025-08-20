@@ -724,10 +724,6 @@ TEXT ·Sys_task_kill(SB),NOSPLIT,$0
 TEXT ·Sys_task_suspend(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_task_suspend(SB)
 
-// func Sys_task_suspend_token(handle Handle, token *Handle) Status
-TEXT ·Sys_task_suspend_token(SB),NOSPLIT,$0
-	JMP runtime·vdsoCall_zx_task_suspend_token(SB)
-
 // func Sys_thread_create(process Handle, name *byte, name_size uint, options uint32, out *Handle) Status
 TEXT ·Sys_thread_create(SB),NOSPLIT,$0
 	JMP runtime·vdsoCall_zx_thread_create(SB)

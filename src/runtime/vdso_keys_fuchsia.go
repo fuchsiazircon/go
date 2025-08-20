@@ -195,7 +195,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 	{"_zx_task_create_exception_channel", 0x5318f181, &vdso_zx_task_create_exception_channel},
 	{"_zx_task_kill", 0x1ae4e313, &vdso_zx_task_kill},
 	{"_zx_task_suspend", 0xe13ad509, &vdso_zx_task_suspend},
-	{"_zx_task_suspend_token", 0x341e98a9, &vdso_zx_task_suspend_token},
 	{"_zx_thread_create", 0x100e8a20, &vdso_zx_thread_create},
 	{"_zx_thread_exit", 0xed44fe6, &vdso_zx_thread_exit},
 	{"_zx_thread_legacy_yield", 0x1b146d17, &vdso_zx_thread_legacy_yield},
@@ -421,7 +420,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:cgo_import_dynamic vdso_zx_task_create_exception_channel zx_task_create_exception_channel
 //go:cgo_import_dynamic vdso_zx_task_kill zx_task_kill
 //go:cgo_import_dynamic vdso_zx_task_suspend zx_task_suspend
-//go:cgo_import_dynamic vdso_zx_task_suspend_token zx_task_suspend_token
 //go:cgo_import_dynamic vdso_zx_thread_create zx_thread_create
 //go:cgo_import_dynamic vdso_zx_thread_exit zx_thread_exit
 //go:cgo_import_dynamic vdso_zx_thread_legacy_yield zx_thread_legacy_yield
@@ -646,7 +644,6 @@ var vdsoSymbolKeys = []vdsoSymbolKey{
 //go:linkname vdso_zx_task_create_exception_channel vdso_zx_task_create_exception_channel
 //go:linkname vdso_zx_task_kill vdso_zx_task_kill
 //go:linkname vdso_zx_task_suspend vdso_zx_task_suspend
-//go:linkname vdso_zx_task_suspend_token vdso_zx_task_suspend_token
 //go:linkname vdso_zx_thread_create vdso_zx_thread_create
 //go:linkname vdso_zx_thread_exit vdso_zx_thread_exit
 //go:linkname vdso_zx_thread_legacy_yield vdso_zx_thread_legacy_yield
@@ -1410,10 +1407,6 @@ func vdsoCall_zx_task_suspend(handle uint32, token unsafe.Pointer) int32
 
 //go:noescape
 //go:nosplit
-func vdsoCall_zx_task_suspend_token(handle uint32, token unsafe.Pointer) int32
-
-//go:noescape
-//go:nosplit
 func vdsoCall_zx_thread_create(process uint32, name unsafe.Pointer, name_size uint, options uint32, out unsafe.Pointer) int32
 
 //go:noescape
@@ -1768,7 +1761,6 @@ var (
 	vdso_zx_task_create_exception_channel         uintptr
 	vdso_zx_task_kill                             uintptr
 	vdso_zx_task_suspend                          uintptr
-	vdso_zx_task_suspend_token                    uintptr
 	vdso_zx_thread_create                         uintptr
 	vdso_zx_thread_exit                           uintptr
 	vdso_zx_thread_legacy_yield                   uintptr
