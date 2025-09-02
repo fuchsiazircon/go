@@ -709,11 +709,15 @@ type PortPacketSignal struct {
 	Reserved1 uint64
 }
 
+type IobWriteOptions uint64
+type Iovec struct{
+	Buffer unsafe.Pointer
+	Capacity uint64
+}
+
 // TODO(fxbug.dev/42061412): Stubbed for now. Properly generate from FIDL library
 // zx once properly modeled.
 type IobAllocateIdOptions struct{}
-type IobWriteOptions struct{}
-type Iovec struct{}
 type PciBar struct{}
 type PciInitArg struct{}
 type PcieDeviceInfo struct{}
