@@ -630,8 +630,10 @@ pkg syscall/zx, type InstantBootTicks int64
 pkg syscall/zx, type InstantMono int64
 pkg syscall/zx, type InstantMonoTicks int64
 pkg syscall/zx, type IobAllocateIdOptions struct
-pkg syscall/zx, type IobWriteOptions struct
+pkg syscall/zx, type IobWriteOptions uint64
 pkg syscall/zx, type Iovec struct
+pkg syscall/zx, type Iovec struct, Buffer unsafe.Pointer
+pkg syscall/zx, type Iovec struct, Capacity uint64
 pkg syscall/zx, type Koid uint64
 pkg syscall/zx, type Log uint32
 pkg syscall/zx, type ObjType uint32
