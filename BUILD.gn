@@ -68,6 +68,14 @@ if (is_host && current_toolchain == toolchain_variant.base) {
       "--stamp-file",
       rebase_path(_output, root_build_dir),
     ]
+
+    metadata = {
+      # Hint to ninja that this action can take about two minutes, so that it's
+      # appropriately weighted in the calculation of the critical path for a
+      # build.
+      ninja_edge_weights =
+          [ rebase_path(outputs[0], root_build_dir) + ",120000" ]
+    }
   }
 
   group("create_go_runtime") {
