@@ -57,6 +57,9 @@ func sys_nanosleep(deadline int64) int32
 //go:linkname sys_process_exit syscall/zx.Sys_process_exit
 func sys_process_exit(retcode int64)
 
+//go:linkname sys_system_get_page_size syscall/zx.Sys_system_get_page_size
+func sys_system_get_page_size() uint32
+
 //go:linkname zx_set_stdio_handle syscall/zx.set_stdio_handle
 func zx_set_stdio_handle(n int, h uint32, t uint32)
 
@@ -254,7 +257,7 @@ func osinit() {
 	}
 
 	ncpu = int32(sys_system_get_num_cpus())
-	physPageSize = 4096
+	physPageSize = uintptr(sys_system_get_page_size())
 }
 
 func parseRootNS() {
